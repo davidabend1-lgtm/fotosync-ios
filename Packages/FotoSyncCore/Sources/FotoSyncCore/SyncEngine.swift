@@ -117,6 +117,7 @@ public actor SyncEngine {
                 }
                 if offset < localSize {
                     try await remote.write(from: file, to: partial, offset: offset)
+                    summary.bytesTransferred += localSize - offset
                 }
                 guard try await remote.fileSize(at: partial) == localSize else {
                     throw SyncError.sizeMismatch(path: partial)

@@ -45,3 +45,39 @@ final class RemotePathBuilderTests: XCTestCase {
         XCTAssertFalse(builder.path(for: asset).contains("."))
     }
 }
+
+final class RemotePathVariantTests: XCTestCase {
+    private let builder = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: TimeZone(identifier: "UTC")!)
+    private let date = Date(timeIntervalSince1970: 1_764_000_000) // 2025-11-24 16:00:00 UTC
+
+    func testLivePhotoAndEditShareShortID() {
+        let photo = builder.path(for: .init(id: "ABC/L0/001", creationDate: date, originalFilename: "IMG_1.HEIC"))
+        let live = builder.path(for: .init(id: "ABC/L0/001#live", creationDate: date, originalFilename: "IMG_1.MOV"))
+        let edit = builder.path(for: .init(id: "ABC/L0/001#edit", creationDate: date, originalFilename: "IMG_1.JPG"))
+        let id = String(photo.split(separator: "_").last!.split(separator: ".").first!)
+        XCTAssertTrue(live.hasSuffix("_IMG_1_\(id).MOV"), live)
+        XCTAssertTrue(edit.hasSuffix("_IMG_1_bearbeitet_\(id).JPG"), edit)
+        XCTAssertTrue(photo.hasPrefix("Fotos/David/2025/11/"))
+    }
+
+    func testKinds() {
+        XCTAssertEqual(AssetDescriptor(id: "X#live", creationDate: date, originalFilename: "a").kind, .photo(variant: .live))
+        XCTAssertEqual(AssetDescriptor(id: "X#unknown", creationDate: date, originalFilename: "a").kind, .photo(variant: .original))
+        XCTAssertEqual(AssetDescriptor(id: "file:k:1:2:a.pdf", creationDate: date, originalFilename: "a").kind, .file)
+        XCTAssertEqual(AssetDescriptor(id: "contacts:2026-12-04", creationDate: date, originalFilename: "a").kind, .contacts)
+        XCTAssertEqual(AssetDescriptor(id: "X#edit", creationDate: date, originalFilename: "a").baseID, "X")
+    }
+
+    func testFilePathKeepsFoldersAndBlocksTraversal() {
+        let path = builder.path(for: .init(id: "file:k:1:2:x", creationDate: date,
+                                           originalFilename: "Downloads/../Rechnungen/a:b.pdf"))
+        XCTAssertEqual(path, "Fotos/David/Dateien/Downloads/_/Rechnungen/a_b.pdf")
+        XCTAssertFalse(path.contains(".."))
+    }
+
+    func testContactsPath() {
+        let path = builder.path(for: .init(id: "contacts:2026-12-04", creationDate: date,
+                                           originalFilename: "Kontakte_2026-12-04.vcf"))
+        XCTAssertEqual(path, "Fotos/David/Kontakte/Kontakte_2026-12-04.vcf")
+    }
+}

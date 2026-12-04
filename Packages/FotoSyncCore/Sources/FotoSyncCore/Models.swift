@@ -16,6 +16,53 @@ public struct AssetDescriptor: Hashable, Sendable {
     }
 }
 
+/// Art des Eintrags, abgeleitet aus der ID.
+///
+/// - Foto/Video: `<PHAsset-ID>`, Zusatzdateien `<PHAsset-ID>#live`, `#edit`, `#editlive`
+/// - Datei aus einem freigegebenen Ordner: `file:<Ordner-Schlüssel>:<Grösse>:<Änderungszeit>:<Pfad>`,
+///   `originalFilename` ist dann `<Ordnername>/<relativer Pfad>`
+/// - Kontakte-Export: `contacts:<Datum>`
+public enum AssetKind: Equatable, Sendable {
+    case photo(variant: PhotoVariant)
+    case file
+    case contacts
+}
+
+public enum PhotoVariant: String, Sendable, CaseIterable {
+    case original = ""
+    /// Video eines Live Photos
+    case live
+    /// Bearbeitete Fassung (Foto oder Video)
+    case edit
+    /// Video eines bearbeiteten Live Photos
+    case editlive
+}
+
+extension AssetDescriptor {
+    public static let filePrefix = "file:"
+    public static let contactsPrefix = "contacts:"
+
+    public var kind: AssetKind {
+        if id.hasPrefix(Self.filePrefix) { return .file }
+        if id.hasPrefix(Self.contactsPrefix) { return .contacts }
+        if let hash = id.lastIndex(of: "#"), let variant = PhotoVariant(rawValue: String(id[id.index(after: hash)...])) {
+            return .photo(variant: variant)
+        }
+        return .photo(variant: .original)
+    }
+
+    /// PHAsset-ID ohne Zusatz (`#live` usw.).
+    public var baseID: String {
+        guard case .photo(let variant) = kind, variant != .original,
+              let hash = id.lastIndex(of: "#") else { return id }
+        return String(id[..<hash])
+    }
+
+    public static func photoID(_ base: String, _ variant: PhotoVariant) -> String {
+        variant == .original ? base : base + "#" + variant.rawValue
+    }
+}
+
 public enum EntryState: Equatable, Sendable {
     case pending
     case uploading
@@ -53,6 +100,11 @@ public struct RunSummary: Equatable, Sendable {
     public var skipped = 0
     /// true, wenn der Lauf wegen Zeitablauf oder Abbruch vorzeitig endete.
     public var stoppedEarly = false
+    /// Tatsächlich übertragene Bytes (für die Geschwindigkeitsanzeige).
+    public var bytesTransferred: Int64 = 0
+
+    /// Bearbeitete Einträge, egal mit welchem Ergebnis.
+    public var processed: Int { uploaded + skippedAlreadyOnNAS + failed + skipped }
 
     public init() {}
 }
