@@ -33,7 +33,10 @@ targets:
         buildPhase: resources
     dependencies:
       - package: FotoSyncCore
+      # AMSMB2 ist ein dynamisches Framework und muss in die App eingebettet werden,
+      # sonst stürzt die App auf dem iPhone sofort beim Start ab.
       - package: AMSMB2
+        embed: true
     settings:
       base:
         # Bundle-ID: vor dem ersten Hochladen ggf. anpassen, danach nie mehr ändern (siehe README).
