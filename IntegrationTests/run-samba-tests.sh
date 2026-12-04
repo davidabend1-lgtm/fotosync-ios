@@ -3,13 +3,24 @@
 # Für macOS (GitHub-Runner). AMSMB2 3.x baut unter Linux nicht, daher macOS.
 set -euo pipefail
 
-BREW=$(brew --prefix)
-if [ ! -x "$BREW/sbin/smbd" ]; then
+if ! brew list samba >/dev/null 2>&1; then
   HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install samba >/dev/null
 fi
-SMBD="$BREW/sbin/smbd"
-SMBPASSWD="$BREW/bin/smbpasswd"
-[ -x "$SMBPASSWD" ] || SMBPASSWD="$BREW/sbin/smbpasswd"
+SAMBA=$(brew --prefix samba)
+# Homebrew benennt smbd um (macOS hat ein eigenes /usr/sbin/smbd), daher suchen.
+find_tool() {
+  for name in "$@"; do
+    for dir in "$SAMBA/sbin" "$SAMBA/bin" "$SAMBA/libexec" "$(brew --prefix)/sbin" "$(brew --prefix)/bin"; do
+      [ -x "$dir/$name" ] && { echo "$dir/$name"; return 0; }
+    done
+  done
+  found=$(find -L "$SAMBA" -type f -perm -u+x \( -name "$1" -o -name "*$1" \) 2>/dev/null | head -1)
+  [ -n "$found" ] && { echo "$found"; return 0; }
+  return 1
+}
+SMBD=$(find_tool samba-dot-org-smbd smbd) || { echo "::error::smbd nicht gefunden"; find "$SAMBA" -maxdepth 2 | head -50; exit 1; }
+SMBPASSWD=$(find_tool smbpasswd) || { echo "::error::smbpasswd nicht gefunden"; exit 1; }
+echo "smbd: $SMBD"; echo "smbpasswd: $SMBPASSWD"
 
 BASE=$(mktemp -d)
 mkdir -p "$BASE"/{share,private,lock,state,cache,log,pid,ncalrpc}
