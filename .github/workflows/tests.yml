@@ -21,7 +21,7 @@ jobs:
 
   ios-build:
     # Prüft SQLite-Tests und dass die iOS-App baut (ohne Signatur).
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - name: Neuestes Xcode wählen
