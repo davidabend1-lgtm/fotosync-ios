@@ -67,7 +67,8 @@ final class SMBIntegrationTests: XCTestCase {
         try await storage.createDirectory(at: "\(root)/Fotos/David")
         let top = try await storage.subfolders(of: root)
         XCTAssertEqual(top, ["Fotos"])
-        XCTAssertEqual(try await storage.subfolders(of: "\(root)/Fotos"), ["David"])
+        let inner = try await storage.subfolders(of: "\(root)/Fotos")
+        XCTAssertEqual(inner, ["David"])
         await storage.disconnect()
     }
 
