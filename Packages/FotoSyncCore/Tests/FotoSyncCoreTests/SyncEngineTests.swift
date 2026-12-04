@@ -292,4 +292,38 @@ final class SyncEngineTests: XCTestCase {
         XCTAssertEqual(stats.skipped, 1)
         XCTAssertEqual(stats.relevantTotal, 4)
     }
+
+    /// Grosse Videos, deren Upload still abbricht (nur halb angekommen): wird sofort
+    /// fortgesetzt statt als Fehler markiert.
+    func testSilentlyTruncatedLargeUploadsAreCompleted() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        await remote.setSilentTruncateEvery(2)
+        let exporter = FakeExporter()
+        let assets = makeAssets(6)
+        for asset in assets.prefix(3) {
+            await exporter.setSize(8 * 1024 * 1024 + 123, for: asset.id) // ~8 MB „Video“
+        }
+        let engine = makeEngine(store: store, remote: remote, exporter: exporter)
+        try await engine.enqueue(assets)
+        let summary = try await engine.run()
+
+        XCTAssertEqual(summary.failed, 0)
+        XCTAssertEqual(summary.uploaded, 6)
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 6)
+        let files = await remote.files
+        for asset in assets.prefix(3) {
+            XCTAssertEqual(files[builder.path(for: asset)]?.count, 8 * 1024 * 1024 + 123)
+        }
+        XCTAssertTrue(files.keys.allSatisfy { !$0.hasSuffix(".partial") })
+        XCTAssertGreaterThan(summary.bytesTransferred, Int64(3 * 8 * 1024 * 1024))
+    }
+
+    func testErrorTextsAreReadableGerman() {
+        let text = ErrorText.describe(SyncError.sizeMismatch(path: "a.partial"))
+        XCTAssertFalse(text.contains("sizeMismatch"))
+        XCTAssertEqual(ErrorText.readable("sizeMismatch(path: \"x\")"), text)
+        XCTAssertEqual(ErrorText.readable("Foto wurde gelöscht."), "Foto wurde gelöscht.")
+    }
 }

@@ -166,6 +166,24 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
 
     // MARK: - Export
 
+    /// Kommt so lange beim Laden aus iCloud kein einziges Byte, wird abgebrochen.
+    /// Die Datei wird später erneut versucht; die anderen laufen weiter.
+    static let exportStallTimeout: TimeInterval = 120
+
+    enum ExportError: LocalizedError {
+        case stalled
+        case writeFailed
+
+        var errorDescription: String? {
+            switch self {
+            case .stalled:
+                return "Das Original konnte nicht aus iCloud geladen werden (keine Antwort). Wird später erneut versucht."
+            case .writeFailed:
+                return "Zu wenig freier Speicher auf dem iPhone für diese Datei."
+            }
+        }
+    }
+
     func exportOriginal(of asset: AssetDescriptor) async throws -> URL {
         guard let phAsset = PHAsset.fetchAssets(withLocalIdentifiers: [asset.id], options: nil).firstObject else {
             throw AssetGone.deleted(asset.id)
@@ -174,19 +192,52 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
             throw AssetGone.noResource(asset.id)
         }
         let target = tempDirectory.appendingPathComponent(UUID().uuidString)
+        do {
+            try await Self.stream(resource, to: target)
+        } catch {
+            try? FileManager.default.removeItem(at: target)
+            throw error
+        }
+        return target
+    }
+
+    /// Schreibt die Originaldatei in Stücken in `target`, ohne sie ganz in den Speicher zu laden.
+    /// Lädt Originale aus iCloud. Bricht ab bei Abbruch des Laufs und wenn der Download hängt.
+    private static func stream(_ resource: PHAssetResource, to target: URL) async throws {
+        guard FileManager.default.createFile(atPath: target.path, contents: nil),
+              let handle = try? FileHandle(forWritingTo: target) else {
+            throw ExportError.writeFailed
+        }
+        let state = ExportState(handle: handle)
         let options = PHAssetResourceRequestOptions()
         options.isNetworkAccessAllowed = true // Originale aus iCloud laden
+        options.progressHandler = { _ in state.touch() }
+        let manager = PHAssetResourceManager.default()
 
         try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-                PHAssetResourceManager.default().writeData(for: resource, toFile: target, options: options) { error in
-                    if let error { continuation.resume(throwing: error) } else { continuation.resume() }
+                guard state.attach(continuation) else { return } // schon abgebrochen
+                let requestID = manager.requestData(for: resource, options: options, dataReceivedHandler: { data in
+                    state.write(data)
+                }, completionHandler: { error in
+                    state.finish(error)
+                })
+                state.requestID = requestID
+                // Wächter: kein Fortschritt mehr? Dann abbrechen statt ewig zu warten.
+                Task.detached {
+                    while !state.isFinished {
+                        try? await Task.sleep(for: .seconds(10))
+                        if state.secondsSinceLastActivity > exportStallTimeout {
+                            manager.cancelDataRequest(requestID)
+                            state.finish(ExportError.stalled)
+                        }
+                    }
                 }
             }
         } onCancel: {
-            // Der Export läuft weiter, die Datei wird beim nächsten Aufräumen gelöscht.
+            if let id = state.requestID { manager.cancelDataRequest(id) }
+            state.finish(CancellationError())
         }
-        return target
     }
 
     /// Löscht übrig gebliebene Exportdateien aus abgebrochenen Läufen.
@@ -208,5 +259,66 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         if let data = try? NSKeyedArchiver.archivedData(withRootObject: token, requiringSecureCoding: true) {
             defaults.set(data, forKey: tokenKey)
         }
+    }
+}
+
+/// Zustand eines laufenden Exports. Wird von PhotoKit-Callbacks (beliebige Threads),
+/// dem Wächter und dem Abbruch angesprochen, daher mit Sperre.
+private final class ExportState: @unchecked Sendable {
+    private let lock = NSLock()
+    private let handle: FileHandle
+    private var lastActivity = Date()
+    private var finished = false
+    private var writeError: Error?
+    private var continuation: CheckedContinuation<Void, Error>?
+    private var outcome: Error??
+    var requestID: PHAssetResourceDataRequestID?
+
+    init(handle: FileHandle) { self.handle = handle }
+
+    var isFinished: Bool { lock.lock(); defer { lock.unlock() }; return finished }
+
+    var secondsSinceLastActivity: TimeInterval {
+        lock.lock(); defer { lock.unlock() }
+        return Date().timeIntervalSince(lastActivity)
+    }
+
+    func touch() {
+        lock.lock(); lastActivity = Date(); lock.unlock()
+    }
+
+    func write(_ data: Data) {
+        lock.lock(); defer { lock.unlock() }
+        lastActivity = Date()
+        guard !finished, writeError == nil else { return }
+        do { try handle.write(contentsOf: data) } catch { writeError = error }
+    }
+
+    /// Merkt sich, wen `finish` benachrichtigt. War der Export schon beendet (Abbruch kam
+    /// zuerst), wird sofort mit dessen Ergebnis fortgesetzt und `false` zurückgegeben.
+    func attach(_ newContinuation: CheckedContinuation<Void, Error>) -> Bool {
+        lock.lock()
+        if let outcome {
+            lock.unlock()
+            if let error = outcome { newContinuation.resume(throwing: error) } else { newContinuation.resume() }
+            return false
+        }
+        continuation = newContinuation
+        lock.unlock()
+        return true
+    }
+
+    /// Beendet den Export genau einmal.
+    func finish(_ error: Error?) {
+        lock.lock()
+        guard !finished else { lock.unlock(); return }
+        finished = true
+        let result: Error? = error ?? writeError.map { _ in PhotoLibrary.ExportError.writeFailed }
+        outcome = .some(result)
+        let continuation = continuation
+        self.continuation = nil
+        try? handle.close()
+        lock.unlock()
+        if let result { continuation?.resume(throwing: result) } else { continuation?.resume() }
     }
 }

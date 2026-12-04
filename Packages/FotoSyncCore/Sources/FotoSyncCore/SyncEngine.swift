@@ -115,13 +115,7 @@ public actor SyncEngine {
                         try await remote.remove(at: partial)
                     }
                 }
-                if offset < localSize {
-                    try await remote.write(from: file, to: partial, offset: offset)
-                    summary.bytesTransferred += localSize - offset
-                }
-                guard try await remote.fileSize(at: partial) == localSize else {
-                    throw SyncError.sizeMismatch(path: partial)
-                }
+                summary.bytesTransferred += try await upload(file, size: localSize, to: partial, from: offset)
                 if try await remote.fileSize(at: entry.remotePath) != nil {
                     // Unvollständige oder fremde Datei am Ziel: ersetzen.
                     try await remote.remove(at: entry.remotePath)
@@ -140,7 +134,7 @@ public actor SyncEngine {
             throw CancellationError()
         } catch let error as PermanentAssetError {
             entry.state = .skipped
-            entry.lastError = String(describing: error)
+            entry.lastError = ErrorText.describe(error)
             try await store.update(entry)
             summary.skipped += 1
         } catch {
@@ -154,13 +148,42 @@ public actor SyncEngine {
                 throw SyncError.remoteUnavailable(String(describing: error))
             }
             entry.attempts += 1
-            entry.lastError = String(describing: error)
+            entry.lastError = ErrorText.describe(error)
             entry.state = .failed(retryAfter: now().addingTimeInterval(retryDelay(attempts: entry.attempts)))
             try await store.update(entry)
             summary.failed += 1
         }
         removeTemp(tempFile)
     }
+
+    /// Lädt die Datei ab `offset` hoch und prüft die Grösse auf dem NAS. Kommt die Datei
+    /// unvollständig an (Verbindung kurz weg, Abbruch durch den Server), wird der Rest
+    /// sofort angehängt, statt die ganze Datei als fehlerhaft zu markieren.
+    /// Gibt die übertragenen Bytes zurück.
+    private func upload(_ file: URL, size localSize: Int64, to partial: String, from offset: Int64) async throws -> Int64 {
+        var offset = offset
+        var transferred: Int64 = 0
+        for _ in 0..<Self.maxResumeRounds {
+            try Task.checkCancellation()
+            if offset < localSize {
+                try await remote.write(from: file, to: partial, offset: offset)
+            }
+            let remoteSize = try await remote.fileSize(at: partial) ?? 0
+            transferred += max(0, remoteSize - offset)
+            if remoteSize == localSize { return transferred }
+            if remoteSize > localSize || remoteSize < 0 {
+                // Grösser als das Original: unbrauchbar, beim nächsten Versuch neu anfangen.
+                try? await remote.remove(at: partial)
+                throw SyncError.sizeMismatch(path: partial)
+            }
+            try Task.checkCancellation()
+            // Unvollständig: ab dem angekommenen Stand weiter.
+            offset = remoteSize
+        }
+        throw SyncError.sizeMismatch(path: partial)
+    }
+
+    static let maxResumeRounds = 4
 
     // MARK: - Hilfsfunktionen
 
@@ -201,8 +224,48 @@ public actor SyncEngine {
     }
 }
 
-public enum SyncError: Error, Equatable {
+public enum SyncError: Error, Equatable, LocalizedError {
     case sizeMismatch(path: String)
     /// Das NAS ist nicht erreichbar; der Lauf wurde beendet, ohne Dateien als fehlerhaft zu markieren.
     case remoteUnavailable(String)
+
+    public var errorDescription: String? {
+        switch self {
+        case .sizeMismatch:
+            return "Die Datei kam nicht vollständig auf dem NAS an. Sie wird später erneut versucht."
+        case .remoteUnavailable:
+            return "NAS nicht erreichbar."
+        }
+    }
+}
+
+/// Verständliche Fehlertexte für die Anzeige in der App.
+public enum ErrorText {
+    public static func describe(_ error: Error) -> String {
+        if let localized = error as? LocalizedError, let text = localized.errorDescription {
+            return text
+        }
+        let ns = error as NSError
+        if ns.domain == NSPOSIXErrorDomain, let code = POSIXErrorCode(rawValue: Int32(ns.code)) {
+            switch code {
+            case .ETIMEDOUT: return "Zeitüberschreitung bei der Verbindung zum NAS."
+            case .ENOSPC: return "Auf dem NAS ist kein Platz mehr frei."
+            case .EACCES, .EPERM: return "Keine Schreibrechte auf dem NAS. Benutzerrechte in der Fritzbox prüfen."
+            case .ECONNRESET, .ENOTCONN, .EPIPE, .ENETDOWN, .ENETUNREACH:
+                return "Die Verbindung zum NAS wurde unterbrochen."
+            case .ENOENT: return "Ordner oder Datei auf dem NAS nicht gefunden."
+            default: break
+            }
+        }
+        return ns.localizedDescription
+    }
+
+    /// Übersetzt ältere, gespeicherte Rohtexte (z. B. `sizeMismatch(path: …)`).
+    public static func readable(_ stored: String) -> String {
+        if stored.hasPrefix("sizeMismatch(") {
+            return SyncError.sizeMismatch(path: "").errorDescription ?? stored
+        }
+        if stored.hasPrefix("remoteUnavailable(") { return "NAS nicht erreichbar." }
+        return stored
+    }
 }
