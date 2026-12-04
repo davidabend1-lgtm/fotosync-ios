@@ -1,0 +1,24 @@
+Copyright (c) 2026 David-Christopher Abend. Alle Rechte vorbehalten.
+
+Der Quelltext dieses Repositorys ist öffentlich einsehbar, aber NICHT freigegeben
+(keine Open-Source-Lizenz). Ohne vorherige schriftliche Zustimmung des Rechteinhabers
+ist es nicht erlaubt, den Quelltext oder Teile davon zu kopieren, zu verändern, zu
+veröffentlichen, zu verbreiten, zu verkaufen oder in eigene Produkte zu übernehmen.
+Erlaubt ist nur das Ansehen auf GitHub sowie das Forken auf GitHub im Rahmen der
+GitHub-Nutzungsbedingungen.
+
+Ausgenommen sind Bestandteile Dritter mit eigener Lizenz:
+- AMSMB2 und libsmb2 (GNU Lesser General Public License 2.1, siehe App/Resources/LGPL-2.1.txt);
+  sie sind nicht Teil dieses Repositorys, sondern werden beim Bauen geladen.
+
+---
+
+Copyright (c) 2026 David-Christopher Abend. All rights reserved.
+
+The source code in this repository is publicly visible but NOT licensed for reuse
+(this is not open source). Copying, modifying, publishing, distributing, selling or
+incorporating this code or any part of it requires prior written permission from the
+copyright holder. Viewing on GitHub and forking within the GitHub Terms of Service are
+the only permitted uses.
+
+Third-party components keep their own licenses (AMSMB2 and libsmb2: LGPL 2.1).
