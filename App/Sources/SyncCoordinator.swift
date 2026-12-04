@@ -183,6 +183,9 @@ final class SyncCoordinator {
             photos.commit(scan)
             folderProblems = problems
 
+            // Von Hand gestartet: auch Dateien mit Fehler gleich erneut versuchen.
+            // So stimmen auch „x von y“ und die Restzeit.
+            if trigger == .manual { try await store.retryFailedNow() }
             let startStats = try await store.stats()
             let total = startStats.pending + startStats.failed
             phase = .uploading(done: 0, total: total)

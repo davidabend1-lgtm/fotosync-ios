@@ -110,6 +110,13 @@ public actor SQLiteQueueStore: QueueStore {
         return Int(sqlite3_changes(db))
     }
 
+    /// Fehlgeschlagene Einträge sofort wieder fällig machen, z. B. bei „Jetzt sichern“.
+    @discardableResult
+    public func retryFailedNow() async throws -> Int {
+        try Self.exec(db, "UPDATE entries SET retry_after = 0 WHERE state = 3")
+        return Int(sqlite3_changes(db))
+    }
+
     public func stats() async throws -> QueueStats {
         let stmt = try prepare("SELECT state, COUNT(*) FROM entries GROUP BY state")
         defer { sqlite3_finalize(stmt) }
