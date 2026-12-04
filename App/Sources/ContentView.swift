@@ -3,90 +3,111 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var showSettings = false
-    @State private var needsSetup = !SyncSettings.load().isComplete
+    @State private var showOnboarding = !SyncSettings.load().isComplete
+    @State private var showErrors = SyncCoordinator.Demo.screen == "errors"
     private var sync: SyncCoordinator { SyncCoordinator.shared }
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
-                    statusHeader
-                }
-
-                Section("Mediathek") {
-                    LabeledContent("Gesichert", value: "\(sync.stats.done)")
-                    LabeledContent("Offen", value: "\(sync.stats.pending)")
-                    LabeledContent("Fehler (werden wiederholt)", value: "\(sync.stats.failed)")
-                }
-
-                Section {
-                    Button {
-                        startBackup()
-                    } label: {
-                        Label("Jetzt sichern", systemImage: "arrow.up.circle.fill")
+            ScrollView {
+                VStack(spacing: 16) {
+                    StatusHero(sync: sync)
+                    statTiles
+                    backupButton
+                    NightlyCard(settings: SyncSettings.load())
+                    if !sync.recentErrors.isEmpty {
+                        errorCard
                     }
-                    .disabled(sync.isRunning || needsSetup)
-                } footer: {
-                    Text("Nachts sichert FotoSync automatisch, wenn das iPhone lädt und im WLAN ist. Den genauen Zeitpunkt bestimmt iOS. Die App nicht aus der App-Übersicht wegwischen, sonst startet iOS den Nachtlauf nicht.")
                 }
+                .padding(.horizontal)
+                .padding(.bottom, 24)
+            }
+            .background(Theme.background.ignoresSafeArea())
+            .navigationTitle("FotoSync")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel("Einstellungen")
+                }
+            }
+            .sheet(isPresented: $showSettings, onDismiss: {
+                BackgroundSync.scheduleNightly()
+            }) {
+                SettingsView()
+            }
+            .fullScreenCover(isPresented: $showOnboarding) {
+                OnboardingView {
+                    showOnboarding = false
+                }
+            }
+            .onAppear {
+                if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
+            }
+        }
+    }
 
-                if !sync.recentErrors.isEmpty {
-                    Section("Letzte Fehler") {
-                        ForEach(sync.recentErrors, id: \.asset.id) { entry in
-                            VStack(alignment: .leading) {
-                                Text(entry.asset.originalFilename).font(.subheadline)
+    // MARK: - Bausteine
+
+    private var statTiles: some View {
+        HStack(spacing: 12) {
+            StatTile(value: sync.stats.done, label: "Gesichert",
+                     symbol: "checkmark.circle.fill", tint: Theme.success)
+            StatTile(value: sync.stats.pending + sync.stats.uploading, label: "Offen",
+                     symbol: "clock.fill", tint: Theme.accent)
+            StatTile(value: sync.stats.failed, label: "Fehler",
+                     symbol: "exclamationmark.triangle.fill",
+                     tint: sync.stats.failed > 0 ? Theme.warning : .secondary)
+        }
+    }
+
+    private var backupButton: some View {
+        Button {
+            startBackup()
+        } label: {
+            Label(sync.isRunning ? "Sicherung läuft …" : "Jetzt sichern",
+                  systemImage: sync.isRunning ? "arrow.triangle.2.circlepath" : "arrow.up.circle.fill")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .disabled(sync.isRunning)
+    }
+
+    private var errorCard: some View {
+        Card {
+            DisclosureGroup(isExpanded: $showErrors) {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(sync.recentErrors, id: \.asset.id) { entry in
+                        HStack(alignment: .top, spacing: 12) {
+                            Image(systemName: entry.asset.originalFilename.uppercased().hasSuffix(".MOV")
+                                  ? "video.fill" : "photo.fill")
+                                .foregroundStyle(.secondary)
+                                .frame(width: 20)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(entry.asset.originalFilename).font(.subheadline.weight(.medium))
                                 Text(entry.lastError ?? "Unbekannter Fehler")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                         }
                     }
-                }
-            }
-            .navigationTitle("FotoSync")
-            .toolbar {
-                Button {
-                    showSettings = true
-                } label: {
-                    Image(systemName: "gearshape")
-                }
-            }
-            .sheet(isPresented: $showSettings, onDismiss: {
-                needsSetup = !SyncSettings.load().isComplete
-                BackgroundSync.scheduleNightly()
-            }) {
-                SettingsView()
-            }
-            .onAppear {
-                if needsSetup { showSettings = true }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var statusHeader: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            switch sync.phase {
-            case .idle:
-                if let last = sync.lastSuccess {
-                    Text("Zuletzt vollständig gesichert")
+                    Text("Diese Dateien werden automatisch erneut versucht.")
                         .font(.caption).foregroundStyle(.secondary)
-                    Text(last, format: .relative(presentation: .named))
-                        .font(.title2.bold())
-                } else {
-                    Text("Noch keine vollständige Sicherung").font(.title3.bold())
                 }
-            case .scanning:
-                ProgressView("Mediathek wird durchsucht …")
-            case let .uploading(done, total):
-                ProgressView(value: Double(done), total: Double(max(total, 1))) {
-                    Text("\(done) von \(total) gesichert")
-                }
+                .padding(.top, 8)
+            } label: {
+                Label("\(sync.recentErrors.count) Dateien mit Fehlern", systemImage: "exclamationmark.triangle.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.warning)
             }
-            if let message = sync.lastMessage {
-                Text(message).font(.footnote).foregroundStyle(.secondary)
-            }
+            .tint(.secondary)
         }
-        .padding(.vertical, 4)
     }
 
     private func startBackup() {
@@ -102,77 +123,211 @@ struct ContentView: View {
     }
 }
 
-struct SettingsView: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var settings = SyncSettings.load()
-    @State private var password = Keychain.loadPassword() ?? ""
-    @State private var testResult: String?
-    @State private var testing = false
+// MARK: - Statuskarte mit Fortschrittsring
+
+private struct StatusHero: View {
+    let sync: SyncCoordinator
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    TextField("Dein Name (Ordner auf dem NAS)", text: $settings.ownerName)
-                        .textInputAutocapitalization(.words)
-                } header: {
-                    Text("Wer bist du?")
-                } footer: {
-                    Text("Fotos landen in \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/Jahr/Monat.")
+        Card {
+            VStack(spacing: 18) {
+                ProgressRing(fraction: fraction, isActive: sync.isRunning) {
+                    center
                 }
+                .frame(width: 190, height: 190)
+                .padding(.top, 6)
 
-                Section("FRITZ!NAS") {
-                    TextField("Adresse", text: $settings.host)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
-                        .keyboardType(.URL)
-                    TextField("Freigabe", text: $settings.share)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    TextField("Fritzbox-Benutzer", text: $settings.username)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    SecureField("Passwort", text: $password)
-                    TextField("Hauptordner", text: $settings.rootFolder)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    Button(testing ? "Teste …" : "Verbindung testen") {
-                        testing = true
-                        Task {
-                            testResult = await SyncCoordinator.shared.testConnection(settings: settings, password: password)
-                            testing = false
-                        }
-                    }
-                    .disabled(testing)
-                    if let testResult {
-                        Text(testResult).font(.footnote)
-                    }
+                VStack(spacing: 6) {
+                    Text(headline)
+                        .font(.title2.weight(.bold))
+                        .multilineTextAlignment(.center)
+                    subline
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                 }
-
-                Section {
-                    Picker("Frühestens ab", selection: $settings.earliestHour) {
-                        ForEach(0..<24, id: \.self) { hour in
-                            Text(String(format: "%02d:00", hour)).tag(hour)
-                        }
-                    }
-                    Toggle("Nur beim Laden", isOn: $settings.onlyWhileCharging)
-                    Stepper(value: $settings.reminderDays, in: 0...14) {
-                        Text(settings.reminderDays == 0 ? "Keine Erinnerung"
-                             : "Erinnern nach \(settings.reminderDays) Tagen")
-                    }
-                } header: {
-                    Text("Nachtlauf")
-                } footer: {
-                    Text("iOS startet den Nachtlauf frühestens zur gewählten Uhrzeit, oft etwas später.")
+                if let message = sync.lastMessage, !sync.isRunning {
+                    Text(message)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(.quaternary.opacity(0.5), in: Capsule())
                 }
             }
-            .navigationTitle("Einstellungen")
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Fertig") {
-                        settings.save()
-                        Keychain.savePassword(password)
-                        dismiss()
-                    }
-                    .disabled(!settings.isComplete || password.isEmpty)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+        }
+        .animation(.smooth, value: fraction)
+    }
+
+    private var fraction: Double {
+        if case let .uploading(done, total) = sync.phase, total > 0 {
+            return Double(done) / Double(total)
+        }
+        return sync.savedFraction
+    }
+
+    private var allSaved: Bool {
+        sync.stats.done > 0 && sync.stats.pending == 0 && sync.stats.failed == 0
+    }
+
+    @ViewBuilder
+    private var center: some View {
+        switch sync.phase {
+        case .scanning:
+            ProgressView().controlSize(.large)
+        case let .uploading(done, total):
+            VStack(spacing: 2) {
+                Text("\(done)")
+                    .font(.system(size: 44, weight: .bold, design: .rounded))
+                    .contentTransition(.numericText())
+                Text("von \(total)").font(.subheadline).foregroundStyle(.secondary)
+            }
+        case .idle:
+            if allSaved {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 64, weight: .bold))
+                    .foregroundStyle(Theme.success)
+            } else if sync.stats.done + sync.stats.pending == 0 {
+                Image(systemName: "photo.on.rectangle.angled")
+                    .font(.system(size: 52, weight: .semibold))
+                    .foregroundStyle(Theme.accent)
+            } else {
+                VStack(spacing: 0) {
+                    // Abrunden, damit nie "100 %" erscheint, solange noch etwas fehlt.
+                    Text("\(Int((fraction * 100).rounded(.down))) %")
+                        .font(.system(size: 44, weight: .bold, design: .rounded))
+                    Text("gesichert").font(.subheadline).foregroundStyle(.secondary)
                 }
             }
         }
+    }
+
+    private var headline: String {
+        switch sync.phase {
+        case .scanning: return "Mediathek wird durchsucht"
+        case .uploading: return "Sicherung läuft"
+        case .idle:
+            if allSaved { return "Alles gesichert" }
+            if sync.stats.done + sync.stats.pending == 0 { return "Bereit für die erste Sicherung" }
+            let open = sync.stats.pending + sync.stats.failed
+            return open == 1 ? "1 Datei wartet" : "\(open.formatted()) Dateien warten"
+        }
+    }
+
+    @ViewBuilder
+    private var subline: some View {
+        if case .uploading = sync.phase {
+            Text("Du kannst die App verlassen, es geht im Hintergrund weiter.")
+        } else if let last = sync.lastSuccess {
+            Text("Zuletzt vollständig \(last, format: .relative(presentation: .named))")
+        } else {
+            Text("Tippe auf „Jetzt sichern“, am besten nachts am Ladegerät.")
+        }
+    }
+}
+
+private struct ProgressRing<Center: View>: View {
+    let fraction: Double
+    let isActive: Bool
+    @ViewBuilder let center: Center
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .stroke(Theme.ringTrack, lineWidth: 18)
+            Circle()
+                .trim(from: 0, to: min(fraction, 1))
+                .stroke(Theme.ringGradient, style: StrokeStyle(lineWidth: 18, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .shadow(color: Theme.accent.opacity(isActive ? 0.35 : 0.15), radius: 8)
+                .opacity(fraction > 0 ? 1 : 0)
+            center
+        }
+    }
+}
+
+// MARK: - Kacheln und Karten
+
+private struct StatTile: View {
+    let value: Int
+    let label: String
+    let symbol: String
+    let tint: Color
+
+    var body: some View {
+        Card(padding: 14) {
+            VStack(alignment: .leading, spacing: 8) {
+                Image(systemName: symbol)
+                    .font(.title3)
+                    .foregroundStyle(tint)
+                Text(value.formatted())
+                    .font(.title3.weight(.bold).monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .contentTransition(.numericText())
+                Text(label)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+private struct NightlyCard: View {
+    let settings: SyncSettings
+
+    var body: some View {
+        Card {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Automatische Sicherung")
+                    .font(.headline)
+                InfoRow(symbol: "moon.stars.fill", tint: .indigo,
+                        title: "Nachts ab \(String(format: "%02d:00", settings.earliestHour)) Uhr",
+                        detail: "Den genauen Zeitpunkt wählt iOS.")
+                InfoRow(symbol: settings.onlyWhileCharging ? "bolt.fill" : "bolt.slash.fill",
+                        tint: .green,
+                        title: settings.onlyWhileCharging ? "Nur beim Laden" : "Auch ohne Ladegerät",
+                        detail: "Und nur im WLAN zu Hause.")
+                InfoRow(symbol: "externaldrive.fill.badge.wifi", tint: Theme.accent,
+                        title: settings.host,
+                        detail: "\(settings.share)/\(settings.rootFolder)/\(settings.ownerName)")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+private struct InfoRow: View {
+    let symbol: String
+    let tint: Color
+    let title: String
+    let detail: String
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: symbol)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(tint.gradient, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(.subheadline.weight(.semibold))
+                Text(detail).font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+struct Card<Content: View>: View {
+    var padding: CGFloat = 18
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        content
+            .padding(padding)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 }

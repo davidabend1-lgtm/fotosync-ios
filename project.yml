@@ -2,6 +2,7 @@
 name: FotoSync
 options:
   bundleIdPrefix: com.example
+  developmentLanguage: de
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -25,6 +26,7 @@ targets:
     platform: iOS
     sources:
       - App/Sources
+      - App/Resources
     dependencies:
       - package: FotoSyncCore
       - package: AMSMB2
@@ -36,10 +38,15 @@ targets:
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
+        DEVELOPMENT_LANGUAGE: de
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
     info:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: FotoSync
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de]
         UILaunchScreen: {}
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

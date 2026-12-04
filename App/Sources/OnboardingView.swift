@@ -1,0 +1,104 @@
+import SwiftUI
+
+/// Begrüßung beim ersten Start: kurz erklären, dann Fotos erlauben und NAS einrichten.
+struct OnboardingView: View {
+    private let onFinish: () -> Void
+    @State private var showSettings = false
+
+    init(onFinish: @escaping () -> Void) {
+        self.onFinish = onFinish
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 24)
+
+            ZStack {
+                RoundedRectangle(cornerRadius: 30, style: .continuous)
+                    .fill(Theme.heroGradient)
+                    .frame(width: 112, height: 112)
+                    .shadow(color: Theme.accentDeep.opacity(0.35), radius: 18, y: 10)
+                Image(systemName: "photo.stack.fill")
+                    .font(.system(size: 50, weight: .semibold))
+                    .foregroundStyle(.white)
+            }
+            .padding(.bottom, 28)
+
+            Text("Deine Fotos,\nsicher zu Hause")
+                .font(.largeTitle.weight(.bold))
+                .multilineTextAlignment(.center)
+                .padding(.bottom, 12)
+
+            Text("FotoSync sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 32)
+
+            VStack(alignment: .leading, spacing: 22) {
+                Feature(symbol: "moon.stars.fill", tint: .indigo,
+                        title: "Nachts von selbst",
+                        text: "Während das iPhone lädt und im WLAN ist.")
+                Feature(symbol: "arrow.triangle.2.circlepath", tint: Theme.accent,
+                        title: "Macht da weiter, wo es aufgehört hat",
+                        text: "Auch bei zehntausenden Fotos und Abbrüchen.")
+                Feature(symbol: "lock.fill", tint: .green,
+                        title: "Bleibt bei dir",
+                        text: "Keine Cloud. Nichts wird auf dem NAS gelöscht.")
+            }
+            .padding(.horizontal, 36)
+            .padding(.top, 36)
+
+            Spacer(minLength: 24)
+
+            Button {
+                start()
+            } label: {
+                Text("Los geht's")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .controlSize(.large)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 12)
+        }
+        .background(Theme.background.ignoresSafeArea())
+        .sheet(isPresented: $showSettings) {
+            SettingsView(showsCancel: true) {
+                onFinish()
+            }
+        }
+    }
+
+    private func start() {
+        Task {
+            if !SyncCoordinator.Demo.isActive && !PhotoLibrary.isAuthorized {
+                _ = await PhotoLibrary.requestAuthorization()
+            }
+            showSettings = true
+        }
+    }
+}
+
+private struct Feature: View {
+    let symbol: String
+    let tint: Color
+    let title: String
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 16) {
+            Image(systemName: symbol)
+                .font(.title2)
+                .foregroundStyle(tint)
+                .frame(width: 34)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(text).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+    }
+}

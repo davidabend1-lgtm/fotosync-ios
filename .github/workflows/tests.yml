@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   core-tests-linux:
     # Linux ist im kostenlosen Kontingent deutlich günstiger als macOS.
@@ -34,10 +37,58 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen
+      - name: Simulator auswählen
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = sorted((k for k in devices if "iOS" in k), key=lambda k: [int(p) for p in k.rsplit("iOS-", 1)[-1].split("-") if p.isdigit()])
+          phones = [d for d in devices[runtimes[-1]] if d["name"].startswith("iPhone")]
+          pro = [d for d in phones if "Pro" in d["name"] and "Max" not in d["name"]]
+          print((pro or phones)[0]["udid"])
+          ')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl list devices | grep "$UDID"
       - name: App bauen
         run: |
           xcodebuild build \
             -project FotoSync.xcodeproj \
             -scheme FotoSync \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination "id=$UDID" \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
+      - name: Bildschirmfotos im Simulator
+        run: |
+          APP=build/Build/Products/Debug-iphonesimulator/FotoSync.app
+          mkdir -p screenshots
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          xcrun simctl install "$UDID" "$APP"
+          BUNDLE=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+          for MODE in light dark; do
+            xcrun simctl ui "$UDID" appearance $MODE
+            for SCREEN in done uploading errors empty onboarding settings; do
+              xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen $SCREEN -AppleLanguages "(de)" -AppleLocale de_DE
+              sleep 5
+              xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
+            done
+          done
+          xcrun simctl terminate "$UDID" "$BUNDLE" || true
+      - name: Bildschirmfotos hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+      - name: Bildschirmfotos im Zweig "screenshots" ablegen
+        # Damit man sie direkt auf GitHub ansehen kann.
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          for f in screenshots/*.png; do sips -Z 1000 "$f" >/dev/null; done
+          cd screenshots
+          git init -q -b screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Bildschirmfotos ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots
