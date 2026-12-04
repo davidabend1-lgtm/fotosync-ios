@@ -129,9 +129,10 @@ final class SyncCoordinator {
 
             // Durchsuchen der Mediathek kann bei großen Beständen dauern: nicht auf dem Haupt-Thread.
             let photos = self.photos
-            let scan = try await Task.detached { try photos.newAssets() }.value
+            let known = try await store.allIdentifiers()
+            let scan = try await Task.detached { try photos.newAssets(known: known) }.value
             try await engine.enqueue(scan.assets)
-            photos.commit(scan.token)
+            photos.commit(scan)
 
             let startStats = try await store.stats()
             let total = startStats.pending + startStats.failed
@@ -139,7 +140,7 @@ final class SyncCoordinator {
             onProgress?(0, total)
 
             let summary = try await engine.run(until: deadline) { summary in
-                let done = summary.uploaded + summary.skippedAlreadyOnNAS + summary.failed
+                let done = summary.uploaded + summary.skippedAlreadyOnNAS + summary.failed + summary.skipped
                 onProgress?(done, total)
                 Task { @MainActor in
                     SyncCoordinator.shared.phase = .uploading(done: done, total: total)

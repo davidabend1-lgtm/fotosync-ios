@@ -34,6 +34,15 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertEqual(stats.pending, 150)
     }
 
+    func testAllIdentifiersListsEveryEntry() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        _ = try await store.insertIfMissing((0..<5).map { entry($0) })
+        var done = entry(1); done.state = .done
+        try await store.update(done)
+        let ids = try await store.allIdentifiers()
+        XCTAssertEqual(ids, Set((0..<5).map { entry($0).asset.id }))
+    }
+
     func testRoundTripOfAllFields() async throws {
         let store = try SQLiteQueueStore(url: url)
         var e = entry(3)

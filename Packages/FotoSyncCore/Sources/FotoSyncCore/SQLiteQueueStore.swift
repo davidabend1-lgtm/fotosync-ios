@@ -128,6 +128,20 @@ public actor SQLiteQueueStore: QueueStore {
         return stats
     }
 
+    /// IDs aller bekannten Fotos, damit die Durchsuchung der Mediathek sie überspringen kann.
+    public func allIdentifiers() throws -> Set<String> {
+        let stmt = try prepare("SELECT id FROM entries")
+        defer { sqlite3_finalize(stmt) }
+        var ids = Set<String>()
+        while true {
+            let rc = sqlite3_step(stmt)
+            if rc == SQLITE_DONE { break }
+            guard rc == SQLITE_ROW else { throw error(rc) }
+            if let c = sqlite3_column_text(stmt, 0) { ids.insert(String(cString: c)) }
+        }
+        return ids
+    }
+
     /// Die zuletzt fehlgeschlagenen Einträge, für die Fehlerliste in der App.
     public func failedEntries(limit: Int = 100) throws -> [QueueEntry] {
         let stmt = try prepare("""

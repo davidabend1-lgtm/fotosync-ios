@@ -29,6 +29,8 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     }
 
     private let tokenKey = "photoChangeToken"
+    private let scopeKey = "photoScanScope"
+    private let fullScanKey = "photoLastFullScan"
     private let defaults: UserDefaults
     private let tempDirectory: URL
 
@@ -61,30 +63,56 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
 
     // MARK: - Neue Fotos finden
 
+    /// Ergebnis einer Durchsuchung. Erst `commit(_:)` macht den neuen Stand gültig,
+    /// damit bei einem Abbruch nichts verloren geht.
+    struct Scan {
+        let assets: [AssetDescriptor]
+        let token: PHPersistentChangeToken
+        let wasFullScan: Bool
+        let limited: Bool
+    }
+
+    /// Spätestens nach so vielen Tagen wird die ganze Mediathek erneut abgeglichen,
+    /// als Sicherheitsnetz, falls iOS eine Änderung nicht gemeldet hat.
+    static let fullScanInterval: TimeInterval = 7 * 24 * 60 * 60
+
     /// Liefert alle Fotos und Videos, die seit dem letzten bestätigten Stand neu sind.
-    /// Beim ersten Mal (oder wenn iOS die Änderungshistorie verworfen hat) die ganze Mediathek.
-    /// Erst nach `commit(_:)` gilt der neue Stand, damit bei einem Abbruch nichts verloren geht.
-    func newAssets() throws -> (assets: [AssetDescriptor], token: PHPersistentChangeToken) {
+    ///
+    /// Die ganze Mediathek wird durchsucht beim ersten Mal, wenn iOS die Änderungshistorie
+    /// verworfen hat, bei eingeschränktem Zugriff (eine geänderte Auswahl meldet iOS nicht
+    /// als Änderung), nach einem Wechsel von „Ausgewählte Fotos“ zu „Voller Zugriff“ und
+    /// spätestens alle 7 Tage. `known` sind die IDs, die schon in der Warteschlange stehen;
+    /// für sie wird die teure Abfrage des Dateinamens übersprungen.
+    func newAssets(known: Set<String>, now: Date = Date()) throws -> Scan {
         guard Self.isAuthorized else { throw PhotoError.notAuthorized }
         let library = PHPhotoLibrary.shared()
         let currentToken = library.currentChangeToken
+        let limited = Self.isLimited
 
-        let result: [AssetDescriptor]
-        if let token = loadToken(), let changed = try? changedIdentifiers(since: token) {
-            result = descriptors(for: Array(changed))
-        } else {
-            result = allDescriptors()
+        let lastFullScan = defaults.object(forKey: fullScanKey) as? Date
+        let fullScanDue = lastFullScan.map { now.timeIntervalSince($0) > Self.fullScanInterval } ?? true
+        let lastScanWasFullAccess = defaults.string(forKey: scopeKey) == "full"
+
+        if !limited, lastScanWasFullAccess, !fullScanDue,
+           let token = loadToken(), let changed = try? changedIdentifiers(since: token) {
+            let ids = changed.subtracting(known)
+            return Scan(assets: descriptors(for: Array(ids)), token: currentToken,
+                        wasFullScan: false, limited: limited)
         }
-        return (result, currentToken)
+        return Scan(assets: allDescriptors(excluding: known), token: currentToken,
+                    wasFullScan: true, limited: limited)
     }
 
-    func commit(_ token: PHPersistentChangeToken) {
-        saveToken(token)
+    func commit(_ scan: Scan, now: Date = Date()) {
+        saveToken(scan.token)
+        defaults.set(scan.limited ? "limited" : "full", forKey: scopeKey)
+        if scan.wasFullScan { defaults.set(now, forKey: fullScanKey) }
     }
 
     /// Setzt die Änderungserkennung zurück, damit beim nächsten Lauf alles geprüft wird.
     func resetChangeTracking() {
         defaults.removeObject(forKey: tokenKey)
+        defaults.removeObject(forKey: fullScanKey)
     }
 
     private func changedIdentifiers(since token: PHPersistentChangeToken) throws -> Set<String> {
@@ -97,15 +125,16 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         return ids
     }
 
-    private func allDescriptors() -> [AssetDescriptor] {
+    private func allDescriptors(excluding known: Set<String>) -> [AssetDescriptor] {
         let options = PHFetchOptions()
         options.includeHiddenAssets = true
         options.predicate = NSPredicate(format: "mediaType == %d || mediaType == %d",
                                         PHAssetMediaType.image.rawValue, PHAssetMediaType.video.rawValue)
         let assets = PHAsset.fetchAssets(with: options)
         var result: [AssetDescriptor] = []
-        result.reserveCapacity(assets.count)
-        assets.enumerateObjects { asset, _, _ in
+                assets.enumerateObjects { asset, _, _ in
+            // Schon bekannt: Dateiname nicht erneut abfragen (spart bei grossen Mediatheken Minuten).
+            guard !known.contains(asset.localIdentifier) else { return }
             if let d = Self.descriptor(for: asset) { result.append(d) }
         }
         return result

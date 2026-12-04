@@ -18,8 +18,15 @@ struct FotoSyncApp: App {
                 }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background {
+            switch phase {
+            case .background:
                 BackgroundSync.scheduleNightly()
+            case .active:
+                // Nach einem Nachtlauf oder geänderter Fotofreigabe gleich die aktuellen Zahlen zeigen.
+                guard !SyncCoordinator.Demo.isActive else { return }
+                Task { await SyncCoordinator.shared.refreshStats() }
+            default:
+                break
             }
         }
     }
