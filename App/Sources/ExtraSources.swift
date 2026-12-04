@@ -194,10 +194,11 @@ final class CombinedExporter: AssetExporter, @unchecked Sendable {
     }
 
     private func exportFile(_ asset: AssetDescriptor) async throws -> URL {
-        guard let (sourceID, relative) = FolderSources.parse(asset.id),
-              let source = FolderSources.load().first(where: { $0.id == sourceID }) else {
+        guard let parsed = FolderSources.parse(asset.id),
+              let source = FolderSources.load().first(where: { $0.id == parsed.sourceID }) else {
             throw FileError.sourceRemoved
         }
+        let relative = parsed.relativePath
         let root = try FolderSources.resolve(source)
         let target = tempDirectory.appendingPathComponent(UUID().uuidString)
         let task = Task.detached { () throws -> Void in
