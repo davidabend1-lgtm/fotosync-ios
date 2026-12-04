@@ -1,0 +1,191 @@
+import FotoSyncCore
+@testable import NASStorage
+import XCTest
+
+/// Tests gegen einen echten Samba-Server. Werden übersprungen, wenn SMB_TEST_HOST fehlt.
+final class SMBIntegrationTests: XCTestCase {
+    private var config: SMBRemoteStorage.Configuration!
+    private var work: URL!
+    private let root = "IT-\(UUID().uuidString.prefix(8))"
+
+    override func setUpWithError() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard let host = env["SMB_TEST_HOST"] else {
+            throw XCTSkip("Kein SMB-Testserver (SMB_TEST_HOST) gesetzt")
+        }
+        config = .init(host: host, share: env["SMB_TEST_SHARE"] ?? "FRITZ.NAS",
+                       username: env["SMB_TEST_USER"] ?? "", password: env["SMB_TEST_PASSWORD"] ?? "",
+                       encryption: EncryptionPolicy(requiresEncryption: false))
+        work = FileManager.default.temporaryDirectory.appendingPathComponent("smbit-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        if let work { try? FileManager.default.removeItem(at: work) }
+    }
+
+    /// Datei mit reproduzierbarem, nicht konstantem Inhalt (damit Versatzfehler auffallen).
+    private func makeFile(_ size: Int, seed: UInt8 = 1) throws -> URL {
+        let url = work.appendingPathComponent(UUID().uuidString)
+        FileManager.default.createFile(atPath: url.path, contents: nil)
+        let handle = try FileHandle(forWritingTo: url)
+        defer { try? handle.close() }
+        let block = 1 << 20
+        var written = 0
+        var counter = UInt32(seed)
+        while written < size {
+            let n = min(block, size - written)
+            var chunk = Data(count: n)
+            chunk.withUnsafeMutableBytes { raw in
+                let p = raw.bindMemory(to: UInt8.self)
+                for i in 0..<n {
+                    counter = counter &* 1_664_525 &+ 1_013_904_223
+                    p[i] = UInt8(truncatingIfNeeded: counter >> 24)
+                }
+            }
+            try handle.write(contentsOf: chunk)
+            written += n
+        }
+        return url
+    }
+
+    private func download(_ path: String) async throws -> Data {
+        let storage = SMBRemoteStorage(config: config)
+        defer { Task { await storage.disconnect() } }
+        return try await storage.readAll(at: path)
+    }
+
+    func testConnectionAndEncryptionInfo() async throws {
+        let storage = SMBRemoteStorage(config: config)
+        _ = try await storage.testConnection()
+        try await storage.checkConnection()
+        await storage.disconnect()
+    }
+
+    func testFolderBrowsingAndCreation() async throws {
+        let storage = SMBRemoteStorage(config: config)
+        try await storage.createDirectory(at: "\(root)/Fotos/David")
+        let top = try await storage.subfolders(of: root)
+        XCTAssertEqual(top, ["Fotos"])
+        XCTAssertEqual(try await storage.subfolders(of: "\(root)/Fotos"), ["David"])
+        await storage.disconnect()
+    }
+
+    /// Grosses Video (200 MB) über den kompletten Sync-Kern, Inhalt Byte für Byte geprüft.
+    func testLargeVideoThroughSyncEngine() async throws {
+        let size = 200 * 1024 * 1024 + 4321
+        let file = try makeFile(size)
+        let asset = AssetDescriptor(id: "VIDEO-1/L0/001", creationDate: Date(timeIntervalSince1970: 1_764_000_000),
+                                    originalFilename: "IMG_9088.MOV")
+        let store = InMemoryQueueStore()
+        let remote = SMBRemoteStorage(config: config)
+        let builder = RemotePathBuilder(root: root, owner: "David")
+        let engine = SyncEngine(store: store, remote: remote, exporter: CopyExporter(files: [asset.id: file]),
+                                pathBuilder: builder)
+        try await engine.enqueue([asset])
+        let start = Date()
+        let summary = try await engine.run()
+        let seconds = Date().timeIntervalSince(start)
+        print("200 MB in \(String(format: "%.1f", seconds)) s")
+        await remote.disconnect()
+
+        XCTAssertEqual(summary.uploaded, 1)
+        XCTAssertEqual(summary.failed, 0)
+        let path = builder.path(for: asset)
+        let remoteData = try await download(path)
+        XCTAssertEqual(remoteData.count, size)
+        XCTAssertTrue(remoteData == (try Data(contentsOf: file)), "Inhalt auf dem NAS weicht ab")
+    }
+
+    /// Abgebrochener Upload wird beim nächsten Lauf ab der Teildatei fortgesetzt.
+    func testCancelledLargeUploadResumes() async throws {
+        let size = 120 * 1024 * 1024
+        let file = try makeFile(size, seed: 7)
+        let asset = AssetDescriptor(id: "VIDEO-2/L0/001", creationDate: Date(timeIntervalSince1970: 1_764_100_000),
+                                    originalFilename: "IMG_0001.MOV")
+        let store = InMemoryQueueStore()
+        let builder = RemotePathBuilder(root: root, owner: "David")
+        let exporter = CopyExporter(files: [asset.id: file])
+
+        let remote1 = SMBRemoteStorage(config: config)
+        let engine1 = SyncEngine(store: store, remote: remote1, exporter: exporter, pathBuilder: builder)
+        try await engine1.enqueue([asset])
+        let run = Task { try await engine1.run() }
+        // Warten, bis ein Teil angekommen ist, dann abbrechen (wie iOS beim Verlassen der App).
+        let partial = builder.path(for: asset) + ".partial"
+        let probe = SMBRemoteStorage(config: config)
+        var seen: Int64 = 0
+        for _ in 0..<300 {
+            try await Task.sleep(nanoseconds: 50_000_000)
+            seen = try await probe.fileSize(at: partial) ?? 0
+            if seen > 5 * 1024 * 1024 { break }
+        }
+        run.cancel()
+        _ = try? await run.value
+        await remote1.disconnect()
+        let afterCancel = try await probe.fileSize(at: partial) ?? 0
+        print("Abgebrochen bei \(afterCancel / 1024 / 1024) MB von \(size / 1024 / 1024) MB")
+        XCTAssertGreaterThan(seen, 0)
+        XCTAssertLessThan(afterCancel, Int64(size))
+        let statsAfterCancel = try await store.stats()
+        XCTAssertEqual(statsAfterCancel.failed, 0, "Abbruch darf nicht als Fehler zählen")
+
+        let remote2 = SMBRemoteStorage(config: config)
+        let engine2 = SyncEngine(store: store, remote: remote2, exporter: exporter, pathBuilder: builder)
+        let summary = try await engine2.run()
+        await remote2.disconnect()
+        await probe.disconnect()
+        XCTAssertEqual(summary.uploaded, 1)
+        XCTAssertEqual(summary.failed, 0)
+        if afterCancel > 0 { XCTAssertEqual(summary.resumed, 1) }
+
+        let remoteData = try await download(builder.path(for: asset))
+        XCTAssertTrue(remoteData == (try Data(contentsOf: file)), "Fortgesetzte Datei weicht ab")
+    }
+
+    /// Viele kleine und einige grosse Dateien gemischt.
+    func testMixedBatch() async throws {
+        var files: [String: URL] = [:]
+        var assets: [AssetDescriptor] = []
+        for i in 0..<40 {
+            let size = i % 10 == 0 ? 30 * 1024 * 1024 : 200_000 + i * 1000
+            let a = AssetDescriptor(id: "MIX-\(i)/L0/001", creationDate: Date(timeIntervalSince1970: 1_764_000_000 + Double(i) * 60),
+                                    originalFilename: i % 10 == 0 ? "IMG_\(i).MOV" : "IMG_\(i).HEIC")
+            files[a.id] = try makeFile(size, seed: UInt8(i))
+            assets.append(a)
+        }
+        let store = InMemoryQueueStore()
+        let remote = SMBRemoteStorage(config: config)
+        let engine = SyncEngine(store: store, remote: remote, exporter: CopyExporter(files: files),
+                                pathBuilder: RemotePathBuilder(root: root, owner: "Mix"))
+        try await engine.enqueue(assets)
+        let summary = try await engine.run()
+        await remote.disconnect()
+        XCTAssertEqual(summary.uploaded, 40)
+        XCTAssertEqual(summary.failed, 0)
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 40)
+    }
+
+    func testSpeedMeasurement() async throws {
+        let storage = SMBRemoteStorage(config: config)
+        try await storage.createDirectory(at: root)
+        let speed = try await storage.measureUploadSpeed(in: root)
+        await storage.disconnect()
+        print("Gemessen: \(Int(speed / 1_000_000)) MB/s")
+        XCTAssertGreaterThan(speed, 0)
+    }
+}
+
+/// Exportiert, indem eine Kopie der Testdatei geliefert wird (die Engine löscht sie danach).
+actor CopyExporter: AssetExporter {
+    let files: [String: URL]
+    init(files: [String: URL]) { self.files = files }
+
+    func exportOriginal(of asset: AssetDescriptor) async throws -> URL {
+        guard let source = files[asset.id] else { throw URLError(.fileDoesNotExist) }
+        let copy = source.deletingLastPathComponent().appendingPathComponent(UUID().uuidString)
+        try FileManager.default.copyItem(at: source, to: copy)
+        return copy
+    }
+}

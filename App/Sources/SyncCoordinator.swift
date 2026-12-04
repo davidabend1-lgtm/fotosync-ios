@@ -126,7 +126,27 @@ final class SyncCoordinator {
         }
 
         phase = .scanning
-        defer { phase = .idle }
+        isStopping = false
+        defer {
+            phase = .idle
+            isStopping = false
+            activeRun = nil
+        }
+        // Eigene Aufgabe, damit „Anhalten“ auch den Nachtlauf erreicht.
+        let inner = Task { @MainActor () -> Bool in
+            await self.performRun(trigger: trigger, settings: settings, password: password,
+                                  deadline: deadline, onProgress: onProgress)
+        }
+        activeRun = inner
+        return await withTaskCancellationHandler {
+            await inner.value
+        } onCancel: {
+            inner.cancel()
+        }
+    }
+
+    private func performRun(trigger: Trigger, settings: SyncSettings, password: String,
+                            deadline: Date, onProgress: (@Sendable (Int, Int) -> Void)?) async -> Bool {
         let remote = SMBRemoteStorage(config: .init(host: settings.host, share: settings.share,
                                                     username: settings.username, password: password,
                                                     encryption: EncryptionSetting.load()))
@@ -182,11 +202,13 @@ final class SyncCoordinator {
             return false
         } catch is CancellationError {
             await finish(remote)
-            lastMessage = "\(trigger.rawValue) unterbrochen, wird beim nächsten Mal fortgesetzt."
+            lastMessage = isStopping
+                ? "Angehalten. Beim nächsten Mal geht es dort weiter."
+                : "\(trigger.rawValue) unterbrochen, wird beim nächsten Mal fortgesetzt."
             return false
         } catch {
             await finish(remote)
-            lastMessage = "\(trigger.rawValue) fehlgeschlagen: \(error.localizedDescription)"
+            lastMessage = "\(trigger.rawValue) fehlgeschlagen: \(ErrorText.describe(error))"
             return false
         }
     }
@@ -215,6 +237,18 @@ final class SyncCoordinator {
 
     func cancelManualRun() {
         manualTask?.cancel()
+    }
+
+    /// Der Lauf, der gerade arbeitet (Knopf oder Nachtlauf), zum Anhalten.
+    private var activeRun: Task<Bool, Never>?
+    private(set) var isStopping = false
+
+    /// „Anhalten“: bricht den laufenden Lauf ab. Offene Dateien bleiben in der Warteschlange.
+    func stopRun() {
+        guard isRunning else { return }
+        isStopping = true
+        manualTask?.cancel()
+        activeRun?.cancel()
     }
 
     /// Hinweis unter dem Fortschrittsring, z. B. wenn der Fotozugriff fehlt.

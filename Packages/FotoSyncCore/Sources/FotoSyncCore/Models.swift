@@ -53,6 +53,11 @@ public struct RunSummary: Equatable, Sendable {
     public var skipped = 0
     /// true, wenn der Lauf wegen Zeitablauf oder Abbruch vorzeitig endete.
     public var stoppedEarly = false
+    /// Tatsächlich übertragene Bytes (für die Geschwindigkeitsanzeige).
+    public var bytesTransferred: Int64 = 0
+
+    /// Bearbeitete Einträge, egal mit welchem Ergebnis.
+    public var processed: Int { uploaded + skippedAlreadyOnNAS + failed + skipped }
 
     public init() {}
 }

@@ -1,0 +1,39 @@
+name: SMB-Integrationstest
+
+# Lädt grosse Dateien (200 MB) über den echten SMB-Code der App auf einen Samba-Server,
+# inklusive Abbruch und Fortsetzen, und prüft den Inhalt Byte für Byte.
+
+on:
+  pull_request:
+    paths:
+      - "App/Sources/SMBRemoteStorage.swift"
+      - "Packages/**"
+      - "IntegrationTests/**"
+      - ".github/workflows/smb-integration.yml"
+  push:
+    branches: [main]
+    paths:
+      - "App/Sources/SMBRemoteStorage.swift"
+      - "Packages/**"
+      - "IntegrationTests/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smb-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  samba:
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Neuestes Xcode wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+      - name: Samba starten und Tests ausführen
+        run: IntegrationTests/run-samba-tests.sh

@@ -67,20 +67,36 @@ struct ContentView: View {
         }
     }
 
+    @ViewBuilder
     private var backupButton: some View {
-        Button {
-            startBackup()
-        } label: {
-            Label(sync.isRunning ? "Sicherung läuft …" : "Jetzt sichern",
-                  systemImage: sync.isRunning ? "arrow.triangle.2.circlepath" : "arrow.up.circle.fill")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
+        if sync.isRunning {
+            // Anhalten: der Lauf endet nach der aktuellen Datei, offene Dateien bleiben in der
+            // Warteschlange und es geht beim nächsten Mal dort weiter.
+            Button(role: .destructive) {
+                sync.stopRun()
+            } label: {
+                Label(sync.isStopping ? "Wird angehalten …" : "Anhalten", systemImage: "stop.fill")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .controlSize(.large)
+            .disabled(sync.isStopping)
+        } else {
+            Button {
+                startBackup()
+            } label: {
+                Label("Jetzt sichern", systemImage: "arrow.up.circle.fill")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .controlSize(.large)
         }
-        .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.capsule)
-        .controlSize(.large)
-        .disabled(sync.isRunning)
     }
 
     /// Hinweis bei „Ausgewählte Fotos“: gesichert wird nur, was freigegeben ist.
@@ -114,7 +130,7 @@ struct ContentView: View {
                                 .frame(width: 20)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(entry.asset.originalFilename).font(.subheadline.weight(.medium))
-                                Text(entry.lastError ?? "Unbekannter Fehler")
+                                Text(entry.lastError.map(ErrorText.readable) ?? "Unbekannter Fehler")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                         }
@@ -124,7 +140,7 @@ struct ContentView: View {
                 }
                 .padding(.top, 8)
             } label: {
-                Label("\(sync.recentErrors.count) Dateien mit Fehlern", systemImage: "exclamationmark.triangle.fill")
+                Label(sync.recentErrors.count == 1 ? "1 Datei mit Fehler" : "\(sync.recentErrors.count) Dateien mit Fehlern", systemImage: "exclamationmark.triangle.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.warning)
             }
@@ -350,7 +366,7 @@ private struct NightlyCard: View {
                     .font(.headline)
                 InfoRow(symbol: "moon.stars.fill", tint: .indigo,
                         title: "\(settings.scheduleDescription), ab \(String(format: "%02d:00", settings.earliestHour)) Uhr",
-                        detail: "Nächste frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))). Den genauen Zeitpunkt wählt iOS.")
+                        detail: "Frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.wide).day().month(.wide))), den genauen Zeitpunkt wählt iOS")
                 InfoRow(symbol: settings.onlyWhileCharging ? "bolt.fill" : "bolt.slash.fill",
                         tint: .green,
                         title: settings.onlyWhileCharging ? "Nur beim Laden" : "Auch ohne Ladegerät",
