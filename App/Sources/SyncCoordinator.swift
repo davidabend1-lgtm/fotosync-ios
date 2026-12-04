@@ -24,10 +24,59 @@ final class SyncCoordinator {
 
     var isRunning: Bool { phase != .idle }
 
+    /// Anteil der gesicherten Fotos an allen bekannten Fotos (0…1).
+    var savedFraction: Double {
+        let total = stats.done + stats.pending + stats.failed + stats.uploading
+        return total == 0 ? 0 : Double(stats.done) / Double(total)
+    }
+
     private let photos = PhotoLibrary()
     private var store: SQLiteQueueStore?
 
-    private init() {}
+    private init() {
+        if let screen = Demo.screen { applyDemo(screen) }
+    }
+
+    // MARK: - Vorführmodus (für Bildschirmfotos im Simulator)
+
+    /// Startargument `-demoScreen <name>` zeigt Beispieldaten statt echter Daten.
+    enum Demo {
+        static var screen: String? { UserDefaults.standard.string(forKey: "demoScreen") }
+        static var isActive: Bool { screen != nil }
+    }
+
+    private func applyDemo(_ screen: String) {
+        let calendar = Calendar.current
+        lastSuccess = calendar.date(byAdding: .hour, value: -7, to: Date())
+        stats.done = 18_342
+        stats.pending = 0
+        stats.failed = 0
+        switch screen {
+        case "uploading":
+            stats.done = 17_911
+            stats.pending = 431
+            phase = .uploading(done: 289, total: 431)
+            lastMessage = nil
+        case "errors":
+            stats.pending = 12
+            stats.failed = 2
+            lastMessage = "Nachtlauf: 214 gesichert, 0 schon vorhanden, 2 Fehler"
+            let date = Date(timeIntervalSince1970: 1_764_000_000)
+            recentErrors = [
+                QueueEntry(asset: .init(id: "demo-1", creationDate: date, originalFilename: "IMG_4821.MOV"),
+                           remotePath: "", state: .failed(retryAfter: Date()), attempts: 2,
+                           lastError: "Original konnte nicht aus iCloud geladen werden."),
+                QueueEntry(asset: .init(id: "demo-2", creationDate: date, originalFilename: "IMG_4790.HEIC"),
+                           remotePath: "", state: .failed(retryAfter: Date()), attempts: 1,
+                           lastError: "NAS nicht erreichbar."),
+            ]
+        case "empty":
+            lastSuccess = nil
+            stats = QueueStats()
+        default:
+            lastMessage = "Nachtlauf: 37 gesichert, 0 schon vorhanden, 0 Fehler"
+        }
+    }
 
     // MARK: - Lauf
 
@@ -38,7 +87,7 @@ final class SyncCoordinator {
     func run(trigger: Trigger,
              until deadline: Date = .distantFuture,
              onProgress: (@Sendable (Int, Int) -> Void)? = nil) async -> Bool {
-        guard !isRunning else { return false }
+        guard !isRunning, !Demo.isActive else { return false }
         let settings = SyncSettings.load()
         guard settings.isComplete, let password = Keychain.loadPassword() else {
             lastMessage = "Bitte zuerst die NAS-Einstellungen ausfüllen."
@@ -105,20 +154,22 @@ final class SyncCoordinator {
     }
 
     func refreshStats() async {
+        guard !Demo.isActive else { return }
         guard let store = try? queueStore() else { return }
         stats = (try? await store.stats()) ?? stats
         recentErrors = (try? await store.failedEntries(limit: 50)) ?? []
     }
 
-    func testConnection(settings: SyncSettings, password: String) async -> String {
+    func testConnection(settings: SyncSettings, password: String) async -> (success: Bool, message: String) {
+        if Demo.isActive { return (true, "Verbindung erfolgreich.") }
         let remote = SMBRemoteStorage(config: .init(host: settings.host, share: settings.share,
                                                     username: settings.username, password: password))
         do {
             try await remote.testConnection()
             await remote.disconnect()
-            return "Verbindung erfolgreich."
+            return (true, "Verbindung erfolgreich. Das NAS ist bereit.")
         } catch {
-            return "Verbindung fehlgeschlagen: \(error.localizedDescription)"
+            return (false, "Verbindung fehlgeschlagen: \(error.localizedDescription)")
         }
     }
 

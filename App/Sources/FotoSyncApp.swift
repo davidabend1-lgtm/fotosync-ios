@@ -13,6 +13,7 @@ struct FotoSyncApp: App {
         WindowGroup {
             ContentView()
                 .task {
+                    guard !SyncCoordinator.Demo.isActive else { return }
                     _ = try? await UNUserNotificationCenter.current()
                         .requestAuthorization(options: [.alert, .sound])
                     await SyncCoordinator.shared.refreshStats()

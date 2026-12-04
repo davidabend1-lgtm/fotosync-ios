@@ -28,6 +28,14 @@ struct SyncSettings: Equatable, Sendable {
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
         var s = SyncSettings()
+        if let screen = defaults.string(forKey: "demoScreen") {
+            // Vorführmodus für Bildschirmfotos
+            if screen != "onboarding" {
+                s.username = "david"
+                s.ownerName = "David"
+            }
+            return s
+        }
         s.host = defaults.string(forKey: Key.host) ?? s.host
         s.share = defaults.string(forKey: Key.share) ?? s.share
         s.username = defaults.string(forKey: Key.username) ?? s.username
