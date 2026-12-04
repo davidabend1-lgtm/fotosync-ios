@@ -1,7 +1,7 @@
 # Xcode-Projekt wird mit XcodeGen erzeugt:  brew install xcodegen && xcodegen
 name: FotoSync
 options:
-  bundleIdPrefix: com.example
+  bundleIdPrefix: ch.davidabend
   developmentLanguage: de
   deploymentTarget:
     iOS: "26.0"
@@ -10,7 +10,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.0"
+    # Version im App Store. Die Build-Nummer setzt der Veröffentlichungs-Workflow automatisch.
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
 
 packages:
@@ -35,8 +36,8 @@ targets:
       - package: AMSMB2
     settings:
       base:
-        # Hier die eigene Bundle-ID und das eigene Team eintragen (siehe README).
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.fotosync
+        # Bundle-ID: vor dem ersten Hochladen ggf. anpassen, danach nie mehr ändern (siehe README).
+        PRODUCT_BUNDLE_IDENTIFIER: ch.davidabend.fotonest
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: "1"
@@ -47,14 +48,14 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: FotoSync
+        CFBundleDisplayName: Fotonest
         CFBundleDevelopmentRegion: de
         CFBundleLocalizations: [de]
         UILaunchScreen: {}
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSPhotoLibraryUsageDescription: FotoSync liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte.
-        NSLocalNetworkUsageDescription: FotoSync verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
+        NSPhotoLibraryUsageDescription: Fotonest liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte.
+        NSLocalNetworkUsageDescription: Fotonest verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
         UIBackgroundModes: [processing]
         BGTaskSchedulerPermittedIdentifiers:
           - $(PRODUCT_BUNDLE_IDENTIFIER).nightly

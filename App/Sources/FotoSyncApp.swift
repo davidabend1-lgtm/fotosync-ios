@@ -14,8 +14,6 @@ struct FotoSyncApp: App {
             ContentView()
                 .task {
                     guard !SyncCoordinator.Demo.isActive else { return }
-                    _ = try? await UNUserNotificationCenter.current()
-                        .requestAuthorization(options: [.alert, .sound])
                     await SyncCoordinator.shared.refreshStats()
                 }
         }
@@ -23,6 +21,16 @@ struct FotoSyncApp: App {
             if phase == .background {
                 BackgroundSync.scheduleNightly()
             }
+        }
+    }
+}
+
+/// Mitteilungen erst erfragen, wenn klar ist, wofür: beim Speichern der Einstellungen
+/// mit eingeschalteter Erinnerung (statt gleich beim ersten Start, neben der Begrüssung).
+enum Reminders {
+    static func requestPermission() {
+        Task {
+            _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
         }
     }
 }

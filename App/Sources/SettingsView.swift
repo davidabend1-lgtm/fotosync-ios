@@ -84,12 +84,14 @@ struct SettingsView: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Sichern") {
+                    // "Speichern", nicht "Sichern": "sichern" heisst in dieser App "Backup machen".
+                    Button("Speichern") {
                         guard Keychain.savePassword(password) else {
                             test = .failure("Das Passwort konnte nicht sicher gespeichert werden. Bitte erneut versuchen.")
                             return
                         }
                         settings.save()
+                        if settings.reminderDays > 0 { Reminders.requestPermission() }
                         onSave?()
                         dismiss()
                     }

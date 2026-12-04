@@ -23,13 +23,14 @@ struct OnboardingView: View {
                     .foregroundStyle(.white)
             }
             .padding(.bottom, 28)
+            .accessibilityHidden(true)
 
             Text("Deine Fotos,\nsicher zu Hause")
                 .font(.largeTitle.weight(.bold))
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 12)
 
-            Text("FotoSync sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.")
+            Text("Fotonest sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

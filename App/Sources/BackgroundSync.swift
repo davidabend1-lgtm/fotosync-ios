@@ -11,8 +11,19 @@ enum BackgroundSync {
     /// bzw. mit angeschlossenem Mac im Klartext. Zugangsdaten werden nie protokolliert.
     private static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "FotoSync", category: "BackgroundSync")
 
-    static var nightlyID: String { (Bundle.main.bundleIdentifier ?? "FotoSync") + ".nightly" }
-    static var manualID: String { (Bundle.main.bundleIdentifier ?? "FotoSync") + ".manual" }
+    static let nightlyID = permittedIdentifier(endingWith: ".nightly")
+    static let manualID = permittedIdentifier(endingWith: ".manual")
+
+    /// Liest die Kennung aus `BGTaskSchedulerPermittedIdentifiers` in der Info.plist.
+    /// Die Einträge werden beim Bauen festgelegt. Wird die App später mit einer anderen
+    /// Bundle-ID neu signiert (z. B. mit Sideloadly und kostenlosem Apple-Konto),
+    /// stimmen sie trotzdem, während eine aus der Bundle-ID gebildete Kennung nicht mehr
+    /// erlaubt wäre und die App beim Start abstürzen ließe.
+    static func permittedIdentifier(endingWith suffix: String, in bundle: Bundle = .main) -> String {
+        let permitted = bundle.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String] ?? []
+        return permitted.first { $0.hasSuffix(suffix) }
+            ?? (bundle.bundleIdentifier ?? "FotoSync") + suffix
+    }
 
     /// Muss beim App-Start aufgerufen werden, bevor die App fertig gestartet ist.
     static func register() {
