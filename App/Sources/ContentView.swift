@@ -239,10 +239,10 @@ private struct ProgressRing<Center: View>: View {
                 .stroke(Theme.ringTrack, lineWidth: 18)
             Circle()
                 .trim(from: 0, to: min(fraction, 1))
-                .opacity(fraction > 0 ? 1 : 0)
                 .stroke(Theme.ringGradient, style: StrokeStyle(lineWidth: 18, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .shadow(color: Theme.accent.opacity(isActive ? 0.35 : 0.15), radius: 8)
+                .opacity(fraction > 0 ? 1 : 0)
             center
         }
     }
