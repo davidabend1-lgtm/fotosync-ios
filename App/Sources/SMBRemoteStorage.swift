@@ -1,6 +1,9 @@
 import AMSMB2
 import FotoSyncCore
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking // URLCredential unter Linux (Integrationstests)
+#endif
 
 /// Das FRITZ!NAS per SMB. Pfade sind relativ zur Freigabe (z. B. "FRITZ.NAS").
 actor SMBRemoteStorage: RemoteStorage {
@@ -29,8 +32,10 @@ actor SMBRemoteStorage: RemoteStorage {
         }
     }
 
-    /// Größe der Stücke beim Fortsetzen eines Uploads.
+    /// Grösse der Stücke beim Fortsetzen eines Uploads.
     private static let chunkSize = 4 * 1024 * 1024
+    /// Zeitlimit pro SMB-Vorgang.
+    static let operationTimeout: TimeInterval = 30
 
     private let config: Configuration
     private var client: SMB2Manager?
@@ -66,6 +71,10 @@ actor SMBRemoteStorage: RemoteStorage {
             guard let manager = SMB2Manager(url: url, credential: credential) else {
                 throw SMBError.invalidHost(config.host)
             }
+            // Antwortet das NAS so lange nicht, gilt der Vorgang als gescheitert, statt
+            // den Lauf endlos festzuhalten. Grosse Dateien werden in Teilen geschrieben,
+            // jeder Teil hat dieses Zeitlimit.
+            manager.timeout = Self.operationTimeout
             do {
                 try await manager.connectShare(name: config.share, encrypted: encrypted)
                 client = manager
@@ -80,8 +89,10 @@ actor SMBRemoteStorage: RemoteStorage {
     }
 
     func disconnect() async {
-        try? await client?.disconnectShare(gracefully: true)
+        // Nicht "gracefully": bei einer toten Verbindung würde das bis zum Zeitlimit warten.
+        let current = client
         client = nil
+        try? await current?.disconnectShare(gracefully: false)
     }
 
     /// Verbindung neu aufbauen, falls sie zwischendurch abgerissen ist.
@@ -142,7 +153,9 @@ actor SMBRemoteStorage: RemoteStorage {
             if try await fileSize(at: path) != nil {
                 try await remove(at: path)
             }
-            // Bei Abbruch durch iOS den laufenden Upload sofort stoppen (wichtig bei großen Videos).
+            // Bei Abbruch durch iOS den laufenden Upload sofort stoppen (wichtig bei grossen Videos).
+            // AMSMB2 beendet einen so abgebrochenen Upload ohne Fehler; deshalb danach prüfen.
+            // Fehlt danach ein Teil, setzt der Sync-Kern ab dem angekommenen Stand fort.
             let flag = CancelFlag()
             do {
                 try await withTaskCancellationHandler {
@@ -156,6 +169,7 @@ actor SMBRemoteStorage: RemoteStorage {
                 if flag.isSet { throw CancellationError() }
                 throw error
             }
+            if flag.isSet { throw CancellationError() }
             return
         }
 
@@ -179,6 +193,37 @@ actor SMBRemoteStorage: RemoteStorage {
 
     func remove(at path: String) async throws {
         try await withClient { try await $0.removeFile(atPath: path) }
+    }
+
+    // MARK: - Geschwindigkeit und Prüfung
+
+    /// Misst die Upload-Geschwindigkeit mit einer 8-MB-Testdatei in `folder` (Bytes pro Sekunde).
+    /// Die Testdatei wird danach wieder gelöscht.
+    func measureUploadSpeed(in folder: String, bytes: Int = 8 * 1024 * 1024) async throws -> Double {
+        let local = FileManager.default.temporaryDirectory.appendingPathComponent("speedtest-\(UUID().uuidString)")
+        // Zufällige Daten, damit eine Komprimierung unterwegs das Ergebnis nicht schönt.
+        var data = Data(count: bytes)
+        data.withUnsafeMutableBytes { raw in
+            var x: UInt64 = 0x9E37_79B9_7F4A_7C15
+            for i in 0..<raw.count {
+                x ^= x << 13; x ^= x >> 7; x ^= x << 17
+                raw[i] = UInt8(truncatingIfNeeded: x)
+            }
+        }
+        try data.write(to: local)
+        defer { try? FileManager.default.removeItem(at: local) }
+        let remotePath = (folder.isEmpty ? "" : folder + "/") + ".fotonest-speedtest.tmp"
+        _ = try await connected()
+        let start = Date()
+        try await write(from: local, to: remotePath, offset: 0)
+        let seconds = max(Date().timeIntervalSince(start), 0.001)
+        try? await remove(at: remotePath)
+        return Double(bytes) / seconds
+    }
+
+    /// Liest eine ganze Datei vom NAS (für Prüfungen und Tests; nicht für grosse Dateien gedacht).
+    func readAll(at path: String) async throws -> Data {
+        try await withClient { try await $0.contents(atPath: path, range: Range<UInt64>?.none, progress: nil) }
     }
 
     // MARK: - Ordner durchsuchen (Ordnerwahl in den Einstellungen)

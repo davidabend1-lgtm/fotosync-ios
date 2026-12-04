@@ -28,6 +28,11 @@ actor FakeRemoteStorage: RemoteStorage {
     /// Nach so vielen Schreibvorgängen bricht die Verbindung ab (nil = nie).
     var disconnectAfterWrites: Int?
 
+    /// Schreibt bei jedem n-ten Aufruf nur die Hälfte, ohne Fehler zu melden
+    /// (wie ein abgebrochener Upload, den AMSMB2 still beendet).
+    var silentTruncateEvery: Int?
+    func setSilentTruncateEvery(_ n: Int?) { silentTruncateEvery = n }
+
     func setAvailable(_ value: Bool) { available = value }
     func setDisconnectAfterWrites(_ value: Int?) { disconnectAfterWrites = value }
 
@@ -62,6 +67,13 @@ actor FakeRemoteStorage: RemoteStorage {
             bytesWritten += partialCount
             files[path] = existing
             throw TestFailure()
+        }
+        if let n = silentTruncateEvery, writeCalls % n == 0, remaining.count > 1 {
+            let half = remaining.prefix(remaining.count / 2)
+            existing.append(half)
+            bytesWritten += half.count
+            files[path] = existing
+            return
         }
         existing.append(remaining)
         bytesWritten += remaining.count
@@ -101,12 +113,20 @@ actor FakeExporter: AssetExporter {
         return Data(repeating: UInt8(truncatingIfNeeded: asset.id.utf8.count), count: size)
     }
 
+    /// Feste Grösse für bestimmte IDs, z. B. für grosse Videos.
+    private var sizes: [String: Int] = [:]
+    func setSize(_ size: Int, for id: String) { sizes[id] = size }
+
     func exportOriginal(of asset: AssetDescriptor) async throws -> URL {
         exportCount += 1
         if failingIDs.contains(asset.id) { throw TestFailure() }
         if goneIDs.contains(asset.id) { throw AssetGone() }
         let url = directory.appendingPathComponent(UUID().uuidString)
-        try Self.content(for: asset).write(to: url)
+        if let size = sizes[asset.id] {
+            try Data(repeating: 7, count: size).write(to: url)
+        } else {
+            try Self.content(for: asset).write(to: url)
+        }
         return url
     }
 }
