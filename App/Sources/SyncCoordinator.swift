@@ -19,6 +19,8 @@ final class SyncCoordinator {
     private(set) var phase: Phase = .idle
     /// Prozent, Restzeit und Geschwindigkeit des laufenden Laufs.
     private(set) var progress: ProgressEstimate?
+    /// Zeitpunkt der letzten Schätzung, damit die Restzeit zwischen zwei Dateien weiterläuft.
+    private(set) var progressUpdatedAt = Date()
     /// Hinweise zu Ordnern, die nicht mehr lesbar sind.
     private(set) var folderProblems: [String] = []
     private(set) var stats = QueueStats()
@@ -189,6 +191,7 @@ final class SyncCoordinator {
             let estimator = ProgressEstimator(start: started, total: total,
                                               knownBytesPerSecond: SpeedMemory.bytesPerSecond)
             progress = estimator.estimate(done: 0, bytesTransferred: 0, now: started)
+            progressUpdatedAt = started
 
             let summary = try await engine.run(until: deadline) { summary in
                 let done = summary.processed
@@ -197,6 +200,7 @@ final class SyncCoordinator {
                 Task { @MainActor in
                     SyncCoordinator.shared.phase = .uploading(done: done, total: total)
                     SyncCoordinator.shared.progress = estimate
+                    SyncCoordinator.shared.progressUpdatedAt = Date()
                 }
             }
             SpeedMemory.record(bytes: summary.bytesTransferred, seconds: Date().timeIntervalSince(started))

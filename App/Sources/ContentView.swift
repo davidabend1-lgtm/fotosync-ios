@@ -322,7 +322,11 @@ private struct StatusHero: View {
                 if let progress = sync.progress {
                     HStack(spacing: 6) {
                         if let remaining = progress.remainingSeconds {
-                            Label(SpeedMemory.formatRemaining(remaining), systemImage: "hourglass")
+                            // Zählt zwischen zwei Dateien weiter herunter (z. B. bei langen Videos).
+                            TimelineView(.periodic(from: .now, by: 5)) { context in
+                                let left = max(0, remaining - context.date.timeIntervalSince(sync.progressUpdatedAt))
+                                Label(SpeedMemory.formatRemaining(left), systemImage: "hourglass")
+                            }
                         } else {
                             Label("Restzeit wird berechnet …", systemImage: "hourglass")
                         }
