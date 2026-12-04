@@ -72,6 +72,8 @@ struct SettingsView: View {
                 } footer: {
                     Text("iOS startet die Sicherung frühestens zur gewählten Uhrzeit, wenn das iPhone im WLAN ist. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS den Nachtlauf aus.")
                 }
+
+                AboutSection()
             }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
@@ -83,8 +85,11 @@ struct SettingsView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Sichern") {
+                        guard Keychain.savePassword(password) else {
+                            test = .failure("Das Passwort konnte nicht sicher gespeichert werden. Bitte erneut versuchen.")
+                            return
+                        }
                         settings.save()
-                        Keychain.savePassword(password)
                         onSave?()
                         dismiss()
                     }

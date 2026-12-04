@@ -15,6 +15,9 @@ struct ContentView: View {
                     statTiles
                     backupButton
                     NightlyCard(settings: SyncSettings.load())
+                    if PhotoLibrary.isLimited {
+                        limitedAccessCard
+                    }
                     if !sync.recentErrors.isEmpty {
                         errorCard
                     }
@@ -78,6 +81,25 @@ struct ContentView: View {
         .buttonBorderShape(.capsule)
         .controlSize(.large)
         .disabled(sync.isRunning)
+    }
+
+    /// Hinweis bei „Ausgewählte Fotos“: gesichert wird nur, was freigegeben ist.
+    private var limitedAccessCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Nur ausgewählte Fotos freigegeben", systemImage: "photo.badge.exclamationmark")
+                    .font(.subheadline.weight(.semibold))
+                Text("FotoSync sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter FotoSync > Fotos „Voller Zugriff“ wählen.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Button("iOS-Einstellungen öffnen") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                .font(.caption.weight(.semibold))
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
     private var errorCard: some View {
