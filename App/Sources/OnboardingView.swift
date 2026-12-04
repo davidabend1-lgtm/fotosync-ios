@@ -23,6 +23,7 @@ struct OnboardingView: View {
                     .foregroundStyle(.white)
             }
             .padding(.bottom, 28)
+            .accessibilityHidden(true)
 
             Text("Deine Fotos,\nsicher zu Hause")
                 .font(.largeTitle.weight(.bold))

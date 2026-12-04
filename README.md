@@ -56,11 +56,23 @@ Hinweis: Die SMB-Verbindung und die Hintergrund-Aufgaben funktionieren nur auf e
 
 ## Verkauf im App Store: noch offen
 
-- Bundle-ID `com.example…` in `project.yml` durch eine eigene ersetzen.
+- Bundle-ID ist `ch.davidabend.fotosync` (in `project.yml`). Vor dem ersten Hochladen ggf. ändern, danach nie mehr.
 - Datenschutzerklärung und Support-Seite veröffentlichen und in `App/Sources/AboutView.swift` (`AppLinks`) sowie in App Store Connect eintragen.
 - Lizenz: AMSMB2 und libsmb2 stehen unter LGPL 2.1 (Hinweis und Lizenztext sind in der App unter Einstellungen > Open-Source-Lizenzen).
 - Exportkontrolle (Verschlüsselung) in App Store Connect beantworten, danach ggf. `ITSAppUsesNonExemptEncryption` in `project.yml` setzen.
 - App-Prüfung: Apple hat kein FRITZ!NAS. In den Prüfhinweisen ein kurzes Video vom echten Ablauf verlinken.
+
+## Veröffentlichen (TestFlight und App Store)
+
+1. In [App Store Connect](https://appstoreconnect.apple.com) unter **Apps > +** eine neue App mit der Bundle-ID oben anlegen.
+2. **Hochladen**, eine der beiden Arten:
+   - **Xcode**: Ziel „Any iOS Device“, **Product > Archive**, dann im Organizer **Distribute App > App Store Connect**. Vorher in `project.yml` `CURRENT_PROJECT_VERSION` erhöhen und `xcodegen` ausführen.
+   - **GitHub Actions**: einmalig die Secrets aus `.github/workflows/testflight.yml` hinterlegen (API-Schlüssel unter App Store Connect > Benutzer und Zugriff > Integrationen). Dann **Actions > TestFlight > Run workflow**. Die Build-Nummer zählt automatisch hoch.
+3. Nach ca. 15 Minuten erscheint der Build unter **TestFlight**. Erst intern mit der Familie testen.
+4. Store-Eintrag ausfüllen, Build auswählen, **Zur Prüfung einreichen**.
+5. Neue Version: `MARKETING_VERSION` in `project.yml` erhöhen (z. B. 1.0.1), dann wieder ab Schritt 2.
+
+Bildschirmfotos für den Store in voller Auflösung (6,9 Zoll) legt die CI bei jedem Pull Request im Zweig `screenshots` unter `store/` ab.
 
 ## Vorführmodus
 

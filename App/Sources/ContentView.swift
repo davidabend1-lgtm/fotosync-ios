@@ -158,6 +158,9 @@ private struct StatusHero: View {
                 }
                 .frame(width: 190, height: 190)
                 .padding(.top, 6)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Fortschritt")
+                .accessibilityValue(ringAccessibilityValue)
 
                 VStack(spacing: 6) {
                     Text(headline)
@@ -188,6 +191,14 @@ private struct StatusHero: View {
             return Double(done) / Double(total)
         }
         return sync.savedFraction
+    }
+
+    private var ringAccessibilityValue: String {
+        switch sync.phase {
+        case .scanning: return "Mediathek wird durchsucht"
+        case let .uploading(done, total): return "\(done) von \(total) Dateien gesichert"
+        case .idle: return "\(Int((fraction * 100).rounded(.down))) Prozent gesichert"
+        }
     }
 
     private var allSaved: Bool {
@@ -295,6 +306,9 @@ private struct StatTile: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(value.formatted())
     }
 }
 
@@ -340,6 +354,7 @@ private struct InfoRow: View {
                 Text(detail).font(.caption).foregroundStyle(.secondary)
             }
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -351,5 +366,6 @@ struct Card<Content: View>: View {
         content
             .padding(padding)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .accessibilityElement(children: .contain)
     }
 }
