@@ -47,7 +47,28 @@ struct SyncSettings: Equatable, Sendable {
         return s
     }
 
+    /// Entfernt Leerzeichen und typische Tippvarianten wie "smb://fritz.nas/".
+    func normalized() -> SyncSettings {
+        var s = self
+        let trim: (String) -> String = { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        var host = trim(s.host)
+        for prefix in ["smb://", "SMB://", "\\\\"] where host.hasPrefix(prefix) {
+            host.removeFirst(prefix.count)
+        }
+        s.host = host.trimmingCharacters(in: CharacterSet(charactersIn: "/\\"))
+        s.share = trim(s.share).trimmingCharacters(in: CharacterSet(charactersIn: "/\\"))
+        s.username = trim(s.username)
+        s.ownerName = trim(s.ownerName)
+        s.rootFolder = trim(s.rootFolder).trimmingCharacters(in: CharacterSet(charactersIn: "/\\"))
+        return s
+    }
+
     func save(to defaults: UserDefaults = .standard) {
+        let s = normalized()
+        s.write(to: defaults)
+    }
+
+    private func write(to defaults: UserDefaults) {
         defaults.set(host, forKey: Key.host)
         defaults.set(share, forKey: Key.share)
         defaults.set(username, forKey: Key.username)

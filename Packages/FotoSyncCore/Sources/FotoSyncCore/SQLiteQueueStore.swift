@@ -15,7 +15,7 @@ public actor SQLiteQueueStore: QueueStore {
     }
 
     // Zustände in der Datenbank
-    private enum StateCode: Int32 { case pending = 0, uploading = 1, done = 2, failed = 3 }
+    private enum StateCode: Int32 { case pending = 0, uploading = 1, done = 2, failed = 3, skipped = 4 }
 
     private let db: OpaquePointer
 
@@ -121,6 +121,7 @@ public actor SQLiteQueueStore: QueueStore {
             case .uploading: stats.uploading = count
             case .done: stats.done = count
             case .failed: stats.failed = count
+            case .skipped: stats.skipped = count
             case nil: break
             }
         }
@@ -188,6 +189,9 @@ public actor SQLiteQueueStore: QueueStore {
         case .failed(let retryAfter):
             sqlite3_bind_int(stmt, 5, StateCode.failed.rawValue)
             sqlite3_bind_double(stmt, 6, retryAfter.timeIntervalSince1970)
+        case .skipped:
+            sqlite3_bind_int(stmt, 5, StateCode.skipped.rawValue)
+            sqlite3_bind_null(stmt, 6)
         }
         sqlite3_bind_int64(stmt, 7, Int64(entry.attempts))
         if let lastError = entry.lastError {
@@ -211,6 +215,7 @@ public actor SQLiteQueueStore: QueueStore {
         case .uploading: state = .uploading
         case .done: state = .done
         case .failed: state = .failed(retryAfter: Date(timeIntervalSince1970: sqlite3_column_double(stmt, 5)))
+        case .skipped: state = .skipped
         default: state = .pending
         }
         return QueueEntry(asset: asset,

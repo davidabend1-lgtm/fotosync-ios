@@ -20,6 +20,13 @@ Auslöser:
 - **Jetzt sichern** (`BGContinuedProcessingTask`, ab iOS 26): läuft mit Fortschritt als Live-Aktivität weiter, wenn man die App verlässt.
 - **Erinnerung**: Mitteilung, wenn mehrere Tage keine vollständige Sicherung gelang.
 
+Robustheit:
+
+- Gesichert wird nur im WLAN. Ist das NAS nicht erreichbar (unterwegs, Fritzbox aus), bricht der Lauf sofort ab, ohne Dateien als fehlerhaft zu markieren.
+- Reißt die Verbindung mitten im Lauf ab, bleibt die aktuelle Datei offen und wird beim nächsten Mal fortgesetzt.
+- Gelöschte Fotos werden übersprungen statt endlos wiederholt.
+- Beendet iOS die Hintergrundzeit, stoppt auch ein laufender Video-Upload sofort und die App meldet sich rechtzeitig zurück.
+
 Version 1 sichert pro Foto bzw. Video die Originaldatei. Bei Live Photos ist das nur das Foto; bearbeitete Fassungen werden noch nicht gesichert.
 
 ## Auf dem Mac einrichten
@@ -38,6 +45,10 @@ Hinweis: Die SMB-Verbindung und die Hintergrund-Aufgaben funktionieren nur auf e
 1. **Heimnetz > USB / Speicher**: „Zugriff über ein Netzlaufwerk (SMB) aktiv“ einschalten.
 2. **System > FRITZ!Box-Benutzer**: pro Familienmitglied einen Benutzer mit „Zugang zu NAS-Inhalten“ (Lesen und Schreiben).
 3. In der App: Adresse `fritz.nas`, Freigabe `FRITZ.NAS`, Benutzer und Passwort eintragen, „Verbindung testen“.
+
+## Vorführmodus
+
+Startargument `-demoScreen done|uploading|errors|empty|onboarding|settings` zeigt Beispieldaten. Damit erzeugt GitHub Actions bei jedem Pull Request Bildschirmfotos (hell und dunkel) im Zweig `screenshots`.
 
 ## Tests
 

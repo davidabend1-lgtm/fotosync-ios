@@ -22,6 +22,8 @@ public enum EntryState: Equatable, Sendable {
     case done
     /// Fehlgeschlagen, wird ab `retryAfter` erneut versucht.
     case failed(retryAfter: Date)
+    /// Dauerhaft übersprungen, z. B. weil das Foto inzwischen gelöscht wurde.
+    case skipped
 }
 
 /// Ein Eintrag der Warteschlange. Wird nach jeder Datei gespeichert.
@@ -47,6 +49,8 @@ public struct RunSummary: Equatable, Sendable {
     public var skippedAlreadyOnNAS = 0
     public var resumed = 0
     public var failed = 0
+    /// Dauerhaft übersprungen (Foto gelöscht o. Ä.).
+    public var skipped = 0
     /// true, wenn der Lauf wegen Zeitablauf oder Abbruch vorzeitig endete.
     public var stoppedEarly = false
 
@@ -58,6 +62,10 @@ public struct QueueStats: Equatable, Sendable {
     public var uploading = 0
     public var done = 0
     public var failed = 0
+    public var skipped = 0
 
     public init() {}
+
+    /// Alles, was (noch) gesichert werden soll; übersprungene zählen nicht.
+    public var relevantTotal: Int { pending + uploading + done + failed }
 }

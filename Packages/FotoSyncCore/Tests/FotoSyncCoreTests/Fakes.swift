@@ -2,6 +2,8 @@ import Foundation
 @testable import FotoSyncCore
 
 struct TestFailure: Error {}
+struct AssetGone: PermanentAssetError {}
+struct NotReachable: Error {}
 
 /// NAS im Arbeitsspeicher. Kann zufällige Fehler und Abbrüche mitten im Upload simulieren.
 actor FakeRemoteStorage: RemoteStorage {
@@ -20,6 +22,18 @@ actor FakeRemoteStorage: RemoteStorage {
     }
 
     func setWriteFailureRate(_ rate: Double) { writeFailureRate = rate }
+
+    /// false simuliert: nicht im Heimnetz bzw. NAS aus.
+    private(set) var available = true
+    /// Nach so vielen Schreibvorgängen bricht die Verbindung ab (nil = nie).
+    var disconnectAfterWrites: Int?
+
+    func setAvailable(_ value: Bool) { available = value }
+    func setDisconnectAfterWrites(_ value: Int?) { disconnectAfterWrites = value }
+
+    func checkConnection() async throws {
+        guard available else { throw NotReachable() }
+    }
     func put(_ data: Data, at path: String) { files[path] = data }
 
     func fileSize(at path: String) async throws -> Int64? {
@@ -31,7 +45,12 @@ actor FakeRemoteStorage: RemoteStorage {
     }
 
     func write(from localFile: URL, to path: String, offset: Int64) async throws {
+        guard available else { throw NotReachable() }
         writeCalls += 1
+        if let limit = disconnectAfterWrites, writeCalls > limit {
+            available = false
+            throw NotReachable()
+        }
         let data = try Data(contentsOf: localFile)
         let remaining = data.subdata(in: Int(offset)..<data.count)
         var existing = offset == 0 ? Data() : (files[path] ?? Data())
@@ -63,10 +82,12 @@ actor FakeRemoteStorage: RemoteStorage {
 actor FakeExporter: AssetExporter {
     private let directory: URL
     private var failingIDs: Set<String>
+    private let goneIDs: Set<String>
     private(set) var exportCount = 0
 
-    init(failingIDs: Set<String> = []) {
+    init(failingIDs: Set<String> = [], goneIDs: Set<String> = []) {
         self.failingIDs = failingIDs
+        self.goneIDs = goneIDs
         directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("FotoSyncTests-\(UUID().uuidString)")
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -83,6 +104,7 @@ actor FakeExporter: AssetExporter {
     func exportOriginal(of asset: AssetDescriptor) async throws -> URL {
         exportCount += 1
         if failingIDs.contains(asset.id) { throw TestFailure() }
+        if goneIDs.contains(asset.id) { throw AssetGone() }
         let url = directory.appendingPathComponent(UUID().uuidString)
         try Self.content(for: asset).write(to: url)
         return url

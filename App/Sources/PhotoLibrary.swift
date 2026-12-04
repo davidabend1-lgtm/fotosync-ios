@@ -9,13 +9,20 @@ import Photos
 final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     enum PhotoError: LocalizedError {
         case notAuthorized
-        case assetMissing(String)
+
+        var errorDescription: String? {
+            "Kein Zugriff auf alle Fotos. Bitte in den Einstellungen erlauben."
+        }
+    }
+
+    /// Foto existiert nicht mehr oder hat keine Originaldatei: dauerhaft überspringen.
+    enum AssetGone: LocalizedError, PermanentAssetError {
+        case deleted(String)
         case noResource(String)
 
         var errorDescription: String? {
             switch self {
-            case .notAuthorized: return "Kein Zugriff auf alle Fotos. Bitte in den Einstellungen erlauben."
-            case .assetMissing: return "Foto wurde inzwischen gelöscht."
+            case .deleted: return "Foto wurde inzwischen gelöscht."
             case .noResource: return "Keine Originaldatei gefunden."
             }
         }
@@ -121,10 +128,10 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
 
     func exportOriginal(of asset: AssetDescriptor) async throws -> URL {
         guard let phAsset = PHAsset.fetchAssets(withLocalIdentifiers: [asset.id], options: nil).firstObject else {
-            throw PhotoError.assetMissing(asset.id)
+            throw AssetGone.deleted(asset.id)
         }
         guard let resource = Self.originalResource(for: phAsset) else {
-            throw PhotoError.noResource(asset.id)
+            throw AssetGone.noResource(asset.id)
         }
         let target = tempDirectory.appendingPathComponent(UUID().uuidString)
         let options = PHAssetResourceRequestOptions()

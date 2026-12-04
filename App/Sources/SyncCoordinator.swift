@@ -26,7 +26,7 @@ final class SyncCoordinator {
 
     /// Anteil der gesicherten Fotos an allen bekannten Fotos (0…1).
     var savedFraction: Double {
-        let total = stats.done + stats.pending + stats.failed + stats.uploading
+        let total = stats.relevantTotal
         return total == 0 ? 0 : Double(stats.done) / Double(total)
     }
 
@@ -97,6 +97,10 @@ final class SyncCoordinator {
             lastMessage = PhotoLibrary.PhotoError.notAuthorized.errorDescription
             return false
         }
+        guard await HomeNetwork.isOnWiFi() else {
+            lastMessage = "Nicht im WLAN. Gesichert wird nur zu Hause im WLAN."
+            return false
+        }
 
         phase = .scanning
         defer { phase = .idle }
@@ -131,15 +135,28 @@ final class SyncCoordinator {
             await remote.disconnect()
             await refreshStats()
 
-            if summary.failed == 0 && !summary.stoppedEarly {
+            // "Vollständig gesichert", wenn nichts mehr offen ist. Einzelne Fehler-Dateien
+            // werden weiter versucht, halten die Erfolgsmeldung aber nicht auf.
+            if !summary.stoppedEarly && stats.pending == 0 && stats.uploading == 0 {
                 lastSuccess = Date()
                 UserDefaults.standard.set(lastSuccess, forKey: "lastSuccess")
-                scheduleReminder(days: settings.reminderDays)
             }
-            lastMessage = "\(trigger.rawValue): \(summary.uploaded) gesichert, "
-                + "\(summary.skippedAlreadyOnNAS) schon vorhanden, \(summary.failed) Fehler"
+            // Das NAS war erreichbar und es wurde gearbeitet: Erinnerung nach hinten schieben.
+            scheduleReminder(days: settings.reminderDays)
+
+            var parts = ["\(summary.uploaded) gesichert"]
+            if summary.skippedAlreadyOnNAS > 0 { parts.append("\(summary.skippedAlreadyOnNAS) schon vorhanden") }
+            if summary.skipped > 0 { parts.append("\(summary.skipped) gelöscht/übersprungen") }
+            parts.append(summary.failed == 1 ? "1 Fehler" : "\(summary.failed) Fehler")
+            lastMessage = "\(trigger.rawValue): " + parts.joined(separator: ", ")
                 + (summary.stoppedEarly ? ", wird fortgesetzt" : "")
             return true
+        } catch SyncError.remoteUnavailable {
+            await remote.disconnect()
+            await refreshStats()
+            lastMessage = "NAS nicht erreichbar. Bist du zu Hause im WLAN und ist die Fritzbox an? "
+                + "Es geht beim nächsten Mal dort weiter."
+            return false
         } catch is CancellationError {
             await remote.disconnect()
             await refreshStats()
