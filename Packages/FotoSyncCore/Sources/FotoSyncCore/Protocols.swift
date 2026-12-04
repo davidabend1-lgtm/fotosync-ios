@@ -1,0 +1,34 @@
+import Foundation
+
+/// Speichert die Warteschlange dauerhaft. In der App: SQLite oder SwiftData.
+/// Jede Änderung muss sofort dauerhaft sein, damit ein Abbruch nichts verliert.
+public protocol QueueStore: Sendable {
+    /// Legt Einträge an, die es noch nicht gibt. Bestehende bleiben unverändert.
+    /// Gibt die Zahl der neu angelegten Einträge zurück.
+    func insertIfMissing(_ entries: [QueueEntry]) async throws -> Int
+    /// Bis zu `limit` Einträge, die jetzt dran sind (offen oder Wartezeit vorbei),
+    /// neueste Fotos zuerst.
+    func nextBatch(limit: Int, now: Date) async throws -> [QueueEntry]
+    func update(_ entry: QueueEntry) async throws
+    /// Setzt Einträge, die bei einem Absturz auf `uploading` hängen blieben, zurück.
+    func resetInterrupted() async throws -> Int
+    func stats() async throws -> QueueStats
+}
+
+/// Das NAS. In der App: SMB über AMSMB2 oder SMBClient.
+public protocol RemoteStorage: Sendable {
+    /// Größe der Datei in Bytes, `nil` wenn sie nicht existiert.
+    func fileSize(at path: String) async throws -> Int64?
+    func createDirectory(at path: String) async throws
+    /// Schreibt die lokale Datei ab `offset` an `path`. Bei `offset == 0` wird
+    /// eine vorhandene Datei überschrieben, sonst wird angehängt.
+    func write(from localFile: URL, to path: String, offset: Int64) async throws
+    func move(from: String, to: String) async throws
+    func remove(at path: String) async throws
+}
+
+/// Holt die Originaldatei eines Fotos als temporäre Datei.
+/// In der App: PHAssetResourceManager.writeData mit Netzwerkzugriff für iCloud.
+public protocol AssetExporter: Sendable {
+    func exportOriginal(of asset: AssetDescriptor) async throws -> URL
+}

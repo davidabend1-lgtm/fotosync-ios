@@ -1,0 +1,223 @@
+#if canImport(SQLite3)
+import Foundation
+import SQLite3
+
+/// Dauerhafte Warteschlange in einer SQLite-Datei. Jede Änderung wird sofort
+/// geschrieben, damit ein Abbruch durch iOS nichts verliert.
+public actor SQLiteQueueStore: QueueStore {
+    public enum StoreError: Error, CustomStringConvertible {
+        case sqlite(code: Int32, message: String)
+        public var description: String {
+            switch self {
+            case let .sqlite(code, message): return "SQLite-Fehler \(code): \(message)"
+            }
+        }
+    }
+
+    // Zustände in der Datenbank
+    private enum StateCode: Int32 { case pending = 0, uploading = 1, done = 2, failed = 3 }
+
+    private let db: OpaquePointer
+
+    public init(url: URL) throws {
+        var handle: OpaquePointer?
+        let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX
+        guard sqlite3_open_v2(url.path, &handle, flags, nil) == SQLITE_OK, let handle else {
+            let message = handle.map { String(cString: sqlite3_errmsg($0)) } ?? "open"
+            sqlite3_close(handle)
+            throw StoreError.sqlite(code: -1, message: message)
+        }
+        db = handle
+        try Self.exec(handle, """
+            PRAGMA journal_mode = WAL;
+            PRAGMA synchronous = NORMAL;
+            CREATE TABLE IF NOT EXISTS entries (
+                id TEXT PRIMARY KEY,
+                creation REAL NOT NULL,
+                filename TEXT NOT NULL,
+                remote_path TEXT NOT NULL,
+                state INTEGER NOT NULL,
+                retry_after REAL,
+                attempts INTEGER NOT NULL DEFAULT 0,
+                last_error TEXT
+            );
+            CREATE INDEX IF NOT EXISTS entries_state_creation ON entries(state, creation);
+            """)
+    }
+
+    deinit {
+        sqlite3_close(db)
+    }
+
+    public func insertIfMissing(_ entries: [QueueEntry]) async throws -> Int {
+        guard !entries.isEmpty else { return 0 }
+        try Self.exec(db, "BEGIN IMMEDIATE")
+        do {
+            let stmt = try prepare("""
+                INSERT OR IGNORE INTO entries (id, creation, filename, remote_path, state, retry_after, attempts, last_error)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """)
+            defer { sqlite3_finalize(stmt) }
+            var inserted = 0
+            for entry in entries {
+                sqlite3_reset(stmt)
+                bind(entry, to: stmt)
+                try step(stmt)
+                inserted += Int(sqlite3_changes(db))
+            }
+            try Self.exec(db, "COMMIT")
+            return inserted
+        } catch {
+            try? Self.exec(db, "ROLLBACK")
+            throw error
+        }
+    }
+
+    public func nextBatch(limit: Int, now: Date) async throws -> [QueueEntry] {
+        let stmt = try prepare("""
+            SELECT id, creation, filename, remote_path, state, retry_after, attempts, last_error
+            FROM entries
+            WHERE state = 0 OR (state = 3 AND retry_after <= ?)
+            ORDER BY creation DESC, id ASC
+            LIMIT ?
+            """)
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_double(stmt, 1, now.timeIntervalSince1970)
+        sqlite3_bind_int64(stmt, 2, Int64(limit))
+
+        var result: [QueueEntry] = []
+        while true {
+            let rc = sqlite3_step(stmt)
+            if rc == SQLITE_DONE { break }
+            guard rc == SQLITE_ROW else { throw error(rc) }
+            result.append(readEntry(stmt))
+        }
+        return result
+    }
+
+    public func update(_ entry: QueueEntry) async throws {
+        let stmt = try prepare("""
+            INSERT OR REPLACE INTO entries (id, creation, filename, remote_path, state, retry_after, attempts, last_error)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """)
+        defer { sqlite3_finalize(stmt) }
+        bind(entry, to: stmt)
+        try step(stmt)
+    }
+
+    public func resetInterrupted() async throws -> Int {
+        try Self.exec(db, "UPDATE entries SET state = 0 WHERE state = 1")
+        return Int(sqlite3_changes(db))
+    }
+
+    public func stats() async throws -> QueueStats {
+        let stmt = try prepare("SELECT state, COUNT(*) FROM entries GROUP BY state")
+        defer { sqlite3_finalize(stmt) }
+        var stats = QueueStats()
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            let count = Int(sqlite3_column_int64(stmt, 1))
+            switch StateCode(rawValue: sqlite3_column_int(stmt, 0)) {
+            case .pending: stats.pending = count
+            case .uploading: stats.uploading = count
+            case .done: stats.done = count
+            case .failed: stats.failed = count
+            case nil: break
+            }
+        }
+        return stats
+    }
+
+    /// Die zuletzt fehlgeschlagenen Einträge, für die Fehlerliste in der App.
+    public func failedEntries(limit: Int = 100) throws -> [QueueEntry] {
+        let stmt = try prepare("""
+            SELECT id, creation, filename, remote_path, state, retry_after, attempts, last_error
+            FROM entries WHERE state = 3 ORDER BY creation DESC LIMIT ?
+            """)
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_int64(stmt, 1, Int64(limit))
+        var result: [QueueEntry] = []
+        while sqlite3_step(stmt) == SQLITE_ROW { result.append(readEntry(stmt)) }
+        return result
+    }
+
+    // MARK: - SQLite-Hilfen
+
+    private static let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+
+    private static func exec(_ db: OpaquePointer, _ sql: String) throws {
+        var errorMessage: UnsafeMutablePointer<CChar>?
+        let rc = sqlite3_exec(db, sql, nil, nil, &errorMessage)
+        if rc != SQLITE_OK {
+            let message = errorMessage.map { String(cString: $0) } ?? "exec"
+            sqlite3_free(errorMessage)
+            throw StoreError.sqlite(code: rc, message: message)
+        }
+    }
+
+    private func prepare(_ sql: String) throws -> OpaquePointer {
+        var stmt: OpaquePointer?
+        let rc = sqlite3_prepare_v2(db, sql, -1, &stmt, nil)
+        guard rc == SQLITE_OK, let stmt else { throw error(rc) }
+        return stmt
+    }
+
+    private func step(_ stmt: OpaquePointer) throws {
+        let rc = sqlite3_step(stmt)
+        guard rc == SQLITE_DONE || rc == SQLITE_ROW else { throw error(rc) }
+    }
+
+    private func error(_ rc: Int32) -> StoreError {
+        .sqlite(code: rc, message: String(cString: sqlite3_errmsg(db)))
+    }
+
+    private func bind(_ entry: QueueEntry, to stmt: OpaquePointer) {
+        sqlite3_bind_text(stmt, 1, entry.asset.id, -1, Self.transient)
+        sqlite3_bind_double(stmt, 2, entry.asset.creationDate.timeIntervalSince1970)
+        sqlite3_bind_text(stmt, 3, entry.asset.originalFilename, -1, Self.transient)
+        sqlite3_bind_text(stmt, 4, entry.remotePath, -1, Self.transient)
+        switch entry.state {
+        case .pending:
+            sqlite3_bind_int(stmt, 5, StateCode.pending.rawValue)
+            sqlite3_bind_null(stmt, 6)
+        case .uploading:
+            sqlite3_bind_int(stmt, 5, StateCode.uploading.rawValue)
+            sqlite3_bind_null(stmt, 6)
+        case .done:
+            sqlite3_bind_int(stmt, 5, StateCode.done.rawValue)
+            sqlite3_bind_null(stmt, 6)
+        case .failed(let retryAfter):
+            sqlite3_bind_int(stmt, 5, StateCode.failed.rawValue)
+            sqlite3_bind_double(stmt, 6, retryAfter.timeIntervalSince1970)
+        }
+        sqlite3_bind_int64(stmt, 7, Int64(entry.attempts))
+        if let lastError = entry.lastError {
+            sqlite3_bind_text(stmt, 8, lastError, -1, Self.transient)
+        } else {
+            sqlite3_bind_null(stmt, 8)
+        }
+    }
+
+    private func readEntry(_ stmt: OpaquePointer) -> QueueEntry {
+        func text(_ i: Int32) -> String? {
+            guard let c = sqlite3_column_text(stmt, i) else { return nil }
+            return String(cString: c)
+        }
+        let asset = AssetDescriptor(
+            id: text(0) ?? "",
+            creationDate: Date(timeIntervalSince1970: sqlite3_column_double(stmt, 1)),
+            originalFilename: text(2) ?? "")
+        let state: EntryState
+        switch StateCode(rawValue: sqlite3_column_int(stmt, 4)) {
+        case .uploading: state = .uploading
+        case .done: state = .done
+        case .failed: state = .failed(retryAfter: Date(timeIntervalSince1970: sqlite3_column_double(stmt, 5)))
+        default: state = .pending
+        }
+        return QueueEntry(asset: asset,
+                          remotePath: text(3) ?? "",
+                          state: state,
+                          attempts: Int(sqlite3_column_int64(stmt, 6)),
+                          lastError: text(7))
+    }
+}
+#endif

@@ -1,0 +1,51 @@
+# Xcode-Projekt wird mit XcodeGen erzeugt:  brew install xcodegen && xcodegen
+name: FotoSync
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+packages:
+  FotoSyncCore:
+    path: Packages/FotoSyncCore
+  AMSMB2:
+    url: https://github.com/amosavian/AMSMB2
+    from: "3.0.0"
+
+targets:
+  FotoSync:
+    type: application
+    platform: iOS
+    sources:
+      - App/Sources
+    dependencies:
+      - package: FotoSyncCore
+      - package: AMSMB2
+    settings:
+      base:
+        # Hier die eigene Bundle-ID und das eigene Team eintragen (siehe README).
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.fotosync
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: FotoSync
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSPhotoLibraryUsageDescription: FotoSync sichert deine Fotos und Videos auf das NAS deiner Fritzbox.
+        NSLocalNetworkUsageDescription: FotoSync verbindet sich im Heimnetz mit dem NAS deiner Fritzbox.
+        UIBackgroundModes: [processing]
+        BGTaskSchedulerPermittedIdentifiers:
+          - $(PRODUCT_BUNDLE_IDENTIFIER).nightly
+          - $(PRODUCT_BUNDLE_IDENTIFIER).manual

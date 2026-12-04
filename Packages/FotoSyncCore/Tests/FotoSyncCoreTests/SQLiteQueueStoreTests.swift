@@ -1,0 +1,87 @@
+#if canImport(SQLite3)
+import XCTest
+@testable import FotoSyncCore
+
+final class SQLiteQueueStoreTests: XCTestCase {
+    private var url: URL!
+
+    override func setUp() {
+        url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("queue-\(UUID().uuidString).sqlite")
+    }
+
+    override func tearDown() {
+        for suffix in ["", "-wal", "-shm"] {
+            try? FileManager.default.removeItem(atPath: url.path + suffix)
+        }
+    }
+
+    private func entry(_ i: Int, state: EntryState = .pending) -> QueueEntry {
+        let asset = makeAssets(i + 1)[i]
+        return QueueEntry(asset: asset, remotePath: "Fotos/\(i)", state: state)
+    }
+
+    func testInsertIsIdempotentAndSurvivesReopen() async throws {
+        do {
+            let store = try SQLiteQueueStore(url: url)
+            let first = try await store.insertIfMissing((0..<100).map { entry($0) })
+            let second = try await store.insertIfMissing((0..<150).map { entry($0) })
+            XCTAssertEqual(first, 100)
+            XCTAssertEqual(second, 50)
+        }
+        let reopened = try SQLiteQueueStore(url: url)
+        let stats = try await reopened.stats()
+        XCTAssertEqual(stats.pending, 150)
+    }
+
+    func testRoundTripOfAllFields() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        var e = entry(3)
+        _ = try await store.insertIfMissing([e])
+        e.state = .failed(retryAfter: Date(timeIntervalSince1970: 1_000))
+        e.attempts = 2
+        e.lastError = "Zeitüberschreitung"
+        try await store.update(e)
+
+        let batch = try await store.nextBatch(limit: 10, now: Date(timeIntervalSince1970: 2_000))
+        XCTAssertEqual(batch, [e])
+        let notYet = try await store.nextBatch(limit: 10, now: Date(timeIntervalSince1970: 500))
+        XCTAssertTrue(notYet.isEmpty)
+    }
+
+    func testNewestFirstAndResetInterrupted() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        _ = try await store.insertIfMissing([entry(0), entry(1, state: .uploading), entry(2, state: .done)])
+
+        let before = try await store.nextBatch(limit: 10, now: Date())
+        XCTAssertEqual(before.map(\.remotePath), ["Fotos/0"])
+
+        let reset = try await store.resetInterrupted()
+        XCTAssertEqual(reset, 1)
+        let after = try await store.nextBatch(limit: 10, now: Date())
+        XCTAssertEqual(after.map(\.remotePath), ["Fotos/1", "Fotos/0"])
+    }
+
+    func testEngineWithSQLiteStore() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        let remote = FakeRemoteStorage(seed: 7)
+        await remote.setWriteFailureRate(0.2)
+        let clock = TestClock()
+        let builder = RemotePathBuilder(root: "Fotos", owner: "Test", timeZone: TimeZone(identifier: "UTC")!)
+        let engine = SyncEngine(store: store, remote: remote, exporter: FakeExporter(),
+                                pathBuilder: builder, config: .init(batchSize: 25),
+                                now: { clock.now() })
+        try await engine.enqueue(makeAssets(500))
+
+        for _ in 0..<50 {
+            _ = try await engine.run()
+            if try await store.stats().done == 500 { break }
+            clock.advance(25 * 60 * 60)
+        }
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 500)
+        let files = await remote.files
+        XCTAssertEqual(files.count, 500)
+    }
+}
+#endif
