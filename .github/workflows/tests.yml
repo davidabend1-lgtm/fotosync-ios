@@ -29,7 +29,9 @@ jobs:
     # Mac-Minuten zählen bei privaten Repositories zehnfach: nur bei Pull Requests,
     # nicht noch einmal nach dem Mergen auf main.
     if: github.event_name == 'pull_request'
-    runs-on: macos-latest
+    # macos-latest (Apple Silicon) bekam am 4.12.2026 stundenlang keinen Rechner
+    # ("not acquired … capacity constraints"). Intel-Rechner mit macOS 26 sind verfügbar.
+    runs-on: macos-26-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
