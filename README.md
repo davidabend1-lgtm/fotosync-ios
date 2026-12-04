@@ -1,6 +1,6 @@
-# Fotonest
+# FotoNest
 
-Im App Store heisst die App **Fotonest**. Intern (Repository, Xcode-Ziel, Code) heisst sie weiter FotoSync.
+Im App Store heisst die App **FotoNest**. Intern (Repository, Xcode-Ziel, Code) heisst sie weiter FotoSync; die Bundle-ID bleibt `ch.davidabend.fotonest`.
 
 iOS-App, die die Fotos und Videos der Familien-iPhones automatisch auf das FRITZ!NAS sichert: nachts beim Laden und sofort per Knopf.
 

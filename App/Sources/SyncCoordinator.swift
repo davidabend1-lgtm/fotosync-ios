@@ -234,7 +234,7 @@ final class SyncCoordinator {
         guard days > 0 else { return }
         let content = UNMutableNotificationContent()
         content.title = "Fotos nicht gesichert"
-        content.body = "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne Fotonest zu Hause im WLAN."
+        content.body = "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne FotoNest zu Hause im WLAN."
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(days * 24 * 60 * 60), repeats: false)
         center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }

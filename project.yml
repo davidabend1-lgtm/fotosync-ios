@@ -48,14 +48,14 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Fotonest
+        CFBundleDisplayName: FotoNest
         CFBundleDevelopmentRegion: de
         CFBundleLocalizations: [de]
         UILaunchScreen: {}
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSPhotoLibraryUsageDescription: Fotonest liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte.
-        NSLocalNetworkUsageDescription: Fotonest verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
+        NSPhotoLibraryUsageDescription: FotoNest liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte.
+        NSLocalNetworkUsageDescription: FotoNest verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
         UIBackgroundModes: [processing]
         BGTaskSchedulerPermittedIdentifiers:
           - $(PRODUCT_BUNDLE_IDENTIFIER).nightly
