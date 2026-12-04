@@ -22,8 +22,11 @@ SMBD=$(find_tool samba-dot-org-smbd smbd) || { echo "::error::smbd nicht gefunde
 SMBPASSWD=$(find_tool smbpasswd) || { echo "::error::smbpasswd nicht gefunden"; exit 1; }
 echo "smbd: $SMBD"; echo "smbpasswd: $SMBPASSWD"
 
-BASE=$(mktemp -d)
+# Echter Pfad ohne Symlinks (/tmp -> /private/tmp), sonst verweigert Samba den Zugriff.
+BASE=$(cd "$(mktemp -d /tmp/fotonest-smb.XXXXXX)" && pwd -P)
 mkdir -p "$BASE"/{share,private,lock,state,cache,log,pid,ncalrpc}
+chmod 755 "$BASE"
+chmod 777 "$BASE/share"
 USER_NAME=$(id -un)
 cat > "$BASE/smb.conf" <<CONF
 [global]
@@ -41,13 +44,19 @@ cat > "$BASE/smb.conf" <<CONF
    pid directory = $BASE/pid
    ncalrpc dir = $BASE/ncalrpc
    log file = $BASE/log/%m.log
-   log level = 1
+   log level = 2
    disable spoolss = yes
    load printers = no
 [FRITZ.NAS]
    path = $BASE/share
    read only = no
    valid users = $USER_NAME
+   force user = $USER_NAME
+   create mask = 0666
+   directory mask = 0777
+   vfs objects =
+   ea support = no
+   store dos attributes = no
 CONF
 
 printf 'geheim123\ngeheim123\n' | sudo "$SMBPASSWD" -c "$BASE/smb.conf" -s -a "$USER_NAME"
@@ -66,6 +75,10 @@ swift package resolve
 find .build/checkouts -name 'Makefile.AMIGA*' -delete
 status=0
 swift test || status=$?
-if [ $status -ne 0 ]; then cat "$BASE"/log/* 2>/dev/null | tail -50 || true; fi
+if [ $status -ne 0 ]; then
+  echo "---- Samba-Logs ----"
+  sudo sh -c "tail -n 80 '$BASE'/log/*" 2>/dev/null || true
+  ls -la "$BASE/share" || true
+fi
 sudo pkill -f "$BASE/smb.conf" || true
 exit $status
