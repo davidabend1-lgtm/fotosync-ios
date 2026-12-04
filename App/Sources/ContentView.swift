@@ -21,6 +21,14 @@ struct ContentView: View {
                     if !sync.recentErrors.isEmpty {
                         errorCard
                     }
+                    ForEach(sync.folderProblems, id: \.self) { problem in
+                        Card {
+                            Label(problem, systemImage: "folder.badge.questionmark")
+                                .font(.caption)
+                                .foregroundStyle(Theme.warning)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 24)
@@ -124,8 +132,7 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(sync.recentErrors, id: \.asset.id) { entry in
                         HStack(alignment: .top, spacing: 12) {
-                            Image(systemName: entry.asset.originalFilename.uppercased().hasSuffix(".MOV")
-                                  ? "video.fill" : "photo.fill")
+                            Image(systemName: Self.symbol(for: entry.asset))
                                 .foregroundStyle(.secondary)
                                 .frame(width: 20)
                             VStack(alignment: .leading, spacing: 2) {
@@ -145,6 +152,16 @@ struct ContentView: View {
                     .foregroundStyle(Theme.warning)
             }
             .tint(.secondary)
+        }
+    }
+
+    private static func symbol(for asset: AssetDescriptor) -> String {
+        switch asset.kind {
+        case .file: return "doc.fill"
+        case .contacts: return "person.crop.circle.fill"
+        case .photo:
+            let name = asset.originalFilename.uppercased()
+            return name.hasSuffix(".MOV") || name.hasSuffix(".MP4") ? "video.fill" : "photo.fill"
         }
     }
 
@@ -231,6 +248,7 @@ private struct StatusHero: View {
     }
 
     private var fraction: Double {
+        if let progress = sync.progress, sync.isRunning { return progress.fraction }
         if case let .uploading(done, total) = sync.phase, total > 0 {
             return Double(done) / Double(total)
         }
@@ -240,7 +258,10 @@ private struct StatusHero: View {
     private var ringAccessibilityValue: String {
         switch sync.phase {
         case .scanning: return "Mediathek wird durchsucht"
-        case let .uploading(done, total): return "\(done) von \(total) Dateien gesichert"
+        case let .uploading(done, total):
+            var text = "\(Int((fraction * 100).rounded(.down))) Prozent, \(done) von \(total) Dateien"
+            if let remaining = sync.progress?.remainingSeconds { text += ", " + SpeedMemory.formatRemaining(remaining) }
+            return text
         case .idle: return "\(Int((fraction * 100).rounded(.down))) Prozent gesichert"
         }
     }
@@ -256,10 +277,11 @@ private struct StatusHero: View {
             ProgressView().controlSize(.large)
         case let .uploading(done, total):
             VStack(spacing: 2) {
-                Text("\(done)")
+                Text("\(Int((fraction * 100).rounded(.down))) %")
                     .font(.system(size: 44, weight: .bold, design: .rounded))
                     .contentTransition(.numericText())
-                Text("von \(total)").font(.subheadline).foregroundStyle(.secondary)
+                Text("\(done.formatted()) von \(total.formatted())")
+                    .font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
             }
         case .idle:
             if allSaved {
@@ -296,7 +318,25 @@ private struct StatusHero: View {
     @ViewBuilder
     private var subline: some View {
         if case .uploading = sync.phase {
-            Text("Du kannst die App verlassen, es geht im Hintergrund weiter.")
+            VStack(spacing: 4) {
+                if let progress = sync.progress {
+                    HStack(spacing: 6) {
+                        if let remaining = progress.remainingSeconds {
+                            Label(SpeedMemory.formatRemaining(remaining), systemImage: "hourglass")
+                        } else {
+                            Label("Restzeit wird berechnet …", systemImage: "hourglass")
+                        }
+                        if let speed = progress.bytesPerSecond {
+                            Text("·")
+                            Text(SpeedMemory.format(speed)).monospacedDigit()
+                        }
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.primary)
+                }
+                Text(sync.isStopping ? "Wird nach der aktuellen Datei angehalten."
+                     : "Du kannst die App verlassen, es geht im Hintergrund weiter.")
+            }
         } else if let last = sync.lastSuccess {
             Text("Zuletzt vollständig \(last, format: .relative(presentation: .named))")
         } else {
@@ -378,7 +418,7 @@ private struct NightlyCard: View {
                 InfoRow(symbol: "clock.arrow.circlepath", tint: .gray,
                         title: "Letzter Nachtlauf",
                         detail: BackgroundSync.lastNightlyStart.map {
-                            $0.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())
+                            $0.formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute())
                         } ?? "Noch keiner. iOS startet ihn meist erst nach ein paar Nächten.")
             }
             .frame(maxWidth: .infinity, alignment: .leading)

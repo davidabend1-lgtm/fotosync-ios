@@ -17,6 +17,10 @@ final class SyncCoordinator {
     }
 
     private(set) var phase: Phase = .idle
+    /// Prozent, Restzeit und Geschwindigkeit des laufenden Laufs.
+    private(set) var progress: ProgressEstimate?
+    /// Hinweise zu Ordnern, die nicht mehr lesbar sind.
+    private(set) var folderProblems: [String] = []
     private(set) var stats = QueueStats()
     private(set) var lastSuccess: Date? = UserDefaults.standard.object(forKey: "lastSuccess") as? Date
     private(set) var lastMessage: String?
@@ -129,6 +133,7 @@ final class SyncCoordinator {
         isStopping = false
         defer {
             phase = .idle
+            progress = nil
             isStopping = false
             activeRun = nil
         }
@@ -155,28 +160,46 @@ final class SyncCoordinator {
             photos.cleanUpTemporaryFiles()
 
             let engine = SyncEngine(
-                store: store, remote: remote, exporter: photos,
+                store: store, remote: remote, exporter: CombinedExporter(photos: photos),
                 pathBuilder: RemotePathBuilder(root: settings.rootFolder, owner: settings.ownerName))
 
             // Durchsuchen der Mediathek kann bei großen Beständen dauern: nicht auf dem Haupt-Thread.
             let photos = self.photos
             let known = try await store.allIdentifiers()
-            let scan = try await Task.detached { try photos.newAssets(known: known) }.value
-            try await engine.enqueue(scan.assets)
+            let variants = settings.photoVariants
+            let includeContacts = settings.includeContacts
+            let (scan, extras, problems) = try await Task.detached {
+                let scan = try photos.newAssets(known: known, variants: variants)
+                let files = FolderSources.newFiles(known: known)
+                var extras = files.assets
+                if includeContacts, let contacts = ContactsBackup.newEntry(known: known) {
+                    extras.append(contacts)
+                }
+                return (scan, extras, files.problems)
+            }.value
+            try await engine.enqueue(scan.assets + extras)
             photos.commit(scan)
+            folderProblems = problems
 
             let startStats = try await store.stats()
             let total = startStats.pending + startStats.failed
             phase = .uploading(done: 0, total: total)
             onProgress?(0, total)
+            let started = Date()
+            let estimator = ProgressEstimator(start: started, total: total,
+                                              knownBytesPerSecond: SpeedMemory.bytesPerSecond)
+            progress = estimator.estimate(done: 0, bytesTransferred: 0, now: started)
 
             let summary = try await engine.run(until: deadline) { summary in
-                let done = summary.uploaded + summary.skippedAlreadyOnNAS + summary.failed + summary.skipped
+                let done = summary.processed
                 onProgress?(done, total)
+                let estimate = estimator.estimate(done: done, bytesTransferred: summary.bytesTransferred, now: Date())
                 Task { @MainActor in
                     SyncCoordinator.shared.phase = .uploading(done: done, total: total)
+                    SyncCoordinator.shared.progress = estimate
                 }
             }
+            SpeedMemory.record(bytes: summary.bytesTransferred, seconds: Date().timeIntervalSince(started))
             await finish(remote)
 
             // "Vollständig gesichert", wenn nichts mehr offen ist. Einzelne Fehler-Dateien
@@ -280,12 +303,27 @@ final class SyncCoordinator {
         do {
             let encrypted = try await remote.testConnection()
             EncryptionSetting.save(await remote.updatedEncryptionPolicy)
+            // Kurzer Geschwindigkeitstest (8 MB) für die Restzeit-Schätzung. Scheitert er
+            // (z. B. keine Schreibrechte), meldet der Test das gleich mit.
+            var speedText = ""
+            var writeProblem: String?
+            do {
+                if !settings.rootFolder.isEmpty { try await remote.createDirectory(at: settings.rootFolder) }
+                let speed = try await remote.measureUploadSpeed(in: settings.rootFolder)
+                SpeedMemory.store(speed)
+                speedText = " Geschwindigkeit: " + SpeedMemory.format(speed) + "."
+            } catch {
+                writeProblem = ErrorText.describe(error)
+            }
             await remote.disconnect()
+            if let writeProblem {
+                return (false, "Verbunden, aber Schreiben in „\(settings.rootFolder)“ klappt nicht: \(writeProblem)")
+            }
             if encrypted {
-                return (true, "Verbindung erfolgreich und verschlüsselt (SMB3). Das NAS ist bereit.")
+                return (true, "Verbindung erfolgreich und verschlüsselt (SMB3)." + speedText)
             }
             return (true, "Verbindung erfolgreich, aber unverschlüsselt: Das NAS bietet keine "
-                + "SMB3-Verschlüsselung an. Im eigenen WLAN mit WPA2/WPA3 ist das üblich.")
+                + "SMB3-Verschlüsselung an. Im eigenen WLAN mit WPA2/WPA3 ist das üblich." + speedText)
         } catch {
             return (false, "Verbindung fehlgeschlagen: \(error.localizedDescription)")
         }
@@ -343,5 +381,41 @@ final class ProgressRelay: @unchecked Sendable {
         let last = last
         lock.unlock()
         if let last, let newHandler { newHandler(last.done, last.total) }
+    }
+}
+
+/// Merkt sich die zuletzt gemessene Übertragungsrate für die erste Restzeit-Schätzung.
+enum SpeedMemory {
+    private static let key = "measuredBytesPerSecond"
+
+    static var bytesPerSecond: Double? {
+        let value = UserDefaults.standard.double(forKey: key)
+        return value > 0 ? value : nil
+    }
+
+    static func store(_ bytesPerSecond: Double) {
+        guard bytesPerSecond.isFinite, bytesPerSecond > 0 else { return }
+        UserDefaults.standard.set(bytesPerSecond, forKey: key)
+    }
+
+    /// Nach einem Lauf: nur bei genug Daten, sonst ist die Messung zu ungenau.
+    static func record(bytes: Int64, seconds: TimeInterval) {
+        guard bytes > 20_000_000, seconds > 5 else { return }
+        store(Double(bytes) / seconds)
+    }
+
+    static func format(_ bytesPerSecond: Double) -> String {
+        let mb = bytesPerSecond / 1_000_000
+        return mb >= 10 ? "\(Int(mb.rounded())) MB/s" : String(format: "%.1f MB/s", mb).replacingOccurrences(of: ".", with: ",")
+    }
+
+    /// „noch ca. 12 Min.“, „noch ca. 2 Std. 10 Min.“, „noch wenige Sekunden“
+    static func formatRemaining(_ seconds: TimeInterval) -> String {
+        if seconds < 60 { return "noch wenige Sekunden" }
+        let minutes = Int((seconds / 60).rounded(.up))
+        if minutes < 60 { return "noch ca. \(minutes) Min." }
+        let hours = minutes / 60, rest = minutes % 60
+        if hours >= 24 { return "noch ca. \(Int((Double(hours) / 24).rounded())) Tage" }
+        return rest == 0 ? "noch ca. \(hours) Std." : "noch ca. \(hours) Std. \(rest) Min."
     }
 }

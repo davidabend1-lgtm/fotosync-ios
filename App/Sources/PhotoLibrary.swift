@@ -1,11 +1,12 @@
 import FotoSyncCore
 import Foundation
 import Photos
+import UniformTypeIdentifiers
 
 /// Liest die Fotomediathek und exportiert Originaldateien.
 ///
-/// Version 1 sichert pro Foto bzw. Video die Originaldatei. Bei Live Photos
-/// ist das das Foto, bearbeitete Fassungen werden noch nicht gesichert.
+/// Pro Foto bzw. Video wird die Originaldatei gesichert, auf Wunsch zusätzlich das Video
+/// eines Live Photos und die bearbeitete Fassung (jeweils eigener Eintrag, siehe `PhotoVariant`).
 final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     enum PhotoError: LocalizedError {
         case notAuthorized
@@ -31,6 +32,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     private let tokenKey = "photoChangeToken"
     private let scopeKey = "photoScanScope"
     private let fullScanKey = "photoLastFullScan"
+    private let variantsKey = "photoVariantSignature"
     private let defaults: UserDefaults
     private let tempDirectory: URL
 
@@ -70,6 +72,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         let token: PHPersistentChangeToken
         let wasFullScan: Bool
         let limited: Bool
+        let variantSignature: String
     }
 
     /// Spätestens nach so vielen Tagen wird die ganze Mediathek erneut abgeglichen,
@@ -83,29 +86,41 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     /// als Änderung), nach einem Wechsel von „Ausgewählte Fotos“ zu „Voller Zugriff“ und
     /// spätestens alle 7 Tage. `known` sind die IDs, die schon in der Warteschlange stehen;
     /// für sie wird die teure Abfrage des Dateinamens übersprungen.
-    func newAssets(known: Set<String>, now: Date = Date()) throws -> Scan {
+    ///
+    /// `variants` bestimmt, welche Zusatzdateien (Live-Video, bearbeitete Fassung) dazukommen.
+    /// Ändert sich die Auswahl, wird einmal die ganze Mediathek gründlich durchsucht, damit
+    /// auch bei schon gesicherten Fotos die Zusatzdateien nachgeholt werden.
+    func newAssets(known: Set<String>, variants: Set<PhotoVariant> = [.original],
+                   now: Date = Date()) throws -> Scan {
         guard Self.isAuthorized else { throw PhotoError.notAuthorized }
         let library = PHPhotoLibrary.shared()
         let currentToken = library.currentChangeToken
         let limited = Self.isLimited
+        let signature = variants.map(\.rawValue).sorted().joined(separator: ",")
+        let variantsChanged = defaults.string(forKey: variantsKey) != signature
 
         let lastFullScan = defaults.object(forKey: fullScanKey) as? Date
         let fullScanDue = lastFullScan.map { now.timeIntervalSince($0) > Self.fullScanInterval } ?? true
         let lastScanWasFullAccess = defaults.string(forKey: scopeKey) == "full"
 
-        if !limited, lastScanWasFullAccess, !fullScanDue,
+        if !limited, lastScanWasFullAccess, !fullScanDue, !variantsChanged,
            let token = loadToken(), let changed = try? changedIdentifiers(since: token) {
-            let ids = changed.subtracting(known)
-            return Scan(assets: descriptors(for: Array(ids)), token: currentToken,
-                        wasFullScan: false, limited: limited)
+            // Auch schon bekannte Fotos prüfen: eine neue Bearbeitung ist eine neue Datei.
+            let assets = descriptors(for: Array(changed), variants: variants).filter { !known.contains($0.id) }
+            return Scan(assets: assets, token: currentToken, wasFullScan: false,
+                        limited: limited, variantSignature: signature)
         }
-        return Scan(assets: allDescriptors(excluding: known), token: currentToken,
-                    wasFullScan: true, limited: limited)
+        // Gründlich (ohne Abkürzung über `known`), wenn Zusatzdateien neu dazukommen.
+        let assets = allDescriptors(skipping: variantsChanged ? [] : known, variants: variants)
+            .filter { !known.contains($0.id) }
+        return Scan(assets: assets, token: currentToken, wasFullScan: true,
+                    limited: limited, variantSignature: signature)
     }
 
     func commit(_ scan: Scan, now: Date = Date()) {
         saveToken(scan.token)
         defaults.set(scan.limited ? "limited" : "full", forKey: scopeKey)
+        defaults.set(scan.variantSignature, forKey: variantsKey)
         if scan.wasFullScan { defaults.set(now, forKey: fullScanKey) }
     }
 
@@ -125,7 +140,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         return ids
     }
 
-    private func allDescriptors(excluding known: Set<String>) -> [AssetDescriptor] {
+    private func allDescriptors(skipping known: Set<String>, variants: Set<PhotoVariant>) -> [AssetDescriptor] {
         let options = PHFetchOptions()
         options.includeHiddenAssets = true
         options.predicate = NSPredicate(format: "mediaType == %d || mediaType == %d",
@@ -135,33 +150,68 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
                 assets.enumerateObjects { asset, _, _ in
             // Schon bekannt: Dateiname nicht erneut abfragen (spart bei grossen Mediatheken Minuten).
             guard !known.contains(asset.localIdentifier) else { return }
-            if let d = Self.descriptor(for: asset) { result.append(d) }
+            result.append(contentsOf: Self.descriptors(for: asset, variants: variants))
         }
         return result
     }
 
-    private func descriptors(for ids: [String]) -> [AssetDescriptor] {
+    private func descriptors(for ids: [String], variants: Set<PhotoVariant>) -> [AssetDescriptor] {
         guard !ids.isEmpty else { return [] }
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
         var result: [AssetDescriptor] = []
         assets.enumerateObjects { asset, _, _ in
             guard asset.mediaType == .image || asset.mediaType == .video else { return }
-            if let d = Self.descriptor(for: asset) { result.append(d) }
+            result.append(contentsOf: Self.descriptors(for: asset, variants: variants))
         }
         return result
     }
 
-    private static func descriptor(for asset: PHAsset) -> AssetDescriptor? {
-        guard let resource = originalResource(for: asset) else { return nil }
-        return AssetDescriptor(id: asset.localIdentifier,
-                               creationDate: asset.creationDate ?? Date(timeIntervalSince1970: 0),
-                               originalFilename: resource.originalFilename)
+    /// Original plus die gewünschten Zusatzdateien, soweit vorhanden.
+    private static func descriptors(for asset: PHAsset, variants: Set<PhotoVariant>) -> [AssetDescriptor] {
+        let resources = PHAssetResource.assetResources(for: asset)
+        guard let original = resource(.original, of: asset, in: resources) else { return [] }
+        let date = asset.creationDate ?? Date(timeIntervalSince1970: 0)
+        var result = [AssetDescriptor(id: asset.localIdentifier, creationDate: date,
+                                      originalFilename: original.originalFilename)]
+        // Zusatzdateien heissen wie das Original (z. B. IMG_1234.MOV zu IMG_1234.HEIC),
+        // damit sie auf dem NAS nebeneinander liegen.
+        let baseName = (original.originalFilename as NSString).deletingPathExtension
+        for variant in PhotoVariant.allCases where variant != .original && variants.contains(variant) {
+            guard let extra = resource(variant, of: asset, in: resources) else { continue }
+            result.append(AssetDescriptor(id: AssetDescriptor.photoID(asset.localIdentifier, variant),
+                                          creationDate: date,
+                                          originalFilename: baseName + "." + fileExtension(of: extra)))
+        }
+        return result
     }
 
-    private static func originalResource(for asset: PHAsset) -> PHAssetResource? {
-        let resources = PHAssetResource.assetResources(for: asset)
-        let preferred: [PHAssetResourceType] = asset.mediaType == .video ? [.video] : [.photo]
-        return resources.first { preferred.contains($0.type) } ?? resources.first
+    private static func resource(_ variant: PhotoVariant, of asset: PHAsset,
+                                 in resources: [PHAssetResource]) -> PHAssetResource? {
+        let isVideo = asset.mediaType == .video
+        switch variant {
+        case .original:
+            let preferred: PHAssetResourceType = isVideo ? .video : .photo
+            return resources.first { $0.type == preferred } ?? resources.first
+        case .live:
+            return isVideo ? nil : resources.first { $0.type == .pairedVideo }
+        case .edit:
+            let type: PHAssetResourceType = isVideo ? .fullSizeVideo : .fullSizePhoto
+            return resources.first { $0.type == type }
+        case .editlive:
+            return isVideo ? nil : resources.first { $0.type == .fullSizePairedVideo }
+        }
+    }
+
+    private static func fileExtension(of resource: PHAssetResource) -> String {
+        let ext = (resource.originalFilename as NSString).pathExtension
+        if !ext.isEmpty { return ext }
+        if let type = UTType(resource.uniformTypeIdentifier), let preferred = type.preferredFilenameExtension {
+            return preferred.uppercased()
+        }
+        switch resource.type {
+        case .pairedVideo, .fullSizePairedVideo, .fullSizeVideo, .video: return "MOV"
+        default: return "JPG"
+        }
     }
 
     // MARK: - Export
@@ -185,10 +235,12 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     }
 
     func exportOriginal(of asset: AssetDescriptor) async throws -> URL {
-        guard let phAsset = PHAsset.fetchAssets(withLocalIdentifiers: [asset.id], options: nil).firstObject else {
+        guard case .photo(let variant) = asset.kind else { throw AssetGone.noResource(asset.id) }
+        guard let phAsset = PHAsset.fetchAssets(withLocalIdentifiers: [asset.baseID], options: nil).firstObject else {
             throw AssetGone.deleted(asset.id)
         }
-        guard let resource = Self.originalResource(for: phAsset) else {
+        // Bearbeitung zurückgesetzt oder Live ausgeschaltet: Zusatzdatei gibt es nicht mehr.
+        guard let resource = Self.resource(variant, of: phAsset, in: PHAssetResource.assetResources(for: phAsset)) else {
             throw AssetGone.noResource(asset.id)
         }
         let target = tempDirectory.appendingPathComponent(UUID().uuidString)

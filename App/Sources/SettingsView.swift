@@ -1,5 +1,6 @@
 import FotoSyncCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
@@ -7,6 +8,9 @@ struct SettingsView: View {
     @State private var password = Keychain.loadPassword() ?? ""
     @State private var test: ConnectionTest = .idle
     @State private var folderBrowser: SMBRemoteStorage?
+    @State private var folders = FolderSources.load()
+    @State private var showFolderImporter = false
+    @State private var folderError: String?
     private let showsCancel: Bool
     private let onSave: (() -> Void)?
 
@@ -65,6 +69,43 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    LabeledContent {
+                        Text("Immer")
+                    } label: {
+                        Label("Fotos und Videos (Originale)", systemImage: "photo.on.rectangle")
+                    }
+                    Toggle(isOn: $settings.includeLiveVideos) {
+                        Label("Live-Photo-Videos", systemImage: "livephoto")
+                    }
+                    Toggle(isOn: $settings.includeEdits) {
+                        Label("Bearbeitete Fassungen", systemImage: "slider.horizontal.3")
+                    }
+                    Toggle(isOn: Binding(get: { settings.includeContacts }, set: setContacts)) {
+                        Label("Kontakte (vCard)", systemImage: "person.crop.circle")
+                    }
+                    ForEach(folders) { folder in
+                        Label(folder.name, systemImage: "folder.fill")
+                    }
+                    .onDelete { offsets in
+                        for i in offsets { FolderSources.remove(folders[i]) }
+                        folders = FolderSources.load()
+                    }
+                    Button {
+                        showFolderImporter = true
+                    } label: {
+                        Label("Ordner aus der Dateien-App hinzufügen …", systemImage: "folder.badge.plus")
+                    }
+                } header: {
+                    Label("Was wird gesichert", systemImage: "checklist")
+                } footer: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        if let folderError { Text(folderError).foregroundStyle(.red) }
+                        Text("Ordner, z. B. „Downloads“ oder Ordner in iCloud Drive, landen unter \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/Dateien, Kontakte unter …/Kontakte. Zum Entfernen eines Ordners nach links wischen.")
+                        Text("Nicht möglich, weil iOS es keiner App erlaubt: Chats von WhatsApp und Nachrichten, Daten anderer Apps, Kalender, Notizen und Einstellungen. WhatsApp-Chats sichert WhatsApp selbst in iCloud, den Rest das iCloud-Backup des iPhones.")
+                    }
+                }
+
+                Section {
                     Picker("Sichern", selection: $settings.scheduleKind) {
                         Text("Alle … Tage").tag(SyncSettings.ScheduleKind.days)
                         Text("An Wochentagen").tag(SyncSettings.ScheduleKind.weekdays)
@@ -99,13 +140,35 @@ struct SettingsView: View {
                 } header: {
                     Label("Automatische Sicherung", systemImage: "moon.stars.fill")
                 } footer: {
-                    Text("Nächste Sicherung frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist\(settings.onlyWhileCharging ? " und lädt" : ""). Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                    Text("Nächste Sicherung frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute())). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist\(settings.onlyWhileCharging ? " und lädt" : ""). Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                }
+
+                Section {
+                    NavigationLink {
+                        FritzBoxGuideView()
+                    } label: {
+                        Label("Anleitung: FRITZ!Box einrichten", systemImage: "book.pages")
+                    }
                 }
 
                 AboutSection()
             }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
+            .fileImporter(isPresented: $showFolderImporter, allowedContentTypes: [.folder]) { result in
+                switch result {
+                case .success(let url):
+                    do {
+                        _ = try FolderSources.add(url)
+                        folders = FolderSources.load()
+                        folderError = nil
+                    } catch {
+                        folderError = "Ordner konnte nicht hinzugefügt werden: \(error.localizedDescription)"
+                    }
+                case .failure(let error):
+                    folderError = "Ordner konnte nicht geöffnet werden: \(error.localizedDescription)"
+                }
+            }
             .sheet(item: $folderBrowser) { storage in
                 NASFolderPicker(storage: storage, shareName: settings.normalized().share) { folder in
                     settings.rootFolder = folder
@@ -151,7 +214,17 @@ struct SettingsView: View {
         switch test {
         case .success(let text): Text(text).foregroundStyle(.green)
         case .failure(let text): Text(text).foregroundStyle(.red)
-        default: Text("Benutzer und Passwort legst du in der Fritzbox unter System > FRITZ!Box-Benutzer an, mit Zugang zu NAS-Inhalten.")
+        default: Text("Benutzer und Passwort legst du in der Fritzbox unter System > FRITZ!Box-Benutzer an, mit Zugang zu NAS-Inhalten. Schritt für Schritt: siehe „Anleitung: FRITZ!Box einrichten“ unten.")
+        }
+    }
+
+    /// Kontakte einschalten fragt zuerst nach der Erlaubnis.
+    private func setContacts(_ on: Bool) {
+        guard on else { settings.includeContacts = false; return }
+        Task {
+            let granted = ContactsBackup.isAuthorized ? true : await ContactsBackup.requestAccess()
+            settings.includeContacts = granted
+            folderError = granted ? nil : "Ohne Zugriff auf die Kontakte geht das nicht. Erlauben in den iOS-Einstellungen unter FotoNest > Kontakte."
         }
     }
 

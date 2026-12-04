@@ -25,6 +25,11 @@ struct SyncSettings: Equatable, Sendable {
     /// Wochentage wie `Calendar`: 1 = Sonntag … 7 = Samstag.
     var weekdays: Set<Int> = [1, 2, 3, 4, 5, 6, 7]
 
+    /// Was zusätzlich zu den Originalen gesichert wird.
+    var includeLiveVideos = true
+    var includeEdits = true
+    var includeContacts = false
+
     var schedule: BackupSchedule {
         switch scheduleKind {
         case .days: return .everyDays(intervalDays)
@@ -52,6 +57,15 @@ struct SyncSettings: Equatable, Sendable {
         ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][(weekday - 1 + 7) % 7]
     }
 
+    /// Zusatzdateien der Fotos, die gesichert werden.
+    var photoVariants: Set<PhotoVariant> {
+        var v: Set<PhotoVariant> = [.original]
+        if includeLiveVideos { v.insert(.live) }
+        if includeEdits { v.insert(.edit) }
+        if includeLiveVideos && includeEdits { v.insert(.editlive) }
+        return v
+    }
+
     var isComplete: Bool {
         !host.isEmpty && !share.isEmpty && !username.isEmpty && !ownerName.isEmpty
     }
@@ -62,6 +76,7 @@ struct SyncSettings: Equatable, Sendable {
         static let reminder = "reminderDays"
         static let scheduleKind = "scheduleKind", intervalDays = "intervalDays"
         static let intervalMonths = "intervalMonths", weekdays = "scheduleWeekdays"
+        static let live = "includeLiveVideos", edits = "includeEdits", contacts = "includeContacts"
     }
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
@@ -97,6 +112,9 @@ struct SyncSettings: Equatable, Sendable {
             let valid = Set(days.filter { (1...7).contains($0) })
             if !valid.isEmpty { s.weekdays = valid }
         }
+        if defaults.object(forKey: Key.live) != nil { s.includeLiveVideos = defaults.bool(forKey: Key.live) }
+        if defaults.object(forKey: Key.edits) != nil { s.includeEdits = defaults.bool(forKey: Key.edits) }
+        if defaults.object(forKey: Key.contacts) != nil { s.includeContacts = defaults.bool(forKey: Key.contacts) }
         return s
     }
 
@@ -134,6 +152,9 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(intervalDays, forKey: Key.intervalDays)
         defaults.set(intervalMonths, forKey: Key.intervalMonths)
         defaults.set(weekdays.sorted(), forKey: Key.weekdays)
+        defaults.set(includeLiveVideos, forKey: Key.live)
+        defaults.set(includeEdits, forKey: Key.edits)
+        defaults.set(includeContacts, forKey: Key.contacts)
     }
 
     /// Zeitpunkt der letzten vollständigen Sicherung (setzt `SyncCoordinator`).
