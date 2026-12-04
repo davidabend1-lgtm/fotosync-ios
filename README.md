@@ -57,7 +57,7 @@ Hinweis: Die SMB-Verbindung und die Hintergrund-Aufgaben funktionieren nur auf e
 ## Verkauf im App Store: noch offen
 
 - Bundle-ID `com.example…` in `project.yml` durch eine eigene ersetzen.
-- Datenschutzerklärung und Support-Seite veröffentlichen und in `App/Sources/AboutView.swift` (`AppLinks`) sowie in App Store Connect eintragen.
+- Datenschutzerklärung und Support-Seite veröffentlichen und in `App/Sources/AboutView.swift` (`AppLinks`) sowie in App Store Connect eintragen. Entwürfe: `docs/datenschutz.html` und `docs/support.html` (Platzhalter in eckigen Klammern ausfüllen).
 - Lizenz: AMSMB2 und libsmb2 stehen unter LGPL 2.1 (Hinweis und Lizenztext sind in der App unter Einstellungen > Open-Source-Lizenzen).
 - Exportkontrolle (Verschlüsselung) in App Store Connect beantworten, danach ggf. `ITSAppUsesNonExemptEncryption` in `project.yml` setzen.
 - App-Prüfung: Apple hat kein FRITZ!NAS. In den Prüfhinweisen ein kurzes Video vom echten Ablauf verlinken.
