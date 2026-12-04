@@ -129,9 +129,10 @@ final class SyncCoordinator {
 
             // Durchsuchen der Mediathek kann bei großen Beständen dauern: nicht auf dem Haupt-Thread.
             let photos = self.photos
-            let scan = try await Task.detached { try photos.newAssets() }.value
+            let known = try await store.allIdentifiers()
+            let scan = try await Task.detached { try photos.newAssets(known: known) }.value
             try await engine.enqueue(scan.assets)
-            photos.commit(scan.token)
+            photos.commit(scan)
 
             let startStats = try await store.stats()
             let total = startStats.pending + startStats.failed
@@ -139,7 +140,7 @@ final class SyncCoordinator {
             onProgress?(0, total)
 
             let summary = try await engine.run(until: deadline) { summary in
-                let done = summary.uploaded + summary.skippedAlreadyOnNAS + summary.failed
+                let done = summary.uploaded + summary.skippedAlreadyOnNAS + summary.failed + summary.skipped
                 onProgress?(done, total)
                 Task { @MainActor in
                     SyncCoordinator.shared.phase = .uploading(done: done, total: total)
@@ -234,7 +235,7 @@ final class SyncCoordinator {
         guard days > 0 else { return }
         let content = UNMutableNotificationContent()
         content.title = "Fotos nicht gesichert"
-        content.body = "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne Fotonest zu Hause im WLAN."
+        content.body = "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne FotoNest zu Hause im WLAN."
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(days * 24 * 60 * 60), repeats: false)
         center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }

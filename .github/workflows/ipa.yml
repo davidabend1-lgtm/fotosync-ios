@@ -4,7 +4,7 @@ name: Testversion (.ipa)
 # kostenlosen Apple-ID auf das iPhone bringt (Anleitung: docs/iphone-ohne-mac.md).
 #
 # - Bei jedem Stand auf main (und per "Run workflow") wird die Datei im Release
-#   "Testversion" ersetzt. Dort liegt immer die neueste FotoSync.ipa zum Herunterladen.
+#   "Testversion" ersetzt. Dort liegt immer die neueste FotoNest.ipa zum Herunterladen.
 # - Bei Pull Requests gibt es die .ipa nur als Artefakt des Laufs (gezippt).
 
 on:
@@ -56,18 +56,27 @@ jobs:
           test -d "$APP"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry FotoSync.ipa Payload)
+          echo "Inhalt der App:"; find "$APP" -maxdepth 3 | sed "s|$APP|  .app|"
+          # Jede über @rpath geladene Bibliothek muss in der App liegen, sonst
+          # beendet iOS die App beim Start sofort (schwarzer Bildschirm).
+          MISSING=0
+          for LIB in $(otool -L "$APP/FotoSync" | awk '/@rpath\//{print $1}'); do
+            REL=${LIB#@rpath/}
+            if [ -e "$APP/Frameworks/$REL" ]; then echo "OK      $REL"; else echo "::error::Fehlt in der App: Frameworks/$REL"; MISSING=1; fi
+          done
+          test $MISSING -eq 0
+          (cd "$RUNNER_TEMP/ipa" && zip -qry FotoNest.ipa Payload)
           mkdir -p out
-          mv "$RUNNER_TEMP/ipa/FotoSync.ipa" out/FotoSync.ipa
-          ls -lh out/FotoSync.ipa
+          mv "$RUNNER_TEMP/ipa/FotoNest.ipa" out/FotoNest.ipa
+          ls -lh out/FotoNest.ipa
           echo "Bundle-ID: $(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")"
           echo "Version:   $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Info.plist") ($(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$APP/Info.plist"))"
 
       - name: Als Artefakt ablegen
         uses: actions/upload-artifact@v4
         with:
-          name: FotoSync-ipa
-          path: out/FotoSync.ipa
+          name: FotoNest-ipa
+          path: out/FotoNest.ipa
           retention-days: 14
 
       - name: Release "Testversion" aktualisieren
@@ -81,4 +90,6 @@ jobs:
           else
             gh release create testversion --title "Testversion (Build ${{ github.run_number }})" --notes "$NOTES" --prerelease --target "$GITHUB_SHA"
           fi
-          gh release upload testversion out/FotoSync.ipa --clobber
+          gh release upload testversion out/FotoNest.ipa --clobber
+          # Alte Datei unter dem früheren Namen entfernen, damit nur eine .ipa angeboten wird.
+          gh release delete-asset testversion FotoSync.ipa -y 2>/dev/null || true
