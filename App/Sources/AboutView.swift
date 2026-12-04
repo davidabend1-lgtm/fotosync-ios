@@ -8,7 +8,7 @@ enum AppLinks {
     static let support: URL? = nil
 }
 
-/// Abschnitt „Über FotoSync“ in den Einstellungen.
+/// Abschnitt „Über Fotonest“ in den Einstellungen.
 struct AboutSection: View {
     var body: some View {
         Section {
@@ -24,9 +24,9 @@ struct AboutSection: View {
                 Label("Open-Source-Lizenzen", systemImage: "doc.text")
             }
         } header: {
-            Label("Über FotoSync", systemImage: "info.circle")
+            Label("Über Fotonest", systemImage: "info.circle")
         } footer: {
-            Text("FotoSync überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
+            Text("Fotonest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
         }
     }
 }
@@ -44,10 +44,18 @@ struct LicensesView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("AMSMB2 und libsmb2").font(.headline)
                 Text("""
-                    FotoSync verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) \
+                    Fotonest verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) \
                     für den Zugriff auf das NAS. Beide stehen unter der GNU Lesser General Public \
                     License, Version 2.1. Den Quelltext gibt es unter \
                     github.com/amosavian/AMSMB2 und github.com/sahlberg/libsmb2.
+                    """)
+                    .font(.subheadline)
+                Text("""
+                    Du darfst diese Bibliotheken verändern und Fotonest mit deiner veränderten \
+                    Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien \
+                    von Fotonest und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt \
+                    drei Jahre ab der letzten Auslieferung der jeweiligen Version. \
+                    Anfrage an: DavidAbend1@gmail.com
                     """)
                     .font(.subheadline)
                 Text(lgpl)

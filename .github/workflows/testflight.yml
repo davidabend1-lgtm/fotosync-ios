@@ -1,0 +1,136 @@
+name: TestFlight
+
+# Baut die App im Release-Modus, signiert sie und lädt sie zu App Store Connect hoch.
+# Von dort geht sie an TestFlight und kann zur App-Prüfung eingereicht werden.
+# Start: GitHub > Actions > TestFlight > "Run workflow".
+#
+# Einmalig als Repository-Secrets hinterlegen (Settings > Secrets and variables > Actions):
+#   APPLE_TEAM_ID      Team-ID aus developer.apple.com > Membership
+#   ASC_KEY_ID         Schlüssel-ID eines App-Store-Connect-API-Schlüssels (Rolle "Admin")
+#   ASC_ISSUER_ID      Issuer-ID von derselben Seite
+#   ASC_KEY_P8         Inhalt der heruntergeladenen .p8-Datei
+# Siehe README, Abschnitt "Veröffentlichen".
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neuestes Xcode wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Secrets prüfen
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v fehlt (siehe Kommentar oben)"; exit 1; fi
+          done
+
+      - name: Tests Sync-Kern
+        working-directory: Packages/FotoSyncCore
+        run: swift test
+
+      - name: Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen
+
+      - name: API-Schlüssel ablegen
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Archiv bauen
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          # Build-Nummer muss bei jedem Hochladen steigen: Laufnummer des Workflows.
+          xcodebuild archive \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/FotoSync.xcarchive" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+
+      - name: Zu App Store Connect hochladen
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/FotoSync.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          echo "Hochgeladen: Build ${{ github.run_number }}. In App Store Connect > TestFlight erscheint er nach der Verarbeitung (ca. 10-30 Minuten)."
+
+      - name: LGPL-Paket (Objektdateien zum Neuverlinken)
+        # AMSMB2/libsmb2 stehen unter LGPL 2.1: Wer danach fragt, bekommt die Objektdateien
+        # von Fotonest, um die App mit einer veränderten Bibliothek neu zu verlinken.
+        # Das Paket bleibt 90 Tage als Artefakt dieses Laufs; zum Aufbewahren herunterladen.
+        run: |
+          KIT="$RUNNER_TEMP/lgpl-kit"
+          mkdir -p "$KIT/objects"
+          find "$RUNNER_TEMP/dd/Build/Intermediates.noindex/ArchiveIntermediates" \
+            -path "*Objects-normal/arm64/*" \( -name "*.o" -o -name "*.LinkFileList" \) \
+            -not -path "*AMSMB2*" -not -path "*SMB2*" \
+            -exec cp {} "$KIT/objects/" \;
+          cp docs/LGPL-Neuverlinken.md "$KIT/README.md"
+          echo "Build ${{ github.run_number }}, Commit ${{ github.sha }}" > "$KIT/VERSION.txt"
+          (cd "$RUNNER_TEMP" && zip -qr "lgpl-kit-build-${{ github.run_number }}.zip" lgpl-kit)
+          ls -l "$KIT/objects" | head
+
+      - name: LGPL-Paket aufbewahren
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgpl-kit-build-${{ github.run_number }}
+          path: ${{ runner.temp }}/lgpl-kit-build-${{ github.run_number }}.zip
+          retention-days: 90
+
+      - name: Schlüssel entfernen
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"

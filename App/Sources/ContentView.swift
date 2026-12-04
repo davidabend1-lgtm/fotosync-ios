@@ -26,7 +26,7 @@ struct ContentView: View {
                 .padding(.bottom, 24)
             }
             .background(Theme.background.ignoresSafeArea())
-            .navigationTitle("FotoSync")
+            .navigationTitle("Fotonest")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -89,7 +89,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Nur ausgewählte Fotos freigegeben", systemImage: "photo.badge.exclamationmark")
                     .font(.subheadline.weight(.semibold))
-                Text("FotoSync sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter FotoSync > Fotos „Voller Zugriff“ wählen.")
+                Text("Fotonest sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter Fotonest > Fotos „Voller Zugriff“ wählen.")
                     .font(.caption).foregroundStyle(.secondary)
                 Button("iOS-Einstellungen öffnen") {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -158,6 +158,9 @@ private struct StatusHero: View {
                 }
                 .frame(width: 190, height: 190)
                 .padding(.top, 6)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Fortschritt")
+                .accessibilityValue(ringAccessibilityValue)
 
                 VStack(spacing: 6) {
                     Text(headline)
@@ -188,6 +191,14 @@ private struct StatusHero: View {
             return Double(done) / Double(total)
         }
         return sync.savedFraction
+    }
+
+    private var ringAccessibilityValue: String {
+        switch sync.phase {
+        case .scanning: return "Mediathek wird durchsucht"
+        case let .uploading(done, total): return "\(done) von \(total) Dateien gesichert"
+        case .idle: return "\(Int((fraction * 100).rounded(.down))) Prozent gesichert"
+        }
     }
 
     private var allSaved: Bool {
@@ -295,6 +306,9 @@ private struct StatTile: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(value.formatted())
     }
 }
 
@@ -340,6 +354,7 @@ private struct InfoRow: View {
                 Text(detail).font(.caption).foregroundStyle(.secondary)
             }
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -351,5 +366,6 @@ struct Card<Content: View>: View {
         content
             .padding(padding)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .accessibilityElement(children: .contain)
     }
 }

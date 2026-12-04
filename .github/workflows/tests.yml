@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# Neuer Push auf denselben Zweig bricht den alten Lauf ab (spart Mac-Minuten).
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   core-tests-linux:
     # Linux ist im kostenlosen Kontingent deutlich günstiger als macOS.
@@ -21,7 +26,13 @@ jobs:
 
   ios-build:
     # Prüft SQLite-Tests und dass die iOS-App baut (ohne Signatur).
+    # Mac-Minuten zählen bei privaten Repositories zehnfach: nur bei Pull Requests,
+    # nicht noch einmal nach dem Mergen auf main.
+    if: github.event_name == 'pull_request'
+    # macos-latest (Apple Silicon) bekam am 4.12.2026 stundenlang keinen Rechner
+    # ("not acquired … capacity constraints"). Intel-Rechner mit macOS 26 sind verfügbar.
     runs-on: macos-26-intel
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Neuestes Xcode wählen
@@ -44,8 +55,10 @@ jobs:
           devices = json.load(sys.stdin)["devices"]
           runtimes = sorted((k for k in devices if "iOS" in k), key=lambda k: [int(p) for p in k.rsplit("iOS-", 1)[-1].split("-") if p.isdigit()])
           phones = [d for d in devices[runtimes[-1]] if d["name"].startswith("iPhone")]
-          pro = [d for d in phones if "Pro" in d["name"] and "Max" not in d["name"]]
-          print((pro or phones)[0]["udid"])
+          # Pro Max: liefert die 6,9-Zoll-Bildschirmfotos, die App Store Connect verlangt.
+          promax = [d for d in phones if "Pro Max" in d["name"]]
+          pro = [d for d in phones if "Pro" in d["name"]]
+          print((promax or pro or phones)[0]["udid"])
           ')
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl list devices | grep "$UDID"
@@ -66,6 +79,9 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           xcrun simctl install "$UDID" "$APP"
           BUNDLE=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+          # Erststart abwarten, damit System-Hinweise (z. B. "Apple Intelligence") nicht im Bild sind.
+          xcrun simctl launch "$UDID" "$BUNDLE" -demoScreen done
+          sleep 20
           for MODE in light dark; do
             xcrun simctl ui "$UDID" appearance $MODE
             for SCREEN in done uploading errors empty onboarding settings; do
@@ -84,6 +100,11 @@ jobs:
         # Damit man sie direkt auf GitHub ansehen kann.
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
+          # Volle Auflösung für App Store Connect unter store/, verkleinerte Vorschau daneben.
+          mkdir -p screenshots/store
+          for SCREEN in done uploading onboarding settings errors; do
+            cp "screenshots/${SCREEN}-light.png" "screenshots/store/${SCREEN}.png"
+          done
           for f in screenshots/*.png; do sips -Z 1000 "$f" >/dev/null; done
           cd screenshots
           git init -q -b screenshots
