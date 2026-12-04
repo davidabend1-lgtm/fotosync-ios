@@ -195,7 +195,8 @@ private struct StatusHero: View {
                     .foregroundStyle(Theme.accent)
             } else {
                 VStack(spacing: 0) {
-                    Text(fraction, format: .percent.precision(.fractionLength(0)))
+                    // Abrunden, damit nie "100 %" erscheint, solange noch etwas fehlt.
+                    Text("\(Int((fraction * 100).rounded(.down))) %")
                         .font(.system(size: 44, weight: .bold, design: .rounded))
                     Text("gesichert").font(.subheadline).foregroundStyle(.secondary)
                 }
@@ -237,7 +238,8 @@ private struct ProgressRing<Center: View>: View {
             Circle()
                 .stroke(Theme.ringTrack, lineWidth: 18)
             Circle()
-                .trim(from: 0, to: max(0.001, min(fraction, 1)))
+                .trim(from: 0, to: min(fraction, 1))
+                .opacity(fraction > 0 ? 1 : 0)
                 .stroke(Theme.ringGradient, style: StrokeStyle(lineWidth: 18, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .shadow(color: Theme.accent.opacity(isActive ? 0.35 : 0.15), radius: 8)
