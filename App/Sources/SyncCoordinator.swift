@@ -33,6 +33,13 @@ final class SyncCoordinator {
     private let photos = PhotoLibrary()
     private var store: SQLiteQueueStore?
 
+    /// Der laufende „Jetzt sichern“-Lauf, damit Knopf und Sofortlauf denselben Lauf teilen.
+    private var manualTask: Task<Bool, Never>?
+    /// Fortschritt des „Jetzt sichern“-Laufs für die Live-Aktivität.
+    let manualProgress = ProgressRelay()
+    /// `true`, solange iOS den Lauf als Sofortlauf (Live-Aktivität) im Hintergrund weiterlaufen lässt.
+    var hasContinuedTask = false
+
     private init() {
         #if DEBUG
         if let screen = Demo.screen { applyDemo(screen) }
@@ -99,7 +106,11 @@ final class SyncCoordinator {
     func run(trigger: Trigger,
              until deadline: Date = .distantFuture,
              onProgress: (@Sendable (Int, Int) -> Void)? = nil) async -> Bool {
-        guard !isRunning, !Demo.isActive else { return false }
+        guard !Demo.isActive else { return false }
+        guard !isRunning else {
+            if trigger == .manual { lastMessage = "Es läuft bereits eine Sicherung." }
+            return false
+        }
         let settings = SyncSettings.load()
         guard settings.isComplete, let password = Keychain.loadPassword() else {
             lastMessage = "Bitte zuerst die NAS-Einstellungen ausfüllen."
@@ -180,6 +191,37 @@ final class SyncCoordinator {
         }
     }
 
+    // MARK: - Jetzt sichern
+
+    /// Startet „Jetzt sichern“ sofort, ohne auf iOS zu warten. Läuft schon einer,
+    /// wird dieser zurückgegeben. Der Sofortlauf mit Live-Aktivität hängt sich nur an
+    /// diesen Lauf an (siehe `BackgroundSync`). Startet iOS ihn nicht, etwa bei einer
+    /// selbst installierten App, läuft die Sicherung trotzdem.
+    @discardableResult
+    func startManualRun() -> Task<Bool, Never> {
+        if let manualTask { return manualTask }
+        let relay = manualProgress
+        relay.reset()
+        let task = Task { @MainActor () -> Bool in
+            let ok = await SyncCoordinator.shared.run(trigger: .manual) { done, total in
+                relay.send(done: done, total: total)
+            }
+            SyncCoordinator.shared.manualTask = nil
+            return ok
+        }
+        manualTask = task
+        return task
+    }
+
+    func cancelManualRun() {
+        manualTask?.cancel()
+    }
+
+    /// Hinweis unter dem Fortschrittsring, z. B. wenn der Fotozugriff fehlt.
+    func show(message: String) {
+        lastMessage = message
+    }
+
     func refreshStats() async {
         guard !Demo.isActive else { return }
         guard let store = try? queueStore() else { return }
@@ -238,5 +280,34 @@ final class SyncCoordinator {
         content.body = "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne FotoNest zu Hause im WLAN."
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(days * 24 * 60 * 60), repeats: false)
         center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+    }
+}
+
+/// Gibt den Fortschritt eines Laufs an einen Empfänger weiter, der sich auch erst
+/// später anmelden kann (die Live-Aktivität startet ggf. nach dem Lauf).
+final class ProgressRelay: @unchecked Sendable {
+    private let lock = NSLock()
+    private var last: (done: Int, total: Int)?
+    private var handler: (@Sendable (Int, Int) -> Void)?
+
+    func reset() {
+        lock.lock(); last = nil; lock.unlock()
+    }
+
+    func send(done: Int, total: Int) {
+        lock.lock()
+        last = (done, total)
+        let handler = handler
+        lock.unlock()
+        handler?(done, total)
+    }
+
+    /// Meldet einen Empfänger an (oder ab mit `nil`) und liefert ihm sofort den letzten Stand.
+    func setHandler(_ newHandler: (@Sendable (Int, Int) -> Void)?) {
+        lock.lock()
+        handler = newHandler
+        let last = last
+        lock.unlock()
+        if let last, let newHandler { newHandler(last.done, last.total) }
     }
 }

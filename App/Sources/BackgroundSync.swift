@@ -74,11 +74,12 @@ enum BackgroundSync {
 
     // MARK: - Sofortlauf
 
-    /// Startet eine Sicherung, die im Hintergrund weiterlaufen darf.
-    /// Muss durch eine Aktion des Nutzers ausgelöst werden (Knopf).
-    /// Gibt `false` zurück, wenn iOS den Auftrag ablehnt; dann läuft die Sicherung
-    /// nur, solange die App offen ist.
-    static func startManual() -> Bool {
+    /// Bittet iOS, den laufenden „Jetzt sichern“-Lauf als Sofortlauf mit Live-Aktivität
+    /// im Hintergrund weiterlaufen zu lassen. Muss direkt nach dem Antippen aufgerufen werden.
+    /// Die Sicherung selbst läuft unabhängig davon (`SyncCoordinator.startManualRun`).
+    /// Gibt `false` zurück, wenn iOS den Auftrag ablehnt.
+    @discardableResult
+    static func requestContinuedProcessing() -> Bool {
         let request = BGContinuedProcessingTaskRequest(identifier: manualID,
                                                        title: "Fotos sichern",
                                                        subtitle: "Wird vorbereitet …")
@@ -95,21 +96,23 @@ enum BackgroundSync {
     private static func handleManual(_ task: BGContinuedProcessingTask) {
         task.progress.totalUnitCount = 1
         task.progress.completedUnitCount = 0
-
-        let work = Task { @MainActor in
-            await SyncCoordinator.shared.run(trigger: .manual) { done, total in
+        let completion = CompleteOnce(task)
+        task.expirationHandler = {
+            Task { @MainActor in SyncCoordinator.shared.cancelManualRun() }
+            completion.complete(success: false)
+        }
+        Task { @MainActor in
+            let sync = SyncCoordinator.shared
+            sync.hasContinuedTask = true
+            sync.manualProgress.setHandler { done, total in
                 task.progress.totalUnitCount = Int64(max(total, 1))
                 task.progress.completedUnitCount = Int64(min(done, max(total, 1)))
                 task.updateTitle("Fotos sichern", subtitle: "\(done) von \(total)")
             }
-        }
-        let completion = CompleteOnce(task)
-        task.expirationHandler = {
-            work.cancel()
-            completion.complete(success: false)
-        }
-        Task {
-            let ok = await work.value
+            // Hängt sich an den laufenden Lauf an (oder startet einen, falls keiner läuft).
+            let ok = await sync.startManualRun().value
+            sync.manualProgress.setHandler(nil)
+            sync.hasContinuedTask = false
             completion.complete(success: ok)
         }
     }

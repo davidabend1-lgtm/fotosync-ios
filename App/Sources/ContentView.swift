@@ -134,14 +134,42 @@ struct ContentView: View {
 
     private func startBackup() {
         Task {
+            let sync = SyncCoordinator.shared
             if !PhotoLibrary.isAuthorized {
-                guard await PhotoLibrary.requestAuthorization() else { return }
+                guard await PhotoLibrary.requestAuthorization() else {
+                    sync.show(message: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. "
+                        + "Bitte in den iOS-Einstellungen unter FotoNest > Fotos „Voller Zugriff“ wählen.")
+                    return
+                }
             }
-            // Bevorzugt als Sofortlauf mit Live-Aktivität; sonst im Vordergrund.
-            if !BackgroundSync.startManual() {
-                await SyncCoordinator.shared.run(trigger: .manual)
+            // Die Sicherung startet sofort. Erlaubt iOS zusätzlich den Sofortlauf, läuft sie
+            // mit Live-Aktivität weiter, wenn man die App verlässt.
+            let work = sync.startManualRun()
+            BackgroundSync.requestContinuedProcessing()
+
+            // Ohne Sofortlauf gibt iOS nach dem Verlassen der App noch etwas Zeit.
+            // Läuft der Rest nicht mehr, geht es beim nächsten Mal dort weiter.
+            let app = UIApplication.shared
+            let holder = BackgroundTaskHolder()
+            holder.id = app.beginBackgroundTask(withName: "Jetzt sichern") {
+                if !sync.hasContinuedTask { sync.cancelManualRun() }
+                holder.end()
             }
+            _ = await work.value
+            holder.end()
         }
+    }
+}
+
+/// Merkt sich die Kennung von `beginBackgroundTask`, damit sie genau einmal beendet wird.
+@MainActor
+private final class BackgroundTaskHolder {
+    var id: UIBackgroundTaskIdentifier = .invalid
+
+    func end() {
+        guard id != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(id)
+        id = .invalid
     }
 }
 
