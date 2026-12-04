@@ -46,9 +46,25 @@ Hinweis: Die SMB-Verbindung und die Hintergrund-Aufgaben funktionieren nur auf e
 2. **System > FRITZ!Box-Benutzer**: pro Familienmitglied einen Benutzer mit „Zugang zu NAS-Inhalten“ (Lesen und Schreiben).
 3. In der App: Adresse `fritz.nas`, Freigabe `FRITZ.NAS`, Benutzer und Passwort eintragen, „Verbindung testen“.
 
+## Sicherheit und Datenschutz
+
+- **Passwort** nur im Schlüsselbund (`AfterFirstUnlockThisDeviceOnly`: nachts lesbar, nicht in Backups, nicht auf anderen Geräten). Nie in UserDefaults, nie im Protokoll.
+- **SMB**: AMSMB2/libsmb2 spricht nur SMB2/SMB3, nie SMB1. Anmeldung per NTLMv2, Signieren wenn das NAS es anbietet. SMB3-Verschlüsselung wird immer zuerst versucht. Hat sie einmal geklappt, verbindet die App danach nur noch verschlüsselt (Schutz gegen Herabstufen im WLAN). „Verbindung testen“ bestimmt das neu, z. B. nach einem NAS-Wechsel.
+- **Fotos**: auch „Ausgewählte Fotos“ wird unterstützt, dann werden nur diese gesichert.
+- **Keine Datenerhebung**: kein Server, keine Analyse, keine Werbung. Datenschutz-Manifest: `App/Privacy/PrivacyInfo.xcprivacy`.
+- **Empfehlung für die Fritzbox**: pro Person ein eigener FRITZ!Box-Benutzer mit starkem Passwort und NAS-Zugriff nur auf den Fotoordner, SMB1 in der Fritzbox aus.
+
+## Verkauf im App Store: noch offen
+
+- Bundle-ID `com.example…` in `project.yml` durch eine eigene ersetzen.
+- Datenschutzerklärung und Support-Seite veröffentlichen und in `App/Sources/AboutView.swift` (`AppLinks`) sowie in App Store Connect eintragen.
+- Lizenz: AMSMB2 und libsmb2 stehen unter LGPL 2.1 (Hinweis und Lizenztext sind in der App unter Einstellungen > Open-Source-Lizenzen).
+- Exportkontrolle (Verschlüsselung) in App Store Connect beantworten, danach ggf. `ITSAppUsesNonExemptEncryption` in `project.yml` setzen.
+- App-Prüfung: Apple hat kein FRITZ!NAS. In den Prüfhinweisen ein kurzes Video vom echten Ablauf verlinken.
+
 ## Vorführmodus
 
-Startargument `-demoScreen done|uploading|errors|empty|onboarding|settings` zeigt Beispieldaten. Damit erzeugt GitHub Actions bei jedem Pull Request Bildschirmfotos (hell und dunkel) im Zweig `screenshots`.
+Startargument `-demoScreen done|uploading|errors|empty|onboarding|settings` zeigt Beispieldaten (nur in Debug-Builds). Damit erzeugt GitHub Actions bei jedem Pull Request Bildschirmfotos (hell und dunkel) im Zweig `screenshots`.
 
 ## Tests
 

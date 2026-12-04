@@ -1,11 +1,16 @@
 import BackgroundTasks
 import Foundation
+import os
 
 /// Hintergrund-Aufgaben:
 /// - Nachtlauf (BGProcessingTask): iOS startet ihn, typischerweise nachts beim Laden im WLAN.
 /// - Sofortlauf (BGContinuedProcessingTask): startet per Knopf und läuft mit
 ///   Fortschrittsanzeige weiter, wenn man die App verlässt.
 enum BackgroundSync {
+    /// Systemprotokoll. Fehlertexte sind `.private` und erscheinen nur auf dem eigenen Gerät
+    /// bzw. mit angeschlossenem Mac im Klartext. Zugangsdaten werden nie protokolliert.
+    private static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "FotoSync", category: "BackgroundSync")
+
     static var nightlyID: String { (Bundle.main.bundleIdentifier ?? "FotoSync") + ".nightly" }
     static var manualID: String { (Bundle.main.bundleIdentifier ?? "FotoSync") + ".manual" }
 
@@ -33,7 +38,7 @@ enum BackgroundSync {
             BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: nightlyID)
             try BGTaskScheduler.shared.submit(request)
         } catch {
-            print("Nachtlauf konnte nicht angemeldet werden: \(error)")
+            log.error("Nachtlauf konnte nicht angemeldet werden: \(error.localizedDescription, privacy: .private)")
         }
     }
 
@@ -71,7 +76,7 @@ enum BackgroundSync {
             try BGTaskScheduler.shared.submit(request)
             return true
         } catch {
-            print("Sofortlauf abgelehnt: \(error)")
+            log.error("Sofortlauf abgelehnt: \(error.localizedDescription, privacy: .private)")
             return false
         }
     }

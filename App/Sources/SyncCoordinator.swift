@@ -34,16 +34,27 @@ final class SyncCoordinator {
     private var store: SQLiteQueueStore?
 
     private init() {
+        #if DEBUG
         if let screen = Demo.screen { applyDemo(screen) }
+        #endif
     }
 
     // MARK: - Vorführmodus (für Bildschirmfotos im Simulator)
 
     /// Startargument `-demoScreen <name>` zeigt Beispieldaten statt echter Daten.
+    /// Nur in Debug-Builds; im App-Store-Build immer aus.
     enum Demo {
-        static var screen: String? { UserDefaults.standard.string(forKey: "demoScreen") }
+        static var screen: String? {
+            #if DEBUG
+            UserDefaults.standard.string(forKey: "demoScreen")
+            #else
+            nil
+            #endif
+        }
         static var isActive: Bool { screen != nil }
     }
+
+    #if DEBUG
 
     private func applyDemo(_ screen: String) {
         let calendar = Calendar.current
@@ -77,6 +88,7 @@ final class SyncCoordinator {
             lastMessage = "Nachtlauf: 37 gesichert, 0 schon vorhanden, 0 Fehler"
         }
     }
+    #endif
 
     // MARK: - Lauf
 
@@ -105,7 +117,8 @@ final class SyncCoordinator {
         phase = .scanning
         defer { phase = .idle }
         let remote = SMBRemoteStorage(config: .init(host: settings.host, share: settings.share,
-                                                    username: settings.username, password: password))
+                                                    username: settings.username, password: password,
+                                                    encryption: EncryptionSetting.load()))
         do {
             let store = try queueStore()
             photos.cleanUpTemporaryFiles()
@@ -132,8 +145,7 @@ final class SyncCoordinator {
                     SyncCoordinator.shared.phase = .uploading(done: done, total: total)
                 }
             }
-            await remote.disconnect()
-            await refreshStats()
+            await finish(remote)
 
             // "Vollständig gesichert", wenn nichts mehr offen ist. Einzelne Fehler-Dateien
             // werden weiter versucht, halten die Erfolgsmeldung aber nicht auf.
@@ -152,19 +164,16 @@ final class SyncCoordinator {
                 + (summary.stoppedEarly ? ", wird fortgesetzt" : "")
             return true
         } catch SyncError.remoteUnavailable {
-            await remote.disconnect()
-            await refreshStats()
+            await finish(remote)
             lastMessage = "NAS nicht erreichbar. Bist du zu Hause im WLAN und ist die Fritzbox an? "
                 + "Es geht beim nächsten Mal dort weiter."
             return false
         } catch is CancellationError {
-            await remote.disconnect()
-            await refreshStats()
+            await finish(remote)
             lastMessage = "\(trigger.rawValue) unterbrochen, wird beim nächsten Mal fortgesetzt."
             return false
         } catch {
-            await remote.disconnect()
-            await refreshStats()
+            await finish(remote)
             lastMessage = "\(trigger.rawValue) fehlgeschlagen: \(error.localizedDescription)"
             return false
         }
@@ -177,14 +186,29 @@ final class SyncCoordinator {
         recentErrors = (try? await store.failedEntries(limit: 50)) ?? []
     }
 
+    /// Verbindung trennen, die gelernte Verschlüsselungs-Festlegung speichern, Zahlen auffrischen.
+    private func finish(_ remote: SMBRemoteStorage) async {
+        EncryptionSetting.save(await remote.updatedEncryptionPolicy)
+        await remote.disconnect()
+        await refreshStats()
+    }
+
+    /// Ausdrücklicher Verbindungstest. Bestimmt auch neu, ob verschlüsselt werden muss.
     func testConnection(settings: SyncSettings, password: String) async -> (success: Bool, message: String) {
-        if Demo.isActive { return (true, "Verbindung erfolgreich.") }
+        if Demo.isActive { return (true, "Verbindung erfolgreich und verschlüsselt.") }
         let remote = SMBRemoteStorage(config: .init(host: settings.host, share: settings.share,
-                                                    username: settings.username, password: password))
+                                                    username: settings.username, password: password,
+                                                    encryption: EncryptionSetting.load(),
+                                                    reevaluateEncryption: true))
         do {
-            try await remote.testConnection()
+            let encrypted = try await remote.testConnection()
+            EncryptionSetting.save(await remote.updatedEncryptionPolicy)
             await remote.disconnect()
-            return (true, "Verbindung erfolgreich. Das NAS ist bereit.")
+            if encrypted {
+                return (true, "Verbindung erfolgreich und verschlüsselt (SMB3). Das NAS ist bereit.")
+            }
+            return (true, "Verbindung erfolgreich, aber unverschlüsselt: Das NAS bietet keine "
+                + "SMB3-Verschlüsselung an. Im eigenen WLAN mit WPA2/WPA3 ist das üblich.")
         } catch {
             return (false, "Verbindung fehlgeschlagen: \(error.localizedDescription)")
         }

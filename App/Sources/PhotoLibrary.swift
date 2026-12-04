@@ -11,7 +11,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         case notAuthorized
 
         var errorDescription: String? {
-            "Kein Zugriff auf alle Fotos. Bitte in den Einstellungen erlauben."
+            "Kein Zugriff auf die Fotos. Bitte in den Einstellungen erlauben."
         }
     }
 
@@ -40,12 +40,23 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
 
     // MARK: - Berechtigung
 
+    /// Voller oder eingeschränkter Zugriff. Bei eingeschränktem Zugriff („Ausgewählte Fotos“)
+    /// sichert die App nur die freigegebenen Fotos, wie es die App-Store-Richtlinien erwarten.
     static var isAuthorized: Bool {
-        PHPhotoLibrary.authorizationStatus(for: .readWrite) == .authorized
+        isGranted(PHPhotoLibrary.authorizationStatus(for: .readWrite))
+    }
+
+    /// `true`, wenn nur ausgewählte Fotos freigegeben sind.
+    static var isLimited: Bool {
+        PHPhotoLibrary.authorizationStatus(for: .readWrite) == .limited
     }
 
     static func requestAuthorization() async -> Bool {
-        await PHPhotoLibrary.requestAuthorization(for: .readWrite) == .authorized
+        isGranted(await PHPhotoLibrary.requestAuthorization(for: .readWrite))
+    }
+
+    private static func isGranted(_ status: PHAuthorizationStatus) -> Bool {
+        status == .authorized || status == .limited
     }
 
     // MARK: - Neue Fotos finden

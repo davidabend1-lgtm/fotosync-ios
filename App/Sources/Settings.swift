@@ -1,3 +1,4 @@
+import FotoSyncCore
 import Foundation
 import Security
 
@@ -28,14 +29,16 @@ struct SyncSettings: Equatable, Sendable {
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
         var s = SyncSettings()
+        #if DEBUG
         if let screen = defaults.string(forKey: "demoScreen") {
-            // Vorführmodus für Bildschirmfotos
+            // Vorführmodus für Bildschirmfotos, nur in Debug-Builds
             if screen != "onboarding" {
                 s.username = "david"
                 s.ownerName = "David"
             }
             return s
         }
+        #endif
         s.host = defaults.string(forKey: Key.host) ?? s.host
         s.share = defaults.string(forKey: Key.share) ?? s.share
         s.username = defaults.string(forKey: Key.username) ?? s.username
@@ -89,7 +92,21 @@ struct SyncSettings: Equatable, Sendable {
     }
 }
 
+/// Merkt sich, ob das NAS nur noch verschlüsselt angesprochen wird (siehe `EncryptionPolicy`).
+enum EncryptionSetting {
+    private static let key = "smbRequiresEncryption"
+
+    static func load(from defaults: UserDefaults = .standard) -> EncryptionPolicy {
+        EncryptionPolicy(requiresEncryption: defaults.bool(forKey: key))
+    }
+
+    static func save(_ policy: EncryptionPolicy, to defaults: UserDefaults = .standard) {
+        defaults.set(policy.requiresEncryption, forKey: key)
+    }
+}
+
 /// Minimaler Zugriff auf den Schlüsselbund für das NAS-Passwort.
+/// Das Passwort wird nie geloggt und nie in UserDefaults abgelegt.
 enum Keychain {
     private static let service = "FotoSync.NAS"
     private static let account = "password"
@@ -108,17 +125,24 @@ enum Keychain {
         return String(data: data, encoding: .utf8)
     }
 
-    static func savePassword(_ password: String) {
+    /// Speichert das Passwort. Gibt `false` zurück, wenn der Schlüsselbund es ablehnt.
+    @discardableResult
+    static func savePassword(_ password: String) -> Bool {
         let base: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: account,
         ]
-        SecItemDelete(base as CFDictionary)
-        var add = base
-        add[kSecValueData as String] = Data(password.utf8)
-        // Auch bei gesperrtem Gerät lesbar, damit der Nachtlauf funktioniert.
-        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        SecItemAdd(add as CFDictionary, nil)
+        // Auch bei gesperrtem Gerät lesbar (nach dem ersten Entsperren), damit der Nachtlauf
+        // funktioniert. "ThisDeviceOnly": wandert nicht in Backups oder auf andere Geräte.
+        let attributes: [String: Any] = [
+            kSecValueData as String: Data(password.utf8),
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+        ]
+        let status = SecItemUpdate(base as CFDictionary, attributes as CFDictionary)
+        if status == errSecSuccess { return true }
+        guard status == errSecItemNotFound else { return false }
+        let add = base.merging(attributes) { _, new in new }
+        return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
     }
 }

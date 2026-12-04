@@ -27,6 +27,9 @@ targets:
     sources:
       - App/Sources
       - App/Resources
+      # Datenschutz-Manifest (Pflicht im App Store), muss als Ressource ins App-Bundle.
+      - path: App/Privacy/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: FotoSyncCore
       - package: AMSMB2
@@ -50,8 +53,8 @@ targets:
         UILaunchScreen: {}
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSPhotoLibraryUsageDescription: FotoSync sichert deine Fotos und Videos auf das NAS deiner Fritzbox.
-        NSLocalNetworkUsageDescription: FotoSync verbindet sich im Heimnetz mit dem NAS deiner Fritzbox.
+        NSPhotoLibraryUsageDescription: FotoSync liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte.
+        NSLocalNetworkUsageDescription: FotoSync verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
         UIBackgroundModes: [processing]
         BGTaskSchedulerPermittedIdentifiers:
           - $(PRODUCT_BUNDLE_IDENTIFIER).nightly

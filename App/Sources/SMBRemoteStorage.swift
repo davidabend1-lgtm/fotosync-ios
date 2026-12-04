@@ -9,13 +9,22 @@ actor SMBRemoteStorage: RemoteStorage {
         var share: String
         var username: String
         var password: String
+        /// Ob die Verbindung verschlüsselt sein muss, siehe `EncryptionPolicy`.
+        var encryption: EncryptionPolicy
+        /// `true` beim ausdrücklichen Verbindungstest: Verschlüsselung neu bestimmen.
+        var reevaluateEncryption = false
     }
 
     enum SMBError: LocalizedError {
         case invalidHost(String)
+        case encryptionRequired(underlying: Error)
         var errorDescription: String? {
             switch self {
             case .invalidHost(let host): return "Ungültige NAS-Adresse: \(host)"
+            case .encryptionRequired(let error):
+                return "Verschlüsselte Verbindung zum NAS fehlgeschlagen (\(error.localizedDescription)). "
+                    + "Aus Sicherheitsgründen wird nicht unverschlüsselt verbunden. "
+                    + "Falls du das NAS gewechselt hast: in den Einstellungen „Verbindung testen“."
             }
         }
     }
@@ -25,6 +34,15 @@ actor SMBRemoteStorage: RemoteStorage {
 
     private let config: Configuration
     private var client: SMB2Manager?
+    /// Ob die zuletzt aufgebaute Verbindung verschlüsselt war (`nil` = noch keine).
+    private(set) var lastConnectionEncrypted: Bool?
+
+    /// Festlegung zur Verschlüsselung nach den bisherigen Verbindungen. Zum Speichern.
+    var updatedEncryptionPolicy: EncryptionPolicy {
+        guard let encrypted = lastConnectionEncrypted else { return config.encryption }
+        return config.encryption.after(successWithEncryption: encrypted,
+                                       reevaluating: config.reevaluateEncryption)
+    }
 
     init(config: Configuration) {
         self.config = config
@@ -32,19 +50,33 @@ actor SMBRemoteStorage: RemoteStorage {
 
     // MARK: - Verbindung
 
+    /// Baut die Verbindung auf. AMSMB2/libsmb2 spricht nur SMB2 und SMB3 (nie SMB1),
+    /// meldet sich per NTLMv2 an und signiert, wenn das NAS es anbietet. Zusätzlich wird
+    /// SMB3-Verschlüsselung verwendet, wenn das NAS sie kann (siehe `EncryptionPolicy`).
     private func connected() async throws -> SMB2Manager {
         if let client { return client }
-        guard let url = URL(string: "smb://\(config.host)") else {
+        guard let url = URL(string: "smb://\(config.host)"), url.host != nil else {
             throw SMBError.invalidHost(config.host)
         }
         let credential = URLCredential(user: config.username, password: config.password,
-                                       persistence: .forSession)
-        guard let manager = SMB2Manager(url: url, credential: credential) else {
-            throw SMBError.invalidHost(config.host)
+                                       persistence: .none)
+        let attempts = config.encryption.attempts(reevaluating: config.reevaluateEncryption)
+        var lastError: Error = SMBError.invalidHost(config.host)
+        for encrypted in attempts {
+            guard let manager = SMB2Manager(url: url, credential: credential) else {
+                throw SMBError.invalidHost(config.host)
+            }
+            do {
+                try await manager.connectShare(name: config.share, encrypted: encrypted)
+                client = manager
+                lastConnectionEncrypted = encrypted
+                return manager
+            } catch {
+                lastError = error
+            }
         }
-        try await manager.connectShare(name: config.share)
-        client = manager
-        return manager
+        if attempts == [true] && !Self.isConnectionError(lastError) { throw SMBError.encryptionRequired(underlying: lastError) }
+        throw lastError
     }
 
     func disconnect() async {
@@ -63,9 +95,12 @@ actor SMBRemoteStorage: RemoteStorage {
     }
 
     /// Prüft Adresse, Zugangsdaten und Freigabe. Für "Verbindung testen".
-    func testConnection() async throws {
+    /// Gibt zurück, ob die Verbindung verschlüsselt ist.
+    @discardableResult
+    func testConnection() async throws -> Bool {
         // connectShare prüft Adresse, Benutzer, Passwort und Freigabe.
         _ = try await connected()
+        return lastConnectionEncrypted ?? false
     }
 
     // MARK: - RemoteStorage
