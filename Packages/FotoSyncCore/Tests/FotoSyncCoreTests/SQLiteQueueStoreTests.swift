@@ -58,6 +58,18 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertTrue(notYet.isEmpty)
     }
 
+    func testRetryFailedNowMakesFailedEntriesDue() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        let future = Date().addingTimeInterval(3600)
+        _ = try await store.insertIfMissing([entry(0, state: .failed(retryAfter: future)), entry(1, state: .done)])
+        let before = try await store.nextBatch(limit: 10, now: Date())
+        XCTAssertTrue(before.isEmpty)
+        let changed = try await store.retryFailedNow()
+        XCTAssertEqual(changed, 1)
+        let after = try await store.nextBatch(limit: 10, now: Date())
+        XCTAssertEqual(after.map(\.remotePath), ["Fotos/0"])
+    }
+
     func testSkippedStateRoundTrip() async throws {
         let store = try SQLiteQueueStore(url: url)
         _ = try await store.insertIfMissing([entry(0, state: .skipped), entry(1)])

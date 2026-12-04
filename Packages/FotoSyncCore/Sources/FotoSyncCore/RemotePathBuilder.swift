@@ -17,6 +17,20 @@ public struct RemotePathBuilder: Sendable {
     }
 
     public func path(for asset: AssetDescriptor) -> String {
+        switch asset.kind {
+        case .file:
+            // Ordnerstruktur wie auf dem iPhone, jeder Teil bereinigt (kein "..").
+            let parts = asset.originalFilename.split(separator: "/").map { Self.sanitize(String($0)) }
+            return ([root, owner, "Dateien"] + parts).filter { !$0.isEmpty }.joined(separator: "/")
+        case .contacts:
+            return [root, owner, "Kontakte", Self.sanitize(asset.originalFilename)]
+                .filter { !$0.isEmpty }.joined(separator: "/")
+        case .photo(let variant):
+            return photoPath(for: asset, variant: variant)
+        }
+    }
+
+    private func photoPath(for asset: AssetDescriptor, variant: PhotoVariant) -> String {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         let c = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second],
@@ -27,8 +41,10 @@ public struct RemotePathBuilder: Sendable {
             + Self.pad(c.hour ?? 0, 2) + Self.pad(c.minute ?? 0, 2) + Self.pad(c.second ?? 0, 2)
 
         let (base, ext) = Self.splitExtension(asset.originalFilename)
-        let name = Self.sanitize(base)
-        let shortID = Self.shortID(asset.id)
+        var name = Self.sanitize(base)
+        if variant == .edit || variant == .editlive { name += "_bearbeitet" }
+        // Gleiche Kurz-ID für Foto, Live-Video und bearbeitete Fassung: gehören sichtbar zusammen.
+        let shortID = Self.shortID(asset.baseID)
         var file = "\(stamp)_\(name)_\(shortID)"
         if !ext.isEmpty { file += "." + Self.sanitize(ext) }
 
@@ -55,7 +71,7 @@ public struct RemotePathBuilder: Sendable {
     }
 
     /// Ersetzt Zeichen, die auf SMB-Freigaben Ärger machen.
-    static func sanitize(_ s: String) -> String {
+    public static func sanitize(_ s: String) -> String {
         let forbidden = Set<Character>(["/", "\\", ":", "*", "?", "\"", "<", ">", "|"])
         let cleaned = String(s.map { ch -> Character in
             if forbidden.contains(ch) || ch.isNewline || ch == "\t" { return "_" }
