@@ -1,0 +1,84 @@
+name: Testversion (.ipa)
+
+# Baut eine unsignierte .ipa, die man unter Windows mit Sideloadly und einer
+# kostenlosen Apple-ID auf das iPhone bringt (Anleitung: docs/iphone-ohne-mac.md).
+#
+# - Bei jedem Stand auf main (und per "Run workflow") wird die Datei im Release
+#   "Testversion" ersetzt. Dort liegt immer die neueste FotoSync.ipa zum Herunterladen.
+# - Bei Pull Requests gibt es die .ipa nur als Artefakt des Laufs (gezippt).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neuestes Xcode wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen
+
+      - name: App für iPhone bauen (ohne Signatur)
+        run: |
+          xcodebuild archive \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/FotoSync.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+
+      - name: .ipa packen
+        run: |
+          APP="$RUNNER_TEMP/FotoSync.xcarchive/Products/Applications/FotoSync.app"
+          test -d "$APP"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry FotoSync.ipa Payload)
+          mkdir -p out
+          mv "$RUNNER_TEMP/ipa/FotoSync.ipa" out/FotoSync.ipa
+          ls -lh out/FotoSync.ipa
+          echo "Bundle-ID: $(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")"
+          echo "Version:   $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Info.plist") ($(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$APP/Info.plist"))"
+
+      - name: Als Artefakt ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: FotoSync-ipa
+          path: out/FotoSync.ipa
+          retention-days: 14
+
+      - name: Release "Testversion" aktualisieren
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="Neueste Testversion vom Stand ${GITHUB_SHA::7} (Build ${{ github.run_number }}). Installation unter Windows: siehe docs/iphone-ohne-mac.md"
+          if gh release view testversion >/dev/null 2>&1; then
+            gh release edit testversion --title "Testversion (Build ${{ github.run_number }})" --notes "$NOTES" --prerelease
+          else
+            gh release create testversion --title "Testversion (Build ${{ github.run_number }})" --notes "$NOTES" --prerelease --target "$GITHUB_SHA"
+          fi
+          gh release upload testversion out/FotoSync.ipa --clobber
