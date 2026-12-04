@@ -1,0 +1,227 @@
+import XCTest
+@testable import FotoSyncCore
+
+final class SyncEngineTests: XCTestCase {
+    let builder = RemotePathBuilder(root: "Fotos", owner: "Test", timeZone: TimeZone(identifier: "UTC")!)
+
+    private func makeEngine(store: InMemoryQueueStore = InMemoryQueueStore(),
+                            remote: FakeRemoteStorage = FakeRemoteStorage(),
+                            exporter: FakeExporter = FakeExporter(),
+                            clock: TestClock = TestClock(),
+                            batchSize: Int = 50) -> SyncEngine {
+        SyncEngine(store: store, remote: remote, exporter: exporter, pathBuilder: builder,
+                   config: .init(batchSize: batchSize, baseRetryDelay: 60),
+                   now: { clock.now() })
+    }
+
+    func testUploadsEverythingOnce() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        let engine = makeEngine(store: store, remote: remote)
+        let assets = makeAssets(120)
+
+        try await engine.enqueue(assets)
+        let summary = try await engine.run()
+
+        XCTAssertEqual(summary.uploaded, 120)
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 120)
+        let files = await remote.files
+        XCTAssertEqual(files.count, 120)
+        XCTAssertTrue(files.keys.allSatisfy { !$0.hasSuffix(".partial") })
+        for asset in assets {
+            XCTAssertEqual(files[builder.path(for: asset)], FakeExporter.content(for: asset))
+        }
+    }
+
+    func testEnqueueTwiceDoesNotDuplicate() async throws {
+        let store = InMemoryQueueStore()
+        let engine = makeEngine(store: store)
+        let assets = makeAssets(10)
+
+        let first = try await engine.enqueue(assets)
+        _ = try await engine.run()
+        let second = try await engine.enqueue(assets)
+        let summary = try await engine.run()
+
+        XCTAssertEqual(first, 10)
+        XCTAssertEqual(second, 0)
+        XCTAssertEqual(summary.uploaded, 0)
+    }
+
+    func testSkipsFilesAlreadyOnNAS() async throws {
+        // Datenbank verloren, Dateien liegen aber schon auf dem NAS.
+        let remote = FakeRemoteStorage()
+        let assets = makeAssets(5)
+        for asset in assets {
+            await remote.put(FakeExporter.content(for: asset), at: builder.path(for: asset))
+        }
+        let engine = makeEngine(remote: remote)
+
+        try await engine.enqueue(assets)
+        let summary = try await engine.run()
+
+        XCTAssertEqual(summary.skippedAlreadyOnNAS, 5)
+        XCTAssertEqual(summary.uploaded, 0)
+        let writes = await remote.writeCalls
+        XCTAssertEqual(writes, 0)
+    }
+
+    func testResumesFromPartialFile() async throws {
+        let remote = FakeRemoteStorage()
+        let asset = makeAssets(1)[0]
+        let content = FakeExporter.content(for: asset)
+        let half = content.prefix(content.count / 2)
+        await remote.put(Data(half), at: builder.path(for: asset) + ".partial")
+        let engine = makeEngine(remote: remote)
+
+        try await engine.enqueue([asset])
+        let summary = try await engine.run()
+
+        XCTAssertEqual(summary.resumed, 1)
+        XCTAssertEqual(summary.uploaded, 1)
+        let files = await remote.files
+        XCTAssertEqual(files[builder.path(for: asset)], content)
+        let written = await remote.bytesWritten
+        XCTAssertEqual(written, content.count - half.count, "nur der Rest wird übertragen")
+    }
+
+    func testOversizedPartialIsDiscarded() async throws {
+        let remote = FakeRemoteStorage()
+        let asset = makeAssets(1)[0]
+        let content = FakeExporter.content(for: asset)
+        await remote.put(Data(repeating: 9, count: content.count + 10), at: builder.path(for: asset) + ".partial")
+        let engine = makeEngine(remote: remote)
+
+        try await engine.enqueue([asset])
+        _ = try await engine.run()
+
+        let files = await remote.files
+        XCTAssertEqual(files[builder.path(for: asset)], content)
+    }
+
+    func testFailingFileDoesNotBlockOthersAndIsRetriedLater() async throws {
+        let store = InMemoryQueueStore()
+        let clock = TestClock()
+        let assets = makeAssets(10)
+        let broken = assets[3]
+        let exporter = FakeExporter(failingIDs: [broken.id])
+        let engine = makeEngine(store: store, exporter: exporter, clock: clock)
+
+        try await engine.enqueue(assets)
+        let first = try await engine.run()
+        XCTAssertEqual(first.uploaded, 9)
+        XCTAssertEqual(first.failed, 1)
+
+        // Vor Ablauf der Wartezeit passiert nichts.
+        let second = try await engine.run()
+        XCTAssertEqual(second.failed, 0)
+        XCTAssertEqual(second.uploaded, 0)
+
+        await exporter.stopFailing(broken.id)
+        clock.advance(61)
+        let third = try await engine.run()
+        XCTAssertEqual(third.uploaded, 1)
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 10)
+    }
+
+    func testRetryDelayGrowsAndIsCapped() async {
+        let engine = makeEngine()
+        let d1 = await engine.retryDelay(attempts: 1)
+        let d2 = await engine.retryDelay(attempts: 2)
+        let d3 = await engine.retryDelay(attempts: 3)
+        let dMax = await engine.retryDelay(attempts: 100)
+        XCTAssertEqual(d1, 60)
+        XCTAssertEqual(d2, 120)
+        XCTAssertEqual(d3, 240)
+        XCTAssertEqual(dMax, 24 * 60 * 60)
+    }
+
+    func testNewestPhotosGoFirst() async throws {
+        let store = InMemoryQueueStore()
+        let clock = TestClock()
+        let engine = makeEngine(store: store, clock: clock, batchSize: 5)
+        let assets = makeAssets(20)
+
+        try await engine.enqueue(assets)
+        // Deadline sofort erreicht: nichts passiert.
+        let none = try await engine.run(until: clock.now())
+        XCTAssertTrue(none.stoppedEarly)
+        XCTAssertEqual(none.uploaded, 0)
+
+        let batch = try await store.nextBatch(limit: 3, now: clock.now())
+        XCTAssertEqual(batch.map(\.asset.id), [assets[19].id, assets[18].id, assets[17].id])
+    }
+
+    func testRecoversEntriesStuckInUploadingAfterCrash() async throws {
+        let store = InMemoryQueueStore()
+        let asset = makeAssets(1)[0]
+        _ = try await store.insertIfMissing([
+            QueueEntry(asset: asset, remotePath: builder.path(for: asset), state: .uploading),
+        ])
+        let engine = makeEngine(store: store)
+
+        let summary = try await engine.run()
+
+        XCTAssertEqual(summary.uploaded, 1)
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 1)
+    }
+
+    /// Großer Bestand mit vielen Verbindungsabbrüchen und vielen kurzen Läufen.
+    /// Am Ende muss jedes Foto genau einmal und vollständig auf dem NAS liegen.
+    func testLargeLibraryWithFlakyNetworkAndShortRuns() async throws {
+        let count = 20_000
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage(seed: 42)
+        await remote.setWriteFailureRate(0.1)
+        let clock = TestClock()
+        let engine = makeEngine(store: store, remote: remote, clock: clock, batchSize: 50)
+        let assets = makeAssets(count)
+
+        try await engine.enqueue(assets)
+
+        var runs = 0
+        while true {
+            runs += 1
+            XCTAssertLessThan(runs, 500, "Sync kommt nicht zum Ende")
+            // Jeder Lauf arbeitet alles ab, was gerade dran ist. Fehlgeschlagene
+            // Dateien warten, bis ihre Wartezeit vorbei ist.
+            let summary = try await engine.run(until: clock.now().addingTimeInterval(3600))
+            let stats = try await store.stats()
+            if stats.done == count { break }
+            XCTAssertFalse(summary.stoppedEarly)
+            // Zeit vergehen lassen, damit fehlgeschlagene Dateien wieder dran sind.
+            clock.advance(25 * 60 * 60)
+        }
+
+        let files = await remote.files
+        XCTAssertEqual(files.count, count, "keine Duplikate, keine Reste")
+        XCTAssertTrue(files.keys.allSatisfy { !$0.hasSuffix(".partial") })
+        for asset in assets {
+            XCTAssertEqual(files[builder.path(for: asset)], FakeExporter.content(for: asset))
+        }
+    }
+
+    func testCancellationLeavesQueueConsistent() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        let engine = makeEngine(store: store, remote: remote, batchSize: 10)
+        let assets = makeAssets(2_000)
+        try await engine.enqueue(assets)
+
+        let task = Task { try await engine.run() }
+        try await Task.sleep(nanoseconds: 5_000_000)
+        task.cancel()
+        _ = try? await task.value
+
+        // Nach dem Abbruch hängt nichts auf "uploading", ein neuer Lauf macht alles fertig.
+        _ = try await engine.run()
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 2_000)
+        XCTAssertEqual(stats.uploading, 0)
+        let files = await remote.files
+        XCTAssertEqual(files.count, 2_000)
+    }
+}

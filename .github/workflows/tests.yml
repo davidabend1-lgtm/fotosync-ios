@@ -1,0 +1,16 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core-tests:
+    # Linux reicht für den Sync-Kern und ist im kostenlosen Kontingent
+    # deutlich günstiger als macOS-Runner.
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: swift test
