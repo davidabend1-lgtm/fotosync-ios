@@ -63,6 +63,16 @@ public actor SyncEngine {
         var summary = RunSummary()
         _ = try await store.resetInterrupted()
 
+        // Nicht im Heimnetz? Dann gar nicht erst anfangen, statt jede Datei
+        // als fehlgeschlagen zu markieren.
+        do {
+            try await remote.checkConnection()
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            throw SyncError.remoteUnavailable(String(describing: error))
+        }
+
         while true {
             if shouldStop(deadline) { summary.stoppedEarly = true; return summary }
             let batch = try await store.nextBatch(limit: config.batchSize, now: now())
@@ -127,7 +137,21 @@ public actor SyncEngine {
             try await store.update(entry)
             removeTemp(tempFile)
             throw CancellationError()
+        } catch let error as PermanentAssetError {
+            entry.state = .skipped
+            entry.lastError = String(describing: error)
+            try await store.update(entry)
+            summary.skipped += 1
         } catch {
+            removeTemp(tempFile)
+            tempFile = nil
+            // Verbindung weg? Dann liegt es nicht an dieser Datei: Eintrag ohne
+            // Fehlversuch zurücklegen und den Lauf beenden.
+            if !(await isRemoteReachable()) {
+                entry.state = .pending
+                try await store.update(entry)
+                throw SyncError.remoteUnavailable(String(describing: error))
+            }
             entry.attempts += 1
             entry.lastError = String(describing: error)
             entry.state = .failed(retryAfter: now().addingTimeInterval(retryDelay(attempts: entry.attempts)))
@@ -138,6 +162,15 @@ public actor SyncEngine {
     }
 
     // MARK: - Hilfsfunktionen
+
+    private func isRemoteReachable() async -> Bool {
+        do {
+            try await remote.checkConnection()
+            return true
+        } catch {
+            return false
+        }
+    }
 
     private func shouldStop(_ deadline: Date) -> Bool {
         Task.isCancelled || now() >= deadline
@@ -169,4 +202,6 @@ public actor SyncEngine {
 
 public enum SyncError: Error, Equatable {
     case sizeMismatch(path: String)
+    /// Das NAS ist nicht erreichbar; der Lauf wurde beendet, ohne Dateien als fehlerhaft zu markieren.
+    case remoteUnavailable(String)
 }

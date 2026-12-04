@@ -17,6 +17,8 @@ public protocol QueueStore: Sendable {
 
 /// Das NAS. In der App: SMB über AMSMB2 oder SMBClient.
 public protocol RemoteStorage: Sendable {
+    /// Wirft, wenn das NAS gerade nicht erreichbar ist (z. B. nicht im Heimnetz).
+    func checkConnection() async throws
     /// Größe der Datei in Bytes, `nil` wenn sie nicht existiert.
     func fileSize(at path: String) async throws -> Int64?
     func createDirectory(at path: String) async throws
@@ -26,6 +28,10 @@ public protocol RemoteStorage: Sendable {
     func move(from: String, to: String) async throws
     func remove(at path: String) async throws
 }
+
+/// Fehler, bei denen ein erneuter Versuch sinnlos ist (z. B. Foto gelöscht).
+/// Der Eintrag wird dann übersprungen statt immer wieder versucht.
+public protocol PermanentAssetError: Error {}
 
 /// Holt die Originaldatei eines Fotos als temporäre Datei.
 /// In der App: PHAssetResourceManager.writeData mit Netzwerkzugriff für iCloud.

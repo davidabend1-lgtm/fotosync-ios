@@ -70,6 +70,11 @@ actor SMBRemoteStorage: RemoteStorage {
 
     // MARK: - RemoteStorage
 
+    func checkConnection() async throws {
+        // Ein kurzer Blick in die Freigabe: klappt das, steht die Verbindung wirklich.
+        _ = try await withClient { try await $0.contentsOfDirectory(atPath: "/") }
+    }
+
     func fileSize(at path: String) async throws -> Int64? {
         do {
             let attrs = try await withClient { try await $0.attributesOfItem(atPath: path) }
@@ -102,7 +107,20 @@ actor SMBRemoteStorage: RemoteStorage {
             if try await fileSize(at: path) != nil {
                 try await remove(at: path)
             }
-            try await withClient { try await $0.uploadItem(at: localFile, toPath: path, progress: nil) }
+            // Bei Abbruch durch iOS den laufenden Upload sofort stoppen (wichtig bei großen Videos).
+            let flag = CancelFlag()
+            do {
+                try await withTaskCancellationHandler {
+                    try await withClient {
+                        try await $0.uploadItem(at: localFile, toPath: path, progress: { _ in !flag.isSet })
+                    }
+                } onCancel: {
+                    flag.set()
+                }
+            } catch {
+                if flag.isSet { throw CancellationError() }
+                throw error
+            }
             return
         }
 
@@ -153,5 +171,20 @@ actor SMBRemoteStorage: RemoteStorage {
             return false
         }
         return codes.contains(code)
+    }
+}
+
+/// Threadsicherer Merker für "abbrechen", lesbar aus dem Fortschritts-Callback von AMSMB2.
+final class CancelFlag: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value = false
+
+    var isSet: Bool {
+        lock.lock(); defer { lock.unlock() }
+        return value
+    }
+
+    func set() {
+        lock.lock(); value = true; lock.unlock()
     }
 }

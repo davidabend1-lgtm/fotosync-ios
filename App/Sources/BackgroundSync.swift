@@ -43,10 +43,16 @@ enum BackgroundSync {
         let work = Task { @MainActor in
             await SyncCoordinator.shared.run(trigger: .nightly)
         }
-        task.expirationHandler = { work.cancel() }
+        let completion = CompleteOnce(task)
+        // Wenn iOS die Zeit beendet: sofort abbrechen und sofort zurückmelden,
+        // sonst plant iOS künftige Nachtläufe seltener ein.
+        task.expirationHandler = {
+            work.cancel()
+            completion.complete(success: false)
+        }
         Task {
             let ok = await work.value
-            task.setTaskCompleted(success: ok)
+            completion.complete(success: ok)
         }
     }
 
@@ -81,10 +87,31 @@ enum BackgroundSync {
                 task.updateTitle("Fotos sichern", subtitle: "\(done) von \(total)")
             }
         }
-        task.expirationHandler = { work.cancel() }
+        let completion = CompleteOnce(task)
+        task.expirationHandler = {
+            work.cancel()
+            completion.complete(success: false)
+        }
         Task {
             let ok = await work.value
-            task.setTaskCompleted(success: ok)
+            completion.complete(success: ok)
         }
+    }
+}
+
+/// Meldet eine Hintergrund-Aufgabe genau einmal als beendet.
+private final class CompleteOnce: @unchecked Sendable {
+    private let lock = NSLock()
+    private var done = false
+    private let task: BGTask
+
+    init(_ task: BGTask) { self.task = task }
+
+    func complete(success: Bool) {
+        lock.lock()
+        let first = !done
+        done = true
+        lock.unlock()
+        if first { task.setTaskCompleted(success: success) }
     }
 }

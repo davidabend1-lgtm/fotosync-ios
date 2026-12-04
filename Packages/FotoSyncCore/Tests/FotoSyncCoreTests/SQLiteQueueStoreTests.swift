@@ -49,6 +49,16 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertTrue(notYet.isEmpty)
     }
 
+    func testSkippedStateRoundTrip() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        _ = try await store.insertIfMissing([entry(0, state: .skipped), entry(1)])
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.skipped, 1)
+        XCTAssertEqual(stats.pending, 1)
+        let batch = try await store.nextBatch(limit: 10, now: Date())
+        XCTAssertEqual(batch.map(\.remotePath), ["Fotos/1"])
+    }
+
     func testNewestFirstAndResetInterrupted() async throws {
         let store = try SQLiteQueueStore(url: url)
         _ = try await store.insertIfMissing([entry(0), entry(1, state: .uploading), entry(2, state: .done)])

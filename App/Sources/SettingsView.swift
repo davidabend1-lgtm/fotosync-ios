@@ -117,7 +117,7 @@ struct SettingsView: View {
     private func runTest() {
         test = .running
         Task {
-            let result = await SyncCoordinator.shared.testConnection(settings: settings, password: password)
+            let result = await SyncCoordinator.shared.testConnection(settings: settings.normalized(), password: password)
             test = result.success ? .success(result.message) : .failure(result.message)
         }
     }

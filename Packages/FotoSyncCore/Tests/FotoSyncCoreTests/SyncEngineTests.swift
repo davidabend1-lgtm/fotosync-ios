@@ -224,4 +224,72 @@ final class SyncEngineTests: XCTestCase {
         let files = await remote.files
         XCTAssertEqual(files.count, 2_000)
     }
+
+    // MARK: - NAS nicht erreichbar / gelöschte Fotos
+
+    func testDoesNotStartWhenNASUnreachable() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        await remote.setAvailable(false)
+        let engine = makeEngine(store: store, remote: remote)
+        try await engine.enqueue(makeAssets(20))
+
+        do {
+            _ = try await engine.run()
+            XCTFail("Lauf hätte abbrechen müssen")
+        } catch let error as SyncError {
+            guard case .remoteUnavailable = error else { return XCTFail("falscher Fehler: \(error)") }
+        }
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.pending, 20, "kein Eintrag darf als Fehler markiert werden")
+        XCTAssertEqual(stats.failed, 0)
+    }
+
+    func testConnectionLossMidRunKeepsEntriesPendingAndResumesLater() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        await remote.setDisconnectAfterWrites(5)
+        let engine = makeEngine(store: store, remote: remote)
+        try await engine.enqueue(makeAssets(30))
+
+        do {
+            _ = try await engine.run()
+            XCTFail("Lauf hätte abbrechen müssen")
+        } catch SyncError.remoteUnavailable {}
+
+        var stats = try await store.stats()
+        XCTAssertEqual(stats.done, 5)
+        XCTAssertEqual(stats.failed, 0, "Verbindungsabbruch ist kein Fehler der Datei")
+        XCTAssertEqual(stats.pending, 25)
+
+        // Wieder zu Hause: alles läuft durch.
+        await remote.setDisconnectAfterWrites(nil)
+        await remote.setAvailable(true)
+        _ = try await engine.run()
+        stats = try await store.stats()
+        XCTAssertEqual(stats.done, 30)
+        let files = await remote.files
+        XCTAssertEqual(files.count, 30)
+    }
+
+    func testDeletedPhotoIsSkippedNotRetried() async throws {
+        let store = InMemoryQueueStore()
+        let clock = TestClock()
+        let assets = makeAssets(5)
+        let engine = makeEngine(store: store, exporter: FakeExporter(goneIDs: [assets[2].id]), clock: clock)
+
+        try await engine.enqueue(assets)
+        let first = try await engine.run()
+        XCTAssertEqual(first.uploaded, 4)
+        XCTAssertEqual(first.skipped, 1)
+        XCTAssertEqual(first.failed, 0)
+
+        clock.advance(48 * 60 * 60)
+        let second = try await engine.run()
+        XCTAssertEqual(second.skipped, 0, "übersprungene Fotos werden nicht erneut versucht")
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 4)
+        XCTAssertEqual(stats.skipped, 1)
+        XCTAssertEqual(stats.relevantTotal, 4)
+    }
 }

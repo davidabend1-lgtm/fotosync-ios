@@ -21,7 +21,7 @@ public actor InMemoryQueueStore: QueueStore {
             switch entry.state {
             case .pending: return true
             case .failed(let retryAfter): return retryAfter <= now
-            case .uploading, .done: return false
+            case .uploading, .done, .skipped: return false
             }
         }
         let sorted = due.sorted { a, b in
@@ -56,6 +56,7 @@ public actor InMemoryQueueStore: QueueStore {
             case .uploading: s.uploading += 1
             case .done: s.done += 1
             case .failed: s.failed += 1
+            case .skipped: s.skipped += 1
             }
         }
         return s
