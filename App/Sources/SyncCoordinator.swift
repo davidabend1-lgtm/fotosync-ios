@@ -166,7 +166,7 @@ final class SyncCoordinator {
                 UserDefaults.standard.set(lastSuccess, forKey: "lastSuccess")
             }
             // Das NAS war erreichbar und es wurde gearbeitet: Erinnerung nach hinten schieben.
-            scheduleReminder(days: settings.reminderDays)
+            scheduleReminder(days: settings.effectiveReminderDays)
 
             var parts = ["\(summary.uploaded) gesichert"]
             if summary.skippedAlreadyOnNAS > 0 { parts.append("\(summary.skippedAlreadyOnNAS) schon vorhanden") }

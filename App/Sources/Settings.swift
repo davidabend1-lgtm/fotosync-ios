@@ -14,8 +14,43 @@ struct SyncSettings: Equatable, Sendable {
     var earliestHour = 1
     /// Nachtlauf nur, wenn das iPhone am Strom hängt.
     var onlyWhileCharging = true
-    /// Erinnerung, wenn so viele Tage nichts gesichert wurde (0 = aus).
+    /// Erinnerung, wenn so viele Tage nach der fälligen Sicherung nichts gesichert wurde (0 = aus).
     var reminderDays = 3
+
+    /// Zeitplan der automatischen Sicherung, siehe `BackupSchedule`.
+    enum ScheduleKind: String, CaseIterable, Sendable { case days, weekdays, months }
+    var scheduleKind = ScheduleKind.days
+    var intervalDays = 1
+    var intervalMonths = 1
+    /// Wochentage wie `Calendar`: 1 = Sonntag … 7 = Samstag.
+    var weekdays: Set<Int> = [1, 2, 3, 4, 5, 6, 7]
+
+    var schedule: BackupSchedule {
+        switch scheduleKind {
+        case .days: return .everyDays(intervalDays)
+        case .weekdays: return .weekdays(weekdays)
+        case .months: return .everyMonths(intervalMonths)
+        }
+    }
+
+    /// Kurzbeschreibung für die Startseite, z. B. „Alle 3 Tage“ oder „Mo, Do“.
+    var scheduleDescription: String {
+        switch scheduleKind {
+        case .days: return intervalDays == 1 ? "Jede Nacht" : "Alle \(intervalDays) Tage"
+        case .months: return intervalMonths == 1 ? "Jeden Monat" : "Alle \(intervalMonths) Monate"
+        case .weekdays:
+            if weekdays.count == 7 || weekdays.isEmpty { return "Jede Nacht" }
+            return Self.weekdayOrder.filter { weekdays.contains($0) }
+                .map { Self.weekdaySymbol($0) }.joined(separator: ", ")
+        }
+    }
+
+    /// Montag zuerst, wie in der Schweiz und in Deutschland üblich.
+    static let weekdayOrder = [2, 3, 4, 5, 6, 7, 1]
+
+    static func weekdaySymbol(_ weekday: Int) -> String {
+        ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][(weekday - 1 + 7) % 7]
+    }
 
     var isComplete: Bool {
         !host.isEmpty && !share.isEmpty && !username.isEmpty && !ownerName.isEmpty
@@ -25,6 +60,8 @@ struct SyncSettings: Equatable, Sendable {
         static let host = "host", share = "share", username = "username", owner = "ownerName"
         static let root = "rootFolder", hour = "earliestHour", charging = "onlyWhileCharging"
         static let reminder = "reminderDays"
+        static let scheduleKind = "scheduleKind", intervalDays = "intervalDays"
+        static let intervalMonths = "intervalMonths", weekdays = "scheduleWeekdays"
     }
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
@@ -47,6 +84,19 @@ struct SyncSettings: Equatable, Sendable {
         if defaults.object(forKey: Key.hour) != nil { s.earliestHour = defaults.integer(forKey: Key.hour) }
         if defaults.object(forKey: Key.charging) != nil { s.onlyWhileCharging = defaults.bool(forKey: Key.charging) }
         if defaults.object(forKey: Key.reminder) != nil { s.reminderDays = defaults.integer(forKey: Key.reminder) }
+        if let kind = defaults.string(forKey: Key.scheduleKind).flatMap(ScheduleKind.init(rawValue:)) {
+            s.scheduleKind = kind
+        }
+        if defaults.object(forKey: Key.intervalDays) != nil {
+            s.intervalDays = min(max(defaults.integer(forKey: Key.intervalDays), 1), 31)
+        }
+        if defaults.object(forKey: Key.intervalMonths) != nil {
+            s.intervalMonths = min(max(defaults.integer(forKey: Key.intervalMonths), 1), 12)
+        }
+        if let days = defaults.array(forKey: Key.weekdays) as? [Int] {
+            let valid = Set(days.filter { (1...7).contains($0) })
+            if !valid.isEmpty { s.weekdays = valid }
+        }
         return s
     }
 
@@ -80,15 +130,31 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(earliestHour, forKey: Key.hour)
         defaults.set(onlyWhileCharging, forKey: Key.charging)
         defaults.set(reminderDays, forKey: Key.reminder)
+        defaults.set(scheduleKind.rawValue, forKey: Key.scheduleKind)
+        defaults.set(intervalDays, forKey: Key.intervalDays)
+        defaults.set(intervalMonths, forKey: Key.intervalMonths)
+        defaults.set(weekdays.sorted(), forKey: Key.weekdays)
     }
 
-    /// Nächster Zeitpunkt mit der eingestellten Stunde, frühestens in 15 Minuten.
+    /// Zeitpunkt der letzten vollständigen Sicherung (setzt `SyncCoordinator`).
+    static func lastSuccess(from defaults: UserDefaults = .standard) -> Date? {
+        defaults.object(forKey: "lastSuccess") as? Date
+    }
+
+    /// Ist die automatische Sicherung jetzt fällig?
+    func isDue(at now: Date = Date(), calendar: Calendar = .current) -> Bool {
+        schedule.isDue(at: now, lastSuccess: Self.lastSuccess(), calendar: calendar)
+    }
+
+    /// Nächste fällige Nacht zur eingestellten Stunde, frühestens in 15 Minuten.
     func nextEarliestStart(after now: Date = Date(), calendar: Calendar = .current) -> Date {
-        let minimum = now.addingTimeInterval(15 * 60)
-        let next = calendar.nextDate(after: now,
-                                     matching: DateComponents(hour: earliestHour, minute: 0),
-                                     matchingPolicy: .nextTime) ?? minimum
-        return max(next, minimum)
+        schedule.nextRun(after: now, lastSuccess: Self.lastSuccess(), hour: earliestHour, calendar: calendar)
+    }
+
+    /// Tage ohne Sicherung, nach denen die Erinnerung kommt (0 = aus).
+    /// Bei seltenen Sicherungen zählt der Abstand des Zeitplans mit.
+    var effectiveReminderDays: Int {
+        reminderDays == 0 ? 0 : reminderDays + schedule.longestGapDays - 1
     }
 }
 
