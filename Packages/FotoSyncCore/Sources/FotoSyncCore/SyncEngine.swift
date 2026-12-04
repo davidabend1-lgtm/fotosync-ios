@@ -56,7 +56,10 @@ public actor SyncEngine {
 
     /// Arbeitet die Warteschlange ab, bis sie leer ist, `deadline` erreicht ist
     /// oder die Task abgebrochen wird.
-    public func run(until deadline: Date = .distantFuture) async throws -> RunSummary {
+    /// `onProgress` wird nach jeder Datei mit dem bisherigen Ergebnis aufgerufen,
+    /// z. B. für die Fortschrittsanzeige der Live-Aktivität.
+    public func run(until deadline: Date = .distantFuture,
+                    onProgress: (@Sendable (RunSummary) -> Void)? = nil) async throws -> RunSummary {
         var summary = RunSummary()
         _ = try await store.resetInterrupted()
 
@@ -68,6 +71,7 @@ public actor SyncEngine {
             for entry in batch {
                 if shouldStop(deadline) { summary.stoppedEarly = true; return summary }
                 try await process(entry, summary: &summary)
+                onProgress?(summary)
             }
         }
     }

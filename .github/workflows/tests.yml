@@ -1,16 +1,43 @@
 name: Tests
 
 on:
-  push:
   pull_request:
+  push:
+    branches: [main]
 
 jobs:
-  core-tests:
-    # Linux reicht für den Sync-Kern und ist im kostenlosen Kontingent
-    # deutlich günstiger als macOS-Runner.
+  core-tests-linux:
+    # Linux ist im kostenlosen Kontingent deutlich günstiger als macOS.
     runs-on: ubuntu-latest
     container: swift:6.0
     steps:
       - uses: actions/checkout@v4
-      - name: Tests
+      - name: Tests Sync-Kern
+        working-directory: Packages/FotoSyncCore
         run: swift test
+
+  ios-build:
+    # Prüft SQLite-Tests und dass die iOS-App baut (ohne Signatur).
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Neuestes Xcode wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          echo "Verwende $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+      - name: Tests Sync-Kern (macOS, inkl. SQLite)
+        working-directory: Packages/FotoSyncCore
+        run: swift test
+      - name: Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen
+      - name: App bauen
+        run: |
+          xcodebuild build \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
