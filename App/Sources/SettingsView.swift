@@ -1,3 +1,4 @@
+import FotoSyncCore
 import SwiftUI
 
 struct SettingsView: View {
@@ -5,6 +6,7 @@ struct SettingsView: View {
     @State private var settings = SyncSettings.load()
     @State private var password = Keychain.loadPassword() ?? ""
     @State private var test: ConnectionTest = .idle
+    @State private var folderBrowser: SMBRemoteStorage?
     private let showsCancel: Bool
     private let onSave: (() -> Void)?
 
@@ -27,7 +29,7 @@ struct SettingsView: View {
                 } header: {
                     Label("Wer bist du?", systemImage: "person.fill")
                 } footer: {
-                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/Jahr/Monat. Jede Person braucht einen eigenen Namen. Später ändern legt einen neuen Ordner an.")
+                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/Jahr/Monat. Jede Person braucht einen eigenen Namen. Name oder Hauptordner später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind.")
                 }
 
                 Section {
@@ -39,6 +41,12 @@ struct SettingsView: View {
                             .multilineTextAlignment(.trailing)
                     }
                     LabeledField("Hauptordner", text: $settings.rootFolder, prompt: "Fotos")
+                    Button {
+                        openFolderBrowser()
+                    } label: {
+                        Label("Ordner auf dem NAS wählen …", systemImage: "folder.badge.gearshape")
+                    }
+                    .disabled(settings.host.isEmpty || settings.username.isEmpty || password.isEmpty)
 
                     Button {
                         runTest()
@@ -57,6 +65,27 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Picker("Sichern", selection: $settings.scheduleKind) {
+                        Text("Alle … Tage").tag(SyncSettings.ScheduleKind.days)
+                        Text("An Wochentagen").tag(SyncSettings.ScheduleKind.weekdays)
+                        Text("Alle … Monate").tag(SyncSettings.ScheduleKind.months)
+                    }
+                    switch settings.scheduleKind {
+                    case .days:
+                        Picker("Wie oft", selection: $settings.intervalDays) {
+                            ForEach(BackupSchedule.dayChoices, id: \.self) { n in
+                                Text(n == 1 ? "Jede Nacht" : "Alle \(n) Tage").tag(n)
+                            }
+                        }
+                    case .months:
+                        Picker("Wie oft", selection: $settings.intervalMonths) {
+                            ForEach(BackupSchedule.monthChoices, id: \.self) { n in
+                                Text(n == 1 ? "Jeden Monat" : "Alle \(n) Monate").tag(n)
+                            }
+                        }
+                    case .weekdays:
+                        WeekdayPicker(selection: $settings.weekdays)
+                    }
                     Picker("Frühestens ab", selection: $settings.earliestHour) {
                         ForEach(0..<24, id: \.self) { hour in
                             Text(String(format: "%02d:00 Uhr", hour)).tag(hour)
@@ -65,18 +94,23 @@ struct SettingsView: View {
                     Toggle("Nur beim Laden", isOn: $settings.onlyWhileCharging)
                     Stepper(value: $settings.reminderDays, in: 0...14) {
                         LabeledContent("Erinnerung",
-                                       value: settings.reminderDays == 0 ? "Aus" : "nach \(settings.reminderDays) Tagen")
+                                       value: settings.reminderDays == 0 ? "Aus" : "\(settings.reminderDays) Tage nach Fälligkeit")
                     }
                 } header: {
-                    Label("Nachtlauf", systemImage: "moon.stars.fill")
+                    Label("Automatische Sicherung", systemImage: "moon.stars.fill")
                 } footer: {
-                    Text("iOS startet die Sicherung frühestens zur gewählten Uhrzeit, wenn das iPhone im WLAN ist. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS den Nachtlauf aus.")
+                    Text("Nächste Sicherung frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist\(settings.onlyWhileCharging ? " und lädt" : ""). Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
                 }
 
                 AboutSection()
             }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
+            .sheet(item: $folderBrowser) { storage in
+                NASFolderPicker(storage: storage, shareName: settings.normalized().share) { folder in
+                    settings.rootFolder = folder
+                }
+            }
             .toolbar {
                 if showsCancel {
                     ToolbarItem(placement: .cancellationAction) {
@@ -121,6 +155,13 @@ struct SettingsView: View {
         }
     }
 
+    private func openFolderBrowser() {
+        let s = settings.normalized()
+        folderBrowser = SMBRemoteStorage(config: .init(host: s.host, share: s.share,
+                                                       username: s.username, password: password,
+                                                       encryption: EncryptionSetting.load()))
+    }
+
     private func runTest() {
         test = .running
         Task {
@@ -149,4 +190,40 @@ private struct LabeledField: View {
                 .autocorrectionDisabled()
         }
     }
+}
+
+/// Wochentage zum Antippen, Montag zuerst. Mindestens ein Tag bleibt gewählt.
+private struct WeekdayPicker: View {
+    @Binding var selection: Set<Int>
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(SyncSettings.weekdayOrder, id: \.self) { day in
+                let isOn = selection.contains(day)
+                Button {
+                    if isOn {
+                        if selection.count > 1 { selection.remove(day) }
+                    } else {
+                        selection.insert(day)
+                    }
+                } label: {
+                    Text(SyncSettings.weekdaySymbol(day))
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                        .foregroundStyle(isOn ? Color.white : Color.primary)
+                        .background(isOn ? Color.accentColor : Color.secondary.opacity(0.15),
+                                    in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(SyncSettings.weekdaySymbol(day))
+                .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+/// Für `.sheet(item:)`: jede Ordnerwahl ist eine eigene Verbindung.
+extension SMBRemoteStorage: Identifiable {
+    nonisolated var id: ObjectIdentifier { ObjectIdentifier(self) }
 }

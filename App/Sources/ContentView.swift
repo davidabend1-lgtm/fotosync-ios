@@ -349,15 +349,21 @@ private struct NightlyCard: View {
                 Text("Automatische Sicherung")
                     .font(.headline)
                 InfoRow(symbol: "moon.stars.fill", tint: .indigo,
-                        title: "Nachts ab \(String(format: "%02d:00", settings.earliestHour)) Uhr",
-                        detail: "Den genauen Zeitpunkt wählt iOS.")
+                        title: "\(settings.scheduleDescription), ab \(String(format: "%02d:00", settings.earliestHour)) Uhr",
+                        detail: "Nächste frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))). Den genauen Zeitpunkt wählt iOS.")
                 InfoRow(symbol: settings.onlyWhileCharging ? "bolt.fill" : "bolt.slash.fill",
                         tint: .green,
                         title: settings.onlyWhileCharging ? "Nur beim Laden" : "Auch ohne Ladegerät",
                         detail: "Und nur im WLAN zu Hause.")
                 InfoRow(symbol: "externaldrive.fill.badge.wifi", tint: Theme.accent,
                         title: settings.host,
-                        detail: "\(settings.share)/\(settings.rootFolder)/\(settings.ownerName)")
+                        detail: ([settings.share, settings.rootFolder, settings.ownerName]
+                            .filter { !$0.isEmpty }).joined(separator: "/"))
+                InfoRow(symbol: "clock.arrow.circlepath", tint: .gray,
+                        title: "Letzter Nachtlauf",
+                        detail: BackgroundSync.lastNightlyStart.map {
+                            $0.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())
+                        } ?? "Noch keiner. iOS startet ihn meist erst nach ein paar Nächten.")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

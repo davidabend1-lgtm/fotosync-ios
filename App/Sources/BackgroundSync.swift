@@ -39,6 +39,12 @@ enum BackgroundSync {
 
     // MARK: - Nachtlauf
 
+    /// Wann iOS den Nachtlauf zuletzt gestartet hat. Zur Kontrolle auf der Startseite.
+    static let lastNightlyStartKey = "lastNightlyStart"
+    static var lastNightlyStart: Date? {
+        UserDefaults.standard.object(forKey: lastNightlyStartKey) as? Date
+    }
+
     static func scheduleNightly() {
         let settings = SyncSettings.load()
         let request = BGProcessingTaskRequest(identifier: nightlyID)
@@ -56,6 +62,12 @@ enum BackgroundSync {
     private static func handleNightly(_ task: BGProcessingTask) {
         // Gleich den nächsten Nachtlauf anmelden, egal wie dieser ausgeht.
         scheduleNightly()
+        UserDefaults.standard.set(Date(), forKey: lastNightlyStartKey)
+        // Laut Zeitplan noch nicht fällig (z. B. Einstellung geändert): nichts tun.
+        guard SyncSettings.load().isDue() else {
+            task.setTaskCompleted(success: true)
+            return
+        }
         let work = Task { @MainActor in
             await SyncCoordinator.shared.run(trigger: .nightly)
         }

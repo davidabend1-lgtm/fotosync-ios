@@ -181,6 +181,23 @@ actor SMBRemoteStorage: RemoteStorage {
         try await withClient { try await $0.removeFile(atPath: path) }
     }
 
+    // MARK: - Ordner durchsuchen (Ordnerwahl in den Einstellungen)
+
+    /// Namen der Unterordner von `path` (relativ zur Freigabe, "" = oberste Ebene),
+    /// ohne versteckte Ordner, alphabetisch sortiert.
+    func subfolders(of path: String) async throws -> [String] {
+        let dir = path.isEmpty ? "/" : path
+        let items = try await withClient { try await $0.contentsOfDirectory(atPath: dir) }
+        return items.compactMap { item -> String? in
+            let isDirectory = (item[.isDirectoryKey] as? Bool)
+                ?? ((item[.fileResourceTypeKey] as? URLFileResourceType) == .directory)
+            guard isDirectory, let name = item[.nameKey] as? String,
+                  !name.isEmpty, !name.hasPrefix("."), name != "$RECYCLE.BIN" else { return nil }
+            return name
+        }
+        .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+    }
+
     // MARK: - Hilfen
 
     private func directoryExists(_ path: String) async throws -> Bool {
