@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# Neuer Push auf denselben Zweig bricht den alten Lauf ab (spart Mac-Minuten).
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   core-tests-linux:
     # Linux ist im kostenlosen Kontingent deutlich günstiger als macOS.
@@ -21,7 +26,11 @@ jobs:
 
   ios-build:
     # Prüft SQLite-Tests und dass die iOS-App baut (ohne Signatur).
+    # Mac-Minuten zählen bei privaten Repositories zehnfach: nur bei Pull Requests,
+    # nicht noch einmal nach dem Mergen auf main.
+    if: github.event_name == 'pull_request'
     runs-on: macos-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Neuestes Xcode wählen

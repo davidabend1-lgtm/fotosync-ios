@@ -37,7 +37,7 @@ targets:
     settings:
       base:
         # Bundle-ID: vor dem ersten Hochladen ggf. anpassen, danach nie mehr ändern (siehe README).
-        PRODUCT_BUNDLE_IDENTIFIER: ch.davidabend.fotosync
+        PRODUCT_BUNDLE_IDENTIFIER: ch.davidabend.fotonest
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: "1"
@@ -48,14 +48,14 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: FotoSync
+        CFBundleDisplayName: Fotonest
         CFBundleDevelopmentRegion: de
         CFBundleLocalizations: [de]
         UILaunchScreen: {}
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSPhotoLibraryUsageDescription: FotoSync liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte.
-        NSLocalNetworkUsageDescription: FotoSync verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
+        NSPhotoLibraryUsageDescription: Fotonest liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte.
+        NSLocalNetworkUsageDescription: Fotonest verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
         UIBackgroundModes: [processing]
         BGTaskSchedulerPermittedIdentifiers:
           - $(PRODUCT_BUNDLE_IDENTIFIER).nightly

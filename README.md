@@ -1,4 +1,6 @@
-# FotoSync
+# Fotonest
+
+Im App Store heisst die App **Fotonest**. Intern (Repository, Xcode-Ziel, Code) heisst sie weiter FotoSync.
 
 iOS-App, die die Fotos und Videos der Familien-iPhones automatisch auf das FRITZ!NAS sichert: nachts beim Laden und sofort per Knopf.
 
@@ -56,9 +58,9 @@ Hinweis: Die SMB-Verbindung und die Hintergrund-Aufgaben funktionieren nur auf e
 
 ## Verkauf im App Store: noch offen
 
-- Bundle-ID ist `ch.davidabend.fotosync` (in `project.yml`). Vor dem ersten Hochladen ggf. ändern, danach nie mehr.
+- Bundle-ID ist `ch.davidabend.fotonest` (in `project.yml`). Vor dem ersten Hochladen ggf. ändern, danach nie mehr.
 - Datenschutzerklärung und Support-Seite veröffentlichen und in `App/Sources/AboutView.swift` (`AppLinks`) sowie in App Store Connect eintragen.
-- Lizenz: AMSMB2 und libsmb2 stehen unter LGPL 2.1 (Hinweis und Lizenztext sind in der App unter Einstellungen > Open-Source-Lizenzen).
+- Lizenz: AMSMB2 und libsmb2 stehen unter LGPL 2.1. Erfüllt durch Hinweis, Lizenztext und schriftliches Angebot der Objektdateien in der App (Einstellungen > Open-Source-Lizenzen) und das Paket aus dem TestFlight-Workflow; siehe `docs/LGPL-Neuverlinken.md`. Paket jeder ausgelieferten Version 3 Jahre aufbewahren.
 - Exportkontrolle (Verschlüsselung) in App Store Connect beantworten, danach ggf. `ITSAppUsesNonExemptEncryption` in `project.yml` setzen.
 - App-Prüfung: Apple hat kein FRITZ!NAS. In den Prüfhinweisen ein kurzes Video vom echten Ablauf verlinken.
 

@@ -70,6 +70,7 @@ jobs:
             -configuration Release \
             -destination "generic/platform=iOS" \
             -archivePath "$RUNNER_TEMP/FotoSync.xcarchive" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
@@ -106,6 +107,29 @@ jobs:
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
           echo "Hochgeladen: Build ${{ github.run_number }}. In App Store Connect > TestFlight erscheint er nach der Verarbeitung (ca. 10-30 Minuten)."
+
+      - name: LGPL-Paket (Objektdateien zum Neuverlinken)
+        # AMSMB2/libsmb2 stehen unter LGPL 2.1: Wer danach fragt, bekommt die Objektdateien
+        # von Fotonest, um die App mit einer veränderten Bibliothek neu zu verlinken.
+        # Das Paket bleibt 90 Tage als Artefakt dieses Laufs; zum Aufbewahren herunterladen.
+        run: |
+          KIT="$RUNNER_TEMP/lgpl-kit"
+          mkdir -p "$KIT/objects"
+          find "$RUNNER_TEMP/dd/Build/Intermediates.noindex/ArchiveIntermediates" \
+            -path "*Objects-normal/arm64/*" \( -name "*.o" -o -name "*.LinkFileList" \) \
+            -not -path "*AMSMB2*" -not -path "*SMB2*" \
+            -exec cp {} "$KIT/objects/" \;
+          cp docs/LGPL-Neuverlinken.md "$KIT/README.md"
+          echo "Build ${{ github.run_number }}, Commit ${{ github.sha }}" > "$KIT/VERSION.txt"
+          (cd "$RUNNER_TEMP" && zip -qr "lgpl-kit-build-${{ github.run_number }}.zip" lgpl-kit)
+          ls -l "$KIT/objects" | head
+
+      - name: LGPL-Paket aufbewahren
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgpl-kit-build-${{ github.run_number }}
+          path: ${{ runner.temp }}/lgpl-kit-build-${{ github.run_number }}.zip
+          retention-days: 90
 
       - name: Schlüssel entfernen
         if: always()

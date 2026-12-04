@@ -26,7 +26,7 @@ struct ContentView: View {
                 .padding(.bottom, 24)
             }
             .background(Theme.background.ignoresSafeArea())
-            .navigationTitle("FotoSync")
+            .navigationTitle("Fotonest")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -89,7 +89,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Nur ausgewählte Fotos freigegeben", systemImage: "photo.badge.exclamationmark")
                     .font(.subheadline.weight(.semibold))
-                Text("FotoSync sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter FotoSync > Fotos „Voller Zugriff“ wählen.")
+                Text("Fotonest sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter Fotonest > Fotos „Voller Zugriff“ wählen.")
                     .font(.caption).foregroundStyle(.secondary)
                 Button("iOS-Einstellungen öffnen") {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
