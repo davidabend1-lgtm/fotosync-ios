@@ -16,6 +16,8 @@ actor SMBRemoteStorage: RemoteStorage {
         var encryption: EncryptionPolicy
         /// `true` beim ausdrücklichen Verbindungstest: Verschlüsselung neu bestimmen.
         var reevaluateEncryption = false
+        /// `false`: bewusst unverschlüsselt (schneller, die FRITZ!Box muss nichts entschlüsseln).
+        var useEncryption = true
     }
 
     enum SMBError: LocalizedError {
@@ -44,7 +46,7 @@ actor SMBRemoteStorage: RemoteStorage {
 
     /// Festlegung zur Verschlüsselung nach den bisherigen Verbindungen. Zum Speichern.
     var updatedEncryptionPolicy: EncryptionPolicy {
-        guard let encrypted = lastConnectionEncrypted else { return config.encryption }
+        guard let encrypted = lastConnectionEncrypted, config.useEncryption else { return config.encryption }
         return config.encryption.after(successWithEncryption: encrypted,
                                        reevaluating: config.reevaluateEncryption)
     }
@@ -65,7 +67,9 @@ actor SMBRemoteStorage: RemoteStorage {
         }
         let credential = URLCredential(user: config.username, password: config.password,
                                        persistence: .none)
-        let attempts = config.encryption.attempts(reevaluating: config.reevaluateEncryption)
+        let attempts = config.useEncryption
+            ? config.encryption.attempts(reevaluating: config.reevaluateEncryption)
+            : [false]
         var lastError: Error = SMBError.invalidHost(config.host)
         for encrypted in attempts {
             guard let manager = SMB2Manager(url: url, credential: credential) else {

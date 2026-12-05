@@ -159,15 +159,18 @@ final class SyncCoordinator {
 
     private func performRun(trigger: Trigger, settings: SyncSettings, password: String,
                             deadline: Date, onProgress: (@Sendable (Int, Int) -> Void)?) async -> Bool {
-        let remote = SMBRemoteStorage(config: .init(host: settings.host, share: settings.share,
-                                                    username: settings.username, password: password,
-                                                    encryption: EncryptionSetting.load()))
+        let remote = SMBRemoteStorage(config: settings.storageConfig(password: password))
+        // Weitere Verbindungen für gleichzeitige Uploads (bei vielen kleinen Dateien viel schneller).
+        let extras = (1..<SyncSettings.parallelUploads).map { _ in
+            SMBRemoteStorage(config: settings.storageConfig(password: password))
+        }
+        defer { Task { for extra in extras { await extra.disconnect() } } }
         do {
             let store = try queueStore()
             photos.cleanUpTemporaryFiles()
 
             let engine = SyncEngine(
-                store: store, remote: remote, exporter: CombinedExporter(photos: photos),
+                store: store, remote: remote, extraRemotes: extras, exporter: CombinedExporter(photos: photos),
                 pathBuilder: RemotePathBuilder(root: settings.rootFolder, owner: settings.ownerName))
 
             // Durchsuchen der Mediathek kann bei großen Beständen dauern: nicht auf dem Haupt-Thread.
@@ -175,7 +178,7 @@ final class SyncCoordinator {
             let known = try await store.allIdentifiers()
             let variants = settings.photoVariants
             let includeContacts = settings.includeContacts
-            let (scan, extras, problems) = try await Task.detached {
+            let (scan, extraAssets, problems) = try await Task.detached {
                 let scan = try photos.newAssets(known: known, variants: variants)
                 let files = FolderSources.newFiles(known: known)
                 var extras = files.assets
@@ -184,7 +187,7 @@ final class SyncCoordinator {
                 }
                 return (scan, extras, files.problems)
             }.value
-            try await engine.enqueue(scan.assets + extras)
+            try await engine.enqueue(scan.assets + extraAssets)
             photos.commit(scan)
             folderProblems = problems
 
@@ -311,10 +314,7 @@ final class SyncCoordinator {
     /// Ausdrücklicher Verbindungstest. Bestimmt auch neu, ob verschlüsselt werden muss.
     func testConnection(settings: SyncSettings, password: String) async -> (success: Bool, message: String) {
         if Demo.isActive { return (true, "Verbindung erfolgreich und verschlüsselt.") }
-        let remote = SMBRemoteStorage(config: .init(host: settings.host, share: settings.share,
-                                                    username: settings.username, password: password,
-                                                    encryption: EncryptionSetting.load(),
-                                                    reevaluateEncryption: true))
+        let remote = SMBRemoteStorage(config: settings.storageConfig(password: password, reevaluate: true))
         do {
             let encrypted = try await remote.testConnection()
             EncryptionSetting.save(await remote.updatedEncryptionPolicy)
@@ -327,6 +327,18 @@ final class SyncCoordinator {
                 let speed = try await remote.measureUploadSpeed(in: settings.rootFolder)
                 SpeedMemory.store(speed)
                 speedText = " Geschwindigkeit: " + SpeedMemory.format(speed) + "."
+                // Zum Vergleich unverschlüsselt messen: zeigt, was das Ausschalten bringen würde.
+                if settings.encryptTransfer {
+                    var plain = settings
+                    plain.encryptTransfer = false
+                    let other = SMBRemoteStorage(config: plain.storageConfig(password: password))
+                    if let plainSpeed = try? await other.measureUploadSpeed(in: settings.rootFolder),
+                       plainSpeed > speed * 1.3 {
+                        speedText += " Unverschlüsselt wären es " + SpeedMemory.format(plainSpeed)
+                            + " (Einstellung „Verschlüsselt übertragen“)."
+                    }
+                    await other.disconnect()
+                }
             } catch {
                 writeProblem = ErrorText.describe(error)
             }
@@ -336,6 +348,9 @@ final class SyncCoordinator {
             }
             if encrypted {
                 return (true, "Verbindung erfolgreich und verschlüsselt (SMB3)." + speedText)
+            }
+            if !settings.encryptTransfer {
+                return (true, "Verbindung erfolgreich (unverschlüsselt, wie eingestellt)." + speedText)
             }
             return (true, "Verbindung erfolgreich, aber unverschlüsselt: Das NAS bietet keine "
                 + "SMB3-Verschlüsselung an. Im eigenen WLAN mit WPA2/WPA3 ist das üblich." + speedText)

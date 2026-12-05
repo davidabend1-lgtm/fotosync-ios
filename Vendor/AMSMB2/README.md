@@ -13,3 +13,4 @@ SMB-Integrationstests gegen Samba mit Verschlüsselung.
 
 Geänderte Dateien: `Dependencies/libsmb2/lib/aes128ccm.c`, `Dependencies/libsmb2/lib/smb2-signing.c`
 (Abschnitte mit `FotoNest` markiert). Entfernt wurden nur Dateien für andere Plattformen.
+- `AMSMB2/AMSMB2.swift`: kein `fsync` nach jedem Upload (FotoNest prüft die Grösse auf dem NAS).

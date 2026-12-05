@@ -240,6 +240,48 @@ final class SyncEngineTests: XCTestCase {
         XCTAssertEqual(exporter.leftoverFiles(), 0)
     }
 
+    func testParallelWorkersUploadEverythingExactlyOnce() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        let exporter = FakeExporter(failingIDs: [makeAssets(200)[13].id])
+        // Drei Verbindungen zum selben (gefälschten) NAS.
+        let engine = SyncEngine(store: store, remote: remote, extraRemotes: [remote, remote],
+                                exporter: exporter, pathBuilder: builder, config: .init(batchSize: 20))
+        let assets = makeAssets(200)
+        try await engine.enqueue(assets)
+        let summary = try await engine.run()
+        XCTAssertEqual(summary.uploaded, 199)
+        XCTAssertEqual(summary.failed, 1)
+        let exports = await exporter.exportCount
+        XCTAssertEqual(exports, 200, "jede Datei genau einmal exportiert")
+        XCTAssertEqual(exporter.leftoverFiles(), 0)
+        let files = await remote.files
+        XCTAssertEqual(files.count, 199)
+        XCTAssertTrue(files.keys.allSatisfy { !$0.hasSuffix(".partial") })
+        for asset in assets where asset.id != assets[13].id {
+            XCTAssertEqual(files[builder.path(for: asset)], FakeExporter.content(for: asset))
+        }
+    }
+
+    func testParallelWorkersStopCleanlyOnCancel() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        let exporter = FakeExporter()
+        let engine = SyncEngine(store: store, remote: remote, extraRemotes: [remote, remote],
+                                exporter: exporter, pathBuilder: builder, config: .init(batchSize: 50))
+        try await engine.enqueue(makeAssets(500))
+        let task = Task { try await engine.run() }
+        try await Task.sleep(nanoseconds: 5_000_000)
+        task.cancel()
+        _ = try? await task.value
+        _ = try await engine.run()
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 500)
+        XCTAssertEqual(stats.uploading, 0)
+        try await Task.sleep(nanoseconds: 50_000_000)
+        XCTAssertEqual(exporter.leftoverFiles(), 0)
+    }
+
     func testStoppingDiscardsPrefetchedExport() async throws {
         let store = InMemoryQueueStore()
         let remote = FakeRemoteStorage()

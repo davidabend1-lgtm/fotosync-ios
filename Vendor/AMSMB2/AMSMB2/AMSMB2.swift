@@ -1754,7 +1754,8 @@ extension SMB2Manager {
             }
         }
 
-        try file.fsync()
+        // FotoNest: kein fsync pro Datei. Auf einem USB-Stick an der FRITZ!Box kostet das
+        // bei tausenden kleinen Fotos viel Zeit; FotoNest prüft danach die Grösse auf dem NAS.
     }
 }
 
