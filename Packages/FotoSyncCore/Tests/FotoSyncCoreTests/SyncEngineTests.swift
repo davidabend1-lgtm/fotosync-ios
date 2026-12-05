@@ -225,6 +225,39 @@ final class SyncEngineTests: XCTestCase {
         XCTAssertEqual(files.count, 2_000)
     }
 
+    func testPrefetchedExportsAreUsedOnceAndCleanedUp() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        let exporter = FakeExporter(failingIDs: [makeAssets(30)[7].id])
+        let engine = SyncEngine(store: store, remote: remote, exporter: exporter,
+                                pathBuilder: builder, config: .init(batchSize: 10))
+        try await engine.enqueue(makeAssets(30))
+        let summary = try await engine.run()
+        XCTAssertEqual(summary.uploaded, 29)
+        XCTAssertEqual(summary.failed, 1)
+        let exports = await exporter.exportCount
+        XCTAssertEqual(exports, 30, "jede Datei genau einmal exportiert")
+        XCTAssertEqual(exporter.leftoverFiles(), 0)
+    }
+
+    func testStoppingDiscardsPrefetchedExport() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        let exporter = FakeExporter()
+        let engine = SyncEngine(store: store, remote: remote, exporter: exporter,
+                                pathBuilder: builder, config: .init(batchSize: 50))
+        try await engine.enqueue(makeAssets(200))
+        let task = Task { try await engine.run() }
+        try await Task.sleep(nanoseconds: 3_000_000)
+        task.cancel()
+        _ = try? await task.value
+        XCTAssertEqual(exporter.leftoverFiles(), 0, "kein Export bleibt liegen")
+        _ = try await engine.run()
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 200)
+        XCTAssertEqual(exporter.leftoverFiles(), 0)
+    }
+
     // MARK: - NAS nicht erreichbar / gelöschte Fotos
 
     func testDoesNotStartWhenNASUnreachable() async throws {

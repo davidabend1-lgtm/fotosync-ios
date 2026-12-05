@@ -78,24 +78,70 @@ public actor SyncEngine {
             let batch = try await store.nextBatch(limit: config.batchSize, now: now())
             if batch.isEmpty { return summary }
 
-            for entry in batch {
-                if shouldStop(deadline) { summary.stoppedEarly = true; return summary }
-                try await process(entry, summary: &summary)
+            // Während eine Datei hochlädt, wird die nächste schon exportiert (z. B. aus iCloud
+            // geladen). So wartet das Netz nicht auf das iPhone und umgekehrt.
+            var prefetch: Prefetch?
+            for (index, entry) in batch.enumerated() {
+                if shouldStop(deadline) {
+                    await discard(prefetch)
+                    summary.stoppedEarly = true
+                    return summary
+                }
+                let current = prefetch?.id == entry.asset.id ? prefetch : nil
+                if current == nil { await discard(prefetch) }
+                prefetch = nil
+                if index + 1 < batch.count {
+                    prefetch = startExport(of: batch[index + 1].asset)
+                }
+                do {
+                    try await process(entry, prefetched: current, summary: &summary)
+                } catch {
+                    await discard(prefetch)
+                    throw error
+                }
                 onProgress?(summary)
             }
+            await discard(prefetch)
         }
     }
 
     // MARK: - Eine Datei
 
-    private func process(_ original: QueueEntry, summary: inout RunSummary) async throws {
+    /// Ein im Voraus gestarteter Export.
+    struct Prefetch {
+        let id: String
+        let task: Task<URL, Error>
+    }
+
+    private func startExport(of asset: AssetDescriptor) -> Prefetch {
+        let exporter = self.exporter
+        return Prefetch(id: asset.id, task: Task { try await exporter.exportOriginal(of: asset) })
+    }
+
+    /// Bricht einen nicht mehr gebrauchten Export ab und löscht seine Datei.
+    private func discard(_ prefetch: Prefetch?) async {
+        guard let prefetch else { return }
+        prefetch.task.cancel()
+        if let url = try? await prefetch.task.value { removeTemp(url) }
+    }
+
+    private func export(_ asset: AssetDescriptor, prefetched: Prefetch?) async throws -> URL {
+        guard let prefetched else { return try await exporter.exportOriginal(of: asset) }
+        return try await withTaskCancellationHandler {
+            try await prefetched.task.value
+        } onCancel: {
+            prefetched.task.cancel()
+        }
+    }
+
+    private func process(_ original: QueueEntry, prefetched: Prefetch? = nil, summary: inout RunSummary) async throws {
         var entry = original
         entry.state = .uploading
         try await store.update(entry)
 
         var tempFile: URL?
         do {
-            let file = try await exporter.exportOriginal(of: entry.asset)
+            let file = try await export(entry.asset, prefetched: prefetched)
             tempFile = file
             let localSize = try Self.fileSize(of: file)
 
