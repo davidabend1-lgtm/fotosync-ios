@@ -64,6 +64,22 @@ final class SMBIntegrationTests: XCTestCase {
         await storage.disconnect()
     }
 
+    /// Eine vorhandene Datei (Rest eines früheren Versuchs) wird beim Neuschreiben ersetzt.
+    func testWriteReplacesExistingFile() async throws {
+        let storage = SMBRemoteStorage(config: config)
+        try await storage.createDirectory(at: root)
+        let path = "\(root)/replace.bin"
+        let first = try makeFile(3 * 1024 * 1024 + 17, seed: 3)
+        let second = try makeFile(1024 * 1024 + 5, seed: 9)
+        try await storage.write(from: first, to: path, offset: 0)
+        try await storage.write(from: second, to: path, offset: 0)
+        let size = try await storage.fileSize(at: path)
+        XCTAssertEqual(size, Int64(1024 * 1024 + 5))
+        let data = try await storage.readAll(at: path)
+        XCTAssertTrue(data == (try Data(contentsOf: second)))
+        await storage.disconnect()
+    }
+
     func testFolderBrowsingAndCreation() async throws {
         let storage = SMBRemoteStorage(config: config)
         try await storage.createDirectory(at: "\(root)/Fotos/David")

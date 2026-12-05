@@ -154,26 +154,14 @@ actor SMBRemoteStorage: RemoteStorage {
 
     func write(from localFile: URL, to path: String, offset: Int64) async throws {
         if offset == 0 {
-            if try await fileSize(at: path) != nil {
-                try await remove(at: path)
-            }
-            // Bei Abbruch durch iOS den laufenden Upload sofort stoppen (wichtig bei grossen Videos).
-            // AMSMB2 beendet einen so abgebrochenen Upload ohne Fehler; deshalb danach prüfen.
-            // Fehlt danach ein Teil, setzt der Sync-Kern ab dem angekommenen Stand fort.
-            let flag = CancelFlag()
             do {
-                try await withTaskCancellationHandler {
-                    try await withClient {
-                        try await $0.uploadItem(at: localFile, toPath: path, progress: { _ in !flag.isSet })
-                    }
-                } onCancel: {
-                    flag.set()
-                }
-            } catch {
-                if flag.isSet { throw CancellationError() }
-                throw error
+                try await uploadNew(from: localFile, to: path)
+            } catch where Self.isAlreadyExists(error) {
+                // Reste eines früheren Versuchs: ersetzen. (Nur in diesem seltenen Fall
+                // nachfragen, spart sonst eine Rückfrage beim NAS pro Datei.)
+                try await remove(at: path)
+                try await uploadNew(from: localFile, to: path)
             }
-            if flag.isSet { throw CancellationError() }
             return
         }
 
@@ -189,6 +177,27 @@ actor SMBRemoteStorage: RemoteStorage {
             try await withClient { try await $0.append(data: chunk, toPath: path, offset: at, progress: nil) }
             position += Int64(chunk.count)
         }
+    }
+
+    /// Lädt eine Datei neu hoch; scheitert mit EEXIST, wenn es sie schon gibt.
+    private func uploadNew(from localFile: URL, to path: String) async throws {
+        // Bei Abbruch durch iOS den laufenden Upload sofort stoppen (wichtig bei grossen Videos).
+        // Gesendete Stücke werden noch abgewartet, die Datei auf dem NAS bleibt lückenlos;
+        // der Sync-Kern setzt beim nächsten Mal ab dem angekommenen Stand fort.
+        let flag = CancelFlag()
+        do {
+            try await withTaskCancellationHandler {
+                try await withClient {
+                    try await $0.uploadItem(at: localFile, toPath: path, progress: { _ in !flag.isSet })
+                }
+            } onCancel: {
+                flag.set()
+            }
+        } catch {
+            if flag.isSet { throw CancellationError() }
+            throw error
+        }
+        if flag.isSet { throw CancellationError() }
     }
 
     func move(from: String, to: String) async throws {
@@ -262,6 +271,12 @@ actor SMBRemoteStorage: RemoteStorage {
         if let posix = error as? POSIXError, posix.code == .ENOENT { return true }
         let ns = error as NSError
         return ns.domain == NSPOSIXErrorDomain && ns.code == Int(ENOENT)
+    }
+
+    static func isAlreadyExists(_ error: Error) -> Bool {
+        if let posix = error as? POSIXError, posix.code == .EEXIST { return true }
+        let ns = error as NSError
+        return ns.domain == NSPOSIXErrorDomain && ns.code == Int(EEXIST)
     }
 
     static func isConnectionError(_ error: Error) -> Bool {

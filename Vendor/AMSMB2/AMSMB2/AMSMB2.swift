@@ -1715,6 +1715,15 @@ extension SMB2Manager {
         }
     }
 
+    /// FotoNest: so viele Schreib-Anfragen sind gleichzeitig unterwegs (je bis 1 MiB).
+    /// FOTONEST_PIPELINE_DEPTH nur für Vergleichsmessungen in den Integrationstests.
+    static let pipelineDepth: Int = {
+        if let value = ProcessInfo.processInfo.environment["FOTONEST_PIPELINE_DEPTH"], let n = Int(value), n > 0 {
+            return n
+        }
+        return 8
+    }()
+
     private func write(
         context: SMB2Context, from stream: InputStream, toPath: String,
         offset: Int64? = nil, chunkSize: Int = 0, progress: WriteProgressHandler
@@ -1727,31 +1736,13 @@ extension SMB2Manager {
         } else {
             file = try SMB2FileHandle(forCreatingIfNotExistsAtPath: toPath, on: context)
         }
-        let chunkSize = chunkSize > 0 ? chunkSize : file.optimizedWriteSize
-        var totalWritten: UInt64 = 0
-
+        // FotoNest: mehrere Stücke gleichzeitig unterwegs statt Senden-und-Warten pro Stück.
+        // Bei der FRITZ!Box über WLAN war das Warten auf jede Antwort die grösste Bremse.
+        let maxChunk = chunkSize > 0 ? chunkSize : file.optimizedWriteSize
+        let pipelineChunk = min(max(maxChunk, 64 * 1024), 1024 * 1024)
         try stream.withOpenStream {
-            while true {
-                let segment = try stream.readData(maxLength: chunkSize)
-                if segment.isEmpty {
-                    break
-                }
-                let written = try file.pwrite(data: segment, offset: UInt64(offset ?? 0) + totalWritten)
-                if written != segment.count {
-                    throw POSIXError(
-                        .EIO, description: "Inconsistency in writing to SMB file handle."
-                    )
-                }
-
-                totalWritten += UInt64(segment.count)
-                var offset = try file.lseek(offset: 0, whence: .current)
-                if offset > totalWritten {
-                    offset = Int64(totalWritten)
-                }
-                if let shouldContinue = progress?(Int64(totalWritten)), !shouldContinue {
-                    break
-                }
-            }
+            try file.pipelinedWrite(from: stream, offset: UInt64(offset ?? 0), chunkSize: pipelineChunk,
+                                    depth: Self.pipelineDepth, progress: progress)
         }
 
         // FotoNest: kein fsync pro Datei. Auf einem USB-Stick an der FRITZ!Box kostet das

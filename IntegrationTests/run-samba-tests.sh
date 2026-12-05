@@ -71,6 +71,26 @@ export SMB_TEST_HOST=127.0.0.1:4450 SMB_TEST_SHARE=FRITZ.NAS SMB_TEST_USER="$USE
 cd "$(dirname "$0")"
 status=0
 swift test || status=$?
+
+# Vergleichsmessung mit künstlicher Netzwerk-Verzögerung (wie WLAN zur FRITZ!Box, je 5 ms pro
+# Richtung). Nur zur Information: scheitert sie, bleibt der Test grün.
+if [ $status -eq 0 ] && command -v dnctl >/dev/null; then
+  if sudo dnctl pipe 1 config delay 5 \
+     && (cat /etc/pf.conf; echo 'dummynet-anchor "fotonest"'; echo 'anchor "fotonest"') | sudo pfctl -q -f - \
+     && printf 'dummynet out quick on lo0 proto tcp from any to any port 4450 pipe 1\ndummynet out quick on lo0 proto tcp from any port 4450 to any pipe 1\n' | sudo pfctl -q -a fotonest -f - \
+     && sudo pfctl -q -E; then
+    for depth in 1 8; do
+      echo "==== Messung mit 10 ms Latenz, $depth Schreib-Anfrage(n) gleichzeitig ===="
+      FOTONEST_PIPELINE_DEPTH=$depth swift test --filter "testThroughputVariants|testSpeedMeasurement" 2>&1 \
+        | grep -E "Durchsatz|Gemessen|passed|failed" || true
+    done
+    sudo pfctl -q -a fotonest -F all || true
+    sudo dnctl -q flush || true
+  else
+    echo "Latenz-Messung nicht möglich (dummynet)"
+  fi
+fi
+
 if [ $status -ne 0 ]; then
   echo "---- Samba-Logs ----"
   sudo sh -c "tail -n 80 '$BASE'/log/*" 2>/dev/null || true
