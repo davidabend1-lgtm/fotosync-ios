@@ -18,8 +18,8 @@ packages:
   FotoSyncCore:
     path: Packages/FotoSyncCore
   AMSMB2:
-    url: https://github.com/amosavian/AMSMB2
-    from: "3.0.0"
+    # Eingebettete Kopie mit schneller Verschlüsselung, siehe Vendor/AMSMB2/README.md
+    path: Vendor/AMSMB2
 
 targets:
   FotoSync:

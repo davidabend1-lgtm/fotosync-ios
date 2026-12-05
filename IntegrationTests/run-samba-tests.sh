@@ -34,7 +34,7 @@ cat > "$BASE/smb.conf" <<CONF
    bind interfaces only = yes
    interfaces = lo0 127.0.0.1
    server min protocol = SMB2_10
-   smb encrypt = desired
+   smb encrypt = required
    map to guest = never
    passdb backend = tdbsam:$BASE/private/passdb.tdb
    private dir = $BASE/private
@@ -69,10 +69,6 @@ echo "Samba läuft auf 127.0.0.1:4450 (Freigabe FRITZ.NAS, Benutzer $USER_NAME)"
 
 export SMB_TEST_HOST=127.0.0.1:4450 SMB_TEST_SHARE=FRITZ.NAS SMB_TEST_USER="$USER_NAME" SMB_TEST_PASSWORD=geheim123
 cd "$(dirname "$0")"
-# libsmb2 liefert Makefiles für AmigaOS mit, die SwiftPM (ohne Xcode) fälschlich
-# als Quelldateien kompilieren will. Für den Test einfach entfernen.
-swift package resolve
-find .build/checkouts -name 'Makefile.AMIGA*' -delete
 status=0
 swift test || status=$?
 if [ $status -ne 0 ]; then

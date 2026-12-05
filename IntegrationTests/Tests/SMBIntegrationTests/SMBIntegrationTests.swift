@@ -57,7 +57,9 @@ final class SMBIntegrationTests: XCTestCase {
 
     func testConnectionAndEncryptionInfo() async throws {
         let storage = SMBRemoteStorage(config: config)
-        _ = try await storage.testConnection()
+        let encrypted = try await storage.testConnection()
+        // Der Testserver verlangt SMB3-Verschlüsselung: so laufen alle Tests über den AES-CCM-Weg.
+        XCTAssertTrue(encrypted, "Verbindung sollte verschlüsselt sein")
         try await storage.checkConnection()
         await storage.disconnect()
     }
@@ -171,10 +173,12 @@ final class SMBIntegrationTests: XCTestCase {
     func testSpeedMeasurement() async throws {
         let storage = SMBRemoteStorage(config: config)
         try await storage.createDirectory(at: root)
-        let speed = try await storage.measureUploadSpeed(in: root)
+        let encrypted = try await storage.testConnection()
+        let speed = try await storage.measureUploadSpeed(in: root, bytes: 64 * 1024 * 1024)
         await storage.disconnect()
-        print("Gemessen: \(Int(speed / 1_000_000)) MB/s")
-        XCTAssertGreaterThan(speed, 0)
+        print("Gemessen (verschlüsselt: \(encrypted)): \(Int(speed / 1_000_000)) MB/s")
+        // Vor der Umstellung auf CommonCrypto waren es lokal nur ca. 3 MB/s.
+        XCTAssertGreaterThan(speed, 15_000_000, "Upload zu langsam, Verschlüsselung prüfen")
     }
 }
 
