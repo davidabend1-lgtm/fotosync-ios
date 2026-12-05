@@ -81,8 +81,8 @@ if [ $status -eq 0 ] && command -v dnctl >/dev/null; then
      && sudo pfctl -q -E; then
     for depth in 1 8; do
       echo "==== Messung mit 10 ms Latenz, $depth Schreib-Anfrage(n) gleichzeitig ===="
-      FOTONEST_PIPELINE_DEPTH=$depth swift test --filter "testThroughputVariants|testSpeedMeasurement" 2>&1 \
-        | grep -E "Durchsatz|Gemessen|passed|failed" || true
+      FOTONEST_PIPELINE_DEPTH=$depth swift test --filter "testThroughputVariants|testSpeedMeasurement|testPerFileOperationTimings" 2>&1 \
+        | grep -E "Durchsatz|Gemessen|Zeit pro Datei|passed|failed" || true
     done
     sudo pfctl -q -a fotonest -F all || true
     sudo dnctl -q flush || true

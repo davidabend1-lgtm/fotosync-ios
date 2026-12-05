@@ -200,6 +200,15 @@ actor SMBRemoteStorage: RemoteStorage {
         if flag.isSet { throw CancellationError() }
     }
 
+    func fileNames(inDirectory path: String) async throws -> Set<String>? {
+        do {
+            let items = try await withClient { try await $0.contentsOfDirectory(atPath: path.isEmpty ? "/" : path) }
+            return Set(items.compactMap { $0[.nameKey] as? String })
+        } catch where Self.isNotFound(error) {
+            return []
+        }
+    }
+
     func move(from: String, to: String) async throws {
         try await withClient { try await $0.moveItem(atPath: from, toPath: to) }
     }

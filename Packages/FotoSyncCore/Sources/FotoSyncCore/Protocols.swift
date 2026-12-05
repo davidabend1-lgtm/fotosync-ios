@@ -27,6 +27,13 @@ public protocol RemoteStorage: Sendable {
     func write(from localFile: URL, to path: String, offset: Int64) async throws
     func move(from: String, to: String) async throws
     func remove(at path: String) async throws
+    /// Namen der Einträge in `path` (leer, wenn es den Ordner nicht gibt), `nil` wenn das
+    /// NAS das nicht kann. Spart pro Datei zwei Rückfragen beim NAS.
+    func fileNames(inDirectory path: String) async throws -> Set<String>?
+}
+
+public extension RemoteStorage {
+    func fileNames(inDirectory path: String) async throws -> Set<String>? { nil }
 }
 
 /// Fehler, bei denen ein erneuter Versuch sinnlos ist (z. B. Foto gelöscht).
