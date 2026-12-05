@@ -80,6 +80,34 @@ final class SMBIntegrationTests: XCTestCase {
         await storage.disconnect()
     }
 
+    /// Misst, wie lange die einzelnen SMB-Schritte pro Datei dauern (nur Ausgabe).
+    func testPerFileOperationTimings() async throws {
+        let storage = SMBRemoteStorage(config: config)
+        let dir = "\(root)/timing"
+        try await storage.createDirectory(at: dir)
+        let file = try makeFile(3 * 1024 * 1024, seed: 5)
+        var t: [String: TimeInterval] = [:]
+        func measure<T>(_ name: String, _ body: () async throws -> T) async rethrows -> T {
+            let start = Date()
+            let value = try await body()
+            t[name, default: 0] += Date().timeIntervalSince(start)
+            return value
+        }
+        let n = 40
+        for i in 0..<n {
+            let path = "\(dir)/IMG_\(i).HEIC"
+            _ = try await measure("stat Ziel") { try await storage.fileSize(at: path) }
+            _ = try await measure("stat partial") { try await storage.fileSize(at: path + ".partial") }
+            try await measure("upload 3 MB") { try await storage.write(from: file, to: path + ".partial", offset: 0) }
+            _ = try await measure("stat nachher") { try await storage.fileSize(at: path + ".partial") }
+            try await measure("move") { try await storage.move(from: path + ".partial", to: path) }
+        }
+        for (name, total) in t.sorted(by: { $0.key < $1.key }) {
+            print(String(format: "Zeit pro Datei: %@ %.1f ms", name, total / Double(n) * 1000))
+        }
+        await storage.disconnect()
+    }
+
     func testFolderBrowsingAndCreation() async throws {
         let storage = SMBRemoteStorage(config: config)
         try await storage.createDirectory(at: "\(root)/Fotos/David")
