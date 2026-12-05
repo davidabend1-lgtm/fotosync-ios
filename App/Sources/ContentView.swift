@@ -89,30 +89,40 @@ struct ContentView: View {
     @ViewBuilder
     private var backupButton: some View {
         if sync.isRunning {
-            // Anhalten: der Lauf endet nach der aktuellen Datei, offene Dateien bleiben in der
-            // Warteschlange und es geht beim nächsten Mal dort weiter.
-            Button(role: .destructive) {
-                sync.stopRun()
-            } label: {
-                Label(sync.isStopping ? "Wird angehalten …" : "Anhalten", systemImage: "stop.fill")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+            // Wach-Modus als Hauptaktion: so läuft eine grosse Sicherung sicher durch.
+            // Anhalten: offene Dateien bleiben in der Warteschlange, beim nächsten Mal geht es weiter.
+            HStack(spacing: 12) {
+                Button {
+                    showAwakeScreen = true
+                } label: {
+                    Label("Wach-Modus", systemImage: "moon.stars.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.indigo)
+
+                Button(role: .destructive) {
+                    sync.stopRun()
+                } label: {
+                    Label(sync.isStopping ? "Hält an …" : "Anhalten", systemImage: "stop.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.bordered)
+                .disabled(sync.isStopping)
             }
-            .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
             .controlSize(.large)
-            .disabled(sync.isStopping)
+            .sensoryFeedback(.impact(weight: .light), trigger: showAwakeScreen)
 
-            Button {
-                showAwakeScreen = true
-            } label: {
-                Label("Wach-Modus: iPhone bleibt an", systemImage: "moon.zzz.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
+            Text("Wach-Modus: Der Bildschirm wird dunkel, das iPhone sperrt nicht und die Sicherung läuft durch. Ideal über Nacht am Ladegerät.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 8)
         } else {
             Button {
                 startBackup()
@@ -125,6 +135,7 @@ struct ContentView: View {
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)
             .controlSize(.large)
+            .sensoryFeedback(.success, trigger: sync.isRunning)
         }
     }
 
@@ -407,8 +418,15 @@ private struct StatusHero: View {
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.primary)
                 }
-                Text(sync.isStopping ? "Wird nach der aktuellen Datei angehalten."
-                     : "Du kannst die App verlassen, es geht im Hintergrund weiter.")
+                if let file = sync.lastFilename {
+                    Text(file)
+                        .font(.caption.monospaced())
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+                if sync.isStopping {
+                    Text("Wird nach der aktuellen Datei angehalten.")
+                }
             }
         } else if let last = sync.lastSuccess {
             Text("Zuletzt vollständig \(last, format: .relative(presentation: .named))")
@@ -536,46 +554,82 @@ struct Card<Content: View>: View {
 
 // MARK: - Wach-Modus
 
-/// Schwarzer, abgedunkelter Bildschirm während einer langen Sicherung: das iPhone sperrt
-/// nicht, die App bleibt im Vordergrund und iOS hält die Sicherung nicht an. Spart Akku
-/// (dunkle Pixel, geringe Helligkeit). Tippen beendet ihn; endet die Sicherung, schliesst er sich.
+/// Nachttisch-Ansicht während einer langen Sicherung: das iPhone sperrt nicht, die App bleibt
+/// im Vordergrund und iOS hält die Sicherung nicht an.
+///
+/// Gestaltet für OLED-Bildschirme: fast nur schwarze Pixel, gedämpfte Farben, geringe
+/// Helligkeit. Der Inhalt wandert jede Minute ein paar Punkte, damit sich nichts einbrennt.
+/// Tippen beendet den Wach-Modus; endet die Sicherung, schliesst er sich von selbst.
 private struct AwakeScreen: View {
     let sync: SyncCoordinator
     let close: () -> Void
     @State private var savedBrightness: CGFloat?
+    @State private var drift = CGSize.zero
+    @State private var showHint = true
+    @State private var battery = BatteryState.current
+
+    private static let dim = Color(white: 0.55)
+    private static let faint = Color(white: 0.32)
 
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            VStack(spacing: 14) {
-                Image(systemName: "moon.zzz.fill")
-                    .font(.system(size: 34))
-                if let progress = sync.progress {
-                    Text("\(progress.percent) %")
-                        .font(.system(size: 54, weight: .bold, design: .rounded))
-                        .contentTransition(.numericText())
-                    Text("\(progress.done.formatted()) von \(progress.total.formatted()) Dateien")
-                        .font(.subheadline.monospacedDigit())
-                    if let remaining = progress.remainingSeconds {
-                        Text(SpeedMemory.formatRemaining(remaining))
-                            .font(.subheadline)
-                    }
-                } else {
-                    Text("Sicherung läuft …").font(.title3.weight(.semibold))
+
+            TimelineView(.periodic(from: .now, by: 30)) { context in
+                VStack(spacing: 0) {
+                    // Uhrzeit wie bei einem Wecker: beim Aufwachen auf einen Blick.
+                    Text(context.date, format: .dateTime.hour().minute())
+                        .font(.system(size: 64, weight: .thin, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(Self.dim)
+                    Text(context.date, format: .dateTime.weekday(.wide).day().month(.wide))
+                        .font(.footnote)
+                        .foregroundStyle(Self.faint)
+
+                    Spacer(minLength: 32)
+
+                    ring(now: context.date)
+
+                    Spacer(minLength: 32)
+
+                    footer
                 }
-                Text("Wach-Modus: Das iPhone bleibt an, damit die Sicherung nicht unterbrochen wird. Am besten ans Ladegerät. Zum Beenden tippen.")
-                    .font(.caption)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 40)
-                    .padding(.top, 8)
+                .padding(.vertical, 56)
+                .padding(.horizontal, 32)
+                .offset(drift)
             }
-            .foregroundStyle(Color(white: 0.45))
+
+            if showHint {
+                VStack {
+                    Spacer()
+                    Text("Das iPhone bleibt an, damit die Sicherung durchläuft. Zum Beenden tippen.")
+                        .font(.caption)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(Self.faint)
+                        .padding(.horizontal, 48)
+                        .padding(.bottom, 20)
+                }
+                .transition(.opacity)
+            }
         }
         .contentShape(Rectangle())
         .onTapGesture { close() }
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
+        .task { await driftLoop() }
+        .task {
+            try? await Task.sleep(for: .seconds(8))
+            withAnimation(.easeOut(duration: 1.5)) { showHint = false }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryStateDidChangeNotification)) { _ in
+            battery = .current
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
+            battery = .current
+        }
         .onAppear {
+            UIDevice.current.isBatteryMonitoringEnabled = true
+            battery = .current
             UIApplication.shared.isIdleTimerDisabled = true
             if let screen = Self.screen {
                 savedBrightness = screen.brightness
@@ -584,6 +638,7 @@ private struct AwakeScreen: View {
         }
         .onDisappear {
             if let savedBrightness, let screen = Self.screen { screen.brightness = savedBrightness }
+            UIDevice.current.isBatteryMonitoringEnabled = false
             ManualBackup.updateIdleTimer()
         }
         .accessibilityElement(children: .combine)
@@ -591,7 +646,112 @@ private struct AwakeScreen: View {
         .accessibilityHint("Tippen beendet den Wach-Modus")
     }
 
+    // MARK: Fortschritt
+
+    private func ring(now: Date) -> some View {
+        let progress = sync.progress
+        let fraction = progress?.fraction ?? 0
+        return ZStack {
+            Circle()
+                .stroke(Color(white: 0.12), lineWidth: 6)
+            Circle()
+                .trim(from: 0, to: max(0.002, fraction))
+                .stroke(Theme.ringGradient, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .opacity(0.55)
+            VStack(spacing: 6) {
+                Text("\(progress?.percent ?? 0) %")
+                    .font(.system(size: 52, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .foregroundStyle(Self.dim)
+                if let progress {
+                    Text("\(progress.done.formatted()) von \(progress.total.formatted())")
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(Self.faint)
+                }
+            }
+        }
+        .frame(width: 230, height: 230)
+        .animation(.smooth(duration: 1), value: fraction)
+    }
+
+    private var footer: some View {
+        VStack(spacing: 10) {
+            if let progress = sync.progress {
+                HStack(spacing: 18) {
+                    if let remaining = progress.remainingSeconds {
+                        let left = max(0, remaining - Date().timeIntervalSince(sync.progressUpdatedAt))
+                        Label(SpeedMemory.formatRemaining(left), systemImage: "hourglass")
+                    }
+                    if let speed = progress.bytesPerSecond {
+                        Label(SpeedMemory.format(speed), systemImage: "arrow.up")
+                            .monospacedDigit()
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(Self.dim)
+            } else {
+                Text(sync.phase == .scanning ? "Mediathek wird durchsucht …" : "Sicherung läuft …")
+                    .font(.subheadline)
+                    .foregroundStyle(Self.dim)
+            }
+            if let file = sync.lastFilename {
+                Text(file)
+                    .font(.caption.monospaced())
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .foregroundStyle(Self.faint)
+            }
+            Label(battery.text, systemImage: battery.symbol)
+                .font(.caption)
+                .foregroundStyle(battery.isLowAndUnplugged ? Color.orange.opacity(0.7) : Self.faint)
+                .padding(.top, 6)
+        }
+    }
+
+    /// Verschiebt den Inhalt jede Minute leicht (Schutz vor Einbrennen bei OLED).
+    private func driftLoop() async {
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(60))
+            withAnimation(.easeInOut(duration: 3)) {
+                drift = CGSize(width: .random(in: -14...14), height: .random(in: -24...24))
+            }
+        }
+    }
+
     private static var screen: UIScreen? {
         (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen
+    }
+}
+
+/// Akkustand für den Wach-Modus.
+private struct BatteryState: Equatable {
+    var level: Float
+    var state: UIDevice.BatteryState
+
+    static var current: BatteryState {
+        BatteryState(level: UIDevice.current.batteryLevel, state: UIDevice.current.batteryState)
+    }
+
+    var isCharging: Bool { state == .charging || state == .full }
+    var isLowAndUnplugged: Bool { !isCharging && level >= 0 && level < 0.2 }
+
+    var text: String {
+        let percent = level >= 0 ? "\(Int((level * 100).rounded())) %" : ""
+        if state == .full { return "Am Ladegerät, voll" }
+        if isCharging { return "Lädt · " + percent }
+        return percent.isEmpty ? "Nicht am Ladegerät" : "Nicht am Ladegerät · " + percent
+    }
+
+    var symbol: String {
+        if isCharging { return "battery.100percent.bolt" }
+        switch level {
+        case ..<0: return "battery.0percent"
+        case ..<0.2: return "battery.25percent"
+        case ..<0.5: return "battery.50percent"
+        case ..<0.8: return "battery.75percent"
+        default: return "battery.100percent"
+        }
     }
 }

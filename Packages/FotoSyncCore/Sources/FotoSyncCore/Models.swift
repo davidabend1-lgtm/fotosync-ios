@@ -102,6 +102,8 @@ public struct RunSummary: Equatable, Sendable {
     public var stoppedEarly = false
     /// Tatsächlich übertragene Bytes (für die Geschwindigkeitsanzeige).
     public var bytesTransferred: Int64 = 0
+    /// Name der zuletzt bearbeiteten Datei (für die Anzeige).
+    public var lastFilename: String?
 
     /// Bearbeitete Einträge, egal mit welchem Ergebnis.
     public var processed: Int { uploaded + skippedAlreadyOnNAS + failed + skipped }
