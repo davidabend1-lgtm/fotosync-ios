@@ -27,20 +27,29 @@ public actor SyncEngine {
 
     private let store: QueueStore
     private let remote: RemoteStorage
+    /// Eine Verbindung pro gleichzeitigem Upload (die erste ist `remote`).
+    private let workers: [RemoteStorage]
+    /// Ergebnis des laufenden Laufs; die Arbeiter zählen hier gemeinsam hoch.
+    private var summary = RunSummary()
     private let exporter: AssetExporter
     private let pathBuilder: RemotePathBuilder
     private let config: Configuration
     private let now: @Sendable () -> Date
     private var createdDirectories: Set<String> = []
 
+    /// - Parameter extraRemotes: weitere Verbindungen zum selben NAS. Mit jeder läuft ein
+    ///   zusätzlicher Upload gleichzeitig; das gleicht die Wartezeit pro Datei aus
+    ///   (Export, Rückfragen beim NAS) und ist bei vielen kleinen Dateien deutlich schneller.
     public init(store: QueueStore,
                 remote: RemoteStorage,
+                extraRemotes: [RemoteStorage] = [],
                 exporter: AssetExporter,
                 pathBuilder: RemotePathBuilder,
                 config: Configuration = Configuration(),
                 now: @escaping @Sendable () -> Date = { Date() }) {
         self.store = store
         self.remote = remote
+        self.workers = [remote] + extraRemotes
         self.exporter = exporter
         self.pathBuilder = pathBuilder
         self.config = config
@@ -60,7 +69,9 @@ public actor SyncEngine {
     /// z. B. für die Fortschrittsanzeige der Live-Aktivität.
     public func run(until deadline: Date = .distantFuture,
                     onProgress: (@Sendable (RunSummary) -> Void)? = nil) async throws -> RunSummary {
-        var summary = RunSummary()
+        summary = RunSummary()
+        stopRequested = false
+        pending = []
         _ = try await store.resetInterrupted()
 
         // Nicht im Heimnetz? Dann gar nicht erst anfangen, statt jede Datei
@@ -78,30 +89,62 @@ public actor SyncEngine {
             let batch = try await store.nextBatch(limit: config.batchSize, now: now())
             if batch.isEmpty { return summary }
 
-            // Während eine Datei hochlädt, wird die nächste schon exportiert (z. B. aus iCloud
-            // geladen). So wartet das Netz nicht auf das iPhone und umgekehrt.
-            var prefetch: Prefetch?
-            for (index, entry) in batch.enumerated() {
+            pending = batch[...]
+            do {
+                try await withThrowingTaskGroup(of: Void.self) { group in
+                    for remote in workers {
+                        group.addTask { try await self.work(with: remote, deadline: deadline, onProgress: onProgress) }
+                    }
+                    // Ein Fehler (z. B. NAS weg) beendet auch die anderen Arbeiter.
+                    try await group.waitForAll()
+                }
+            } catch {
+                pending = []
+                throw error
+            }
+            if stopRequested {
+                stopRequested = false
+                summary.stoppedEarly = true
+                return summary
+            }
+        }
+    }
+
+    /// Noch nicht begonnene Einträge des aktuellen Pakets.
+    private var pending: ArraySlice<QueueEntry> = []
+    private var stopRequested = false
+
+    /// Ein Arbeiter: holt sich den nächsten Eintrag, solange es welche gibt. Während er auf das
+    /// NAS wartet, exportiert er schon seine nächste Datei (z. B. aus iCloud).
+    private func work(with remote: RemoteStorage, deadline: Date,
+                      onProgress: (@Sendable (RunSummary) -> Void)?) async throws {
+        var next: (entry: QueueEntry, export: Prefetch)?
+        do {
+            while true {
+                let entry: QueueEntry
+                let prefetched: Prefetch?
+                if let reserved = next {
+                    (entry, prefetched) = (reserved.entry, reserved.export)
+                    next = nil
+                } else {
+                    guard let first = pending.popFirst() else { return }
+                    (entry, prefetched) = (first, nil)
+                }
                 if shouldStop(deadline) {
-                    await discard(prefetch)
-                    summary.stoppedEarly = true
-                    return summary
+                    stopRequested = true
+                    await discard(prefetched)
+                    return
                 }
-                let current = prefetch?.id == entry.asset.id ? prefetch : nil
-                if current == nil { await discard(prefetch) }
-                prefetch = nil
-                if index + 1 < batch.count {
-                    prefetch = startExport(of: batch[index + 1].asset)
+                // Die nächste Datei für diesen Arbeiter vormerken und schon exportieren.
+                if let following = pending.popFirst() {
+                    next = (following, startExport(of: following.asset))
                 }
-                do {
-                    try await process(entry, prefetched: current, summary: &summary)
-                } catch {
-                    await discard(prefetch)
-                    throw error
-                }
+                try await process(entry, with: remote, prefetched: prefetched)
                 onProgress?(summary)
             }
-            await discard(prefetch)
+        } catch {
+            await discard(next?.export)
+            throw error
         }
     }
 
@@ -134,7 +177,7 @@ public actor SyncEngine {
         }
     }
 
-    private func process(_ original: QueueEntry, prefetched: Prefetch? = nil, summary: inout RunSummary) async throws {
+    private func process(_ original: QueueEntry, with remote: RemoteStorage, prefetched: Prefetch?) async throws {
         var entry = original
         entry.state = .uploading
         try await store.update(entry)
@@ -151,7 +194,7 @@ public actor SyncEngine {
             if let existing = try await remote.fileSize(at: entry.remotePath), existing == localSize {
                 summary.skippedAlreadyOnNAS += 1
             } else {
-                try await ensureDirectory(for: entry.remotePath)
+                try await ensureDirectory(for: entry.remotePath, with: remote)
                 let partial = entry.remotePath + Self.partialSuffix
                 var offset: Int64 = 0
                 if let partialSize = try await remote.fileSize(at: partial) {
@@ -162,12 +205,19 @@ public actor SyncEngine {
                         try await remote.remove(at: partial)
                     }
                 }
-                summary.bytesTransferred += try await upload(file, size: localSize, to: partial, from: offset)
-                if try await remote.fileSize(at: entry.remotePath) != nil {
-                    // Unvollständige oder fremde Datei am Ziel: ersetzen.
+                let sent = try await upload(file, size: localSize, to: partial, from: offset, with: remote)
+                summary.bytesTransferred += sent
+                do {
+                    try await remote.move(from: partial, to: entry.remotePath)
+                } catch is CancellationError {
+                    throw CancellationError()
+                } catch {
+                    // Unvollständige oder fremde Datei am Ziel: ersetzen. (Nur in diesem
+                    // seltenen Fall nachfragen, spart sonst eine Rückfrage pro Datei.)
+                    guard try await remote.fileSize(at: entry.remotePath) != nil else { throw error }
                     try await remote.remove(at: entry.remotePath)
+                    try await remote.move(from: partial, to: entry.remotePath)
                 }
-                try await remote.move(from: partial, to: entry.remotePath)
                 summary.uploaded += 1
             }
 
@@ -189,7 +239,7 @@ public actor SyncEngine {
             tempFile = nil
             // Verbindung weg? Dann liegt es nicht an dieser Datei: Eintrag ohne
             // Fehlversuch zurücklegen und den Lauf beenden.
-            if !(await isRemoteReachable()) {
+            if !(await isRemoteReachable(remote)) {
                 entry.state = .pending
                 try await store.update(entry)
                 throw SyncError.remoteUnavailable(String(describing: error))
@@ -207,7 +257,8 @@ public actor SyncEngine {
     /// unvollständig an (Verbindung kurz weg, Abbruch durch den Server), wird der Rest
     /// sofort angehängt, statt die ganze Datei als fehlerhaft zu markieren.
     /// Gibt die übertragenen Bytes zurück.
-    private func upload(_ file: URL, size localSize: Int64, to partial: String, from offset: Int64) async throws -> Int64 {
+    private func upload(_ file: URL, size localSize: Int64, to partial: String, from offset: Int64,
+                        with remote: RemoteStorage) async throws -> Int64 {
         var offset = offset
         var transferred: Int64 = 0
         for _ in 0..<Self.maxResumeRounds {
@@ -234,7 +285,7 @@ public actor SyncEngine {
 
     // MARK: - Hilfsfunktionen
 
-    private func isRemoteReachable() async -> Bool {
+    private func isRemoteReachable(_ remote: RemoteStorage) async -> Bool {
         do {
             try await remote.checkConnection()
             return true
@@ -252,7 +303,7 @@ public actor SyncEngine {
         return min(config.baseRetryDelay * pow(2, exponent), config.maxRetryDelay)
     }
 
-    private func ensureDirectory(for path: String) async throws {
+    private func ensureDirectory(for path: String, with remote: RemoteStorage) async throws {
         guard let slash = path.lastIndex(of: "/") else { return }
         let dir = String(path[..<slash])
         if createdDirectories.contains(dir) { return }

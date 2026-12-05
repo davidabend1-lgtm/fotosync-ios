@@ -31,6 +31,11 @@ struct SyncSettings: Equatable, Sendable {
     var includeContacts = false
     /// Bildschirm bleibt an, solange „Jetzt sichern“ im Vordergrund läuft.
     var keepScreenOnDuringBackup = true
+    /// SMB3-Verschlüsselung. Aus = schneller, weil die FRITZ!Box nicht entschlüsseln muss;
+    /// das WLAN zu Hause ist ohnehin mit WPA2/WPA3 verschlüsselt.
+    var encryptTransfer = true
+    /// Gleichzeitige Uploads (Verbindungen zum NAS).
+    static let parallelUploads = 3
 
     var schedule: BackupSchedule {
         switch scheduleKind {
@@ -68,6 +73,13 @@ struct SyncSettings: Equatable, Sendable {
         return v
     }
 
+    /// Verbindungsdaten zum NAS.
+    func storageConfig(password: String, reevaluate: Bool = false) -> SMBRemoteStorage.Configuration {
+        .init(host: host, share: share, username: username, password: password,
+              encryption: EncryptionSetting.load(), reevaluateEncryption: reevaluate,
+              useEncryption: encryptTransfer)
+    }
+
     var isComplete: Bool {
         !host.isEmpty && !share.isEmpty && !username.isEmpty && !ownerName.isEmpty
     }
@@ -80,6 +92,7 @@ struct SyncSettings: Equatable, Sendable {
         static let intervalMonths = "intervalMonths", weekdays = "scheduleWeekdays"
         static let live = "includeLiveVideos", edits = "includeEdits", contacts = "includeContacts"
         static let keepScreenOn = "keepScreenOnDuringBackup"
+        static let encrypt = "encryptTransfer"
     }
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
@@ -119,6 +132,7 @@ struct SyncSettings: Equatable, Sendable {
         if defaults.object(forKey: Key.edits) != nil { s.includeEdits = defaults.bool(forKey: Key.edits) }
         if defaults.object(forKey: Key.contacts) != nil { s.includeContacts = defaults.bool(forKey: Key.contacts) }
         if defaults.object(forKey: Key.keepScreenOn) != nil { s.keepScreenOnDuringBackup = defaults.bool(forKey: Key.keepScreenOn) }
+        if defaults.object(forKey: Key.encrypt) != nil { s.encryptTransfer = defaults.bool(forKey: Key.encrypt) }
         return s
     }
 
@@ -160,6 +174,7 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(includeEdits, forKey: Key.edits)
         defaults.set(includeContacts, forKey: Key.contacts)
         defaults.set(keepScreenOnDuringBackup, forKey: Key.keepScreenOn)
+        defaults.set(encryptTransfer, forKey: Key.encrypt)
     }
 
     /// Zeitpunkt der letzten vollständigen Sicherung (setzt `SyncCoordinator`).

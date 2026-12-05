@@ -34,7 +34,7 @@ cat > "$BASE/smb.conf" <<CONF
    bind interfaces only = yes
    interfaces = lo0 127.0.0.1
    server min protocol = SMB2_10
-   smb encrypt = required
+   smb encrypt = desired
    map to guest = never
    passdb backend = tdbsam:$BASE/private/passdb.tdb
    private dir = $BASE/private

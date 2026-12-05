@@ -240,6 +240,69 @@ final class SyncEngineTests: XCTestCase {
         XCTAssertEqual(exporter.leftoverFiles(), 0)
     }
 
+    func testParallelWorkersUploadEverythingExactlyOnce() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        let exporter = FakeExporter(failingIDs: [makeAssets(200)[13].id])
+        // Drei Verbindungen zum selben (gefälschten) NAS.
+        let engine = SyncEngine(store: store, remote: remote, extraRemotes: [remote, remote],
+                                exporter: exporter, pathBuilder: builder, config: .init(batchSize: 20))
+        let assets = makeAssets(200)
+        try await engine.enqueue(assets)
+        let summary = try await engine.run()
+        XCTAssertEqual(summary.uploaded, 199)
+        XCTAssertEqual(summary.failed, 1)
+        let exports = await exporter.exportCount
+        XCTAssertEqual(exports, 200, "jede Datei genau einmal exportiert")
+        XCTAssertEqual(exporter.leftoverFiles(), 0)
+        let files = await remote.files
+        XCTAssertEqual(files.count, 199)
+        XCTAssertTrue(files.keys.allSatisfy { !$0.hasSuffix(".partial") })
+        for asset in assets where asset.id != assets[13].id {
+            XCTAssertEqual(files[builder.path(for: asset)], FakeExporter.content(for: asset))
+        }
+    }
+
+    /// Bei Latenz pro Datei (WLAN, NAS) müssen drei Verbindungen deutlich schneller sein als eine.
+    func testParallelWorkersAreFasterWithLatency() async throws {
+        func measure(connections: Int) async throws -> TimeInterval {
+            let store = InMemoryQueueStore()
+            let remote = FakeRemoteStorage()
+            await remote.setWriteDelay(milliseconds: 20)
+            let engine = SyncEngine(store: store, remote: remote,
+                                    extraRemotes: Array(repeating: remote, count: connections - 1),
+                                    exporter: FakeExporter(), pathBuilder: builder, config: .init(batchSize: 30))
+            try await engine.enqueue(makeAssets(60))
+            let start = Date()
+            let summary = try await engine.run()
+            XCTAssertEqual(summary.uploaded, 60)
+            return Date().timeIntervalSince(start)
+        }
+        let single = try await measure(connections: 1)
+        let triple = try await measure(connections: 3)
+        print("Parallel: 1 Verbindung \(single)s, 3 Verbindungen \(triple)s")
+        XCTAssertLessThan(triple, single / 2, "drei Verbindungen sollen mindestens doppelt so schnell sein")
+    }
+
+    func testParallelWorkersStopCleanlyOnCancel() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        let exporter = FakeExporter()
+        let engine = SyncEngine(store: store, remote: remote, extraRemotes: [remote, remote],
+                                exporter: exporter, pathBuilder: builder, config: .init(batchSize: 50))
+        try await engine.enqueue(makeAssets(500))
+        let task = Task { try await engine.run() }
+        try await Task.sleep(nanoseconds: 5_000_000)
+        task.cancel()
+        _ = try? await task.value
+        _ = try await engine.run()
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.done, 500)
+        XCTAssertEqual(stats.uploading, 0)
+        try await Task.sleep(nanoseconds: 50_000_000)
+        XCTAssertEqual(exporter.leftoverFiles(), 0)
+    }
+
     func testStoppingDiscardsPrefetchedExport() async throws {
         let store = InMemoryQueueStore()
         let remote = FakeRemoteStorage()

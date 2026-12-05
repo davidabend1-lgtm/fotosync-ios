@@ -146,6 +146,50 @@ final class SMBIntegrationTests: XCTestCase {
         XCTAssertTrue(remoteData == (try Data(contentsOf: file)), "Fortgesetzte Datei weicht ab")
     }
 
+    /// Messung wie in einer echten Fotomediathek: 150 Fotos à 2–4 MB, mit und ohne
+    /// Verschlüsselung, mit einer und mit drei Verbindungen. Druckt die Zahlen ins Protokoll
+    /// und prüft, dass alles vollständig und korrekt ankommt.
+    func testThroughputVariants() async throws {
+        var files: [String: URL] = [:]
+        var assets: [AssetDescriptor] = []
+        for i in 0..<150 {
+            let a = AssetDescriptor(id: "TP-\(i)/L0/001", creationDate: Date(timeIntervalSince1970: 1_764_000_000 + Double(i)),
+                                    originalFilename: "IMG_\(i).HEIC")
+            files[a.id] = try makeFile(2_000_000 + (i % 7) * 300_000, seed: UInt8(i % 250))
+            assets.append(a)
+        }
+        let totalBytes = try files.values.reduce(Int64(0)) {
+            $0 + ((try FileManager.default.attributesOfItem(atPath: $1.path)[.size] as? NSNumber)?.int64Value ?? 0)
+        }
+        for encrypted in [true, false] {
+            for connections in [1, 3] {
+                var cfg = config!
+                cfg.useEncryption = encrypted
+                let remotes = (0..<connections).map { _ in SMBRemoteStorage(config: cfg) }
+                let store = InMemoryQueueStore()
+                let owner = "TP-\(encrypted ? "enc" : "plain")-\(connections)"
+                let engine = SyncEngine(store: store, remote: remotes[0], extraRemotes: Array(remotes.dropFirst()),
+                                        exporter: CopyExporter(files: files),
+                                        pathBuilder: RemotePathBuilder(root: root, owner: owner))
+                try await engine.enqueue(assets)
+                let start = Date()
+                let summary = try await engine.run()
+                let seconds = Date().timeIntervalSince(start)
+                let wasEncrypted = await remotes[0].lastConnectionEncrypted
+                for r in remotes { await r.disconnect() }
+                XCTAssertEqual(summary.uploaded, 150)
+                XCTAssertEqual(summary.failed, 0)
+                print(String(format: "Durchsatz %@, %d Verbindung(en): %.1f MB/s, %.0f Dateien/min",
+                             (wasEncrypted ?? false) ? "verschlüsselt" : "unverschlüsselt", connections,
+                             Double(totalBytes) / seconds / 1_000_000, 150 / seconds * 60))
+            }
+        }
+        // Stichprobe: Inhalt stimmt.
+        let sample = assets[77]
+        let data = try await download(RemotePathBuilder(root: root, owner: "TP-plain-3").path(for: sample))
+        XCTAssertTrue(data == (try Data(contentsOf: files[sample.id]!)))
+    }
+
     /// Viele kleine und einige grosse Dateien gemischt.
     func testMixedBatch() async throws {
         var files: [String: URL] = [:]
