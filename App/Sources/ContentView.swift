@@ -15,6 +15,9 @@ struct ContentView: View {
                     statTiles
                     backupButton
                     NightlyCard(settings: SyncSettings.load())
+                    if !BackgroundSync.backgroundTasksUsable {
+                        backgroundHintCard
+                    }
                     if PhotoLibrary.isLimited {
                         limitedAccessCard
                     }
@@ -57,6 +60,9 @@ struct ContentView: View {
             }
             .onAppear {
                 if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
+            }
+            .onChange(of: sync.isRunning) { _, _ in
+                ManualBackup.updateIdleTimer()
             }
         }
     }
@@ -104,6 +110,19 @@ struct ContentView: View {
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)
             .controlSize(.large)
+        }
+    }
+
+    /// Testversion mit geänderter Bundle-ID: iOS lässt keine Hintergrund-Aufgaben zu.
+    private var backgroundHintCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Sicherung nur bei offener App", systemImage: "iphone.slash")
+                    .font(.subheadline.weight(.semibold))
+                Text("Diese Installation hat eine geänderte App-Kennung (\(Bundle.main.bundleIdentifier ?? "?")). Deshalb lässt iOS FotoNest nicht im Hintergrund oder nachts sichern. Für grosse Sicherungen die App offen lassen, der Bildschirm bleibt dabei an. Am besten am Ladegerät.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -166,6 +185,20 @@ struct ContentView: View {
     }
 
     private func startBackup() {
+        ManualBackup.start()
+    }
+}
+
+/// „Jetzt sichern“: startet den Lauf und hält ihn so lange am Leben, wie iOS es erlaubt.
+///
+/// - Im Vordergrund läuft er beliebig lange; auf Wunsch bleibt der Bildschirm dabei an,
+///   damit das iPhone nicht sperrt.
+/// - Im Hintergrund läuft er weiter, solange iOS den Sofortlauf (Live-Aktivität) erlaubt,
+///   sonst noch ca. 30 Sekunden.
+/// - Beendet iOS ihn, geht es beim nächsten Öffnen der App automatisch weiter.
+@MainActor
+enum ManualBackup {
+    static func start() {
         Task {
             let sync = SyncCoordinator.shared
             if !PhotoLibrary.isAuthorized {
@@ -175,22 +208,41 @@ struct ContentView: View {
                     return
                 }
             }
-            // Die Sicherung startet sofort. Erlaubt iOS zusätzlich den Sofortlauf, läuft sie
-            // mit Live-Aktivität weiter, wenn man die App verlässt.
+            sync.resumeWhenActive = false
             let work = sync.startManualRun()
             BackgroundSync.requestContinuedProcessing()
 
-            // Ohne Sofortlauf gibt iOS nach dem Verlassen der App noch etwas Zeit.
-            // Läuft der Rest nicht mehr, geht es beim nächsten Mal dort weiter.
             let app = UIApplication.shared
             let holder = BackgroundTaskHolder()
             holder.id = app.beginBackgroundTask(withName: "Jetzt sichern") {
-                if !sync.hasContinuedTask { sync.cancelManualRun() }
+                if !sync.hasContinuedTask && sync.isRunning {
+                    // Zeit im Hintergrund abgelaufen: sauber anhalten, beim Öffnen weiter.
+                    holder.interrupted = true
+                    sync.resumeWhenActive = true
+                    sync.cancelManualRun()
+                }
                 holder.end()
             }
             _ = await work.value
             holder.end()
+            if holder.interrupted {
+                sync.show(message: "iOS hat die Sicherung im Hintergrund angehalten. "
+                    + "Sie geht automatisch weiter, sobald FotoNest wieder offen ist.")
+            }
         }
+    }
+
+    /// Beim Zurückkehren in die App: unterbrochenen Lauf fortsetzen.
+    static func resumeIfNeeded() {
+        let sync = SyncCoordinator.shared
+        guard sync.resumeWhenActive, !sync.isRunning else { return }
+        start()
+    }
+
+    /// Bildschirm anlassen, solange im Vordergrund gesichert wird (verhindert die Sperre).
+    static func updateIdleTimer() {
+        let keepOn = SyncSettings.load().keepScreenOnDuringBackup && SyncCoordinator.shared.isRunning
+        UIApplication.shared.isIdleTimerDisabled = keepOn
     }
 }
 
@@ -198,6 +250,8 @@ struct ContentView: View {
 @MainActor
 private final class BackgroundTaskHolder {
     var id: UIBackgroundTaskIdentifier = .invalid
+    /// iOS hat die Zeit im Hintergrund beendet.
+    var interrupted = false
 
     func end() {
         guard id != .invalid else { return }

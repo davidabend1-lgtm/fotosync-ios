@@ -29,6 +29,8 @@ struct SyncSettings: Equatable, Sendable {
     var includeLiveVideos = true
     var includeEdits = true
     var includeContacts = false
+    /// Bildschirm bleibt an, solange „Jetzt sichern“ im Vordergrund läuft.
+    var keepScreenOnDuringBackup = true
 
     var schedule: BackupSchedule {
         switch scheduleKind {
@@ -77,6 +79,7 @@ struct SyncSettings: Equatable, Sendable {
         static let scheduleKind = "scheduleKind", intervalDays = "intervalDays"
         static let intervalMonths = "intervalMonths", weekdays = "scheduleWeekdays"
         static let live = "includeLiveVideos", edits = "includeEdits", contacts = "includeContacts"
+        static let keepScreenOn = "keepScreenOnDuringBackup"
     }
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
@@ -115,6 +118,7 @@ struct SyncSettings: Equatable, Sendable {
         if defaults.object(forKey: Key.live) != nil { s.includeLiveVideos = defaults.bool(forKey: Key.live) }
         if defaults.object(forKey: Key.edits) != nil { s.includeEdits = defaults.bool(forKey: Key.edits) }
         if defaults.object(forKey: Key.contacts) != nil { s.includeContacts = defaults.bool(forKey: Key.contacts) }
+        if defaults.object(forKey: Key.keepScreenOn) != nil { s.keepScreenOnDuringBackup = defaults.bool(forKey: Key.keepScreenOn) }
         return s
     }
 
@@ -155,6 +159,7 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(includeLiveVideos, forKey: Key.live)
         defaults.set(includeEdits, forKey: Key.edits)
         defaults.set(includeContacts, forKey: Key.contacts)
+        defaults.set(keepScreenOnDuringBackup, forKey: Key.keepScreenOn)
     }
 
     /// Zeitpunkt der letzten vollständigen Sicherung (setzt `SyncCoordinator`).
