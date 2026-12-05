@@ -9,6 +9,7 @@ on:
       - "App/Sources/SMBRemoteStorage.swift"
       - "Packages/**"
       - "IntegrationTests/**"
+      - "Vendor/**"
       - ".github/workflows/smb-integration.yml"
   push:
     branches: [main]
@@ -16,6 +17,7 @@ on:
       - "App/Sources/SMBRemoteStorage.swift"
       - "Packages/**"
       - "IntegrationTests/**"
+      - "Vendor/**"
   workflow_dispatch:
 
 permissions:

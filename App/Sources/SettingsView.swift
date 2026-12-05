@@ -133,6 +133,7 @@ struct SettingsView: View {
                         }
                     }
                     Toggle("Nur beim Laden", isOn: $settings.onlyWhileCharging)
+                    Toggle("Bildschirm an bei „Jetzt sichern“", isOn: $settings.keepScreenOnDuringBackup)
                     Stepper(value: $settings.reminderDays, in: 0...14) {
                         LabeledContent("Erinnerung",
                                        value: settings.reminderDays == 0 ? "Aus" : "\(settings.reminderDays) Tage nach Fälligkeit")

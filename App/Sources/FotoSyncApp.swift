@@ -21,10 +21,13 @@ struct FotoSyncApp: App {
             switch phase {
             case .background:
                 BackgroundSync.scheduleNightly()
+                UIApplication.shared.isIdleTimerDisabled = false
             case .active:
                 // Nach einem Nachtlauf oder geänderter Fotofreigabe gleich die aktuellen Zahlen zeigen.
                 guard !SyncCoordinator.Demo.isActive else { return }
                 Task { await SyncCoordinator.shared.refreshStats() }
+                ManualBackup.resumeIfNeeded()
+                ManualBackup.updateIdleTimer()
             default:
                 break
             }

@@ -107,6 +107,11 @@ actor FakeExporter: AssetExporter {
 
     func stopFailing(_ id: String) { failingIDs.remove(id) }
 
+    /// Exportdateien, die noch nicht gelöscht wurden (sollte nach jedem Lauf 0 sein).
+    nonisolated func leftoverFiles() -> Int {
+        (try? FileManager.default.contentsOfDirectory(atPath: directory.path).count) ?? 0
+    }
+
     static func content(for asset: AssetDescriptor) -> Data {
         // Unterschiedliche Größen, damit Fortsetzen an verschiedenen Stellen getestet wird.
         let size = 100 + abs(asset.id.hashValue % 900)

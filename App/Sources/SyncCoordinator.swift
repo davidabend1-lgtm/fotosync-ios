@@ -45,6 +45,8 @@ final class SyncCoordinator {
     let manualProgress = ProgressRelay()
     /// `true`, solange iOS den Lauf als Sofortlauf (Live-Aktivität) im Hintergrund weiterlaufen lässt.
     var hasContinuedTask = false
+    /// iOS hat den Lauf im Hintergrund beendet: beim nächsten Öffnen automatisch weitermachen.
+    var resumeWhenActive = false
 
     private init() {
         #if DEBUG
@@ -275,6 +277,7 @@ final class SyncCoordinator {
 
     /// „Anhalten“: bricht den laufenden Lauf ab. Offene Dateien bleiben in der Warteschlange.
     func stopRun() {
+        resumeWhenActive = false
         guard isRunning else { return }
         isStopping = true
         manualTask?.cancel()

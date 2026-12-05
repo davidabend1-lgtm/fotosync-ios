@@ -5,6 +5,7 @@ struct ContentView: View {
     @State private var showSettings = false
     @State private var showOnboarding = !SyncSettings.load().isComplete
     @State private var showErrors = SyncCoordinator.Demo.screen == "errors"
+    @State private var showAwakeScreen = false
     private var sync: SyncCoordinator { SyncCoordinator.shared }
 
     var body: some View {
@@ -15,6 +16,9 @@ struct ContentView: View {
                     statTiles
                     backupButton
                     NightlyCard(settings: SyncSettings.load())
+                    if !BackgroundSync.backgroundTasksUsable {
+                        backgroundHintCard
+                    }
                     if PhotoLibrary.isLimited {
                         limitedAccessCard
                     }
@@ -58,6 +62,13 @@ struct ContentView: View {
             .onAppear {
                 if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
             }
+            .onChange(of: sync.isRunning) { _, running in
+                ManualBackup.updateIdleTimer()
+                if !running { showAwakeScreen = false }
+            }
+            .fullScreenCover(isPresented: $showAwakeScreen) {
+                AwakeScreen(sync: sync) { showAwakeScreen = false }
+            }
         }
     }
 
@@ -92,6 +103,16 @@ struct ContentView: View {
             .buttonBorderShape(.capsule)
             .controlSize(.large)
             .disabled(sync.isStopping)
+
+            Button {
+                showAwakeScreen = true
+            } label: {
+                Label("Wach-Modus: iPhone bleibt an", systemImage: "moon.zzz.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
         } else {
             Button {
                 startBackup()
@@ -104,6 +125,19 @@ struct ContentView: View {
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)
             .controlSize(.large)
+        }
+    }
+
+    /// Testversion mit geänderter Bundle-ID: iOS lässt keine Hintergrund-Aufgaben zu.
+    private var backgroundHintCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Sicherung nur bei offener App", systemImage: "iphone.slash")
+                    .font(.subheadline.weight(.semibold))
+                Text("Diese Installation hat eine geänderte App-Kennung (\(Bundle.main.bundleIdentifier ?? "?")). Deshalb lässt iOS FotoNest nicht im Hintergrund oder nachts sichern. Für grosse Sicherungen die App offen lassen, der Bildschirm bleibt dabei an. Am besten am Ladegerät.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -166,6 +200,20 @@ struct ContentView: View {
     }
 
     private func startBackup() {
+        ManualBackup.start()
+    }
+}
+
+/// „Jetzt sichern“: startet den Lauf und hält ihn so lange am Leben, wie iOS es erlaubt.
+///
+/// - Im Vordergrund läuft er beliebig lange; auf Wunsch bleibt der Bildschirm dabei an,
+///   damit das iPhone nicht sperrt.
+/// - Im Hintergrund läuft er weiter, solange iOS den Sofortlauf (Live-Aktivität) erlaubt,
+///   sonst noch ca. 30 Sekunden.
+/// - Beendet iOS ihn, geht es beim nächsten Öffnen der App automatisch weiter.
+@MainActor
+enum ManualBackup {
+    static func start() {
         Task {
             let sync = SyncCoordinator.shared
             if !PhotoLibrary.isAuthorized {
@@ -175,22 +223,41 @@ struct ContentView: View {
                     return
                 }
             }
-            // Die Sicherung startet sofort. Erlaubt iOS zusätzlich den Sofortlauf, läuft sie
-            // mit Live-Aktivität weiter, wenn man die App verlässt.
+            sync.resumeWhenActive = false
             let work = sync.startManualRun()
             BackgroundSync.requestContinuedProcessing()
 
-            // Ohne Sofortlauf gibt iOS nach dem Verlassen der App noch etwas Zeit.
-            // Läuft der Rest nicht mehr, geht es beim nächsten Mal dort weiter.
             let app = UIApplication.shared
             let holder = BackgroundTaskHolder()
             holder.id = app.beginBackgroundTask(withName: "Jetzt sichern") {
-                if !sync.hasContinuedTask { sync.cancelManualRun() }
+                if !sync.hasContinuedTask && sync.isRunning {
+                    // Zeit im Hintergrund abgelaufen: sauber anhalten, beim Öffnen weiter.
+                    holder.interrupted = true
+                    sync.resumeWhenActive = true
+                    sync.cancelManualRun()
+                }
                 holder.end()
             }
             _ = await work.value
             holder.end()
+            if holder.interrupted {
+                sync.show(message: "iOS hat die Sicherung im Hintergrund angehalten. "
+                    + "Sie geht automatisch weiter, sobald FotoNest wieder offen ist.")
+            }
         }
+    }
+
+    /// Beim Zurückkehren in die App: unterbrochenen Lauf fortsetzen.
+    static func resumeIfNeeded() {
+        let sync = SyncCoordinator.shared
+        guard sync.resumeWhenActive, !sync.isRunning else { return }
+        start()
+    }
+
+    /// Bildschirm anlassen, solange im Vordergrund gesichert wird (verhindert die Sperre).
+    static func updateIdleTimer() {
+        let keepOn = SyncSettings.load().keepScreenOnDuringBackup && SyncCoordinator.shared.isRunning
+        UIApplication.shared.isIdleTimerDisabled = keepOn
     }
 }
 
@@ -198,6 +265,8 @@ struct ContentView: View {
 @MainActor
 private final class BackgroundTaskHolder {
     var id: UIBackgroundTaskIdentifier = .invalid
+    /// iOS hat die Zeit im Hintergrund beendet.
+    var interrupted = false
 
     func end() {
         guard id != .invalid else { return }
@@ -461,5 +530,68 @@ struct Card<Content: View>: View {
             .padding(padding)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .accessibilityElement(children: .contain)
+    }
+}
+
+
+// MARK: - Wach-Modus
+
+/// Schwarzer, abgedunkelter Bildschirm während einer langen Sicherung: das iPhone sperrt
+/// nicht, die App bleibt im Vordergrund und iOS hält die Sicherung nicht an. Spart Akku
+/// (dunkle Pixel, geringe Helligkeit). Tippen beendet ihn; endet die Sicherung, schliesst er sich.
+private struct AwakeScreen: View {
+    let sync: SyncCoordinator
+    let close: () -> Void
+    @State private var savedBrightness: CGFloat?
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            VStack(spacing: 14) {
+                Image(systemName: "moon.zzz.fill")
+                    .font(.system(size: 34))
+                if let progress = sync.progress {
+                    Text("\(progress.percent) %")
+                        .font(.system(size: 54, weight: .bold, design: .rounded))
+                        .contentTransition(.numericText())
+                    Text("\(progress.done.formatted()) von \(progress.total.formatted()) Dateien")
+                        .font(.subheadline.monospacedDigit())
+                    if let remaining = progress.remainingSeconds {
+                        Text(SpeedMemory.formatRemaining(remaining))
+                            .font(.subheadline)
+                    }
+                } else {
+                    Text("Sicherung läuft …").font(.title3.weight(.semibold))
+                }
+                Text("Wach-Modus: Das iPhone bleibt an, damit die Sicherung nicht unterbrochen wird. Am besten ans Ladegerät. Zum Beenden tippen.")
+                    .font(.caption)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 40)
+                    .padding(.top, 8)
+            }
+            .foregroundStyle(Color(white: 0.45))
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { close() }
+        .statusBarHidden()
+        .persistentSystemOverlays(.hidden)
+        .onAppear {
+            UIApplication.shared.isIdleTimerDisabled = true
+            if let screen = Self.screen {
+                savedBrightness = screen.brightness
+                screen.brightness = 0.05
+            }
+        }
+        .onDisappear {
+            if let savedBrightness, let screen = Self.screen { screen.brightness = savedBrightness }
+            ManualBackup.updateIdleTimer()
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint("Tippen beendet den Wach-Modus")
+    }
+
+    private static var screen: UIScreen? {
+        (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen
     }
 }

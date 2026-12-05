@@ -9,7 +9,7 @@ let package = Package(
     platforms: [.macOS(.v14), .iOS(.v17)],
     dependencies: [
         .package(path: "../Packages/FotoSyncCore"),
-        .package(url: "https://github.com/amosavian/AMSMB2", from: "3.0.0"),
+        .package(path: "../Vendor/AMSMB2"),
     ],
     targets: [
         .target(

@@ -21,8 +21,20 @@ enum BackgroundSync {
     /// erlaubt wäre und die App beim Start abstürzen ließe.
     static func permittedIdentifier(endingWith suffix: String, in bundle: Bundle = .main) -> String {
         let permitted = bundle.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String] ?? []
-        return permitted.first { $0.hasSuffix(suffix) }
+        let candidates = permitted.filter { $0.hasSuffix(suffix) }
+        // iOS startet Aufgaben nur, wenn die Kennung unter der tatsächlichen Bundle-ID liegt.
+        let runtimePrefix = (bundle.bundleIdentifier ?? "") + "."
+        return candidates.first { $0.hasPrefix(runtimePrefix) }
+            ?? candidates.first
             ?? (bundle.bundleIdentifier ?? "FotoSync") + suffix
+    }
+
+    /// `false`, wenn die App mit geänderter Bundle-ID installiert wurde (z. B. Sideloadly mit
+    /// kostenlosem Apple-Konto hängt die Team-ID an) und die Hintergrund-Kennungen nicht mehr
+    /// dazu passen. iOS nimmt die Aufträge dann an, startet sie aber nie, ohne Fehlermeldung.
+    static var backgroundTasksUsable: Bool {
+        let prefix = (Bundle.main.bundleIdentifier ?? "") + "."
+        return manualID.hasPrefix(prefix) && nightlyID.hasPrefix(prefix)
     }
 
     /// Muss beim App-Start aufgerufen werden, bevor die App fertig gestartet ist.
