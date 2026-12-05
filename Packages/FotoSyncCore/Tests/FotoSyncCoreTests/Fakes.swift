@@ -41,8 +41,23 @@ actor FakeRemoteStorage: RemoteStorage {
     }
     func put(_ data: Data, at path: String) { files[path] = data }
 
+    private(set) var statCalls = 0
+    /// false simuliert ein NAS ohne Ordnerliste.
+    var supportsListing = true
+    func setSupportsListing(_ value: Bool) { supportsListing = value }
+
     func fileSize(at path: String) async throws -> Int64? {
-        files[path].map { Int64($0.count) }
+        statCalls += 1
+        return files[path].map { Int64($0.count) }
+    }
+
+    func fileNames(inDirectory path: String) async throws -> Set<String>? {
+        guard supportsListing else { return nil }
+        guard available else { throw NotReachable() }
+        let prefix = path + "/"
+        return Set(files.keys.filter { $0.hasPrefix(prefix) }
+            .map { String($0.dropFirst(prefix.count)) }
+            .filter { !$0.contains("/") })
     }
 
     func createDirectory(at path: String) async throws {

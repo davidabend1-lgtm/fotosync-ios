@@ -72,6 +72,7 @@ public actor SyncEngine {
         summary = RunSummary()
         stopRequested = false
         pending = []
+        directoryNames = [:]
         _ = try await store.resetInterrupted()
 
         // Nicht im Heimnetz? Dann gar nicht erst anfangen, statt jede Datei
@@ -189,15 +190,20 @@ public actor SyncEngine {
             tempFile = file
             let localSize = try Self.fileSize(of: file)
 
+            // Liegt laut Ordnerliste weder die Datei noch eine Teildatei auf dem NAS,
+            // entfallen die beiden Rückfragen. (Ist die Liste veraltet, fangen das
+            // Schreiben und Umbenennen ab: vorhandene Reste werden ersetzt.)
+            let mayExist = await mayExist(entry.remotePath, with: remote)
+
             // Schon vollständig auf dem NAS (z. B. aus einem früheren Lauf
             // mit verlorener Datenbank)? Dann nicht noch einmal hochladen.
-            if let existing = try await remote.fileSize(at: entry.remotePath), existing == localSize {
+            if mayExist, let existing = try await remote.fileSize(at: entry.remotePath), existing == localSize {
                 summary.skippedAlreadyOnNAS += 1
             } else {
                 try await ensureDirectory(for: entry.remotePath, with: remote)
                 let partial = entry.remotePath + Self.partialSuffix
                 var offset: Int64 = 0
-                if let partialSize = try await remote.fileSize(at: partial) {
+                if mayExist, let partialSize = try await remote.fileSize(at: partial) {
                     if partialSize > 0 && partialSize <= localSize {
                         offset = partialSize
                         summary.resumed += 1
@@ -301,6 +307,29 @@ public actor SyncEngine {
     func retryDelay(attempts: Int) -> TimeInterval {
         let exponent = Double(max(0, min(attempts - 1, 30)))
         return min(config.baseRetryDelay * pow(2, exponent), config.maxRetryDelay)
+    }
+
+    /// Ordnerinhalte (kleingeschrieben, das FRITZ!NAS unterscheidet nicht), einmal pro Lauf
+    /// und Ordner geholt. Gleichzeitige Arbeiter teilen sich dieselbe Abfrage.
+    private var directoryNames: [String: Task<Set<String>?, Never>] = [:]
+
+    /// `false` nur, wenn die Ordnerliste sicher sagt, dass weder Datei noch Teildatei da sind.
+    private func mayExist(_ path: String, with remote: RemoteStorage) async -> Bool {
+        guard let slash = path.lastIndex(of: "/") else { return true }
+        let dir = String(path[..<slash])
+        let name = String(path[path.index(after: slash)...]).lowercased()
+        let task: Task<Set<String>?, Never>
+        if let existing = directoryNames[dir] {
+            task = existing
+        } else {
+            task = Task {
+                guard let names = try? await remote.fileNames(inDirectory: dir) else { return nil }
+                return Set(names.map { $0.lowercased() })
+            }
+            directoryNames[dir] = task
+        }
+        guard let names = await task.value else { return true }
+        return names.contains(name) || names.contains(name + Self.partialSuffix)
     }
 
     private func ensureDirectory(for path: String, with remote: RemoteStorage) async throws {

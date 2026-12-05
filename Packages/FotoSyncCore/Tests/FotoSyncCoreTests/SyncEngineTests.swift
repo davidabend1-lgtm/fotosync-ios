@@ -284,6 +284,37 @@ final class SyncEngineTests: XCTestCase {
         XCTAssertLessThan(triple, single / 2, "drei Verbindungen sollen mindestens doppelt so schnell sein")
     }
 
+    /// Mit Ordnerliste nur eine Rückfrage pro neuer Datei (Prüfung nach dem Upload).
+    func testDirectoryListingSavesLookups() async throws {
+        for listing in [true, false] {
+            let store = InMemoryQueueStore()
+            let remote = FakeRemoteStorage()
+            await remote.setSupportsListing(listing)
+            let engine = SyncEngine(store: store, remote: remote, exporter: FakeExporter(),
+                                    pathBuilder: builder, config: .init(batchSize: 10))
+            let assets = makeAssets(30)
+            // Eines liegt schon vollständig auf dem NAS, eines halb.
+            await remote.put(FakeExporter.content(for: assets[3]), at: builder.path(for: assets[3]))
+            let half = FakeExporter.content(for: assets[5])
+            await remote.put(half.prefix(half.count / 2), at: builder.path(for: assets[5]) + ".partial")
+            try await engine.enqueue(assets)
+            let summary = try await engine.run()
+            XCTAssertEqual(summary.uploaded, 29)
+            XCTAssertEqual(summary.skippedAlreadyOnNAS, 1)
+            XCTAssertEqual(summary.resumed, 1)
+            let files = await remote.files
+            for asset in assets {
+                XCTAssertEqual(files[builder.path(for: asset)], FakeExporter.content(for: asset))
+            }
+            let stats = await remote.statCalls
+            if listing {
+                XCTAssertLessThanOrEqual(stats, 29 + 4, "mit Ordnerliste kaum Rückfragen")
+            } else {
+                XCTAssertEqual(stats, 30 + 29 + 29)
+            }
+        }
+    }
+
     func testParallelWorkersStopCleanlyOnCancel() async throws {
         let store = InMemoryQueueStore()
         let remote = FakeRemoteStorage()
