@@ -138,6 +138,7 @@ public actor SyncEngine {
         var entry = original
         entry.state = .uploading
         try await store.update(entry)
+        summary.lastFilename = (entry.asset.originalFilename as NSString).lastPathComponent
 
         var tempFile: URL?
         do {

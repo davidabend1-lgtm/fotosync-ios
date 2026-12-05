@@ -21,6 +21,8 @@ final class SyncCoordinator {
     private(set) var progress: ProgressEstimate?
     /// Zeitpunkt der letzten Schätzung, damit die Restzeit zwischen zwei Dateien weiterläuft.
     private(set) var progressUpdatedAt = Date()
+    /// Zuletzt gesicherte Datei des laufenden Laufs.
+    private(set) var lastFilename: String?
     /// Hinweise zu Ordnern, die nicht mehr lesbar sind.
     private(set) var folderProblems: [String] = []
     private(set) var stats = QueueStats()
@@ -138,6 +140,7 @@ final class SyncCoordinator {
         defer {
             phase = .idle
             progress = nil
+            lastFilename = nil
             isStopping = false
             activeRun = nil
         }
@@ -202,7 +205,9 @@ final class SyncCoordinator {
                 let done = summary.processed
                 onProgress?(done, total)
                 let estimate = estimator.estimate(done: done, bytesTransferred: summary.bytesTransferred, now: Date())
+                let lastFile = summary.lastFilename
                 Task { @MainActor in
+                    SyncCoordinator.shared.lastFilename = lastFile
                     SyncCoordinator.shared.phase = .uploading(done: done, total: total)
                     SyncCoordinator.shared.progress = estimate
                     SyncCoordinator.shared.progressUpdatedAt = Date()
