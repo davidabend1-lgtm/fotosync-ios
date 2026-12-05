@@ -100,6 +100,10 @@ final class SMB2FileHandle {
     private var context: SMB2Context
     private var handle: smb2fh?
 
+    // FotoNest: Zugriff für `pipelinedWrite` (eigene Erweiterung weiter unten).
+    fileprivate func handleForPipelining() throws -> smb2fh { try handle.unwrap() }
+    fileprivate var contextForPipelining: SMB2Context { context }
+
     convenience init(forReadingAtPath path: String, on context: SMB2Context) throws {
         try self.init(path, flags: O_RDONLY, on: context)
     }
@@ -443,5 +447,141 @@ final class SMB2FileHandle {
 
     func fcntl<R: IOCtlReply>(command: IOCtl.Command) throws -> R {
         try fcntl(command: command, args: [])
+    }
+}
+
+// MARK: - FotoNest: Schreiben mit mehreren Anfragen unterwegs (Pipelining)
+
+/// Ein Schreibauftrag an libsmb2. Der Puffer lebt, bis libsmb2 die Antwort gemeldet hat
+/// (libsmb2 hält eine eigene Referenz über `Unmanaged.passRetained`).
+private final class PipelinedWrite {
+    let buffer: UnsafeMutableRawBufferPointer
+    let length: Int
+    let offset: UInt64
+    var result: Int32 = 0
+    var isFinished = false
+
+    init<D: DataProtocol>(_ data: D, offset: UInt64) {
+        length = data.count
+        buffer = .allocate(byteCount: max(length, 1), alignment: 16)
+        _ = data.copyBytes(to: buffer)
+        self.offset = offset
+    }
+
+    deinit { buffer.deallocate() }
+
+    /// Der noch nicht geschriebene Rest nach einer kurzen Antwort des Servers.
+    func remainder(after done: Int) -> PipelinedWrite {
+        let rest = UnsafeRawBufferPointer(rebasing: UnsafeRawBufferPointer(buffer)[done..<length])
+        return PipelinedWrite(rest, offset: offset + UInt64(done))
+    }
+}
+
+private let pipelinedWriteHandler: smb2_command_cb = { _, status, _, cbdata in
+    guard let cbdata else { return }
+    let write = Unmanaged<PipelinedWrite>.fromOpaque(cbdata).takeRetainedValue()
+    write.result = status
+    write.isFinished = true
+}
+
+extension SMB2FileHandle {
+    /// Schreibt `stream` ab `offset` und hält dabei bis zu `depth` Anfragen gleichzeitig
+    /// unterwegs, statt nach jedem Stück auf die Antwort des NAS zu warten. Über WLAN und bei
+    /// einem langsamen NAS (FRITZ!Box mit USB-Stick) ist das um ein Vielfaches schneller.
+    ///
+    /// Die Datei auf dem Server ist danach immer lückenlos: Meldet der Server für ein Stück
+    /// einen Fehler, werden die übrigen Antworten abgewartet und die Datei auf den
+    /// lückenlos geschriebenen Teil gekürzt, bevor der Fehler weitergegeben wird.
+    /// Gibt `progress` false zurück, werden keine neuen Stücke mehr gesendet.
+    /// - Returns: die geschriebenen Bytes.
+    @discardableResult
+    func pipelinedWrite(from stream: InputStream, offset: UInt64, chunkSize: Int, depth: Int,
+                        progress: ((Int64) -> Bool)?) throws -> UInt64 {
+        let handle = try handleForPipelining()
+        let context = contextForPipelining
+        let chunkSize = max(chunkSize, 64 * 1024)
+        let depth = max(depth, 1)
+
+        var failure: (offset: UInt64, error: Error)?
+        let written: UInt64 = try context.withThreadSafeContext { ctx in
+            var inflight: [PipelinedWrite] = []
+            var nextOffset = offset
+            var written: UInt64 = 0
+            var streamDone = false
+            var stop = false
+            var lastActivity = Date()
+
+            func submit(_ write: PipelinedWrite) throws {
+                let ptr = Unmanaged.passRetained(write).toOpaque()
+                let rc = smb2_pwrite_async(ctx, handle, write.buffer.baseAddress, UInt32(write.length),
+                                           write.offset, pipelinedWriteHandler, ptr)
+                if rc < 0 {
+                    Unmanaged<PipelinedWrite>.fromOpaque(ptr).release()
+                    try POSIXError.throwIfError(rc, description: context.error)
+                }
+                inflight.append(write)
+            }
+
+            func noteFailure(at offset: UInt64, _ error: Error) {
+                if failure == nil || offset < failure!.offset { failure = (offset, error) }
+                stop = true
+            }
+
+            while true {
+                while !stop && !streamDone && inflight.count < depth {
+                    let data = try stream.readData(maxLength: chunkSize)
+                    if data.isEmpty { streamDone = true; break }
+                    try submit(PipelinedWrite(data, offset: nextOffset))
+                    nextOffset += UInt64(data.count)
+                }
+                if inflight.isEmpty { break }
+
+                var pfd = pollfd()
+                pfd.fd = context.fileDescriptor
+                pfd.events = try context.whichEvents()
+                if pfd.fd < 0 || (poll(&pfd, 1, 1000) < 0 && errno != EAGAIN) {
+                    throw POSIXError(.init(errno), description: context.error)
+                }
+                if pfd.revents == 0 {
+                    if context.timeout > 0, Date().timeIntervalSince(lastActivity) > context.timeout {
+                        throw POSIXError(.ETIMEDOUT)
+                    }
+                    continue
+                }
+                try context.service(revents: Int32(pfd.revents))
+
+                var index = 0
+                while index < inflight.count {
+                    let write = inflight[index]
+                    guard write.isFinished else { index += 1; continue }
+                    inflight.remove(at: index)
+                    lastActivity = Date()
+                    if write.result < 0 {
+                        let error = POSIXError(.init(-write.result), description: context.error)
+                        noteFailure(at: write.offset, error)
+                        continue
+                    }
+                    let done = Int(write.result)
+                    written += UInt64(done)
+                    if done < write.length {
+                        if done == 0 || stop {
+                            noteFailure(at: write.offset + UInt64(done),
+                                        POSIXError(.EIO, description: "Inconsistency in writing to SMB file handle."))
+                        } else {
+                            try submit(write.remainder(after: done))
+                        }
+                    }
+                    if failure == nil, let progress, !progress(Int64(written)) { stop = true }
+                }
+            }
+            return written
+        }
+
+        if let failure {
+            // Nur den lückenlosen Anfang behalten, damit ein späteres Fortsetzen stimmt.
+            try? ftruncate(toLength: failure.offset)
+            throw failure.error
+        }
+        return written
     }
 }
