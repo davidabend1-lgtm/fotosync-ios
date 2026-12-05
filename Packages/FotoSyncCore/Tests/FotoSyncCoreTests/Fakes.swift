@@ -49,7 +49,12 @@ actor FakeRemoteStorage: RemoteStorage {
         directories.insert(path)
     }
 
+    /// Simulierte Netzwerk-Latenz pro Schreibvorgang (wie WLAN zur FRITZ!Box).
+    var writeDelayNanos: UInt64 = 0
+    func setWriteDelay(milliseconds: UInt64) { writeDelayNanos = milliseconds * 1_000_000 }
+
     func write(from localFile: URL, to path: String, offset: Int64) async throws {
+        if writeDelayNanos > 0 { try await Task.sleep(nanoseconds: writeDelayNanos) }
         guard available else { throw NotReachable() }
         writeCalls += 1
         if let limit = disconnectAfterWrites, writeCalls > limit {

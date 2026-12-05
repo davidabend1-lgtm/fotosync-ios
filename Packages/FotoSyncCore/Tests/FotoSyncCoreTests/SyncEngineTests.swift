@@ -263,6 +263,27 @@ final class SyncEngineTests: XCTestCase {
         }
     }
 
+    /// Bei Latenz pro Datei (WLAN, NAS) müssen drei Verbindungen deutlich schneller sein als eine.
+    func testParallelWorkersAreFasterWithLatency() async throws {
+        func measure(connections: Int) async throws -> TimeInterval {
+            let store = InMemoryQueueStore()
+            let remote = FakeRemoteStorage()
+            await remote.setWriteDelay(milliseconds: 20)
+            let engine = SyncEngine(store: store, remote: remote,
+                                    extraRemotes: Array(repeating: remote, count: connections - 1),
+                                    exporter: FakeExporter(), pathBuilder: builder, config: .init(batchSize: 30))
+            try await engine.enqueue(makeAssets(60))
+            let start = Date()
+            let summary = try await engine.run()
+            XCTAssertEqual(summary.uploaded, 60)
+            return Date().timeIntervalSince(start)
+        }
+        let single = try await measure(connections: 1)
+        let triple = try await measure(connections: 3)
+        print("Parallel: 1 Verbindung \(single)s, 3 Verbindungen \(triple)s")
+        XCTAssertLessThan(triple, single / 2, "drei Verbindungen sollen mindestens doppelt so schnell sein")
+    }
+
     func testParallelWorkersStopCleanlyOnCancel() async throws {
         let store = InMemoryQueueStore()
         let remote = FakeRemoteStorage()
