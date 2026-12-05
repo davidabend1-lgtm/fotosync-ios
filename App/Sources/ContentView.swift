@@ -5,6 +5,7 @@ struct ContentView: View {
     @State private var showSettings = false
     @State private var showOnboarding = !SyncSettings.load().isComplete
     @State private var showErrors = SyncCoordinator.Demo.screen == "errors"
+    @State private var showAwakeScreen = false
     private var sync: SyncCoordinator { SyncCoordinator.shared }
 
     var body: some View {
@@ -61,8 +62,12 @@ struct ContentView: View {
             .onAppear {
                 if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
             }
-            .onChange(of: sync.isRunning) { _, _ in
+            .onChange(of: sync.isRunning) { _, running in
                 ManualBackup.updateIdleTimer()
+                if !running { showAwakeScreen = false }
+            }
+            .fullScreenCover(isPresented: $showAwakeScreen) {
+                AwakeScreen(sync: sync) { showAwakeScreen = false }
             }
         }
     }
@@ -98,6 +103,16 @@ struct ContentView: View {
             .buttonBorderShape(.capsule)
             .controlSize(.large)
             .disabled(sync.isStopping)
+
+            Button {
+                showAwakeScreen = true
+            } label: {
+                Label("Wach-Modus: iPhone bleibt an", systemImage: "moon.zzz.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
         } else {
             Button {
                 startBackup()
@@ -515,5 +530,68 @@ struct Card<Content: View>: View {
             .padding(padding)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .accessibilityElement(children: .contain)
+    }
+}
+
+
+// MARK: - Wach-Modus
+
+/// Schwarzer, abgedunkelter Bildschirm während einer langen Sicherung: das iPhone sperrt
+/// nicht, die App bleibt im Vordergrund und iOS hält die Sicherung nicht an. Spart Akku
+/// (dunkle Pixel, geringe Helligkeit). Tippen beendet ihn; endet die Sicherung, schliesst er sich.
+private struct AwakeScreen: View {
+    let sync: SyncCoordinator
+    let close: () -> Void
+    @State private var savedBrightness: CGFloat?
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            VStack(spacing: 14) {
+                Image(systemName: "moon.zzz.fill")
+                    .font(.system(size: 34))
+                if let progress = sync.progress {
+                    Text("\(progress.percent) %")
+                        .font(.system(size: 54, weight: .bold, design: .rounded))
+                        .contentTransition(.numericText())
+                    Text("\(progress.done.formatted()) von \(progress.total.formatted()) Dateien")
+                        .font(.subheadline.monospacedDigit())
+                    if let remaining = progress.remainingSeconds {
+                        Text(SpeedMemory.formatRemaining(remaining))
+                            .font(.subheadline)
+                    }
+                } else {
+                    Text("Sicherung läuft …").font(.title3.weight(.semibold))
+                }
+                Text("Wach-Modus: Das iPhone bleibt an, damit die Sicherung nicht unterbrochen wird. Am besten ans Ladegerät. Zum Beenden tippen.")
+                    .font(.caption)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 40)
+                    .padding(.top, 8)
+            }
+            .foregroundStyle(Color(white: 0.45))
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { close() }
+        .statusBarHidden()
+        .persistentSystemOverlays(.hidden)
+        .onAppear {
+            UIApplication.shared.isIdleTimerDisabled = true
+            if let screen = Self.screen {
+                savedBrightness = screen.brightness
+                screen.brightness = 0.05
+            }
+        }
+        .onDisappear {
+            if let savedBrightness, let screen = Self.screen { screen.brightness = savedBrightness }
+            ManualBackup.updateIdleTimer()
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint("Tippen beendet den Wach-Modus")
+    }
+
+    private static var screen: UIScreen? {
+        (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen
     }
 }
