@@ -53,7 +53,7 @@ final class SQLiteQueueStoreTests: XCTestCase {
 
         let removed = try await store.removeUnsentPhotos(createdBefore: Date(timeIntervalSince1970: 1_600_000_000 + 5 * 60))
         XCTAssertEqual(removed, 4) // 0, 2 (Fehler), 3, 4; 1 ist schon gesichert
-        let ids = try store.allIdentifiers()
+        let ids = try await store.allIdentifiers()
         XCTAssertTrue(ids.contains(entry(1).asset.id))
         XCTAssertFalse(ids.contains(entry(2).asset.id))
         XCTAssertTrue(ids.contains(entry(5).asset.id))
