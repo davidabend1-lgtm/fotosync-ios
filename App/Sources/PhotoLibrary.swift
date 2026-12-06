@@ -59,6 +59,25 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         isGranted(await PHPhotoLibrary.requestAuthorization(for: .readWrite))
     }
 
+    /// iOS hat noch nie gefragt.
+    static var isUndetermined: Bool {
+        PHPhotoLibrary.authorizationStatus(for: .readWrite) == .notDetermined
+    }
+
+    /// Wie `requestAuthorization`, aber eine schon laufende Anfrage wird mitbenutzt statt
+    /// eine zweite zu stellen (zwei gleichzeitige Anfragen können sich gegenseitig blockieren).
+    @MainActor
+    static func requestAuthorizationOnce() async -> Bool {
+        if let pendingRequest { return await pendingRequest.value }
+        let task = Task { @MainActor in await requestAuthorization() }
+        pendingRequest = task
+        let granted = await task.value
+        pendingRequest = nil
+        return granted
+    }
+
+    @MainActor private static var pendingRequest: Task<Bool, Never>?
+
     private static func isGranted(_ status: PHAuthorizationStatus) -> Bool {
         status == .authorized || status == .limited
     }

@@ -70,6 +70,14 @@ struct ContentView: View {
             .onAppear {
                 if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
             }
+            .task {
+                // Erst fragen, wenn die Startseite sicher zu sehen ist. Eine Frage, die iOS
+                // während eines Wechsels der Ansicht stellt, kann verloren gehen; die App
+                // wartete dann bei „Jetzt sichern“ endlos auf die Antwort.
+                guard !SyncCoordinator.Demo.isActive, PhotoLibrary.isUndetermined else { return }
+                try? await Task.sleep(for: .seconds(0.8))
+                _ = await PhotoLibrary.requestAuthorizationOnce()
+            }
             .onChange(of: sync.isRunning) { _, running in
                 ManualBackup.updateIdleTimer()
                 if !running { showAwakeScreen = false }
@@ -236,7 +244,8 @@ enum ManualBackup {
         Task {
             let sync = SyncCoordinator.shared
             if !PhotoLibrary.isAuthorized {
-                guard await PhotoLibrary.requestAuthorization() else {
+                if PhotoLibrary.isUndetermined { sync.show(message: "Bitte den Zugriff auf deine Fotos erlauben.") }
+                guard await PhotoLibrary.requestAuthorizationOnce() else {
                     sync.show(message: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. "
                         + "Bitte in den iOS-Einstellungen unter FotoNest > Fotos „Voller Zugriff“ wählen.")
                     return
