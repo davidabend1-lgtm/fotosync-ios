@@ -35,6 +35,8 @@ cat > "$BASE/smb.conf" <<CONF
    interfaces = lo0 127.0.0.1
    server min protocol = SMB2_10
    smb encrypt = desired
+   # Wenige Credits wie bei der FRITZ!Box: deckt Fehler beim gleichzeitigen Schreiben auf.
+   smb2 max credits = 128
    map to guest = never
    passdb backend = tdbsam:$BASE/private/passdb.tdb
    private dir = $BASE/private
