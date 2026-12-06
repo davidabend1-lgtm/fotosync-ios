@@ -14,3 +14,21 @@ SMB-Integrationstests gegen Samba mit Verschlüsselung.
 Geänderte Dateien: `Dependencies/libsmb2/lib/aes128ccm.c`, `Dependencies/libsmb2/lib/smb2-signing.c`
 (Abschnitte mit `FotoNest` markiert). Entfernt wurden nur Dateien für andere Plattformen.
 - `AMSMB2/AMSMB2.swift`: kein `fsync` nach jedem Upload (FotoNest prüft die Grösse auf dem NAS).
+
+## Sicherheitskorrekturen (Dezember 2026)
+
+Schutz gegen einen bösartigen SMB-Server oder einen Angreifer im selben Netz, der Antworten
+fälscht. Alle Stellen sind mit `FotoNest` markiert.
+
+- `lib/init.c`, `lib/socket.c`: Obergrenze für verkettete Antworten (CVE-2025-57632,
+  Schreiben über das Feld `iov[SMB2_MAX_VECTORS]` hinaus).
+- `lib/smb2-data-file-info.c`, `lib/smb2-data-filesystem-info.c`,
+  `lib/smb2-cmd-query-directory.c`, `lib/libsmb2.c`: Namenslängen und Eintragsabstände werden
+  gegen die empfangenen Daten geprüft (Lesen über das Ende, doppeltes `free` bei fehlerhaften
+  Ordnerlisten, vgl. CVE-2026-110712).
+- `lib/socket.c`: Ist die Verbindung verschlüsselt, werden nach der Anmeldung nur noch
+  verschlüsselte Antworten angenommen; ist sie signiert, nur noch signierte. Vorher genügte es,
+  eine Antwort unverschlüsselt bzw. ohne Signatur-Flag einzuschleusen.
+- `lib/smb3-seal.c`: Nonce der Verschlüsselung aus `arc4random_buf` statt `random()`.
+- `lib/ntlmssp.c`, `lib/smb2-cmd-negotiate.c` (nur Server-Modus, von FotoNest nicht genutzt):
+  Längenprüfungen.

@@ -675,6 +675,29 @@ read_more_data:
                 return 0;
         }
 
+        /* FotoNest: Schutz gegen Angreifer im selben Netz (Man-in-the-Middle).
+         * Ist die Verbindung verschlüsselt, werden nach der Anmeldung nur noch
+         * verschlüsselte Antworten angenommen; ist sie signiert, nur noch
+         * signierte. Bisher genügte es, eine Antwort unverschlüsselt oder ohne
+         * Signatur-Flag einzuschleusen. Ausgenommen sind Aushandlung, Anmeldung
+         * und Oplock-Break-Mitteilungen (Nachrichten-ID 0xFFFFFFFFFFFFFFFF). */
+        if (!smb2_is_server(smb2) &&
+            smb2->hdr.command != SMB2_NEGOTIATE &&
+            smb2->hdr.command != SMB2_SESSION_SETUP &&
+            smb2->hdr.message_id != 0xffffffffffffffffULL) {
+                if (smb2->seal && smb2->enc == NULL) {
+                        smb2_set_error(smb2, "Unencrypted reply on an "
+                                       "encrypted connection");
+                        return -1;
+                }
+                if (smb2->sign && !smb2->seal &&
+                    !(smb2->hdr.flags & SMB2_FLAGS_SIGNED)) {
+                        smb2_set_error(smb2, "Unsigned reply on a "
+                                       "signed connection");
+                        return -1;
+                }
+        }
+
         /* We don't yet have the signing key until later, once session
          * setup has completed, so we can not yet verify the signature
          * of the final leg of session setup.
@@ -716,6 +739,11 @@ read_more_data:
         }
         
         if (is_chained) {
+                /* FotoNest: zu viele verkettete Antworten ablehnen (CVE-2025-57632). */
+                if (smb2->in.niov + 8 >= SMB2_MAX_VECTORS) {
+                        smb2_set_error(smb2, "Too many chained replies");
+                        return -1;
+                }
                 /* Record at which iov we ended in this loop so we know where to start in the next */
                 iov_offset = smb2->in.niov - 1;
                 smb2->recv_state = SMB2_RECV_HEADER;

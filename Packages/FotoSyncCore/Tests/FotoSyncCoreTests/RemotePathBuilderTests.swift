@@ -80,4 +80,17 @@ final class RemotePathVariantTests: XCTestCase {
                                            originalFilename: "Kontakte_2026-12-04.vcf"))
         XCTAssertEqual(path, "Fotos/David/Kontakte/Kontakte_2026-12-04.vcf")
     }
+
+    func testRootFolderCannotEscapeShare() {
+        XCTAssertEqual(RemotePathBuilder.sanitizePath("../../etc"), "etc")
+        XCTAssertEqual(RemotePathBuilder.sanitizePath("Fotos/../.."), "Fotos")
+        XCTAssertEqual(RemotePathBuilder.sanitizePath("\\\\server\\Fotos\\Familie"), "server/Fotos/Familie")
+        XCTAssertEqual(RemotePathBuilder.sanitizePath("/USB-Stick/Fotos/"), "USB-Stick/Fotos")
+        XCTAssertEqual(RemotePathBuilder.sanitizePath("./Fotos/./2026"), "Fotos/2026")
+        XCTAssertEqual(RemotePathBuilder.sanitizePath(""), "")
+        let builder = RemotePathBuilder(root: "../Fotos", owner: "..", timeZone: TimeZone(identifier: "UTC")!)
+        let path = builder.path(for: makeAssets(1)[0])
+        XCTAssertFalse(path.split(separator: "/").contains(".."), path)
+        XCTAssertTrue(path.hasPrefix("Fotos/_/"), path)
+    }
 }

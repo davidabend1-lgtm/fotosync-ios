@@ -417,8 +417,17 @@ struct smb2_iovec *smb2_add_iovector(struct smb2_context *smb2,
                                      uint8_t *buf, size_t len,
                                      void (*free)(void *))
 {
-        struct smb2_iovec *iov = &v->iov[v->niov];
+        struct smb2_iovec *iov;
 
+        /* FotoNest: Obergrenze prüfen (CVE-2025-57632). Ein bösartiger Server
+         * konnte mit vielen verketteten Antworten über das Feld hinaus schreiben. */
+        if (v->niov >= SMB2_MAX_VECTORS) {
+                if (smb2) {
+                        smb2_set_error(smb2, "Too many io vectors");
+                }
+                return NULL;
+        }
+        iov = &v->iov[v->niov];
         v->iov[v->niov].buf = buf;
         v->iov[v->niov].len = len;
         v->iov[v->niov].free = free;

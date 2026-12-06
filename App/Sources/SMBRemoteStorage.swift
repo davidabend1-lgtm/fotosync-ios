@@ -62,7 +62,11 @@ actor SMBRemoteStorage: RemoteStorage {
     /// SMB3-Verschlüsselung verwendet, wenn das NAS sie kann (siehe `EncryptionPolicy`).
     private func connected() async throws -> SMB2Manager {
         if let client { return client }
-        guard let url = URL(string: "smb://\(config.host)"), url.host != nil else {
+        // Nur echte Rechnernamen oder IP-Adressen, damit niemand über die Adresse einen
+        // anderen Server, Benutzer oder Pfad in die URL schmuggeln kann.
+        guard NASAddress.isValidHost(config.host), NASAddress.shareProblem(config.share) == nil,
+              let url = URL(string: "smb://\(config.host)"), url.host != nil, url.user == nil,
+              url.path.isEmpty || url.path == "/" else {
             throw SMBError.invalidHost(config.host)
         }
         let credential = URLCredential(user: config.username, password: config.password,

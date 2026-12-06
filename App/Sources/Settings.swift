@@ -83,7 +83,13 @@ struct SyncSettings: Equatable, Sendable {
     }
 
     var isComplete: Bool {
-        !host.isEmpty && !share.isEmpty && !username.isEmpty && !ownerName.isEmpty
+        !host.isEmpty && !share.isEmpty && !username.isEmpty && !ownerName.isEmpty && addressProblem == nil
+    }
+
+    /// Hinweis, falls Adresse oder Freigabe ungültig sind (nach dem Bereinigen), sonst `nil`.
+    var addressProblem: String? {
+        let s = normalized()
+        return NASAddress.hostProblem(s.host) ?? NASAddress.shareProblem(s.share)
     }
 
     private enum Key {

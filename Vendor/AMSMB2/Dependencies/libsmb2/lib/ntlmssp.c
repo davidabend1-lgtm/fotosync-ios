@@ -926,7 +926,10 @@ ntlmssp_get_utf16_field(uint8_t *input_buf, int input_len, int offset, char **re
         field_len = le32toh(u32) >> 16;
         memcpy(&u32, &input_buf[offset + 4], 4);
         field_off = le32toh(u32);
-        if (field_len && field_off) {
+        /* FotoNest: Feld muss vollständig in der Nachricht liegen. */
+        if (field_len && field_off &&
+            field_off <= (uint32_t)input_len &&
+            field_len <= (uint32_t)input_len - field_off) {
                 *result = (char*)smb2_utf16_to_utf8((uint16_t*)(input_buf + field_off), field_len / 2);
         }
 }

@@ -96,9 +96,15 @@ smb3_encrypt_pdu(struct smb2_context *smb2,
         }
 
         memcpy(&pdu->crypt[0], xfer, 4);
+#ifdef __APPLE__
+        /* FotoNest: Nonce aus dem Zufallsgenerator des Systems statt random(). */
+        arc4random_buf(&pdu->crypt[20], 11);
+        (void)i;
+#else
         for (i = 20; i < 31; i++) {
                 pdu->crypt[i] = random()&0xff;
         }
+#endif
         u32 = htole32(spl - 52);
         memcpy(&pdu->crypt[36], &u32, 4);
         u16 = htole16(SMB_ENCRYPTION_AES128_CCM);

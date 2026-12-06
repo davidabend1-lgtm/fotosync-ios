@@ -523,9 +523,13 @@ smb2_parse_netname_request_context(struct smb2_context *smb2,
 {
         char netname[128];
         char *client;
-        
+
+        /* FotoNest: nicht über den lokalen Puffer hinaus kopieren. */
+        if (len < 0 || len > (int)sizeof(netname)) {
+                return -1;
+        }
         memcpy(netname, iov->buf + offset, len);
-        client = discard_const(smb2_utf16_to_utf8((uint16_t *)netname, len));
+        client = discard_const(smb2_utf16_to_utf8((uint16_t *)netname, len / 2));
         free(client);
         return 0;
 }
