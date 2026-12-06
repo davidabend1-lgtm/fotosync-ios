@@ -84,16 +84,20 @@ struct OnboardingView: View {
         }
     }
 
-    /// Zuerst das NAS einrichten. Die Frage nach dem Fotozugriff kommt danach, damit
-    /// der Knopf sofort reagiert, auch wenn iOS die Frage verzögert oder gar nicht zeigt.
     private func start() {
-        showSettings = true
+        // Zuerst der Fotozugriff, solange nichts anderes auf dem Bildschirm wechselt. Kommt
+        // keine Frage, geht es trotzdem weiter (nie hängen); die Startseite zeigt dann die
+        // Karte „Zugriff erlauben“.
+        Task {
+            if !SyncCoordinator.Demo.isActive && PhotoLibrary.isUndetermined {
+                _ = await PhotoLibrary.requestAuthorizationOnce()
+            }
+            showSettings = true
+        }
     }
 
     private func finish() {
         onFinish()
-        guard !SyncCoordinator.Demo.isActive, !PhotoLibrary.isAuthorized else { return }
-        Task { _ = await PhotoLibrary.requestAuthorization() }
     }
 }
 

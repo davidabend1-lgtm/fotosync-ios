@@ -522,19 +522,35 @@ extension SMB2FileHandle {
                 inflight.append(write)
             }
 
+            /// Nur nachlegen, wenn libsmb2 nichts mehr auf Credits warten lässt und der Server
+            /// noch Credits übrig hat. Sonst würde libsmb2 eine Anfrage mit Länge 0 bauen,
+            /// die nie gesendet wird (die FRITZ!Box vergibt nur wenige Credits).
+            func canSubmit() -> Bool {
+                if inflight.isEmpty { return true }
+                if ctx.pointee.outqueue != nil { return false }
+                if ctx.pointee.dialect == 0x0202 { return true }
+                return ctx.pointee.credits > 0
+            }
+
+            var waiting: [PipelinedWrite] = []
+
             func noteFailure(at offset: UInt64, _ error: Error) {
                 if failure == nil || offset < failure!.offset { failure = (offset, error) }
                 stop = true
             }
 
             while true {
-                while !stop && !streamDone && inflight.count < depth {
+                // Zuerst Reste kurzer Antworten, dann neue Stücke.
+                while !waiting.isEmpty && canSubmit() {
+                    try submit(waiting.removeFirst())
+                }
+                while waiting.isEmpty && !stop && !streamDone && inflight.count < depth && canSubmit() {
                     let data = try stream.readData(maxLength: chunkSize)
                     if data.isEmpty { streamDone = true; break }
                     try submit(PipelinedWrite(data, offset: nextOffset))
                     nextOffset += UInt64(data.count)
                 }
-                if inflight.isEmpty { break }
+                if inflight.isEmpty && waiting.isEmpty { break }
 
                 var pfd = pollfd()
                 pfd.fd = context.fileDescriptor
@@ -568,7 +584,7 @@ extension SMB2FileHandle {
                             noteFailure(at: write.offset + UInt64(done),
                                         POSIXError(.EIO, description: "Inconsistency in writing to SMB file handle."))
                         } else {
-                            try submit(write.remainder(after: done))
+                            waiting.append(write.remainder(after: done))
                         }
                     }
                     if failure == nil, let progress, !progress(Int64(written)) { stop = true }
