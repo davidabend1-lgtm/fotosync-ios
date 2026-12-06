@@ -67,20 +67,33 @@ struct OnboardingView: View {
             .padding(.bottom, 12)
         }
         .background(Theme.background.ignoresSafeArea())
-        .sheet(isPresented: $showSettings) {
-            SettingsView(showsCancel: true) {
-                onFinish()
-            }
+        #if DEBUG
+        // Für die Bildschirmfotos im CI: „Los geht's“ automatisch antippen.
+        .task {
+            guard SyncCoordinator.Demo.screen == "onboarding-start" else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            start()
+        }
+        #endif
+        // Erst wenn die Einstellungen gespeichert sind und das Blatt zu ist, weiter zur
+        // Startseite. (Nicht aus dem Blatt heraus wechseln, sonst hängt die Darstellung.)
+        .sheet(isPresented: $showSettings, onDismiss: {
+            if SyncSettings.load().isComplete { finish() }
+        }) {
+            SettingsView(showsCancel: true)
         }
     }
 
+    /// Zuerst das NAS einrichten. Die Frage nach dem Fotozugriff kommt danach, damit
+    /// der Knopf sofort reagiert, auch wenn iOS die Frage verzögert oder gar nicht zeigt.
     private func start() {
-        Task {
-            if !SyncCoordinator.Demo.isActive && !PhotoLibrary.isAuthorized {
-                _ = await PhotoLibrary.requestAuthorization()
-            }
-            showSettings = true
-        }
+        showSettings = true
+    }
+
+    private func finish() {
+        onFinish()
+        guard !SyncCoordinator.Demo.isActive, !PhotoLibrary.isAuthorized else { return }
+        Task { _ = await PhotoLibrary.requestAuthorization() }
     }
 }
 
