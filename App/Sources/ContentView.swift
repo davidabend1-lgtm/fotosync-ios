@@ -74,14 +74,6 @@ struct ContentView: View {
             .onAppear {
                 if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
             }
-            .task {
-                // Erst fragen, wenn die Startseite sicher zu sehen ist. Eine Frage, die iOS
-                // während eines Wechsels der Ansicht stellt, kann verloren gehen; die App
-                // wartete dann bei „Jetzt sichern“ endlos auf die Antwort.
-                guard !SyncCoordinator.Demo.isActive, PhotoLibrary.isUndetermined else { return }
-                try? await Task.sleep(for: .seconds(0.8))
-                _ = await PhotoLibrary.requestAuthorizationOnce()
-            }
             .onChange(of: sync.isRunning) { _, running in
                 ManualBackup.updateIdleTimer()
                 if !running { showAwakeScreen = false }
@@ -185,14 +177,7 @@ struct ContentView: View {
                      : "Der Zugriff wurde abgelehnt. In den iOS-Einstellungen unter Fotos „Voller Zugriff“ wählen, dann hierher zurückkommen.")
                     .font(.caption).foregroundStyle(.secondary)
                 Button {
-                    if PhotoLibrary.isUndetermined {
-                        Task {
-                            _ = await PhotoLibrary.requestAuthorizationOnce()
-                            await sync.refreshStats()
-                        }
-                    } else if let url = URL(string: UIApplication.openSettingsURLString) {
-                        UIApplication.shared.open(url)
-                    }
+                    Task { await PhotoAccess.requestOrOpenSettings() }
                 } label: {
                     Label(PhotoLibrary.isUndetermined ? "Zugriff erlauben" : "iOS-Einstellungen öffnen",
                           systemImage: "hand.raised.fill")
@@ -281,8 +266,7 @@ enum ManualBackup {
         Task {
             let sync = SyncCoordinator.shared
             if !PhotoLibrary.isAuthorized {
-                if PhotoLibrary.isUndetermined { sync.show(message: "Bitte den Zugriff auf deine Fotos erlauben.") }
-                guard await PhotoLibrary.requestAuthorizationOnce() else {
+                guard await PhotoAccess.requestOrOpenSettings() else {
                     sync.show(message: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. "
                         + "Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“.")
                     return
@@ -323,6 +307,24 @@ enum ManualBackup {
     static func updateIdleTimer() {
         let keepOn = SyncSettings.load().keepScreenOnDuringBackup && SyncCoordinator.shared.isRunning
         UIApplication.shared.isIdleTimerDisabled = keepOn
+    }
+}
+
+/// Fotozugriff: iOS fragen lassen; kam keine Frage oder wurde abgelehnt, die
+/// iOS-Einstellungen von FotoNest öffnen.
+@MainActor
+enum PhotoAccess {
+    @discardableResult
+    static func requestOrOpenSettings() async -> Bool {
+        if PhotoLibrary.isAuthorized { return true }
+        if PhotoLibrary.isUndetermined, await PhotoLibrary.requestAuthorizationOnce() {
+            await SyncCoordinator.shared.refreshStats()
+            return true
+        }
+        if !PhotoLibrary.isAuthorized, let url = URL(string: UIApplication.openSettingsURLString) {
+            await UIApplication.shared.open(url)
+        }
+        return PhotoLibrary.isAuthorized
     }
 }
 

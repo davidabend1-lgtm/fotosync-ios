@@ -1,6 +1,7 @@
 import FotoSyncCore
 import Foundation
 import Photos
+import UIKit
 import UniformTypeIdentifiers
 
 /// Liest die Fotomediathek und exportiert Originaldateien.
@@ -64,19 +65,28 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         PHPhotoLibrary.authorizationStatus(for: .readWrite) == .notDetermined
     }
 
-    /// Wie `requestAuthorization`, aber eine schon laufende Anfrage wird mitbenutzt statt
-    /// eine zweite zu stellen (zwei gleichzeitige Anfragen können sich gegenseitig blockieren).
+    /// Fragt nach dem Zugriff, ohne endlos zu hängen, wenn iOS die Frage nicht zeigt
+    /// (kommt vor, etwa wenn gerade eine andere Anzeige wechselt). Solange die Frage zu
+    /// sehen ist, ist die App nicht aktiv; ist sie nach kurzer Zeit noch aktiv, kam keine
+    /// Frage. Gibt danach den aktuellen Stand zurück.
     @MainActor
     static func requestAuthorizationOnce() async -> Bool {
-        if let pendingRequest { return await pendingRequest.value }
-        let task = Task { @MainActor in await requestAuthorization() }
-        pendingRequest = task
-        let granted = await task.value
-        pendingRequest = nil
-        return granted
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            let once = OnceFlag()
+            PHPhotoLibrary.requestAuthorization(for: .readWrite) { _ in
+                if once.claim() { continuation.resume() }
+            }
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(1.5))
+                while UIApplication.shared.applicationState != .active {
+                    try? await Task.sleep(for: .seconds(0.5))
+                }
+                try? await Task.sleep(for: .seconds(0.5))
+                if once.claim() { continuation.resume() }
+            }
+        }
+        return isAuthorized
     }
-
-    @MainActor private static var pendingRequest: Task<Bool, Never>?
 
     private static func isGranted(_ status: PHAuthorizationStatus) -> Bool {
         status == .authorized || status == .limited
@@ -391,5 +401,18 @@ private final class ExportState: @unchecked Sendable {
         try? handle.close()
         lock.unlock()
         if let result { continuation?.resume(throwing: result) } else { continuation?.resume() }
+    }
+}
+
+/// Lässt genau einen Aufrufer durch (für eine Antwort, die von zwei Seiten kommen kann).
+final class OnceFlag: @unchecked Sendable {
+    private let lock = NSLock()
+    private var done = false
+
+    func claim() -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        if done { return false }
+        done = true
+        return true
     }
 }
