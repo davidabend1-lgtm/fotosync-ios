@@ -34,6 +34,36 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertEqual(stats.pending, 150)
     }
 
+    func testRemoveUnsentPhotosKeepsDoneFilesAndNewer() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        // entry(i) wurde 1_600_000_000 + i * 60 aufgenommen.
+        _ = try await store.insertIfMissing((0..<10).map { entry($0) })
+        var done = entry(1); done.state = .done
+        var failed = entry(2); failed.state = .failed(retryAfter: Date())
+        try await store.update(done)
+        try await store.update(failed)
+        let old = Date(timeIntervalSince1970: 1_500_000_000)
+        let file = QueueEntry(asset: AssetDescriptor(id: "file:k:1:2:a.pdf", creationDate: old,
+                                                     originalFilename: "Ordner/a.pdf"),
+                              remotePath: "x/a.pdf", state: .pending)
+        let contacts = QueueEntry(asset: AssetDescriptor(id: "contacts:1", creationDate: old,
+                                                         originalFilename: "Kontakte.vcf"),
+                                  remotePath: "x/k.vcf", state: .pending)
+        _ = try await store.insertIfMissing([file, contacts])
+
+        let removed = try await store.removeUnsentPhotos(createdBefore: Date(timeIntervalSince1970: 1_600_000_000 + 5 * 60))
+        XCTAssertEqual(removed, 4) // 0, 2 (Fehler), 3, 4; 1 ist schon gesichert
+        let ids = try await store.allIdentifiers()
+        XCTAssertTrue(ids.contains(entry(1).asset.id))
+        XCTAssertFalse(ids.contains(entry(2).asset.id))
+        XCTAssertTrue(ids.contains(entry(5).asset.id))
+        XCTAssertTrue(ids.contains(file.asset.id))
+        XCTAssertTrue(ids.contains(contacts.asset.id))
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.pending, 7)
+        XCTAssertEqual(stats.done, 1)
+    }
+
     func testAllIdentifiersListsEveryEntry() async throws {
         let store = try SQLiteQueueStore(url: url)
         _ = try await store.insertIfMissing((0..<5).map { entry($0) })

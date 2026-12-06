@@ -29,6 +29,8 @@ struct SyncSettings: Equatable, Sendable {
     var includeLiveVideos = true
     var includeEdits = true
     var includeContacts = false
+    /// Nur Fotos eines Zeitraums sichern (nach Aufnahmedatum).
+    var photoRange = PhotoRange.all
     /// Bildschirm bleibt an, solange „Jetzt sichern“ im Vordergrund läuft.
     var keepScreenOnDuringBackup = true
     /// SMB3-Verschlüsselung. Aus = schneller, weil die FRITZ!Box nicht entschlüsseln muss;
@@ -93,6 +95,7 @@ struct SyncSettings: Equatable, Sendable {
         static let live = "includeLiveVideos", edits = "includeEdits", contacts = "includeContacts"
         static let keepScreenOn = "keepScreenOnDuringBackup"
         static let encrypt = "encryptTransfer"
+        static let photoRange = "photoRange"
     }
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
@@ -133,6 +136,9 @@ struct SyncSettings: Equatable, Sendable {
         if defaults.object(forKey: Key.contacts) != nil { s.includeContacts = defaults.bool(forKey: Key.contacts) }
         if defaults.object(forKey: Key.keepScreenOn) != nil { s.keepScreenOnDuringBackup = defaults.bool(forKey: Key.keepScreenOn) }
         if defaults.object(forKey: Key.encrypt) != nil { s.encryptTransfer = defaults.bool(forKey: Key.encrypt) }
+        if let range = defaults.string(forKey: Key.photoRange).flatMap(PhotoRange.init(rawValue:)) {
+            s.photoRange = range
+        }
         return s
     }
 
@@ -175,6 +181,7 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(includeContacts, forKey: Key.contacts)
         defaults.set(keepScreenOnDuringBackup, forKey: Key.keepScreenOn)
         defaults.set(encryptTransfer, forKey: Key.encrypt)
+        defaults.set(photoRange.rawValue, forKey: Key.photoRange)
     }
 
     /// Zeitpunkt der letzten vollständigen Sicherung (setzt `SyncCoordinator`).

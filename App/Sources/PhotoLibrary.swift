@@ -34,6 +34,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     private let scopeKey = "photoScanScope"
     private let fullScanKey = "photoLastFullScan"
     private let variantsKey = "photoVariantSignature"
+    private let rangeKey = "photoRangeSignature"
     private let defaults: UserDefaults
     private let tempDirectory: URL
 
@@ -102,6 +103,9 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         let wasFullScan: Bool
         let limited: Bool
         let variantSignature: String
+        let range: PhotoRange
+        /// Der Zeitraum wurde seit dem letzten Lauf geändert.
+        let rangeChanged: Bool
     }
 
     /// Spätestens nach so vielen Tagen wird die ganze Mediathek erneut abgeglichen,
@@ -119,37 +123,45 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     /// `variants` bestimmt, welche Zusatzdateien (Live-Video, bearbeitete Fassung) dazukommen.
     /// Ändert sich die Auswahl, wird einmal die ganze Mediathek gründlich durchsucht, damit
     /// auch bei schon gesicherten Fotos die Zusatzdateien nachgeholt werden.
+    ///
+    /// `range` beschränkt auf Fotos, die im Zeitraum vor `now` aufgenommen wurden. Wird er
+    /// geändert, wird die ganze Mediathek durchsucht (ein grösserer Zeitraum holt ältere nach).
     func newAssets(known: Set<String>, variants: Set<PhotoVariant> = [.original],
-                   now: Date = Date()) throws -> Scan {
+                   range: PhotoRange = .all, now: Date = Date()) throws -> Scan {
         guard Self.isAuthorized else { throw PhotoError.notAuthorized }
         let library = PHPhotoLibrary.shared()
         let currentToken = library.currentChangeToken
         let limited = Self.isLimited
         let signature = variants.map(\.rawValue).sorted().joined(separator: ",")
         let variantsChanged = defaults.string(forKey: variantsKey) != signature
+        let rangeChanged = (defaults.string(forKey: rangeKey) ?? PhotoRange.all.rawValue) != range.rawValue
+        let cutoff = range.cutoff(now: now)
+        let inRange: (AssetDescriptor) -> Bool = { cutoff == nil || $0.creationDate >= cutoff! }
 
         let lastFullScan = defaults.object(forKey: fullScanKey) as? Date
         let fullScanDue = lastFullScan.map { now.timeIntervalSince($0) > Self.fullScanInterval } ?? true
         let lastScanWasFullAccess = defaults.string(forKey: scopeKey) == "full"
 
-        if !limited, lastScanWasFullAccess, !fullScanDue, !variantsChanged,
+        if !limited, lastScanWasFullAccess, !fullScanDue, !variantsChanged, !rangeChanged,
            let token = loadToken(), let changed = try? changedIdentifiers(since: token) {
             // Auch schon bekannte Fotos prüfen: eine neue Bearbeitung ist eine neue Datei.
-            let assets = descriptors(for: Array(changed), variants: variants).filter { !known.contains($0.id) }
+            let assets = descriptors(for: Array(changed), variants: variants)
+                .filter { !known.contains($0.id) && inRange($0) }
             return Scan(assets: assets, token: currentToken, wasFullScan: false,
-                        limited: limited, variantSignature: signature)
+                        limited: limited, variantSignature: signature, range: range, rangeChanged: false)
         }
         // Gründlich (ohne Abkürzung über `known`), wenn Zusatzdateien neu dazukommen.
-        let assets = allDescriptors(skipping: variantsChanged ? [] : known, variants: variants)
-            .filter { !known.contains($0.id) }
+        let assets = allDescriptors(skipping: variantsChanged ? [] : known, variants: variants, since: cutoff)
+            .filter { !known.contains($0.id) && inRange($0) }
         return Scan(assets: assets, token: currentToken, wasFullScan: true,
-                    limited: limited, variantSignature: signature)
+                    limited: limited, variantSignature: signature, range: range, rangeChanged: rangeChanged)
     }
 
     func commit(_ scan: Scan, now: Date = Date()) {
         saveToken(scan.token)
         defaults.set(scan.limited ? "limited" : "full", forKey: scopeKey)
         defaults.set(scan.variantSignature, forKey: variantsKey)
+        defaults.set(scan.range.rawValue, forKey: rangeKey)
         if scan.wasFullScan { defaults.set(now, forKey: fullScanKey) }
     }
 
@@ -169,14 +181,22 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         return ids
     }
 
-    private func allDescriptors(skipping known: Set<String>, variants: Set<PhotoVariant>) -> [AssetDescriptor] {
+    private func allDescriptors(skipping known: Set<String>, variants: Set<PhotoVariant>,
+                                since cutoff: Date?) -> [AssetDescriptor] {
         let options = PHFetchOptions()
         options.includeHiddenAssets = true
-        options.predicate = NSPredicate(format: "mediaType == %d || mediaType == %d",
-                                        PHAssetMediaType.image.rawValue, PHAssetMediaType.video.rawValue)
+        let media = NSPredicate(format: "mediaType == %d || mediaType == %d",
+                                PHAssetMediaType.image.rawValue, PHAssetMediaType.video.rawValue)
+        if let cutoff {
+            options.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+                media, NSPredicate(format: "creationDate >= %@", cutoff as NSDate),
+            ])
+        } else {
+            options.predicate = media
+        }
         let assets = PHAsset.fetchAssets(with: options)
         var result: [AssetDescriptor] = []
-                assets.enumerateObjects { asset, _, _ in
+        assets.enumerateObjects { asset, _, _ in
             // Schon bekannt: Dateiname nicht erneut abfragen (spart bei grossen Mediatheken Minuten).
             guard !known.contains(asset.localIdentifier) else { return }
             result.append(contentsOf: Self.descriptors(for: asset, variants: variants))
@@ -184,7 +204,8 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         return result
     }
 
-    private func descriptors(for ids: [String], variants: Set<PhotoVariant>) -> [AssetDescriptor] {
+    /// Einträge für bestimmte Fotos, z. B. von Hand ausgewählte. Unabhängig vom Zeitraum.
+    func descriptors(for ids: [String], variants: Set<PhotoVariant>) -> [AssetDescriptor] {
         guard !ids.isEmpty else { return [] }
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
         var result: [AssetDescriptor] = []
