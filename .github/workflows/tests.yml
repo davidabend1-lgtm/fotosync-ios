@@ -90,6 +90,18 @@ jobs:
               xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
             done
           done
+          # Hängt die App nach „Los geht's“? Hauptthread-Stack ausgeben.
+          xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen onboarding-start
+          sleep 8
+          PID=$(pgrep -f "FotoSync.app/FotoSync" | head -1 || true)
+          echo "App-PID: $PID"
+          if [ -n "$PID" ]; then
+            sample "$PID" 3 -file /tmp/sample.txt >/dev/null 2>&1 || true
+            echo "---- Hauptthread ----"
+            awk '/Thread_[0-9]+.*DispatchQueue_1: com.apple.main-thread/{p=1} p{print} /^ *[0-9]+ Thread_/{if(p&&++n>1)exit}' /tmp/sample.txt | head -80 || true
+            grep -c "" /tmp/sample.txt || true
+          fi
+          xcrun simctl io "$UDID" screenshot screenshots/diagnose-onboarding-start.png || true
           xcrun simctl terminate "$UDID" "$BUNDLE" || true
       - name: Bildschirmfotos hochladen
         uses: actions/upload-artifact@v4
