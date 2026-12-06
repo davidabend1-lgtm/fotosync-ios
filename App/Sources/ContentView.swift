@@ -6,6 +6,8 @@ struct ContentView: View {
     @State private var showOnboarding = !SyncSettings.load().isComplete
     @State private var showErrors = SyncCoordinator.Demo.screen == "errors"
     @State private var showAwakeScreen = false
+    /// Neu zeichnen, wenn man aus den iOS-Einstellungen zurückkommt (Fotozugriff geändert).
+    @Environment(\.scenePhase) private var scenePhase
     private var sync: SyncCoordinator { SyncCoordinator.shared }
 
     var body: some View {
@@ -32,7 +34,9 @@ struct ContentView: View {
                     if !BackgroundSync.backgroundTasksUsable {
                         backgroundHintCard
                     }
-                    if PhotoLibrary.isLimited {
+                    if !SyncCoordinator.Demo.isActive && !PhotoLibrary.isAuthorized && scenePhase == .active {
+                        photoAccessCard
+                    } else if PhotoLibrary.isLimited {
                         limitedAccessCard
                     }
                     if !sync.recentErrors.isEmpty {
@@ -169,6 +173,39 @@ struct ContentView: View {
     }
 
     /// Hinweis bei „Ausgewählte Fotos“: gesichert wird nur, was freigegeben ist.
+    /// Kein Fotozugriff: direkt hier erlauben (iOS fragt) oder in die iOS-Einstellungen springen.
+    private var photoAccessCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Kein Zugriff auf deine Fotos", systemImage: "photo.badge.exclamationmark")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.warning)
+                Text(PhotoLibrary.isUndetermined
+                     ? "Damit FotoNest deine Fotos sichern kann, braucht es den Zugriff. Bitte „Voller Zugriff“ wählen."
+                     : "Der Zugriff wurde abgelehnt. In den iOS-Einstellungen unter Fotos „Voller Zugriff“ wählen, dann hierher zurückkommen.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Button {
+                    if PhotoLibrary.isUndetermined {
+                        Task {
+                            _ = await PhotoLibrary.requestAuthorizationOnce()
+                            await sync.refreshStats()
+                        }
+                    } else if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                } label: {
+                    Label(PhotoLibrary.isUndetermined ? "Zugriff erlauben" : "iOS-Einstellungen öffnen",
+                          systemImage: "hand.raised.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Theme.warning)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
     private var limitedAccessCard: some View {
         Card {
             VStack(alignment: .leading, spacing: 8) {
@@ -247,7 +284,7 @@ enum ManualBackup {
                 if PhotoLibrary.isUndetermined { sync.show(message: "Bitte den Zugriff auf deine Fotos erlauben.") }
                 guard await PhotoLibrary.requestAuthorizationOnce() else {
                     sync.show(message: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. "
-                        + "Bitte in den iOS-Einstellungen unter FotoNest > Fotos „Voller Zugriff“ wählen.")
+                        + "Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“.")
                     return
                 }
             }
