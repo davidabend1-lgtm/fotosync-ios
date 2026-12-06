@@ -102,6 +102,10 @@ jobs:
             grep -c "" /tmp/sample.txt || true
           fi
           xcrun simctl io "$UDID" screenshot screenshots/diagnose-onboarding-start.png || true
+          echo "---- App-Log ----"
+          xcrun simctl spawn "$UDID" log show --last 2m --style compact \
+            --predicate 'process == "FotoSync" AND (messageType == error OR messageType == fault OR subsystem BEGINSWITH "com.apple.SwiftUI" OR subsystem BEGINSWITH "com.apple.UIKit" OR eventMessage CONTAINS[c] "present")' \
+            2>/dev/null | tail -60 || true
           xcrun simctl terminate "$UDID" "$BUNDLE" || true
       - name: Bildschirmfotos hochladen
         uses: actions/upload-artifact@v4
