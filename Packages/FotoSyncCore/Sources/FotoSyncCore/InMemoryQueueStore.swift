@@ -62,6 +62,19 @@ public actor InMemoryQueueStore: QueueStore {
         return s
     }
 
+    @discardableResult
+    public func removeUnsentPhotos(createdBefore date: Date) async throws -> Int {
+        let ids = entries.values.filter { entry in
+            guard case .photo = entry.asset.kind, entry.asset.creationDate < date else { return false }
+            switch entry.state {
+            case .pending, .failed: return true
+            default: return false
+            }
+        }.map(\.asset.id)
+        for id in ids { entries[id] = nil }
+        return ids.count
+    }
+
     public func entry(for id: String) -> QueueEntry? {
         entries[id]
     }

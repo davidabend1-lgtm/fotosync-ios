@@ -117,6 +117,21 @@ public actor SQLiteQueueStore: QueueStore {
         return Int(sqlite3_changes(db))
     }
 
+    /// Entfernt noch nicht gesicherte Fotos (offen oder mit Fehler), die vor `date`
+    /// aufgenommen wurden, z. B. wenn der Zeitraum auf „Letzte Woche“ verkleinert wird.
+    /// Dateien aus Ordnern und Kontakte bleiben. Gibt die Zahl der entfernten Einträge zurück.
+    @discardableResult
+    public func removeUnsentPhotos(createdBefore date: Date) async throws -> Int {
+        let stmt = try prepare("""
+            DELETE FROM entries WHERE state IN (0, 3) AND creation < ?
+            AND id NOT LIKE 'file:%' AND id NOT LIKE 'contacts:%'
+            """)
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_double(stmt, 1, date.timeIntervalSince1970)
+        try step(stmt)
+        return Int(sqlite3_changes(db))
+    }
+
     public func stats() async throws -> QueueStats {
         let stmt = try prepare("SELECT state, COUNT(*) FROM entries GROUP BY state")
         defer { sqlite3_finalize(stmt) }

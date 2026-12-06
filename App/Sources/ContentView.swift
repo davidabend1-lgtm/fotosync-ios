@@ -1,4 +1,5 @@
 import FotoSyncCore
+import PhotosUI
 import SwiftUI
 
 struct ContentView: View {
@@ -6,6 +7,8 @@ struct ContentView: View {
     @State private var showOnboarding = !SyncSettings.load().isComplete
     @State private var showErrors = SyncCoordinator.Demo.screen == "errors"
     @State private var showAwakeScreen = false
+    @State private var pickedItems: [PhotosPickerItem] = []
+    @State private var photoRange = SyncSettings.load().photoRange
     /// Neu zeichnen, wenn man aus den iOS-Einstellungen zurückkommt (Fotozugriff geändert).
     @Environment(\.scenePhase) private var scenePhase
     private var sync: SyncCoordinator { SyncCoordinator.shared }
@@ -67,6 +70,7 @@ struct ContentView: View {
                 }
             }
             .sheet(isPresented: $showSettings, onDismiss: {
+                photoRange = SyncSettings.load().photoRange
                 BackgroundSync.scheduleNightly()
             }) {
                 SettingsView()
@@ -148,7 +152,66 @@ struct ContentView: View {
             .buttonBorderShape(.capsule)
             .controlSize(.large)
             .sensoryFeedback(.success, trigger: sync.isRunning)
+
+            selectionRow
         }
+    }
+
+    /// Zeitraum der Sicherung und einzelne Fotos von Hand auswählen.
+    private var selectionRow: some View {
+        HStack(spacing: 12) {
+            Menu {
+                Picker("Zeitraum", selection: Binding(get: { photoRange }, set: setPhotoRange)) {
+                    ForEach(PhotoRange.allCases, id: \.self) { range in
+                        Text(range.title).tag(range)
+                    }
+                }
+            } label: {
+                Label(photoRange.title, systemImage: "calendar")
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 4)
+            }
+            .menuStyle(.button)
+            .accessibilityLabel("Zeitraum: \(photoRange.title)")
+
+            PhotosPicker(selection: $pickedItems, maxSelectionCount: nil, selectionBehavior: .ordered,
+                         matching: .any(of: [.images, .videos, .livePhotos]),
+                         preferredItemEncoding: .current, photoLibrary: .shared()) {
+                Label("Fotos auswählen", systemImage: "checkmark.circle")
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 4)
+            }
+        }
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.capsule)
+        .onChange(of: pickedItems) { _, items in
+            let ids = items.compactMap(\.itemIdentifier)
+            guard !items.isEmpty else { return }
+            pickedItems = []
+            Task {
+                if !PhotoLibrary.isAuthorized {
+                    guard await PhotoAccess.requestOrOpenSettings() else {
+                        sync.show(message: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern.")
+                        return
+                    }
+                }
+                await sync.backUpPicked(ids)
+            }
+        }
+    }
+
+    private func setPhotoRange(_ range: PhotoRange) {
+        photoRange = range
+        var settings = SyncSettings.load()
+        settings.photoRange = range
+        settings.save()
+        sync.show(message: range == .all
+            ? "Es werden alle Fotos gesichert."
+            : "Gesichert werden nur noch Fotos von: \(range.title).")
     }
 
     /// Testversion mit geänderter Bundle-ID: iOS lässt keine Hintergrund-Aufgaben zu.

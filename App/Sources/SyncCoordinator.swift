@@ -177,9 +177,10 @@ final class SyncCoordinator {
             let photos = self.photos
             let known = try await store.allIdentifiers()
             let variants = settings.photoVariants
+            let range = settings.photoRange
             let includeContacts = settings.includeContacts
             let (scan, extraAssets, problems) = try await Task.detached {
-                let scan = try photos.newAssets(known: known, variants: variants)
+                let scan = try photos.newAssets(known: known, variants: variants, range: range)
                 let files = FolderSources.newFiles(known: known)
                 var extras = files.assets
                 if includeContacts, let contacts = ContactsBackup.newEntry(known: known) {
@@ -187,6 +188,10 @@ final class SyncCoordinator {
                 }
                 return (scan, extras, files.problems)
             }.value
+            // Zeitraum verkleinert: ältere, noch nicht gesicherte Fotos fallen heraus.
+            if scan.rangeChanged, let cutoff = range.cutoff() {
+                try await store.removeUnsentPhotos(createdBefore: cutoff)
+            }
             try await engine.enqueue(scan.assets + extraAssets)
             photos.commit(scan)
             folderProblems = problems
@@ -273,6 +278,40 @@ final class SyncCoordinator {
         }
         manualTask = task
         return task
+    }
+
+    /// Von Hand ausgewählte Fotos in die Warteschlange stellen und gleich sichern.
+    /// Gilt unabhängig vom eingestellten Zeitraum. Schon gesicherte werden nicht doppelt gesichert.
+    func backUpPicked(_ identifiers: [String]) async {
+        guard !identifiers.isEmpty, !Demo.isActive else { return }
+        let settings = SyncSettings.load()
+        guard settings.isComplete else {
+            lastMessage = "Bitte zuerst die NAS-Einstellungen ausfüllen."
+            return
+        }
+        let photos = self.photos
+        let variants = settings.photoVariants
+        let assets = await Task.detached { photos.descriptors(for: identifiers, variants: variants) }.value
+        guard !assets.isEmpty else {
+            lastMessage = "Die ausgewählten Fotos sind für FotoNest nicht freigegeben."
+            return
+        }
+        do {
+            let store = try queueStore()
+            let builder = RemotePathBuilder(root: settings.rootFolder, owner: settings.ownerName)
+            let added = try await store.insertIfMissing(assets.map {
+                QueueEntry(asset: $0, remotePath: builder.path(for: $0), state: .pending)
+            })
+            await refreshStats()
+            let photoCount = Set(assets.map(\.baseID)).count
+            lastMessage = added == 0
+                ? "Auswahl ist schon gesichert oder bereits in der Warteschlange."
+                : (photoCount == 1 ? "1 Foto ausgewählt, wird gesichert …" : "\(photoCount) Fotos ausgewählt, werden gesichert …")
+        } catch {
+            lastMessage = "Auswahl konnte nicht übernommen werden: \(ErrorText.describe(error))"
+            return
+        }
+        ManualBackup.start()
     }
 
     func cancelManualRun() {
