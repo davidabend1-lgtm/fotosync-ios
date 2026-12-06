@@ -9,6 +9,19 @@ struct ContentView: View {
     private var sync: SyncCoordinator { SyncCoordinator.shared }
 
     var body: some View {
+        // Die Begrüssung ersetzt die Startseite, statt über ihr zu liegen: zwei Vollbild-
+        // Ansichten am selben Ort (Begrüssung und Wach-Modus) liessen „Los geht's“ hängen.
+        if showOnboarding {
+            OnboardingView {
+                showOnboarding = false
+                BackgroundSync.scheduleNightly()
+            }
+        } else {
+            home
+        }
+    }
+
+    private var home: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
@@ -53,11 +66,6 @@ struct ContentView: View {
                 BackgroundSync.scheduleNightly()
             }) {
                 SettingsView()
-            }
-            .fullScreenCover(isPresented: $showOnboarding) {
-                OnboardingView {
-                    showOnboarding = false
-                }
             }
             .onAppear {
                 if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
