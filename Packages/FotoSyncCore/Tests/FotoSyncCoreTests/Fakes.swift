@@ -107,6 +107,7 @@ actor FakeRemoteStorage: RemoteStorage {
     func move(from: String, to: String) async throws {
         guard let data = files.removeValue(forKey: from) else { throw TestFailure() }
         files[to] = data
+        fileDates[to] = fileDates.removeValue(forKey: from)
     }
 
     func remove(at path: String) async throws {

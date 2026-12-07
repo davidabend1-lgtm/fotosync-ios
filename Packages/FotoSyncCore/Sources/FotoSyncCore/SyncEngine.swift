@@ -214,7 +214,8 @@ public actor SyncEngine {
                         try await remote.remove(at: partial)
                     }
                 }
-                let sent = try await upload(file, size: localSize, to: partial, from: offset, with: remote)
+                let sent = try await upload(file, size: localSize, to: partial, from: offset,
+                                            fileDate: entry.asset.creationDate, with: remote)
                 summary.bytesTransferred += sent
                 do {
                     try await remote.move(from: partial, to: entry.remotePath)
@@ -227,9 +228,8 @@ public actor SyncEngine {
                     try await remote.remove(at: entry.remotePath)
                     try await remote.move(from: partial, to: entry.remotePath)
                 }
-                // Aufnahmedatum als Datei-Datum: Explorer und NAS zeigen dann das richtige Datum
-                // statt des Upload-Tages. (EXIF mit Ort, Kamera usw. steckt unverändert in der Datei.)
-                try? await remote.setFileDate(entry.asset.creationDate, at: entry.remotePath)
+                // Teildatei war schon vollständig (nichts geschrieben): Datum hier nachholen.
+                if sent == 0 { try? await remote.setFileDate(entry.asset.creationDate, at: entry.remotePath) }
                 summary.uploaded += 1
             }
 
@@ -269,14 +269,17 @@ public actor SyncEngine {
     /// unvollständig an (Verbindung kurz weg, Abbruch durch den Server), wird der Rest
     /// sofort angehängt, statt die ganze Datei als fehlerhaft zu markieren.
     /// Gibt die übertragenen Bytes zurück.
+    /// Das Aufnahmedatum (`fileDate`) wird beim Schreiben als Datei-Datum gesetzt: Explorer und NAS
+    /// zeigen dann das richtige Datum statt des Upload-Tages. EXIF mit Ort, Kamera usw. steckt
+    /// unverändert in der Originaldatei.
     private func upload(_ file: URL, size localSize: Int64, to partial: String, from offset: Int64,
-                        with remote: RemoteStorage) async throws -> Int64 {
+                        fileDate: Date, with remote: RemoteStorage) async throws -> Int64 {
         var offset = offset
         var transferred: Int64 = 0
         for _ in 0..<Self.maxResumeRounds {
             try Task.checkCancellation()
             if offset < localSize {
-                try await remote.write(from: file, to: partial, offset: offset)
+                try await remote.write(from: file, to: partial, offset: offset, fileDate: fileDate)
             }
             let remoteSize = try await remote.fileSize(at: partial) ?? 0
             transferred += max(0, remoteSize - offset)

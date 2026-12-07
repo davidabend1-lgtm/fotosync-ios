@@ -1724,9 +1724,27 @@ extension SMB2Manager {
         return 8
     }()
 
+    /// FotoNest: wie `uploadItem`, setzt zum Schluss über die noch offene Datei Erstell- und
+    /// Änderungsdatum. Spart gegenüber `setAttributes` danach zwei Rückfragen pro Datei.
+    open func uploadItem(
+        at url: URL, toPath: String, fileDate: Date?, progress: WriteProgressHandler
+    ) async throws {
+        try await withCheckedThrowingContinuation { continuation in
+            with(completionHandler: asyncHandler(continuation)) { context in
+                guard try url.checkResourceIsReachable(), url.isFileURL,
+                      let stream = InputStream(url: url)
+                else {
+                    throw POSIXError(.EIO, description: "Could not create Stream from given URL, or given URL is not a local file.")
+                }
+                try self.write(context: context, from: stream, toPath: toPath, progress: progress, fileDate: fileDate)
+            }
+        }
+    }
+
     private func write(
         context: SMB2Context, from stream: InputStream, toPath: String,
-        offset: Int64? = nil, chunkSize: Int = 0, progress: WriteProgressHandler
+        offset: Int64? = nil, chunkSize: Int = 0, progress: WriteProgressHandler,
+        fileDate: Date? = nil
     ) throws {
         let file: SMB2FileHandle
         if let offset {
@@ -1743,6 +1761,16 @@ extension SMB2Manager {
         try stream.withOpenStream {
             try file.pipelinedWrite(from: stream, offset: UInt64(offset ?? 0), chunkSize: pipelineChunk,
                                     depth: Self.pipelineDepth, progress: progress)
+        }
+        // FotoNest: Datei-Datum (Aufnahmedatum) setzen, solange die Datei noch offen ist.
+        if let fileDate {
+            let time = timespec(fileDate)
+            var stat = smb2_stat_64()
+            stat.smb2_btime = .init(time.tv_sec)
+            stat.smb2_btime_nsec = .init(time.tv_nsec)
+            stat.smb2_mtime = .init(time.tv_sec)
+            stat.smb2_mtime_nsec = .init(time.tv_nsec)
+            try file.set(stat: stat, attributes: [])
         }
 
         // FotoNest: kein fsync pro Datei. Auf einem USB-Stick an der FRITZ!Box kostet das

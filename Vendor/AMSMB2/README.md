@@ -32,3 +32,4 @@ fälscht. Alle Stellen sind mit `FotoNest` markiert.
 - `lib/smb3-seal.c`: Nonce der Verschlüsselung aus `arc4random_buf` statt `random()`.
 - `lib/ntlmssp.c`, `lib/smb2-cmd-negotiate.c` (nur Server-Modus, von FotoNest nicht genutzt):
   Längenprüfungen.
+- `AMSMB2.swift`: `uploadItem(at:toPath:fileDate:progress:)` setzt nach dem Schreiben über die noch offene Datei Erstell- und Änderungsdatum (Aufnahmedatum). Eine Rückfrage statt drei mit `setAttributes` danach. Markiert mit „FotoNest“.
