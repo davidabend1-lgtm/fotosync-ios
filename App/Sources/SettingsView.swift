@@ -178,7 +178,12 @@ struct SettingsView: View {
                 } header: {
                     Label("Automatische Sicherung", systemImage: "moon.stars.fill")
                 } footer: {
-                    Text("Nächste Sicherung frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute())). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist\(settings.onlyWhileCharging ? " und lädt" : ""). Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                    let next = settings.nextEarliestStart().formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute())
+                    if settings.onlyWhileCharging {
+                        Text("Nächste Sicherung frühestens \(next). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist und lädt. Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                    } else {
+                        Text("Nächste Sicherung frühestens \(next). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist. Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                    }
                 }
 
                 Section {

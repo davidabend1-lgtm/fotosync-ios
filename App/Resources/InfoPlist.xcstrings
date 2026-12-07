@@ -1,0 +1,146 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest"
+          }
+        }
+      }
+    },
+    "NSContactsUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest sichert deine Kontakte als vCard-Datei auf das NAS deiner Fritzbox, nur wenn du das in den Einstellungen einschaltest. Sie gehen nie an uns oder Dritte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest backs up your contacts as a vCard file to the NAS on your FRITZ!Box, only if you turn this on in Settings. They are never sent to us or anyone else."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest guarda tus contactos como archivo vCard en el NAS de tu FRITZ!Box, solo si lo activas en los ajustes. Nunca se envían a nosotros ni a terceros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest sauvegarde vos contacts sous forme de fichier vCard sur le NAS de votre FRITZ!Box, uniquement si vous l'activez dans les réglages. Ils ne sont jamais envoyés à nous ni à des tiers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest salva i tuoi contatti come file vCard sul NAS della tua FRITZ!Box, solo se lo attivi nelle impostazioni. Non vengono mai inviati a noi o a terzi."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest connects to the NAS on your FRITZ!Box in your home network to store your photos there."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest se conecta al NAS de tu FRITZ!Box en tu red doméstica para guardar allí tus fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest se connecte au NAS de votre FRITZ!Box sur votre réseau domestique pour y enregistrer vos photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest si collega al NAS della tua FRITZ!Box nella rete di casa per salvarvi le tue foto."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest reads your photos and videos to back them up to the NAS on your FRITZ!Box. They are only sent to your own NAS, never to us or anyone else."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest lee tus fotos y vídeos para guardarlos en el NAS de tu FRITZ!Box. Solo se envían a tu propio NAS, nunca a nosotros ni a terceros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest lit vos photos et vidéos pour les sauvegarder sur le NAS de votre FRITZ!Box. Elles ne sont envoyées qu'à votre propre NAS, jamais à nous ni à des tiers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest legge le tue foto e i tuoi video per salvarli sul NAS della tua FRITZ!Box. Vengono inviati solo al tuo NAS, mai a noi o a terzi."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
