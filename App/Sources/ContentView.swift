@@ -236,9 +236,14 @@ struct ContentView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.warning)
                 Text(PhotoLibrary.isUndetermined
-                     ? "Damit FotoNest deine Fotos sichern kann, braucht es den Zugriff. Bitte „Voller Zugriff“ wählen."
+                     ? "Damit FotoNest deine Fotos sichern kann, braucht es den Zugriff. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“."
                      : "Der Zugriff wurde abgelehnt. In den iOS-Einstellungen unter Fotos „Voller Zugriff“ wählen, dann hierher zurückkommen.")
                     .font(.caption).foregroundStyle(.secondary)
+                if PhotoLibrary.isUndetermined && PhotoAccess.state.promptMissing {
+                    Text("iOS hat die Frage nicht angezeigt. In den iOS-Einstellungen lässt sich das nicht ändern (dort steht nur „Privater Zugriff“), die Frage muss aus FotoNest kommen. So geht's: FotoNest in der App-Übersicht nach oben wegwischen, neu öffnen und nochmals „Zugriff erlauben“ tippen. Hilft das nicht: iPhone neu starten. Als letzte Möglichkeit FotoNest löschen und neu installieren (die NAS-Einstellungen musst du dann neu eintragen).")
+                        .font(.caption)
+                        .foregroundStyle(Theme.warning)
+                }
                 Button {
                     Task { await PhotoAccess.requestOrOpenSettings() }
                 } label: {
@@ -331,7 +336,9 @@ enum ManualBackup {
             if !PhotoLibrary.isAuthorized {
                 guard await PhotoAccess.requestOrOpenSettings() else {
                     sync.show(message: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. "
-                        + "Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“.")
+                        + (PhotoLibrary.isUndetermined
+                           ? "Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“."
+                           : "Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“."))
                     return
                 }
             }
@@ -377,18 +384,37 @@ enum ManualBackup {
 /// iOS-Einstellungen von FotoNest öffnen.
 @MainActor
 enum PhotoAccess {
+    /// iOS hat die Frage nach dem Fotozugriff nicht angezeigt (Stand bleibt „nicht gefragt“).
+    /// Die iOS-Einstellungen helfen dann nicht: Dort steht nur „Privater Zugriff“, bis die
+    /// App gefragt hat. Die Startseite erklärt dann, was zu tun ist.
+    static let state = PhotoAccessState()
+
     @discardableResult
     static func requestOrOpenSettings() async -> Bool {
         if PhotoLibrary.isAuthorized { return true }
-        if PhotoLibrary.isUndetermined, await PhotoLibrary.requestAuthorizationOnce() {
-            await SyncCoordinator.shared.refreshStats()
-            return true
+        if PhotoLibrary.isUndetermined {
+            if await PhotoLibrary.requestAuthorizationOnce() {
+                state.promptMissing = false
+                await SyncCoordinator.shared.refreshStats()
+                return true
+            }
+            // Keine Frage erschienen: Einstellungen nicht öffnen, sondern erklären.
+            if PhotoLibrary.isUndetermined {
+                state.promptMissing = true
+                return false
+            }
         }
         if !PhotoLibrary.isAuthorized, let url = URL(string: UIApplication.openSettingsURLString) {
             await UIApplication.shared.open(url)
         }
         return PhotoLibrary.isAuthorized
     }
+}
+
+@MainActor
+@Observable
+final class PhotoAccessState {
+    var promptMissing = false
 }
 
 /// Merkt sich die Kennung von `beginBackgroundTask`, damit sie genau einmal beendet wird.
