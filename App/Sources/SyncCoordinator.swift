@@ -1,6 +1,7 @@
 import FotoSyncCore
 import Foundation
 import Observation
+import UIKit
 import UserNotifications
 
 /// Führt einen Sicherungslauf aus und hält den Status für die Oberfläche bereit.
