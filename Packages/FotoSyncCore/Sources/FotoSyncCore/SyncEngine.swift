@@ -392,9 +392,9 @@ public enum SyncError: Error, Equatable, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .sizeMismatch:
-            return "Die Datei kam nicht vollständig auf dem NAS an. Sie wird später erneut versucht."
+            return CoreText.t("Die Datei kam nicht vollständig auf dem NAS an. Sie wird später erneut versucht.")
         case .remoteUnavailable:
-            return "NAS nicht erreichbar."
+            return CoreText.t("NAS nicht erreichbar.")
         }
     }
 }
@@ -408,12 +408,12 @@ public enum ErrorText {
         let ns = error as NSError
         if ns.domain == NSPOSIXErrorDomain, let code = POSIXErrorCode(rawValue: Int32(ns.code)) {
             switch code {
-            case .ETIMEDOUT: return "Zeitüberschreitung bei der Verbindung zum NAS."
-            case .ENOSPC: return "Auf dem NAS ist kein Platz mehr frei."
-            case .EACCES, .EPERM: return "Keine Schreibrechte auf dem NAS. Benutzerrechte in der Fritzbox prüfen."
+            case .ETIMEDOUT: return CoreText.t("Zeitüberschreitung bei der Verbindung zum NAS.")
+            case .ENOSPC: return CoreText.t("Auf dem NAS ist kein Platz mehr frei.")
+            case .EACCES, .EPERM: return CoreText.t("Keine Schreibrechte auf dem NAS. Benutzerrechte in der Fritzbox prüfen.")
             case .ECONNRESET, .ENOTCONN, .EPIPE, .ENETDOWN, .ENETUNREACH:
-                return "Die Verbindung zum NAS wurde unterbrochen."
-            case .ENOENT: return "Ordner oder Datei auf dem NAS nicht gefunden."
+                return CoreText.t("Die Verbindung zum NAS wurde unterbrochen.")
+            case .ENOENT: return CoreText.t("Ordner oder Datei auf dem NAS nicht gefunden.")
             default: break
             }
         }
@@ -425,7 +425,8 @@ public enum ErrorText {
         if stored.hasPrefix("sizeMismatch(") {
             return SyncError.sizeMismatch(path: "").errorDescription ?? stored
         }
-        if stored.hasPrefix("remoteUnavailable(") { return "NAS nicht erreichbar." }
-        return stored
+        if stored.hasPrefix("remoteUnavailable(") { return CoreText.t("NAS nicht erreichbar.") }
+        // Gespeicherte Texte in der aktuellen Sprache zeigen, soweit bekannt.
+        return CoreText.t(stored)
     }
 }

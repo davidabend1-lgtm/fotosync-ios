@@ -106,7 +106,7 @@ private struct FolderList: View {
         do {
             state = .loaded(try await storage.subfolders(of: folder))
         } catch {
-            state = .failed("Ordner konnten nicht geladen werden: \(error.localizedDescription)")
+            state = .failed(String(localized: "Ordner konnten nicht geladen werden: \(error.localizedDescription)"))
         }
     }
 
@@ -119,7 +119,7 @@ private struct FolderList: View {
             try await storage.createDirectory(at: join(folder, name))
             await load()
         } catch {
-            state = .failed("Ordner konnte nicht angelegt werden: \(error.localizedDescription)")
+            state = .failed(String(localized: "Ordner konnte nicht angelegt werden: \(error.localizedDescription)"))
         }
     }
 

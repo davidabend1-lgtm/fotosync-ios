@@ -152,13 +152,13 @@ struct SettingsView: View {
                     case .days:
                         Picker("Wie oft", selection: $settings.intervalDays) {
                             ForEach(BackupSchedule.dayChoices, id: \.self) { n in
-                                Text(n == 1 ? "Jede Nacht" : "Alle \(n) Tage").tag(n)
+                                Text(n == 1 ? String(localized: "Jede Nacht") : String(localized: "Alle \(n) Tage")).tag(n)
                             }
                         }
                     case .months:
                         Picker("Wie oft", selection: $settings.intervalMonths) {
                             ForEach(BackupSchedule.monthChoices, id: \.self) { n in
-                                Text(n == 1 ? "Jeden Monat" : "Alle \(n) Monate").tag(n)
+                                Text(n == 1 ? String(localized: "Jeden Monat") : String(localized: "Alle \(n) Monate")).tag(n)
                             }
                         }
                     case .weekdays:
@@ -166,14 +166,14 @@ struct SettingsView: View {
                     }
                     Picker("Frühestens ab", selection: $settings.earliestHour) {
                         ForEach(0..<24, id: \.self) { hour in
-                            Text(String(format: "%02d:00 Uhr", hour)).tag(hour)
+                            Text(SyncSettings.hourText(hour)).tag(hour)
                         }
                     }
                     Toggle("Nur beim Laden", isOn: $settings.onlyWhileCharging)
                     Toggle("Bildschirm an bei „Jetzt sichern“", isOn: $settings.keepScreenOnDuringBackup)
                     Stepper(value: $settings.reminderDays, in: 0...14) {
                         LabeledContent("Erinnerung",
-                                       value: settings.reminderDays == 0 ? "Aus" : "\(settings.reminderDays) Tage nach Fälligkeit")
+                                       value: settings.reminderDays == 0 ? String(localized: "Aus") : String(localized: "\(settings.reminderDays) Tage nach Fälligkeit"))
                     }
                 } header: {
                     Label("Automatische Sicherung", systemImage: "moon.stars.fill")
@@ -197,7 +197,7 @@ struct SettingsView: View {
             } message: {
                 if let c = SyncCoordinator.shared.speedComparison {
                     Text(EncryptionChoice.explanation(speed: c.encrypted, plain: c.plain)
-                         + "\n\nDie Wahl gilt, sobald du „Speichern“ tippst.")
+                         + "\n\n" + String(localized: "Die Wahl gilt, sobald du „Speichern“ tippst."))
                 }
             }
             .navigationTitle("Einstellungen")
@@ -210,10 +210,10 @@ struct SettingsView: View {
                         folders = FolderSources.load()
                         folderError = nil
                     } catch {
-                        folderError = "Ordner konnte nicht hinzugefügt werden: \(error.localizedDescription)"
+                        folderError = String(localized: "Ordner konnte nicht hinzugefügt werden: \(error.localizedDescription)")
                     }
                 case .failure(let error):
-                    folderError = "Ordner konnte nicht geöffnet werden: \(error.localizedDescription)"
+                    folderError = String(localized: "Ordner konnte nicht geöffnet werden: \(error.localizedDescription)")
                 }
             }
             .sheet(item: $folderBrowser) { storage in
@@ -231,7 +231,7 @@ struct SettingsView: View {
                     // "Speichern", nicht "Sichern": "sichern" heisst in dieser App "Backup machen".
                     Button("Speichern") {
                         guard Keychain.savePassword(password) else {
-                            test = .failure("Das Passwort konnte nicht sicher gespeichert werden. Bitte erneut versuchen.")
+                            test = .failure(String(localized: "Das Passwort konnte nicht sicher gespeichert werden. Bitte erneut versuchen."))
                             return
                         }
                         settings.save()
@@ -276,7 +276,7 @@ struct SettingsView: View {
         Task {
             let granted = ContactsBackup.isAuthorized ? true : await ContactsBackup.requestAccess()
             settings.includeContacts = granted
-            folderError = granted ? nil : "Ohne Zugriff auf die Kontakte geht das nicht. Erlauben in den iOS-Einstellungen unter FotoNest > Kontakte."
+            folderError = granted ? nil : String(localized: "Ohne Zugriff auf die Kontakte geht das nicht. Erlauben in den iOS-Einstellungen unter FotoNest > Kontakte.")
         }
     }
 
@@ -299,11 +299,11 @@ struct SettingsView: View {
 }
 
 private struct LabeledField: View {
-    let title: String
+    let title: LocalizedStringKey
     @Binding var text: String
-    let prompt: String
+    let prompt: LocalizedStringKey
 
-    init(_ title: String, text: Binding<String>, prompt: String) {
+    init(_ title: LocalizedStringKey, text: Binding<String>, prompt: LocalizedStringKey) {
         self.title = title
         self._text = text
         self.prompt = prompt

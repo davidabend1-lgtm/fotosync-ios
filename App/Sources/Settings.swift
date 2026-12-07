@@ -52,10 +52,10 @@ struct SyncSettings: Equatable, Sendable {
     /// Kurzbeschreibung für die Startseite, z. B. „Alle 3 Tage“ oder „Mo, Do“.
     var scheduleDescription: String {
         switch scheduleKind {
-        case .days: return intervalDays == 1 ? "Jede Nacht" : "Alle \(intervalDays) Tage"
-        case .months: return intervalMonths == 1 ? "Jeden Monat" : "Alle \(intervalMonths) Monate"
+        case .days: return intervalDays == 1 ? String(localized: "Jede Nacht") : String(localized: "Alle \(intervalDays) Tage")
+        case .months: return intervalMonths == 1 ? String(localized: "Jeden Monat") : String(localized: "Alle \(intervalMonths) Monate")
         case .weekdays:
-            if weekdays.count == 7 || weekdays.isEmpty { return "Jede Nacht" }
+            if weekdays.count == 7 || weekdays.isEmpty { return String(localized: "Jede Nacht") }
             return Self.weekdayOrder.filter { weekdays.contains($0) }
                 .map { Self.weekdaySymbol($0) }.joined(separator: ", ")
         }
@@ -65,7 +65,14 @@ struct SyncSettings: Equatable, Sendable {
     static let weekdayOrder = [2, 3, 4, 5, 6, 7, 1]
 
     static func weekdaySymbol(_ weekday: Int) -> String {
-        ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][(weekday - 1 + 7) % 7]
+        // Kurzname in der Sprache der App (Mo, Mon, lun., …), Sonntag = 1 wie bei Calendar.
+        Calendar.current.shortWeekdaySymbols[(weekday - 1 + 7) % 7]
+    }
+
+    /// Uhrzeit einer vollen Stunde, z. B. "01:00" oder "1:00 AM".
+    static func hourText(_ hour: Int) -> String {
+        let date = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: Date()) ?? Date()
+        return date.formatted(date: .omitted, time: .shortened)
     }
 
     /// Zusatzdateien der Fotos, die gesichert werden.

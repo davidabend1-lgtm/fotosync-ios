@@ -25,11 +25,9 @@ actor SMBRemoteStorage: RemoteStorage {
         case encryptionRequired(underlying: Error)
         var errorDescription: String? {
             switch self {
-            case .invalidHost(let host): return "Ungültige NAS-Adresse: \(host)"
+            case .invalidHost(let host): return String(localized: "Ungültige NAS-Adresse: \(host)")
             case .encryptionRequired(let error):
-                return "Verschlüsselte Verbindung zum NAS fehlgeschlagen (\(error.localizedDescription)). "
-                    + "Aus Sicherheitsgründen wird nicht unverschlüsselt verbunden. "
-                    + "Falls du das NAS gewechselt hast: in den Einstellungen „Verbindung testen“."
+                return String(localized: "Verschlüsselte Verbindung zum NAS fehlgeschlagen (\(error.localizedDescription)). Aus Sicherheitsgründen wird nicht unverschlüsselt verbunden. Falls du das NAS gewechselt hast: in den Einstellungen „Verbindung testen“.")
             }
         }
     }

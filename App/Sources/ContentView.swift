@@ -117,11 +117,11 @@ struct ContentView: View {
 
     private var statTiles: some View {
         HStack(spacing: 12) {
-            StatTile(value: sync.stats.done, label: "Gesichert",
+            StatTile(value: sync.stats.done, label: String(localized: "Gesichert"),
                      symbol: "checkmark.circle.fill", tint: Theme.success)
-            StatTile(value: sync.stats.pending + sync.stats.uploading, label: "Offen",
+            StatTile(value: sync.stats.pending + sync.stats.uploading, label: String(localized: "Offen"),
                      symbol: "clock.fill", tint: Theme.accent)
-            StatTile(value: sync.stats.failed, label: "Fehler",
+            StatTile(value: sync.stats.failed, label: String(localized: "Fehler"),
                      symbol: "exclamationmark.triangle.fill",
                      tint: sync.stats.failed > 0 ? Theme.warning : .secondary)
         }
@@ -220,7 +220,7 @@ struct ContentView: View {
             Task {
                 if !PhotoLibrary.isAuthorized {
                     guard await PhotoAccess.requestOrOpenSettings() else {
-                        sync.show(message: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern.")
+                        sync.show(message: String(localized: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern."))
                         return
                     }
                 }
@@ -235,8 +235,8 @@ struct ContentView: View {
         settings.photoRange = range
         settings.save()
         sync.show(message: range == .all
-            ? "Es werden alle Fotos gesichert."
-            : "Gesichert werden nur noch Fotos von: \(range.title).")
+            ? String(localized: "Es werden alle Fotos gesichert.")
+            : String(localized: "Gesichert werden nur noch Fotos von: \(range.title)."))
     }
 
     /// Testversion mit geänderter Bundle-ID: iOS lässt keine Hintergrund-Aufgaben zu.
@@ -261,8 +261,8 @@ struct ContentView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.warning)
                 Text(PhotoLibrary.isUndetermined
-                     ? "Damit FotoNest deine Fotos sichern kann, braucht es den Zugriff. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“."
-                     : "Der Zugriff wurde abgelehnt. In den iOS-Einstellungen unter Fotos „Voller Zugriff“ wählen, dann hierher zurückkommen.")
+                     ? String(localized: "Damit FotoNest deine Fotos sichern kann, braucht es den Zugriff. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.")
+                     : String(localized: "Der Zugriff wurde abgelehnt. In den iOS-Einstellungen unter Fotos „Voller Zugriff“ wählen, dann hierher zurückkommen."))
                     .font(.caption).foregroundStyle(.secondary)
                 if PhotoLibrary.isUndetermined && PhotoAccess.state.promptMissing {
                     Text("iOS hat die Frage nicht angezeigt. In den iOS-Einstellungen lässt sich das nicht ändern (dort steht nur „Privater Zugriff“), die Frage muss aus FotoNest kommen. So geht's: FotoNest in der App-Übersicht nach oben wegwischen, neu öffnen und nochmals „Zugriff erlauben“ tippen. Hilft das nicht: iPhone neu starten. Als letzte Möglichkeit FotoNest löschen und neu installieren (die NAS-Einstellungen musst du dann neu eintragen).")
@@ -272,7 +272,7 @@ struct ContentView: View {
                 Button {
                     Task { await PhotoAccess.requestOrOpenSettings() }
                 } label: {
-                    Label(PhotoLibrary.isUndetermined ? "Zugriff erlauben" : "iOS-Einstellungen öffnen",
+                    Label(PhotoLibrary.isUndetermined ? String(localized: "Zugriff erlauben") : String(localized: "iOS-Einstellungen öffnen"),
                           systemImage: "hand.raised.fill")
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity)
@@ -291,7 +291,7 @@ struct ContentView: View {
                     .font(.subheadline.weight(.semibold))
                 Text("FotoNest sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter FotoNest > Fotos „Voller Zugriff“ wählen.")
                     .font(.caption).foregroundStyle(.secondary)
-                Button("iOS-Einstellungen öffnen") {
+                Button(String(localized: "iOS-Einstellungen öffnen")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(url)
                     }
@@ -313,7 +313,7 @@ struct ContentView: View {
                                 .frame(width: 20)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(entry.asset.originalFilename).font(.subheadline.weight(.medium))
-                                Text(entry.lastError.map(ErrorText.readable) ?? "Unbekannter Fehler")
+                                Text(entry.lastError.map(ErrorText.readable) ?? String(localized: "Unbekannter Fehler"))
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                         }
@@ -360,10 +360,9 @@ enum ManualBackup {
             let sync = SyncCoordinator.shared
             if !PhotoLibrary.isAuthorized {
                 guard await PhotoAccess.requestOrOpenSettings() else {
-                    sync.show(message: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. "
-                        + (PhotoLibrary.isUndetermined
-                           ? "Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“."
-                           : "Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“."))
+                    sync.show(message: PhotoLibrary.isUndetermined
+                        ? String(localized: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.")
+                        : String(localized: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“."))
                     return
                 }
             }
@@ -385,8 +384,7 @@ enum ManualBackup {
             _ = await work.value
             holder.end()
             if holder.interrupted {
-                sync.show(message: "iOS hat die Sicherung im Hintergrund angehalten. "
-                    + "Sie geht automatisch weiter, sobald FotoNest wieder offen ist.")
+                sync.show(message: String(localized: "iOS hat die Sicherung im Hintergrund angehalten. Sie geht automatisch weiter, sobald FotoNest wieder offen ist."))
             }
         }
     }
@@ -507,12 +505,12 @@ private struct StatusHero: View {
 
     private var ringAccessibilityValue: String {
         switch sync.phase {
-        case .scanning: return "Mediathek wird durchsucht"
+        case .scanning: return String(localized: "Mediathek wird durchsucht")
         case let .uploading(done, total):
-            var text = "\(Int((fraction * 100).rounded(.down))) Prozent, \(done) von \(total) Dateien"
+            var text = String(localized: "\(Int((fraction * 100).rounded(.down))) Prozent, \(done) von \(total) Dateien")
             if let remaining = sync.progress?.remainingSeconds { text += ", " + SpeedMemory.formatRemaining(remaining) }
             return text
-        case .idle: return "\(Int((fraction * 100).rounded(.down))) Prozent gesichert"
+        case .idle: return String(localized: "\(Int((fraction * 100).rounded(.down))) Prozent gesichert")
         }
     }
 
@@ -555,13 +553,13 @@ private struct StatusHero: View {
 
     private var headline: String {
         switch sync.phase {
-        case .scanning: return "Mediathek wird durchsucht"
-        case .uploading: return "Sicherung läuft"
+        case .scanning: return String(localized: "Mediathek wird durchsucht")
+        case .uploading: return String(localized: "Sicherung läuft")
         case .idle:
-            if allSaved { return "Alles gesichert" }
-            if sync.stats.done + sync.stats.pending == 0 { return "Bereit für die erste Sicherung" }
+            if allSaved { return String(localized: "Alles gesichert") }
+            if sync.stats.done + sync.stats.pending == 0 { return String(localized: "Bereit für die erste Sicherung") }
             let open = sync.stats.pending + sync.stats.failed
-            return open == 1 ? "1 Datei wartet" : "\(open.formatted()) Dateien warten"
+            return open == 1 ? String(localized: "1 Datei wartet") : String(localized: "\(open.formatted()) Dateien warten")
         }
     }
 
@@ -666,21 +664,21 @@ private struct NightlyCard: View {
                 Text("Automatische Sicherung")
                     .font(.headline)
                 InfoRow(symbol: "moon.stars.fill", tint: .indigo,
-                        title: "\(settings.scheduleDescription), ab \(String(format: "%02d:00", settings.earliestHour)) Uhr",
-                        detail: "Frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.wide).day().month(.wide))), den genauen Zeitpunkt wählt iOS")
+                        title: String(localized: "\(settings.scheduleDescription), ab \(SyncSettings.hourText(settings.earliestHour))"),
+                        detail: String(localized: "Frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.wide).day().month(.wide))), den genauen Zeitpunkt wählt iOS"))
                 InfoRow(symbol: settings.onlyWhileCharging ? "bolt.fill" : "bolt.slash.fill",
                         tint: .green,
-                        title: settings.onlyWhileCharging ? "Nur beim Laden" : "Auch ohne Ladegerät",
-                        detail: "Und nur im WLAN zu Hause.")
+                        title: settings.onlyWhileCharging ? String(localized: "Nur beim Laden") : String(localized: "Auch ohne Ladegerät"),
+                        detail: String(localized: "Und nur im WLAN zu Hause."))
                 InfoRow(symbol: "externaldrive.fill.badge.wifi", tint: Theme.accent,
                         title: settings.host,
                         detail: ([settings.share, settings.rootFolder, settings.ownerName]
                             .filter { !$0.isEmpty }).joined(separator: "/"))
                 InfoRow(symbol: "clock.arrow.circlepath", tint: .gray,
-                        title: "Letzter Nachtlauf",
+                        title: String(localized: "Letzter Nachtlauf"),
                         detail: BackgroundSync.lastNightlyStart.map {
                             $0.formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute())
-                        } ?? "Noch keiner. iOS startet ihn meist erst nach ein paar Nächten.")
+                        } ?? String(localized: "Noch keiner. iOS startet ihn meist erst nach ein paar Nächten."))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -813,7 +811,7 @@ private struct AwakeScreen: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint("Tippen beendet den Wach-Modus")
+        .accessibilityHint(String(localized: "Tippen beendet den Wach-Modus"))
     }
 
     // MARK: Fortschritt
@@ -862,7 +860,7 @@ private struct AwakeScreen: View {
                 .font(.subheadline)
                 .foregroundStyle(Self.dim)
             } else {
-                Text(sync.phase == .scanning ? "Mediathek wird durchsucht …" : "Sicherung läuft …")
+                Text(sync.phase == .scanning ? String(localized: "Mediathek wird durchsucht …") : String(localized: "Sicherung läuft …"))
                     .font(.subheadline)
                     .foregroundStyle(Self.dim)
             }
@@ -909,9 +907,9 @@ private struct BatteryState: Equatable {
 
     var text: String {
         let percent = level >= 0 ? "\(Int((level * 100).rounded())) %" : ""
-        if state == .full { return "Am Ladegerät, voll" }
-        if isCharging { return "Lädt · " + percent }
-        return percent.isEmpty ? "Nicht am Ladegerät" : "Nicht am Ladegerät · " + percent
+        if state == .full { return String(localized: "Am Ladegerät, voll") }
+        if isCharging { return String(localized: "Lädt · \(percent)") }
+        return percent.isEmpty ? String(localized: "Nicht am Ladegerät") : String(localized: "Nicht am Ladegerät · \(percent)")
     }
 
     var symbol: String {
@@ -972,7 +970,7 @@ private struct TransferModeCard: View {
                                     in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                     VStack(alignment: .leading, spacing: 1) {
                         Text("Verschlüsselt übertragen").font(.subheadline.weight(.semibold))
-                        Text(encrypted ? "Sicher, aber langsamer" : "Schnell, nur durchs WLAN geschützt")
+                        Text(encrypted ? String(localized: "Sicher, aber langsamer") : String(localized: "Schnell, nur durchs WLAN geschützt"))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
