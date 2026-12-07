@@ -8,6 +8,7 @@ struct ContentView: View {
     @State private var showErrors = SyncCoordinator.Demo.screen == "errors"
     @State private var showAwakeScreen = false
     @State private var pickedItems: [PhotosPickerItem] = []
+    @State private var transferRevision = 0
     @State private var photoRange = SyncSettings.load().photoRange
     /// Neu zeichnen, wenn man aus den iOS-Einstellungen zurückkommt (Fotozugriff geändert).
     @Environment(\.scenePhase) private var scenePhase
@@ -37,6 +38,8 @@ struct ContentView: View {
                     StatusHero(sync: sync)
                     statTiles
                     backupButton
+                    TransferModeCard()
+                        .id(transferRevision) // nach Einstellungen/Popup neu laden
                     NightlyCard(settings: SyncSettings.load())
                     if !BackgroundSync.backgroundTasksUsable {
                         backgroundHintCard
@@ -73,6 +76,7 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showSettings, onDismiss: {
                 photoRange = SyncSettings.load().photoRange
+                transferRevision += 1
                 BackgroundSync.scheduleNightly()
             }) {
                 SettingsView()
@@ -87,6 +91,17 @@ struct ContentView: View {
             }
             .onAppear {
                 if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
+            }
+            .alert("Schneller sichern?", isPresented: Binding(
+                get: { sync.offerFasterTransfer != nil },
+                set: { if !$0 { sync.offerFasterTransfer = nil } })) {
+                Button("Schnell (ohne Verschlüsselung)") {
+                    SpeedChoice.chooseFast(restart: true)
+                    transferRevision += 1
+                }
+                Button("Sicher (verschlüsselt lassen)", role: .cancel) {}
+            } message: {
+                Text(EncryptionChoice.explanation(speed: sync.offerFasterTransfer ?? 0))
             }
             .onChange(of: sync.isRunning) { _, running in
                 ManualBackup.updateIdleTimer()
@@ -908,5 +923,68 @@ private struct BatteryState: Equatable {
         case ..<0.8: return "battery.75percent"
         default: return "battery.100percent"
         }
+    }
+}
+
+
+/// „Schnell“ gewählt: Verschlüsselung aus und eine laufende Sicherung neu starten,
+/// damit die neue Einstellung sofort gilt. Offene Dateien gehen nicht verloren.
+@MainActor
+enum SpeedChoice {
+    static func chooseFast(restart: Bool) {
+        set(encrypted: false, restart: restart)
+    }
+
+    static func set(encrypted: Bool, restart: Bool) {
+        var settings = SyncSettings.load()
+        guard settings.encryptTransfer != encrypted else { return }
+        settings.encryptTransfer = encrypted
+        settings.save()
+        let sync = SyncCoordinator.shared
+        guard restart, sync.isRunning else { return }
+        sync.stopRun()
+        Task { @MainActor in
+            for _ in 0..<120 where SyncCoordinator.shared.isRunning {
+                try? await Task.sleep(for: .seconds(0.25))
+            }
+            guard !SyncCoordinator.shared.isRunning else { return }
+            ManualBackup.start()
+        }
+    }
+}
+
+
+/// Schalter auf der Startseite: verschlüsselt (sicher) oder schnell übertragen.
+/// Eine laufende Sicherung startet mit der neuen Einstellung neu.
+private struct TransferModeCard: View {
+    @State private var encrypted = SyncSettings.load().encryptTransfer
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        Card(padding: 14) {
+            Toggle(isOn: $encrypted) {
+                HStack(spacing: 12) {
+                    Image(systemName: encrypted ? "lock.fill" : "hare.fill")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 34, height: 34)
+                        .background((encrypted ? Color.green : Theme.accent).gradient,
+                                    in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Verschlüsselt übertragen").font(.subheadline.weight(.semibold))
+                        Text(encrypted ? "Sicher, aber langsamer" : "Schnell, nur durchs WLAN geschützt")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .tint(.green)
+        }
+        .onChange(of: encrypted) { _, value in
+            SpeedChoice.set(encrypted: value, restart: true)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { encrypted = SyncSettings.load().encryptTransfer }
+        }
+        .onAppear { encrypted = SyncSettings.load().encryptTransfer }
     }
 }
