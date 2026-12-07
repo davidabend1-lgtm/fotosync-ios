@@ -77,6 +77,13 @@ struct OnboardingView: View {
         #endif
         // Erst wenn die Einstellungen gespeichert sind und das Blatt zu ist, weiter zur
         // Startseite. (Nicht aus dem Blatt heraus wechseln, sonst hängt die Darstellung.)
+        .task {
+            // Gleich beim ersten Start nach dem Fotozugriff fragen (Popup von iOS).
+            guard !SyncCoordinator.Demo.isActive, PhotoLibrary.isUndetermined else { return }
+            try? await Task.sleep(for: .seconds(0.8))
+            guard PhotoLibrary.isUndetermined, UIApplication.shared.applicationState == .active else { return }
+            _ = await PhotoLibrary.requestAuthorizationOnce()
+        }
         .sheet(isPresented: $showSettings, onDismiss: {
             if SyncSettings.load().isComplete { finish() }
         }) {

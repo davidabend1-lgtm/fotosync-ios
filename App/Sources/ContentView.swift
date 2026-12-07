@@ -30,6 +30,10 @@ struct ContentView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    // Ohne Fotozugriff geht nichts: diese Karte ganz oben, bis der Zugriff da ist.
+                    if !SyncCoordinator.Demo.isActive && !PhotoLibrary.isAuthorized && scenePhase == .active {
+                        photoAccessCard
+                    }
                     StatusHero(sync: sync)
                     statTiles
                     backupButton
@@ -37,9 +41,7 @@ struct ContentView: View {
                     if !BackgroundSync.backgroundTasksUsable {
                         backgroundHintCard
                     }
-                    if !SyncCoordinator.Demo.isActive && !PhotoLibrary.isAuthorized && scenePhase == .active {
-                        photoAccessCard
-                    } else if PhotoLibrary.isLimited {
+                    if PhotoLibrary.isLimited {
                         limitedAccessCard
                     }
                     if !sync.recentErrors.isEmpty {
@@ -74,6 +76,14 @@ struct ContentView: View {
                 BackgroundSync.scheduleNightly()
             }) {
                 SettingsView()
+            }
+            .task {
+                // Noch nie gefragt (z. B. kam die Frage in der Begrüssung nicht): beim Öffnen
+                // der Startseite gleich die iOS-Frage zeigen, nicht erst auf einen Knopfdruck.
+                guard !SyncCoordinator.Demo.isActive, PhotoLibrary.isUndetermined else { return }
+                try? await Task.sleep(for: .seconds(0.8))
+                guard PhotoLibrary.isUndetermined, UIApplication.shared.applicationState == .active else { return }
+                await PhotoAccess.requestOrOpenSettings()
             }
             .onAppear {
                 if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
