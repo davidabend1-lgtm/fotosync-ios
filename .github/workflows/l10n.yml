@@ -1,0 +1,48 @@
+name: Übersetzungen
+
+# Prüft, dass jeder Text der App in allen Sprachen übersetzt ist.
+# Xcode sammelt dazu alle Texte aus dem Code (wie beim Export für Übersetzer)
+# und vergleicht sie mit App/Resources/Localizable.xcstrings.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: l10n-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  l10n:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Neuestes Xcode wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+
+      - name: Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen
+
+      - name: Texte aus dem Code sammeln
+        run: |
+          xcodebuild -exportLocalizations \
+            -project FotoSync.xcodeproj \
+            -localizationPath "$RUNNER_TEMP/l10n" \
+            -exportLanguage en \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO | tail -20
+          find "$RUNNER_TEMP/l10n" -name '*.xliff'
+
+      - name: Alle Sprachen vollständig?
+        run: python3 scripts/check-localizations.py "$RUNNER_TEMP/l10n" App/Resources/Localizable.xcstrings

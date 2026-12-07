@@ -30,10 +30,19 @@ public protocol RemoteStorage: Sendable {
     /// Namen der Einträge in `path` (leer, wenn es den Ordner nicht gibt), `nil` wenn das
     /// NAS das nicht kann. Spart pro Datei zwei Rückfragen beim NAS.
     func fileNames(inDirectory path: String) async throws -> Set<String>?
+    /// Setzt Erstell- und Änderungsdatum der Datei (Aufnahmedatum des Fotos).
+    func setFileDate(_ date: Date, at path: String) async throws
+    /// Wie `write`, setzt danach das Datei-Datum. Das NAS kann beides in einem Zug erledigen.
+    func write(from localFile: URL, to path: String, offset: Int64, fileDate: Date) async throws
 }
 
 public extension RemoteStorage {
     func fileNames(inDirectory path: String) async throws -> Set<String>? { nil }
+    func setFileDate(_ date: Date, at path: String) async throws {}
+    func write(from localFile: URL, to path: String, offset: Int64, fileDate: Date) async throws {
+        try await write(from: localFile, to: path, offset: offset)
+        try? await setFileDate(fileDate, at: path)
+    }
 }
 
 /// Fehler, bei denen ein erneuter Versuch sinnlos ist (z. B. Foto gelöscht).

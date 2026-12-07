@@ -20,6 +20,13 @@ struct SettingsView: View {
         self.onSave = onSave
     }
 
+    /// Beispiel für den aktuellen Monat, z. B. "2027/Mär2027".
+    static func example(_ style: MonthFolderStyle, date: Date = Date()) -> String {
+        let c = Calendar(identifier: .gregorian).dateComponents([.year, .month], from: date)
+        let year = String(c.year ?? 2027)
+        return year + "/" + MonthNames.folder(month: c.month ?? 1, year: year, style: style, language: AppLanguage.code)
+    }
+
     enum ConnectionTest: Equatable {
         case idle, running, success(String), failure(String)
     }
@@ -31,10 +38,33 @@ struct SettingsView: View {
                     TextField("Vorname", text: $settings.ownerName)
                         .textInputAutocapitalization(.words)
                         .textContentType(.givenName)
+                    Picker(selection: $settings.monthFolderStyle) {
+                        ForEach(MonthFolderStyle.allCases, id: \.self) { style in
+                            Text(Self.example(style)).tag(style)
+                        }
+                    } label: {
+                        Label("Monatsordner", systemImage: "calendar")
+                    }
                 } header: {
                     Label("Wer bist du?", systemImage: "person.fill")
                 } footer: {
-                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/Jahr/Monat. Jede Person braucht einen eigenen Namen. Name oder Hauptordner später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind.")
+                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/\(Self.example(settings.monthFolderStyle)). Jede Person braucht einen eigenen Namen. Name, Hauptordner oder Monatsordner später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.")
+                }
+
+                Section {
+                    Button {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            UIApplication.shared.open(url)
+                        }
+                    } label: {
+                        LabeledContent {
+                            Text(AppLanguage.displayName)
+                        } label: {
+                            Label("Sprache", systemImage: "globe")
+                        }
+                    }
+                } footer: {
+                    Text("Die Sprache stellst du in den iOS-Einstellungen von FotoNest ein. Sie gilt auch für die Namen der Monatsordner.")
                 }
 
                 Section {
@@ -122,13 +152,13 @@ struct SettingsView: View {
                     case .days:
                         Picker("Wie oft", selection: $settings.intervalDays) {
                             ForEach(BackupSchedule.dayChoices, id: \.self) { n in
-                                Text(n == 1 ? "Jede Nacht" : "Alle \(n) Tage").tag(n)
+                                Text(n == 1 ? String(localized: "Jede Nacht") : String(localized: "Alle \(n) Tage")).tag(n)
                             }
                         }
                     case .months:
                         Picker("Wie oft", selection: $settings.intervalMonths) {
                             ForEach(BackupSchedule.monthChoices, id: \.self) { n in
-                                Text(n == 1 ? "Jeden Monat" : "Alle \(n) Monate").tag(n)
+                                Text(n == 1 ? String(localized: "Jeden Monat") : String(localized: "Alle \(n) Monate")).tag(n)
                             }
                         }
                     case .weekdays:
@@ -136,19 +166,24 @@ struct SettingsView: View {
                     }
                     Picker("Frühestens ab", selection: $settings.earliestHour) {
                         ForEach(0..<24, id: \.self) { hour in
-                            Text(String(format: "%02d:00 Uhr", hour)).tag(hour)
+                            Text(SyncSettings.hourText(hour)).tag(hour)
                         }
                     }
                     Toggle("Nur beim Laden", isOn: $settings.onlyWhileCharging)
                     Toggle("Bildschirm an bei „Jetzt sichern“", isOn: $settings.keepScreenOnDuringBackup)
                     Stepper(value: $settings.reminderDays, in: 0...14) {
                         LabeledContent("Erinnerung",
-                                       value: settings.reminderDays == 0 ? "Aus" : "\(settings.reminderDays) Tage nach Fälligkeit")
+                                       value: settings.reminderDays == 0 ? String(localized: "Aus") : String(localized: "\(settings.reminderDays) Tage nach Fälligkeit"))
                     }
                 } header: {
                     Label("Automatische Sicherung", systemImage: "moon.stars.fill")
                 } footer: {
-                    Text("Nächste Sicherung frühestens \(settings.nextEarliestStart().formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute())). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist\(settings.onlyWhileCharging ? " und lädt" : ""). Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                    let next = settings.nextEarliestStart().formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute())
+                    if settings.onlyWhileCharging {
+                        Text("Nächste Sicherung frühestens \(next). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist und lädt. Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                    } else {
+                        Text("Nächste Sicherung frühestens \(next). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist. Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                    }
                 }
 
                 Section {
@@ -167,7 +202,7 @@ struct SettingsView: View {
             } message: {
                 if let c = SyncCoordinator.shared.speedComparison {
                     Text(EncryptionChoice.explanation(speed: c.encrypted, plain: c.plain)
-                         + "\n\nDie Wahl gilt, sobald du „Speichern“ tippst.")
+                         + "\n\n" + String(localized: "Die Wahl gilt, sobald du „Speichern“ tippst."))
                 }
             }
             .navigationTitle("Einstellungen")
@@ -180,10 +215,10 @@ struct SettingsView: View {
                         folders = FolderSources.load()
                         folderError = nil
                     } catch {
-                        folderError = "Ordner konnte nicht hinzugefügt werden: \(error.localizedDescription)"
+                        folderError = String(localized: "Ordner konnte nicht hinzugefügt werden: \(error.localizedDescription)")
                     }
                 case .failure(let error):
-                    folderError = "Ordner konnte nicht geöffnet werden: \(error.localizedDescription)"
+                    folderError = String(localized: "Ordner konnte nicht geöffnet werden: \(error.localizedDescription)")
                 }
             }
             .sheet(item: $folderBrowser) { storage in
@@ -201,7 +236,7 @@ struct SettingsView: View {
                     // "Speichern", nicht "Sichern": "sichern" heisst in dieser App "Backup machen".
                     Button("Speichern") {
                         guard Keychain.savePassword(password) else {
-                            test = .failure("Das Passwort konnte nicht sicher gespeichert werden. Bitte erneut versuchen.")
+                            test = .failure(String(localized: "Das Passwort konnte nicht sicher gespeichert werden. Bitte erneut versuchen."))
                             return
                         }
                         settings.save()
@@ -246,7 +281,7 @@ struct SettingsView: View {
         Task {
             let granted = ContactsBackup.isAuthorized ? true : await ContactsBackup.requestAccess()
             settings.includeContacts = granted
-            folderError = granted ? nil : "Ohne Zugriff auf die Kontakte geht das nicht. Erlauben in den iOS-Einstellungen unter FotoNest > Kontakte."
+            folderError = granted ? nil : String(localized: "Ohne Zugriff auf die Kontakte geht das nicht. Erlauben in den iOS-Einstellungen unter FotoNest > Kontakte.")
         }
     }
 
@@ -269,11 +304,11 @@ struct SettingsView: View {
 }
 
 private struct LabeledField: View {
-    let title: String
+    let title: LocalizedStringKey
     @Binding var text: String
-    let prompt: String
+    let prompt: LocalizedStringKey
 
-    init(_ title: String, text: Binding<String>, prompt: String) {
+    init(_ title: LocalizedStringKey, text: Binding<String>, prompt: LocalizedStringKey) {
         self.title = title
         self._text = text
         self.prompt = prompt

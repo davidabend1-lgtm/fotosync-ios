@@ -15,14 +15,14 @@ public enum PhotoRange: String, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .all: return "Alle Fotos"
-        case .hour: return "Letzte Stunde"
-        case .day: return "Letzter Tag"
-        case .week: return "Letzte Woche"
-        case .month: return "Letzter Monat"
-        case .year: return "Letztes Jahr"
-        case .twoYears: return "Letzte 2 Jahre"
-        case .fiveYears: return "Letzte 5 Jahre"
+        case .all: return CoreText.t("Alle Fotos")
+        case .hour: return CoreText.t("Letzte Stunde")
+        case .day: return CoreText.t("Letzter Tag")
+        case .week: return CoreText.t("Letzte Woche")
+        case .month: return CoreText.t("Letzter Monat")
+        case .year: return CoreText.t("Letztes Jahr")
+        case .twoYears: return CoreText.t("Letzte 2 Jahre")
+        case .fiveYears: return CoreText.t("Letzte 5 Jahre")
         }
     }
 

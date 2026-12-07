@@ -38,14 +38,14 @@ struct OnboardingView: View {
 
             VStack(alignment: .leading, spacing: 22) {
                 Feature(symbol: "moon.stars.fill", tint: .indigo,
-                        title: "Nachts von selbst",
-                        text: "Während das iPhone lädt und im WLAN ist.")
+                        title: String(localized: "Nachts von selbst"),
+                        text: String(localized: "Während das iPhone lädt und im WLAN ist."))
                 Feature(symbol: "arrow.triangle.2.circlepath", tint: Theme.accent,
-                        title: "Macht da weiter, wo es aufgehört hat",
-                        text: "Auch bei zehntausenden Fotos und Abbrüchen.")
+                        title: String(localized: "Macht da weiter, wo es aufgehört hat"),
+                        text: String(localized: "Auch bei zehntausenden Fotos und Abbrüchen."))
                 Feature(symbol: "lock.fill", tint: .green,
-                        title: "Bleibt bei dir",
-                        text: "Keine Cloud. Nichts wird auf dem NAS gelöscht.")
+                        title: String(localized: "Bleibt bei dir"),
+                        text: String(localized: "Keine Cloud. Nichts wird auf dem NAS gelöscht."))
             }
             .padding(.horizontal, 36)
             .padding(.top, 36)

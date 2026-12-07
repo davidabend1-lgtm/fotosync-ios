@@ -199,6 +199,9 @@ public actor SyncEngine {
             // mit verlorener Datenbank)? Dann nicht noch einmal hochladen.
             if mayExist, let existing = try await remote.fileSize(at: entry.remotePath), existing == localSize {
                 summary.skippedAlreadyOnNAS += 1
+            } else if await existsElsewhere(entry.asset, size: localSize, with: remote) {
+                // Liegt schon unter dem alten Ordnernamen (z. B. "2027/01" statt "2027/Jan2027").
+                summary.skippedAlreadyOnNAS += 1
             } else {
                 try await ensureDirectory(for: entry.remotePath, with: remote)
                 let partial = entry.remotePath + Self.partialSuffix
@@ -211,7 +214,8 @@ public actor SyncEngine {
                         try await remote.remove(at: partial)
                     }
                 }
-                let sent = try await upload(file, size: localSize, to: partial, from: offset, with: remote)
+                let sent = try await upload(file, size: localSize, to: partial, from: offset,
+                                            fileDate: entry.asset.creationDate, with: remote)
                 summary.bytesTransferred += sent
                 do {
                     try await remote.move(from: partial, to: entry.remotePath)
@@ -224,6 +228,8 @@ public actor SyncEngine {
                     try await remote.remove(at: entry.remotePath)
                     try await remote.move(from: partial, to: entry.remotePath)
                 }
+                // Teildatei war schon vollständig (nichts geschrieben): Datum hier nachholen.
+                if sent == 0 { try? await remote.setFileDate(entry.asset.creationDate, at: entry.remotePath) }
                 summary.uploaded += 1
             }
 
@@ -263,14 +269,17 @@ public actor SyncEngine {
     /// unvollständig an (Verbindung kurz weg, Abbruch durch den Server), wird der Rest
     /// sofort angehängt, statt die ganze Datei als fehlerhaft zu markieren.
     /// Gibt die übertragenen Bytes zurück.
+    /// Das Aufnahmedatum (`fileDate`) wird beim Schreiben als Datei-Datum gesetzt: Explorer und NAS
+    /// zeigen dann das richtige Datum statt des Upload-Tages. EXIF mit Ort, Kamera usw. steckt
+    /// unverändert in der Originaldatei.
     private func upload(_ file: URL, size localSize: Int64, to partial: String, from offset: Int64,
-                        with remote: RemoteStorage) async throws -> Int64 {
+                        fileDate: Date, with remote: RemoteStorage) async throws -> Int64 {
         var offset = offset
         var transferred: Int64 = 0
         for _ in 0..<Self.maxResumeRounds {
             try Task.checkCancellation()
             if offset < localSize {
-                try await remote.write(from: file, to: partial, offset: offset)
+                try await remote.write(from: file, to: partial, offset: offset, fileDate: fileDate)
             }
             let remoteSize = try await remote.fileSize(at: partial) ?? 0
             transferred += max(0, remoteSize - offset)
@@ -318,6 +327,12 @@ public actor SyncEngine {
         guard let slash = path.lastIndex(of: "/") else { return true }
         let dir = String(path[..<slash])
         let name = String(path[path.index(after: slash)...]).lowercased()
+        guard let names = await listing(of: dir, with: remote) else { return true }
+        return names.contains(name) || names.contains(name + Self.partialSuffix)
+    }
+
+    /// Einträge eines Ordners (kleingeschrieben), einmal pro Lauf geholt.
+    private func listing(of dir: String, with remote: RemoteStorage) async -> Set<String>? {
         let task: Task<Set<String>?, Never>
         if let existing = directoryNames[dir] {
             task = existing
@@ -328,8 +343,29 @@ public actor SyncEngine {
             }
             directoryNames[dir] = task
         }
-        guard let names = await task.value else { return true }
-        return names.contains(name) || names.contains(name + Self.partialSuffix)
+        return await task.value
+    }
+
+    /// Ob dasselbe Foto mit gleicher Grösse schon unter einem anderen Monatsordner liegt
+    /// (frühere Einstellung oder andere Sprache). Fragt nur Ordner ab, die im Jahresordner
+    /// wirklich vorkommen; ohne Ordnerliste wird nicht gesucht.
+    private func existsElsewhere(_ asset: AssetDescriptor, size: Int64, with remote: RemoteStorage) async -> Bool {
+        for alternative in pathBuilder.alternativePaths(for: asset) {
+            let monthDir = Self.parent(of: alternative)
+            let yearDir = Self.parent(of: monthDir)
+            let monthName = String(monthDir.dropFirst(yearDir.isEmpty ? 0 : yearDir.count + 1)).lowercased()
+            guard let folders = await listing(of: yearDir, with: remote), folders.contains(monthName),
+                  let files = await listing(of: monthDir, with: remote) else { continue }
+            let file = String(alternative.dropFirst(monthDir.count + 1)).lowercased()
+            guard files.contains(file) else { continue }
+            if let existing = try? await remote.fileSize(at: alternative), existing == size { return true }
+        }
+        return false
+    }
+
+    private static func parent(of path: String) -> String {
+        guard let slash = path.lastIndex(of: "/") else { return "" }
+        return String(path[..<slash])
     }
 
     private func ensureDirectory(for path: String, with remote: RemoteStorage) async throws {
@@ -359,9 +395,9 @@ public enum SyncError: Error, Equatable, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .sizeMismatch:
-            return "Die Datei kam nicht vollständig auf dem NAS an. Sie wird später erneut versucht."
+            return CoreText.t("Die Datei kam nicht vollständig auf dem NAS an. Sie wird später erneut versucht.")
         case .remoteUnavailable:
-            return "NAS nicht erreichbar."
+            return CoreText.t("NAS nicht erreichbar.")
         }
     }
 }
@@ -375,12 +411,12 @@ public enum ErrorText {
         let ns = error as NSError
         if ns.domain == NSPOSIXErrorDomain, let code = POSIXErrorCode(rawValue: Int32(ns.code)) {
             switch code {
-            case .ETIMEDOUT: return "Zeitüberschreitung bei der Verbindung zum NAS."
-            case .ENOSPC: return "Auf dem NAS ist kein Platz mehr frei."
-            case .EACCES, .EPERM: return "Keine Schreibrechte auf dem NAS. Benutzerrechte in der Fritzbox prüfen."
+            case .ETIMEDOUT: return CoreText.t("Zeitüberschreitung bei der Verbindung zum NAS.")
+            case .ENOSPC: return CoreText.t("Auf dem NAS ist kein Platz mehr frei.")
+            case .EACCES, .EPERM: return CoreText.t("Keine Schreibrechte auf dem NAS. Benutzerrechte in der Fritzbox prüfen.")
             case .ECONNRESET, .ENOTCONN, .EPIPE, .ENETDOWN, .ENETUNREACH:
-                return "Die Verbindung zum NAS wurde unterbrochen."
-            case .ENOENT: return "Ordner oder Datei auf dem NAS nicht gefunden."
+                return CoreText.t("Die Verbindung zum NAS wurde unterbrochen.")
+            case .ENOENT: return CoreText.t("Ordner oder Datei auf dem NAS nicht gefunden.")
             default: break
             }
         }
@@ -392,7 +428,8 @@ public enum ErrorText {
         if stored.hasPrefix("sizeMismatch(") {
             return SyncError.sizeMismatch(path: "").errorDescription ?? stored
         }
-        if stored.hasPrefix("remoteUnavailable(") { return "NAS nicht erreichbar." }
-        return stored
+        if stored.hasPrefix("remoteUnavailable(") { return CoreText.t("NAS nicht erreichbar.") }
+        // Gespeicherte Texte in der aktuellen Sprache zeigen, soweit bekannt.
+        return CoreText.t(stored)
     }
 }

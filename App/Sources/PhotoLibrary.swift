@@ -13,7 +13,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         case notAuthorized
 
         var errorDescription: String? {
-            "Kein Zugriff auf die Fotos. Bitte in den Einstellungen erlauben."
+            String(localized: "Kein Zugriff auf die Fotos. Bitte in den Einstellungen erlauben.")
         }
     }
 
@@ -24,8 +24,8 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
 
         var errorDescription: String? {
             switch self {
-            case .deleted: return "Foto wurde inzwischen gelöscht."
-            case .noResource: return "Keine Originaldatei gefunden."
+            case .deleted: return String(localized: "Foto wurde inzwischen gelöscht.")
+            case .noResource: return String(localized: "Keine Originaldatei gefunden.")
             }
         }
     }
@@ -293,9 +293,9 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         var errorDescription: String? {
             switch self {
             case .stalled:
-                return "Das Original konnte nicht aus iCloud geladen werden (keine Antwort). Wird später erneut versucht."
+                return String(localized: "Das Original konnte nicht aus iCloud geladen werden (keine Antwort). Wird später erneut versucht.")
             case .writeFailed:
-                return "Zu wenig freier Speicher auf dem iPhone für diese Datei."
+                return String(localized: "Zu wenig freier Speicher auf dem iPhone für diese Datei.")
             }
         }
     }

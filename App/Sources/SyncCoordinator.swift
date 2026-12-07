@@ -115,7 +115,10 @@ final class SyncCoordinator {
 
     // MARK: - Lauf
 
-    enum Trigger: String { case manual = "Manuell", nightly = "Nachtlauf" }
+    enum Trigger: String {
+        case manual, nightly
+        var title: String { self == .manual ? String(localized: "Manuell") : String(localized: "Nachtlauf") }
+    }
 
     /// Ein Sicherungslauf. `onProgress` liefert (erledigt, gesamt) für die Live-Aktivität.
     @discardableResult
@@ -124,12 +127,12 @@ final class SyncCoordinator {
              onProgress: (@Sendable (Int, Int) -> Void)? = nil) async -> Bool {
         guard !Demo.isActive else { return false }
         guard !isRunning else {
-            if trigger == .manual { lastMessage = "Es läuft bereits eine Sicherung." }
+            if trigger == .manual { lastMessage = String(localized: "Es läuft bereits eine Sicherung.") }
             return false
         }
         let settings = SyncSettings.load()
         guard settings.isComplete, let password = Keychain.loadPassword() else {
-            lastMessage = "Bitte zuerst die NAS-Einstellungen ausfüllen."
+            lastMessage = String(localized: "Bitte zuerst die NAS-Einstellungen ausfüllen.")
             return false
         }
         guard PhotoLibrary.isAuthorized else {
@@ -137,7 +140,7 @@ final class SyncCoordinator {
             return false
         }
         guard await HomeNetwork.isOnWiFi() else {
-            lastMessage = "Nicht im WLAN. Gesichert wird nur zu Hause im WLAN."
+            lastMessage = String(localized: "Nicht im WLAN. Gesichert wird nur zu Hause im WLAN.")
             return false
         }
 
@@ -177,7 +180,7 @@ final class SyncCoordinator {
 
             let engine = SyncEngine(
                 store: store, remote: remote, extraRemotes: extras, exporter: CombinedExporter(photos: photos),
-                pathBuilder: RemotePathBuilder(root: settings.rootFolder, owner: settings.ownerName))
+                pathBuilder: settings.pathBuilder)
 
             // Durchsuchen der Mediathek kann bei großen Beständen dauern: nicht auf dem Haupt-Thread.
             let photos = self.photos
@@ -246,27 +249,26 @@ final class SyncCoordinator {
             // Das NAS war erreichbar und es wurde gearbeitet: Erinnerung nach hinten schieben.
             scheduleReminder(days: settings.effectiveReminderDays)
 
-            var parts = ["\(summary.uploaded) gesichert"]
-            if summary.skippedAlreadyOnNAS > 0 { parts.append("\(summary.skippedAlreadyOnNAS) schon vorhanden") }
-            if summary.skipped > 0 { parts.append("\(summary.skipped) gelöscht/übersprungen") }
-            parts.append(summary.failed == 1 ? "1 Fehler" : "\(summary.failed) Fehler")
-            lastMessage = "\(trigger.rawValue): " + parts.joined(separator: ", ")
-                + (summary.stoppedEarly ? ", wird fortgesetzt" : "")
+            var parts = [String(localized: "\(summary.uploaded) gesichert")]
+            if summary.skippedAlreadyOnNAS > 0 { parts.append(String(localized: "\(summary.skippedAlreadyOnNAS) schon vorhanden")) }
+            if summary.skipped > 0 { parts.append(String(localized: "\(summary.skipped) gelöscht/übersprungen")) }
+            parts.append(summary.failed == 1 ? String(localized: "1 Fehler") : String(localized: "\(summary.failed) Fehler"))
+            if summary.stoppedEarly { parts.append(String(localized: "wird fortgesetzt")) }
+            lastMessage = "\(trigger.title): " + parts.joined(separator: ", ")
             return true
         } catch SyncError.remoteUnavailable {
             await finish(remote)
-            lastMessage = "NAS nicht erreichbar. Bist du zu Hause im WLAN und ist die Fritzbox an? "
-                + "Es geht beim nächsten Mal dort weiter."
+            lastMessage = String(localized: "NAS nicht erreichbar. Bist du zu Hause im WLAN und ist die Fritzbox an? Es geht beim nächsten Mal dort weiter.")
             return false
         } catch is CancellationError {
             await finish(remote)
             lastMessage = isStopping
-                ? "Angehalten. Beim nächsten Mal geht es dort weiter."
-                : "\(trigger.rawValue) unterbrochen, wird beim nächsten Mal fortgesetzt."
+                ? String(localized: "Angehalten. Beim nächsten Mal geht es dort weiter.")
+                : String(localized: "\(trigger.title) unterbrochen, wird beim nächsten Mal fortgesetzt.")
             return false
         } catch {
             await finish(remote)
-            lastMessage = "\(trigger.rawValue) fehlgeschlagen: \(ErrorText.describe(error))"
+            lastMessage = String(localized: "\(trigger.title) fehlgeschlagen: \(ErrorText.describe(error))")
             return false
         }
     }
@@ -299,29 +301,29 @@ final class SyncCoordinator {
         guard !identifiers.isEmpty, !Demo.isActive else { return }
         let settings = SyncSettings.load()
         guard settings.isComplete else {
-            lastMessage = "Bitte zuerst die NAS-Einstellungen ausfüllen."
+            lastMessage = String(localized: "Bitte zuerst die NAS-Einstellungen ausfüllen.")
             return
         }
         let photos = self.photos
         let variants = settings.photoVariants
         let assets = await Task.detached { photos.descriptors(for: identifiers, variants: variants) }.value
         guard !assets.isEmpty else {
-            lastMessage = "Die ausgewählten Fotos sind für FotoNest nicht freigegeben."
+            lastMessage = String(localized: "Die ausgewählten Fotos sind für FotoNest nicht freigegeben.")
             return
         }
         do {
             let store = try queueStore()
-            let builder = RemotePathBuilder(root: settings.rootFolder, owner: settings.ownerName)
+            let builder = settings.pathBuilder
             let added = try await store.insertIfMissing(assets.map {
                 QueueEntry(asset: $0, remotePath: builder.path(for: $0), state: .pending)
             })
             await refreshStats()
             let photoCount = Set(assets.map(\.baseID)).count
             lastMessage = added == 0
-                ? "Auswahl ist schon gesichert oder bereits in der Warteschlange."
-                : (photoCount == 1 ? "1 Foto ausgewählt, wird gesichert …" : "\(photoCount) Fotos ausgewählt, werden gesichert …")
+                ? String(localized: "Auswahl ist schon gesichert oder bereits in der Warteschlange.")
+                : (photoCount == 1 ? String(localized: "1 Foto ausgewählt, wird gesichert …") : String(localized: "\(photoCount) Fotos ausgewählt, werden gesichert …"))
         } catch {
-            lastMessage = "Auswahl konnte nicht übernommen werden: \(ErrorText.describe(error))"
+            lastMessage = String(localized: "Auswahl konnte nicht übernommen werden: \(ErrorText.describe(error))")
             return
         }
         ManualBackup.start()
@@ -365,7 +367,7 @@ final class SyncCoordinator {
 
     /// Ausdrücklicher Verbindungstest. Bestimmt auch neu, ob verschlüsselt werden muss.
     func testConnection(settings: SyncSettings, password: String) async -> (success: Bool, message: String) {
-        if Demo.isActive { return (true, "Verbindung erfolgreich und verschlüsselt.") }
+        if Demo.isActive { return (true, String(localized: "Verbindung erfolgreich und verschlüsselt.")) }
         let remote = SMBRemoteStorage(config: settings.storageConfig(password: password, reevaluate: true))
         speedComparison = nil
         do {
@@ -379,7 +381,7 @@ final class SyncCoordinator {
                 if !settings.rootFolder.isEmpty { try await remote.createDirectory(at: settings.rootFolder) }
                 let speed = try await remote.measureUploadSpeed(in: settings.rootFolder)
                 SpeedMemory.store(speed)
-                speedText = " Geschwindigkeit: " + SpeedMemory.format(speed) + "."
+                speedText = " " + String(localized: "Geschwindigkeit: \(SpeedMemory.format(speed)).")
                 // Zum Vergleich unverschlüsselt messen: zeigt, was das Ausschalten bringen würde.
                 if settings.encryptTransfer {
                     var plain = settings
@@ -388,8 +390,7 @@ final class SyncCoordinator {
                     if let plainSpeed = try? await other.measureUploadSpeed(in: settings.rootFolder),
                        plainSpeed > speed * 1.3 {
                         speedComparison = (speed, plainSpeed)
-                        speedText += " Unverschlüsselt wären es " + SpeedMemory.format(plainSpeed)
-                            + " (Einstellung „Verschlüsselt übertragen“)."
+                        speedText += " " + String(localized: "Unverschlüsselt wären es \(SpeedMemory.format(plainSpeed)) (Einstellung „Verschlüsselt übertragen“).")
                     }
                     await other.disconnect()
                 }
@@ -398,18 +399,17 @@ final class SyncCoordinator {
             }
             await remote.disconnect()
             if let writeProblem {
-                return (false, "Verbunden, aber Schreiben in „\(settings.rootFolder)“ klappt nicht: \(writeProblem)")
+                return (false, String(localized: "Verbunden, aber Schreiben in „\(settings.rootFolder)“ klappt nicht: \(writeProblem)"))
             }
             if encrypted {
-                return (true, "Verbindung erfolgreich und verschlüsselt (SMB3)." + speedText)
+                return (true, String(localized: "Verbindung erfolgreich und verschlüsselt (SMB3).") + speedText)
             }
             if !settings.encryptTransfer {
-                return (true, "Verbindung erfolgreich (unverschlüsselt, wie eingestellt)." + speedText)
+                return (true, String(localized: "Verbindung erfolgreich (unverschlüsselt, wie eingestellt).") + speedText)
             }
-            return (true, "Verbindung erfolgreich, aber unverschlüsselt: Das NAS bietet keine "
-                + "SMB3-Verschlüsselung an. Im eigenen WLAN mit WPA2/WPA3 ist das üblich." + speedText)
+            return (true, String(localized: "Verbindung erfolgreich, aber unverschlüsselt: Das NAS bietet keine SMB3-Verschlüsselung an. Im eigenen WLAN mit WPA2/WPA3 ist das üblich.") + speedText)
         } catch {
-            return (false, "Verbindung fehlgeschlagen: \(error.localizedDescription)")
+            return (false, String(localized: "Verbindung fehlgeschlagen: \(error.localizedDescription)"))
         }
     }
 
@@ -432,8 +432,8 @@ final class SyncCoordinator {
         center.removePendingNotificationRequests(withIdentifiers: [id])
         guard days > 0 else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Fotos nicht gesichert"
-        content.body = "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne FotoNest zu Hause im WLAN."
+        content.title = String(localized: "Fotos nicht gesichert")
+        content.body = String(localized: "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne FotoNest zu Hause im WLAN.")
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(days * 24 * 60 * 60), repeats: false)
         center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
@@ -490,17 +490,18 @@ enum SpeedMemory {
 
     static func format(_ bytesPerSecond: Double) -> String {
         let mb = bytesPerSecond / 1_000_000
-        return mb >= 10 ? "\(Int(mb.rounded())) MB/s" : String(format: "%.1f MB/s", mb).replacingOccurrences(of: ".", with: ",")
+        let digits = mb >= 10 ? 0 : 1
+        return mb.formatted(.number.precision(.fractionLength(digits))) + " MB/s"
     }
 
     /// „noch ca. 12 Min.“, „noch ca. 2 Std. 10 Min.“, „noch wenige Sekunden“
     static func formatRemaining(_ seconds: TimeInterval) -> String {
-        if seconds < 60 { return "noch wenige Sekunden" }
+        if seconds < 60 { return String(localized: "noch wenige Sekunden") }
         let minutes = Int((seconds / 60).rounded(.up))
-        if minutes < 60 { return "noch ca. \(minutes) Min." }
+        if minutes < 60 { return String(localized: "noch ca. \(minutes) Min.") }
         let hours = minutes / 60, rest = minutes % 60
-        if hours >= 24 { return "noch ca. \(Int((Double(hours) / 24).rounded())) Tage" }
-        return rest == 0 ? "noch ca. \(hours) Std." : "noch ca. \(hours) Std. \(rest) Min."
+        if hours >= 24 { return String(localized: "noch ca. \(Int((Double(hours) / 24).rounded())) Tage") }
+        return rest == 0 ? String(localized: "noch ca. \(hours) Std.") : String(localized: "noch ca. \(hours) Std. \(rest) Min.")
     }
 }
 
@@ -527,12 +528,9 @@ enum EncryptionChoice {
 
     /// Text für beide Popups.
     static func explanation(speed: Double, plain: Double? = nil) -> String {
-        var text = "Verschlüsselt sind es gerade " + SpeedMemory.format(speed) + "."
-        if let plain { text += " Ohne Verschlüsselung wären es " + SpeedMemory.format(plain) + "." }
-        else { text += " Ohne Verschlüsselung ist es meist ein Vielfaches schneller." }
-        return text + "\n\nSicher: Die Fotos werden auf dem Weg zum NAS verschlüsselt. Die FRITZ!Box muss "
-            + "jedes Stück entschlüsseln, das bremst.\n\nSchnell: Ohne diese Verschlüsselung. Dein WLAN bleibt "
-            + "mit WPA2/WPA3 geschützt, aber Geräte in deinem Heimnetz könnten mitlesen.\n\n"
-            + "Ändern kannst du das jederzeit in den Einstellungen unter „Verschlüsselt übertragen“."
+        var text = String(localized: "Verschlüsselt sind es gerade \(SpeedMemory.format(speed)).")
+        if let plain { text += " " + String(localized: "Ohne Verschlüsselung wären es \(SpeedMemory.format(plain)).") }
+        else { text += " " + String(localized: "Ohne Verschlüsselung ist es meist ein Vielfaches schneller.") }
+        return text + "\n\n" + String(localized: "Sicher: Die Fotos werden auf dem Weg zum NAS verschlüsselt. Die FRITZ!Box muss jedes Stück entschlüsseln, das bremst.\n\nSchnell: Ohne diese Verschlüsselung. Dein WLAN bleibt mit WPA2/WPA3 geschützt, aber Geräte in deinem Heimnetz könnten mitlesen.\n\nÄndern kannst du das jederzeit in den Einstellungen unter „Verschlüsselt übertragen“.")
     }
 }

@@ -25,11 +25,9 @@ actor SMBRemoteStorage: RemoteStorage {
         case encryptionRequired(underlying: Error)
         var errorDescription: String? {
             switch self {
-            case .invalidHost(let host): return "Ungültige NAS-Adresse: \(host)"
+            case .invalidHost(let host): return String(localized: "Ungültige NAS-Adresse: \(host)")
             case .encryptionRequired(let error):
-                return "Verschlüsselte Verbindung zum NAS fehlgeschlagen (\(error.localizedDescription)). "
-                    + "Aus Sicherheitsgründen wird nicht unverschlüsselt verbunden. "
-                    + "Falls du das NAS gewechselt hast: in den Einstellungen „Verbindung testen“."
+                return String(localized: "Verschlüsselte Verbindung zum NAS fehlgeschlagen (\(error.localizedDescription)). Aus Sicherheitsgründen wird nicht unverschlüsselt verbunden. Falls du das NAS gewechselt hast: in den Einstellungen „Verbindung testen“.")
             }
         }
     }
@@ -157,14 +155,22 @@ actor SMBRemoteStorage: RemoteStorage {
     }
 
     func write(from localFile: URL, to path: String, offset: Int64) async throws {
+        try await write(from: localFile, to: path, offset: offset, date: nil)
+    }
+
+    func write(from localFile: URL, to path: String, offset: Int64, fileDate: Date) async throws {
+        try await write(from: localFile, to: path, offset: offset, date: fileDate)
+    }
+
+    private func write(from localFile: URL, to path: String, offset: Int64, date: Date?) async throws {
         if offset == 0 {
             do {
-                try await uploadNew(from: localFile, to: path)
+                try await uploadNew(from: localFile, to: path, fileDate: date)
             } catch where Self.isAlreadyExists(error) {
                 // Reste eines früheren Versuchs: ersetzen. (Nur in diesem seltenen Fall
                 // nachfragen, spart sonst eine Rückfrage beim NAS pro Datei.)
                 try await remove(at: path)
-                try await uploadNew(from: localFile, to: path)
+                try await uploadNew(from: localFile, to: path, fileDate: date)
             }
             return
         }
@@ -181,10 +187,11 @@ actor SMBRemoteStorage: RemoteStorage {
             try await withClient { try await $0.append(data: chunk, toPath: path, offset: at, progress: nil) }
             position += Int64(chunk.count)
         }
+        if let date { try? await setFileDate(date, at: path) }
     }
 
     /// Lädt eine Datei neu hoch; scheitert mit EEXIST, wenn es sie schon gibt.
-    private func uploadNew(from localFile: URL, to path: String) async throws {
+    private func uploadNew(from localFile: URL, to path: String, fileDate: Date?) async throws {
         // Bei Abbruch durch iOS den laufenden Upload sofort stoppen (wichtig bei grossen Videos).
         // Gesendete Stücke werden noch abgewartet, die Datei auf dem NAS bleibt lückenlos;
         // der Sync-Kern setzt beim nächsten Mal ab dem angekommenen Stand fort.
@@ -192,7 +199,7 @@ actor SMBRemoteStorage: RemoteStorage {
         do {
             try await withTaskCancellationHandler {
                 try await withClient {
-                    try await $0.uploadItem(at: localFile, toPath: path, progress: { _ in !flag.isSet })
+                    try await $0.uploadItem(at: localFile, toPath: path, fileDate: fileDate, progress: { _ in !flag.isSet })
                 }
             } onCancel: {
                 flag.set()
@@ -211,6 +218,18 @@ actor SMBRemoteStorage: RemoteStorage {
         } catch where Self.isNotFound(error) {
             return []
         }
+    }
+
+    func setFileDate(_ date: Date, at path: String) async throws {
+        try await withClient {
+            try await $0.setAttributes(attributes: [.creationDateKey: date, .contentModificationDateKey: date],
+                                       ofItemAtPath: path)
+        }
+    }
+
+    /// Änderungsdatum einer Datei (für Tests und Prüfungen).
+    func modificationDate(at path: String) async throws -> Date? {
+        try await withClient { try await $0.attributesOfItem(atPath: path) }[.contentModificationDateKey] as? Date
     }
 
     func move(from: String, to: String) async throws {

@@ -453,4 +453,54 @@ final class SyncEngineTests: XCTestCase {
         XCTAssertEqual(ErrorText.readable("sizeMismatch(path: \"x\")"), text)
         XCTAssertEqual(ErrorText.readable("Foto wurde gelöscht."), "Foto wurde gelöscht.")
     }
+
+    func testDoesNotReuploadPhotosFromNumberedMonthFolders() async throws {
+        // Früher "2027/03", jetzt "2027/Mär2027": vorhandene Fotos nicht doppelt hochladen.
+        let remote = FakeRemoteStorage()
+        let assets = makeAssets(6)
+        for asset in assets.prefix(4) {
+            await remote.put(FakeExporter.content(for: asset), at: builder.path(for: asset))
+        }
+        let named = RemotePathBuilder(root: "Fotos", owner: "Test", timeZone: TimeZone(identifier: "UTC")!,
+                                      monthStyle: .name, language: "de")
+        let engine = SyncEngine(store: InMemoryQueueStore(), remote: remote, exporter: FakeExporter(),
+                                pathBuilder: named)
+        try await engine.enqueue(assets)
+        let summary = try await engine.run()
+
+        XCTAssertEqual(summary.skippedAlreadyOnNAS, 4)
+        XCTAssertEqual(summary.uploaded, 2)
+        let files = await remote.files
+        XCTAssertEqual(files.count, 6)
+        for asset in assets.suffix(2) {
+            XCTAssertNotNil(files[named.path(for: asset)])
+        }
+    }
+
+    func testDifferentSizeInOldFolderIsUploadedAgain() async throws {
+        let remote = FakeRemoteStorage()
+        let asset = makeAssets(1)[0]
+        await remote.put(Data("kaputt".utf8), at: builder.path(for: asset))
+        let named = RemotePathBuilder(root: "Fotos", owner: "Test", timeZone: TimeZone(identifier: "UTC")!,
+                                      monthStyle: .name, language: "en")
+        let engine = SyncEngine(store: InMemoryQueueStore(), remote: remote, exporter: FakeExporter(),
+                                pathBuilder: named)
+        try await engine.enqueue([asset])
+        let summary = try await engine.run()
+        XCTAssertEqual(summary.uploaded, 1)
+        let files = await remote.files
+        XCTAssertEqual(files[named.path(for: asset)], FakeExporter.content(for: asset))
+    }
+
+    func testSetsCaptureDateOnNAS() async throws {
+        let remote = FakeRemoteStorage()
+        let engine = makeEngine(remote: remote)
+        let assets = makeAssets(3)
+        try await engine.enqueue(assets)
+        _ = try await engine.run()
+        let dates = await remote.fileDates
+        for asset in assets {
+            XCTAssertEqual(dates[builder.path(for: asset)], asset.creationDate)
+        }
+    }
 }

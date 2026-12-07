@@ -76,7 +76,7 @@ enum FolderSources {
         var problems: [String] = []
         for source in load() {
             guard let root = try? resolve(source) else {
-                problems.append("Ordner „\(source.name)“ ist nicht mehr erreichbar. Bitte in den Einstellungen neu wählen.")
+                problems.append(String(localized: "Ordner „\(source.name)“ ist nicht mehr erreichbar. Bitte in den Einstellungen neu wählen."))
                 continue
             }
             let accessing = root.startAccessingSecurityScopedResource()
@@ -85,7 +85,7 @@ enum FolderSources {
             guard let enumerator = FileManager.default.enumerator(
                 at: root, includingPropertiesForKeys: keys,
                 options: [.skipsHiddenFiles, .skipsPackageDescendants]) else {
-                problems.append("Ordner „\(source.name)“ konnte nicht gelesen werden.")
+                problems.append(String(localized: "Ordner „\(source.name)“ konnte nicht gelesen werden."))
                 continue
             }
             let rootPath = root.standardizedFileURL.path
@@ -163,8 +163,8 @@ final class CombinedExporter: AssetExporter, @unchecked Sendable {
 
         var errorDescription: String? {
             switch self {
-            case .sourceRemoved: return "Der Ordner wird nicht mehr gesichert."
-            case .fileGone: return "Datei wurde inzwischen gelöscht oder verschoben."
+            case .sourceRemoved: return String(localized: "Der Ordner wird nicht mehr gesichert.")
+            case .fileGone: return String(localized: "Datei wurde inzwischen gelöscht oder verschoben.")
             }
         }
     }

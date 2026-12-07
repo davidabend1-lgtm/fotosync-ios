@@ -105,8 +105,8 @@ enum BackgroundSync {
     @discardableResult
     static func requestContinuedProcessing() -> Bool {
         let request = BGContinuedProcessingTaskRequest(identifier: manualID,
-                                                       title: "Fotos sichern",
-                                                       subtitle: "Wird vorbereitet …")
+                                                       title: String(localized: "Fotos sichern"),
+                                                       subtitle: String(localized: "Wird vorbereitet …"))
         request.strategy = .fail
         do {
             try BGTaskScheduler.shared.submit(request)
@@ -131,7 +131,7 @@ enum BackgroundSync {
             sync.manualProgress.setHandler { done, total in
                 task.progress.totalUnitCount = Int64(max(total, 1))
                 task.progress.completedUnitCount = Int64(min(done, max(total, 1)))
-                task.updateTitle("Fotos sichern", subtitle: "\(done) von \(total)")
+                task.updateTitle(String(localized: "Fotos sichern"), subtitle: String(localized: "\(done) von \(total)"))
             }
             // Hängt sich an den laufenden Lauf an (oder startet einen, falls keiner läuft).
             let ok = await sync.startManualRun().value

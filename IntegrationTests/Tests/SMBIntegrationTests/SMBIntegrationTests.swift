@@ -142,6 +142,12 @@ final class SMBIntegrationTests: XCTestCase {
         let remoteData = try await download(path)
         XCTAssertEqual(remoteData.count, size)
         XCTAssertTrue(remoteData == (try Data(contentsOf: file)), "Inhalt auf dem NAS weicht ab")
+
+        // Datei-Datum auf dem NAS = Aufnahmedatum (für Explorer und Sortierung).
+        let checker = SMBRemoteStorage(config: config)
+        let date = try await checker.modificationDate(at: path)
+        await checker.disconnect()
+        XCTAssertEqual(date?.timeIntervalSince1970 ?? 0, asset.creationDate.timeIntervalSince1970, accuracy: 2)
     }
 
     /// Abgebrochener Upload wird beim nächsten Lauf ab der Teildatei fortgesetzt.

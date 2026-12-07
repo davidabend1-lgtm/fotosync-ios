@@ -8,18 +8,18 @@ import Foundation
 public enum NASAddress {
     /// `nil`, wenn die Adresse gültig ist, sonst ein Hinweis für die Oberfläche.
     public static func hostProblem(_ host: String) -> String? {
-        if host.isEmpty { return "Bitte die Adresse des NAS eintragen, z. B. fritz.nas." }
+        if host.isEmpty { return CoreText.t("Bitte die Adresse des NAS eintragen, z. B. fritz.nas.") }
         if host.count > 253 || !isValidHost(host) {
-            return "Ungültige Adresse. Erlaubt sind ein Name wie fritz.nas oder eine IP-Adresse wie 192.168.178.1, ohne Leerzeichen, @ oder /."
+            return CoreText.t("Ungültige Adresse. Erlaubt sind ein Name wie fritz.nas oder eine IP-Adresse wie 192.168.178.1, ohne Leerzeichen, @ oder /.")
         }
         return nil
     }
 
     public static func shareProblem(_ share: String) -> String? {
-        if share.isEmpty { return "Bitte die Freigabe eintragen, bei der FRITZ!Box FRITZ.NAS." }
+        if share.isEmpty { return CoreText.t("Bitte die Freigabe eintragen, bei der FRITZ!Box FRITZ.NAS.") }
         let forbidden = Set<Character>(["/", "\\", ":", "*", "?", "\"", "<", ">", "|", "@", "#", "%"])
         if share.count > 80 || share.contains(where: { forbidden.contains($0) || $0.isNewline || $0.asciiValue.map { $0 < 32 } == true }) {
-            return "Ungültige Freigabe. Nur der Name der Freigabe, z. B. FRITZ.NAS, ohne / oder \\."
+            return CoreText.t("Ungültige Freigabe. Nur der Name der Freigabe, z. B. FRITZ.NAS, ohne / oder \\.")
         }
         return nil
     }
