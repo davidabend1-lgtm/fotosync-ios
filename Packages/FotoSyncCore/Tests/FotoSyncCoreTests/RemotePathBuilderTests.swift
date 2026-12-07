@@ -94,3 +94,54 @@ final class RemotePathVariantTests: XCTestCase {
         XCTAssertTrue(path.hasPrefix("Fotos/_/"), path)
     }
 }
+
+final class MonthFolderTests: XCTestCase {
+    private let utc = TimeZone(identifier: "UTC")!
+    // 15. März 2027, 10:00 UTC
+    private let asset = AssetDescriptor(id: "ABC/L0/001", creationDate: Date(timeIntervalSince1970: 1_805_191_200),
+                                        originalFilename: "IMG_0001.HEIC")
+
+    func testMonthNamesPerLanguage() {
+        func folder(_ style: MonthFolderStyle, _ lang: String) -> String {
+            let path = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc,
+                                         monthStyle: style, language: lang).path(for: asset)
+            return path.split(separator: "/").dropLast().joined(separator: "/")
+        }
+        XCTAssertEqual(folder(.number, "de"), "Fotos/David/2027/03")
+        XCTAssertEqual(folder(.name, "de"), "Fotos/David/2027/Mär2027")
+        XCTAssertEqual(folder(.name, "de-CH"), "Fotos/David/2027/Mär2027")
+        XCTAssertEqual(folder(.name, "en"), "Fotos/David/2027/Mar2027")
+        XCTAssertEqual(folder(.name, "fr"), "Fotos/David/2027/Mars2027")
+        XCTAssertEqual(folder(.name, "es"), "Fotos/David/2027/Mar2027")
+        XCTAssertEqual(folder(.name, "it"), "Fotos/David/2027/Mar2027")
+        XCTAssertEqual(folder(.name, "ja"), "Fotos/David/2027/Mar2027")
+        XCTAssertEqual(folder(.numberAndName, "de"), "Fotos/David/2027/03_Mär2027")
+    }
+
+    func testAllMonthsHaveNamesInEveryLanguage() {
+        for lang in MonthNames.languages {
+            let names = (1...12).map { MonthNames.folder(month: $0, year: "2027", style: .name, language: lang) }
+            XCTAssertEqual(Set(names).count, 12, lang)
+        }
+        XCTAssertEqual(MonthNames.folder(month: 1, year: "2027", style: .name, language: "de"), "Jan2027")
+        XCTAssertEqual(MonthNames.folder(month: 12, year: "2027", style: .name, language: "it"), "Dic2027")
+    }
+
+    func testDefaultStaysNumbered() {
+        let path = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc).path(for: asset)
+        XCTAssertTrue(path.hasPrefix("Fotos/David/2027/03/"), path)
+    }
+
+    func testAlternativesCoverOtherStylesButNotPrimary() {
+        let builder = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc, monthStyle: .name, language: "de")
+        let primary = builder.path(for: asset)
+        let alternatives = builder.alternativePaths(for: asset)
+        XCTAssertFalse(alternatives.contains(primary))
+        let file = (primary as NSString).lastPathComponent
+        XCTAssertTrue(alternatives.contains("Fotos/David/2027/03/" + file))
+        XCTAssertTrue(alternatives.contains("Fotos/David/2027/Mar2027/" + file))
+        XCTAssertTrue(alternatives.contains("Fotos/David/2027/03_Mär2027/" + file))
+        XCTAssertEqual(Set(alternatives.map { $0.lowercased() }).count, alternatives.count)
+        XCTAssertTrue(alternatives.allSatisfy { ($0 as NSString).lastPathComponent == file })
+    }
+}

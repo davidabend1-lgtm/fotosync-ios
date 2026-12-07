@@ -36,6 +36,8 @@ struct SyncSettings: Equatable, Sendable {
     /// SMB3-Verschlüsselung. Aus = schneller, weil die FRITZ!Box nicht entschlüsseln muss;
     /// das WLAN zu Hause ist ohnehin mit WPA2/WPA3 verschlüsselt.
     var encryptTransfer = true
+    /// Monatsordner auf dem NAS: "03", "Mär2027" oder "03_Mär2027".
+    var monthFolderStyle = MonthFolderStyle.name
     /// Gleichzeitige Uploads (Verbindungen zum NAS).
     static let parallelUploads = 3
 
@@ -75,6 +77,11 @@ struct SyncSettings: Equatable, Sendable {
         return v
     }
 
+    /// Zielpfade auf dem NAS, Monatsnamen in der Sprache der App.
+    var pathBuilder: RemotePathBuilder {
+        RemotePathBuilder(root: rootFolder, owner: ownerName, monthStyle: monthFolderStyle, language: AppLanguage.code)
+    }
+
     /// Verbindungsdaten zum NAS.
     func storageConfig(password: String, reevaluate: Bool = false) -> SMBRemoteStorage.Configuration {
         .init(host: host, share: share, username: username, password: password,
@@ -102,6 +109,7 @@ struct SyncSettings: Equatable, Sendable {
         static let keepScreenOn = "keepScreenOnDuringBackup"
         static let encrypt = "encryptTransfer"
         static let photoRange = "photoRange"
+        static let monthStyle = "monthFolderStyle"
     }
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
@@ -144,6 +152,9 @@ struct SyncSettings: Equatable, Sendable {
         if defaults.object(forKey: Key.encrypt) != nil { s.encryptTransfer = defaults.bool(forKey: Key.encrypt) }
         if let range = defaults.string(forKey: Key.photoRange).flatMap(PhotoRange.init(rawValue:)) {
             s.photoRange = range
+        }
+        if let style = defaults.string(forKey: Key.monthStyle).flatMap(MonthFolderStyle.init(rawValue:)) {
+            s.monthFolderStyle = style
         }
         return s
     }
@@ -188,6 +199,7 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(keepScreenOnDuringBackup, forKey: Key.keepScreenOn)
         defaults.set(encryptTransfer, forKey: Key.encrypt)
         defaults.set(photoRange.rawValue, forKey: Key.photoRange)
+        defaults.set(monthFolderStyle.rawValue, forKey: Key.monthStyle)
     }
 
     /// Zeitpunkt der letzten vollständigen Sicherung (setzt `SyncCoordinator`).
@@ -264,5 +276,16 @@ enum Keychain {
         guard status == errSecItemNotFound else { return false }
         let add = base.merging(attributes) { _, new in new }
         return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
+    }
+}
+
+/// Sprache, in der die App gerade läuft (in den iOS-Einstellungen pro App wählbar).
+enum AppLanguage {
+    static var code: String { Bundle.main.preferredLocalizations.first ?? "de" }
+
+    /// Name der Sprache in ihr selbst, z. B. "Deutsch", "English", "Français".
+    static var displayName: String {
+        let code = Self.code
+        return Locale(identifier: code).localizedString(forLanguageCode: code)?.localizedCapitalized ?? code
     }
 }

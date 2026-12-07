@@ -20,6 +20,13 @@ struct SettingsView: View {
         self.onSave = onSave
     }
 
+    /// Beispiel für den aktuellen Monat, z. B. "2027/Mär2027".
+    static func example(_ style: MonthFolderStyle, date: Date = Date()) -> String {
+        let c = Calendar(identifier: .gregorian).dateComponents([.year, .month], from: date)
+        let year = String(c.year ?? 2027)
+        return year + "/" + MonthNames.folder(month: c.month ?? 1, year: year, style: style, language: AppLanguage.code)
+    }
+
     enum ConnectionTest: Equatable {
         case idle, running, success(String), failure(String)
     }
@@ -31,10 +38,33 @@ struct SettingsView: View {
                     TextField("Vorname", text: $settings.ownerName)
                         .textInputAutocapitalization(.words)
                         .textContentType(.givenName)
+                    Picker(selection: $settings.monthFolderStyle) {
+                        ForEach(MonthFolderStyle.allCases, id: \.self) { style in
+                            Text(Self.example(style)).tag(style)
+                        }
+                    } label: {
+                        Label("Monatsordner", systemImage: "calendar")
+                    }
                 } header: {
                     Label("Wer bist du?", systemImage: "person.fill")
                 } footer: {
-                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/Jahr/Monat. Jede Person braucht einen eigenen Namen. Name oder Hauptordner später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind.")
+                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/\(Self.example(settings.monthFolderStyle)). Jede Person braucht einen eigenen Namen. Name, Hauptordner oder Monatsordner später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.")
+                }
+
+                Section {
+                    Button {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            UIApplication.shared.open(url)
+                        }
+                    } label: {
+                        LabeledContent {
+                            Text(AppLanguage.displayName)
+                        } label: {
+                            Label("Sprache", systemImage: "globe")
+                        }
+                    }
+                } footer: {
+                    Text("Die Sprache stellst du in den iOS-Einstellungen von FotoNest ein. Sie gilt auch für die Namen der Monatsordner.")
                 }
 
                 Section {

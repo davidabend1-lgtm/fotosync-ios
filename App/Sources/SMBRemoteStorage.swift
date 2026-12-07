@@ -213,6 +213,18 @@ actor SMBRemoteStorage: RemoteStorage {
         }
     }
 
+    func setFileDate(_ date: Date, at path: String) async throws {
+        try await withClient {
+            try await $0.setAttributes(attributes: [.creationDateKey: date, .contentModificationDateKey: date],
+                                       ofItemAtPath: path)
+        }
+    }
+
+    /// Änderungsdatum einer Datei (für Tests und Prüfungen).
+    func modificationDate(at path: String) async throws -> Date? {
+        try await withClient { try await $0.attributesOfItem(atPath: path) }[.contentModificationDateKey] as? Date
+    }
+
     func move(from: String, to: String) async throws {
         try await withClient { try await $0.moveItem(atPath: from, toPath: to) }
     }

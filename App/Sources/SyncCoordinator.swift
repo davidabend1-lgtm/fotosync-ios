@@ -177,7 +177,7 @@ final class SyncCoordinator {
 
             let engine = SyncEngine(
                 store: store, remote: remote, extraRemotes: extras, exporter: CombinedExporter(photos: photos),
-                pathBuilder: RemotePathBuilder(root: settings.rootFolder, owner: settings.ownerName))
+                pathBuilder: settings.pathBuilder)
 
             // Durchsuchen der Mediathek kann bei großen Beständen dauern: nicht auf dem Haupt-Thread.
             let photos = self.photos
@@ -311,7 +311,7 @@ final class SyncCoordinator {
         }
         do {
             let store = try queueStore()
-            let builder = RemotePathBuilder(root: settings.rootFolder, owner: settings.ownerName)
+            let builder = settings.pathBuilder
             let added = try await store.insertIfMissing(assets.map {
                 QueueEntry(asset: $0, remotePath: builder.path(for: $0), state: .pending)
             })

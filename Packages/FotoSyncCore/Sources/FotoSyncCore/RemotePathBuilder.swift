@@ -1,7 +1,10 @@
 import Foundation
 
 /// Baut den festen Zielpfad auf dem NAS:
-/// `<root>/<owner>/<JJJJ>/<MM>/<JJJJMMTT_HHMMSS>_<Name>_<Kurz-ID>.<ext>`
+/// `<root>/<owner>/<JJJJ>/<Monatsordner>/<JJJJMMTT_HHMMSS>_<Name>_<Kurz-ID>.<ext>`
+///
+/// Der Monatsordner heisst je nach `MonthFolderStyle` "01", "Jan2027" oder "01_Jan2027",
+/// der Monatsname in der Sprache der App.
 ///
 /// Der Pfad hängt nur vom Foto ab, nie vom Zeitpunkt des Uploads. Dadurch
 /// landet dasselbe Foto immer am selben Ort, und Duplikate entstehen nicht.
@@ -9,11 +12,36 @@ public struct RemotePathBuilder: Sendable {
     public let root: String
     public let owner: String
     public let timeZone: TimeZone
+    public let monthStyle: MonthFolderStyle
+    /// Sprachcode für Monatsnamen ("de", "en", "fr", "es", "it").
+    public let language: String
 
-    public init(root: String, owner: String, timeZone: TimeZone = .current) {
+    public init(root: String, owner: String, timeZone: TimeZone = .current,
+                monthStyle: MonthFolderStyle = .number, language: String = "de") {
         self.root = Self.sanitizePath(root)
         self.owner = Self.sanitize(owner)
         self.timeZone = timeZone
+        self.monthStyle = monthStyle
+        self.language = MonthNames.supportedLanguage(language)
+    }
+
+    /// Wo dasselbe Foto mit einer anderen Ordner-Einstellung oder Sprache liegen würde
+    /// (z. B. "2027/01" statt "2027/Jan2027"). Liegt es dort schon, wird es nicht noch
+    /// einmal hochgeladen. Leer für Dateien und Kontakte.
+    public func alternativePaths(for asset: AssetDescriptor) -> [String] {
+        guard case .photo(let variant) = asset.kind else { return [] }
+        let primary = path(for: asset)
+        var seen: Set<String> = [primary.lowercased()]
+        var result: [String] = []
+        for style in MonthFolderStyle.allCases {
+            for lang in MonthNames.languages {
+                let other = RemotePathBuilder(root: root, owner: owner, timeZone: timeZone,
+                                              monthStyle: style, language: lang)
+                let candidate = other.photoPath(for: asset, variant: variant)
+                if seen.insert(candidate.lowercased()).inserted { result.append(candidate) }
+            }
+        }
+        return result
     }
 
     public func path(for asset: AssetDescriptor) -> String {
@@ -30,7 +58,7 @@ public struct RemotePathBuilder: Sendable {
         }
     }
 
-    private func photoPath(for asset: AssetDescriptor, variant: PhotoVariant) -> String {
+    fileprivate func photoPath(for asset: AssetDescriptor, variant: PhotoVariant) -> String {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         let c = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second],
@@ -48,7 +76,8 @@ public struct RemotePathBuilder: Sendable {
         var file = "\(stamp)_\(name)_\(shortID)"
         if !ext.isEmpty { file += "." + Self.sanitize(ext) }
 
-        return [root, owner, year, month, file].filter { !$0.isEmpty }.joined(separator: "/")
+        let folder = MonthNames.folder(month: c.month ?? 1, year: year, style: monthStyle, language: language)
+        return [root, owner, year, folder, file].filter { !$0.isEmpty }.joined(separator: "/")
     }
 
     // MARK: - Hilfsfunktionen
@@ -103,5 +132,46 @@ public struct RemotePathBuilder: Sendable {
             .filter { !$0.isEmpty && $0 != "." && $0 != ".." }
             .map { sanitize($0) }
             .joined(separator: "/")
+    }
+}
+
+/// Wie der Monatsordner auf dem NAS heisst.
+public enum MonthFolderStyle: String, CaseIterable, Sendable {
+    /// "01", "02", … (bis Dezember 2026 die einzige Möglichkeit)
+    case number
+    /// "Jan2027", "Feb2027", … in der Sprache der App
+    case name
+    /// "01_Jan2027", … sortiert im Explorer nach Monat und ist trotzdem lesbar
+    case numberAndName
+}
+
+/// Feste Monatsabkürzungen für Ordnernamen. Bewusst nicht vom System (DateFormatter):
+/// ändert Apple dort eine Schreibweise, entstünden sonst neue Ordner und doppelte Fotos.
+public enum MonthNames {
+    public static let languages = ["de", "en", "fr", "es", "it"]
+
+    static let table: [String: [String]] = [
+        "de": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+        "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        "fr": ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"],
+        "es": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+        "it": ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"],
+    ]
+
+    /// "de-CH" → "de"; unbekannte Sprachen → "en".
+    public static func supportedLanguage(_ code: String) -> String {
+        let base = code.lowercased().split(whereSeparator: { $0 == "-" || $0 == "_" }).first.map(String.init) ?? ""
+        return table[base] == nil ? "en" : base
+    }
+
+    public static func folder(month: Int, year: String, style: MonthFolderStyle, language: String) -> String {
+        let m = min(max(month, 1), 12)
+        let number = RemotePathBuilder.pad(m, 2)
+        let name = (table[supportedLanguage(language)] ?? table["en"]!)[m - 1] + year
+        switch style {
+        case .number: return number
+        case .name: return name
+        case .numberAndName: return number + "_" + name
+        }
     }
 }

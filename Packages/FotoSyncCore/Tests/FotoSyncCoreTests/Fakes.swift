@@ -55,10 +55,14 @@ actor FakeRemoteStorage: RemoteStorage {
         guard supportsListing else { return nil }
         guard available else { throw NotReachable() }
         let prefix = path + "/"
+        // Dateien und Unterordner, wie beim echten NAS.
         return Set(files.keys.filter { $0.hasPrefix(prefix) }
             .map { String($0.dropFirst(prefix.count)) }
-            .filter { !$0.contains("/") })
+            .compactMap { $0.split(separator: "/").first.map(String.init) })
     }
+
+    private(set) var fileDates: [String: Date] = [:]
+    func setFileDate(_ date: Date, at path: String) async throws { fileDates[path] = date }
 
     func createDirectory(at path: String) async throws {
         directories.insert(path)

@@ -199,6 +199,9 @@ public actor SyncEngine {
             // mit verlorener Datenbank)? Dann nicht noch einmal hochladen.
             if mayExist, let existing = try await remote.fileSize(at: entry.remotePath), existing == localSize {
                 summary.skippedAlreadyOnNAS += 1
+            } else if await existsElsewhere(entry.asset, size: localSize, with: remote) {
+                // Liegt schon unter dem alten Ordnernamen (z. B. "2027/01" statt "2027/Jan2027").
+                summary.skippedAlreadyOnNAS += 1
             } else {
                 try await ensureDirectory(for: entry.remotePath, with: remote)
                 let partial = entry.remotePath + Self.partialSuffix
@@ -224,6 +227,9 @@ public actor SyncEngine {
                     try await remote.remove(at: entry.remotePath)
                     try await remote.move(from: partial, to: entry.remotePath)
                 }
+                // Aufnahmedatum als Datei-Datum: Explorer und NAS zeigen dann das richtige Datum
+                // statt des Upload-Tages. (EXIF mit Ort, Kamera usw. steckt unverändert in der Datei.)
+                try? await remote.setFileDate(entry.asset.creationDate, at: entry.remotePath)
                 summary.uploaded += 1
             }
 
@@ -318,6 +324,12 @@ public actor SyncEngine {
         guard let slash = path.lastIndex(of: "/") else { return true }
         let dir = String(path[..<slash])
         let name = String(path[path.index(after: slash)...]).lowercased()
+        guard let names = await listing(of: dir, with: remote) else { return true }
+        return names.contains(name) || names.contains(name + Self.partialSuffix)
+    }
+
+    /// Einträge eines Ordners (kleingeschrieben), einmal pro Lauf geholt.
+    private func listing(of dir: String, with remote: RemoteStorage) async -> Set<String>? {
         let task: Task<Set<String>?, Never>
         if let existing = directoryNames[dir] {
             task = existing
@@ -328,8 +340,29 @@ public actor SyncEngine {
             }
             directoryNames[dir] = task
         }
-        guard let names = await task.value else { return true }
-        return names.contains(name) || names.contains(name + Self.partialSuffix)
+        return await task.value
+    }
+
+    /// Ob dasselbe Foto mit gleicher Grösse schon unter einem anderen Monatsordner liegt
+    /// (frühere Einstellung oder andere Sprache). Fragt nur Ordner ab, die im Jahresordner
+    /// wirklich vorkommen; ohne Ordnerliste wird nicht gesucht.
+    private func existsElsewhere(_ asset: AssetDescriptor, size: Int64, with remote: RemoteStorage) async -> Bool {
+        for alternative in pathBuilder.alternativePaths(for: asset) {
+            let monthDir = Self.parent(of: alternative)
+            let yearDir = Self.parent(of: monthDir)
+            let monthName = String(monthDir.dropFirst(yearDir.isEmpty ? 0 : yearDir.count + 1)).lowercased()
+            guard let folders = await listing(of: yearDir, with: remote), folders.contains(monthName),
+                  let files = await listing(of: monthDir, with: remote) else { continue }
+            let file = String(alternative.dropFirst(monthDir.count + 1)).lowercased()
+            guard files.contains(file) else { continue }
+            if let existing = try? await remote.fileSize(at: alternative), existing == size { return true }
+        }
+        return false
+    }
+
+    private static func parent(of path: String) -> String {
+        guard let slash = path.lastIndex(of: "/") else { return "" }
+        return String(path[..<slash])
     }
 
     private func ensureDirectory(for path: String, with remote: RemoteStorage) async throws {
