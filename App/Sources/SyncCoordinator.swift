@@ -1,6 +1,7 @@
 import FotoSyncCore
 import Foundation
 import Observation
+import UIKit
 import UserNotifications
 
 /// Führt einen Sicherungslauf aus und hält den Status für die Oberfläche bereit.
@@ -19,6 +20,11 @@ final class SyncCoordinator {
     private(set) var phase: Phase = .idle
     /// Prozent, Restzeit und Geschwindigkeit des laufenden Laufs.
     private(set) var progress: ProgressEstimate?
+    /// Die Sicherung läuft verschlüsselt und langsam: Startseite bietet „Schneller sichern?“ an.
+    var offerFasterTransfer: Double?
+    /// Ergebnis des Verbindungstests: (verschlüsselt, unverschlüsselt) in Bytes pro Sekunde,
+    /// wenn unverschlüsselt deutlich schneller wäre. Die Einstellungen bieten dann die Wahl an.
+    var speedComparison: (encrypted: Double, plain: Double)?
     /// Zeitpunkt der letzten Schätzung, damit die Restzeit zwischen zwei Dateien weiterläuft.
     private(set) var progressUpdatedAt = Date()
     /// Zuletzt gesicherte Datei des laufenden Laufs.
@@ -214,7 +220,14 @@ final class SyncCoordinator {
                 onProgress?(done, total)
                 let estimate = estimator.estimate(done: done, bytesTransferred: summary.bytesTransferred, now: Date())
                 let lastFile = summary.lastFilename
+                let elapsed = Date().timeIntervalSince(started)
                 Task { @MainActor in
+                    let sync = SyncCoordinator.shared
+                    if sync.offerFasterTransfer == nil, let speed = estimate.bytesPerSecond,
+                       EncryptionChoice.shouldOffer(speed: speed, elapsed: elapsed) {
+                        EncryptionChoice.markOffered()
+                        sync.offerFasterTransfer = speed
+                    }
                     SyncCoordinator.shared.lastFilename = lastFile
                     SyncCoordinator.shared.phase = .uploading(done: done, total: total)
                     SyncCoordinator.shared.progress = estimate
@@ -354,6 +367,7 @@ final class SyncCoordinator {
     func testConnection(settings: SyncSettings, password: String) async -> (success: Bool, message: String) {
         if Demo.isActive { return (true, "Verbindung erfolgreich und verschlüsselt.") }
         let remote = SMBRemoteStorage(config: settings.storageConfig(password: password, reevaluate: true))
+        speedComparison = nil
         do {
             let encrypted = try await remote.testConnection()
             EncryptionSetting.save(await remote.updatedEncryptionPolicy)
@@ -373,6 +387,7 @@ final class SyncCoordinator {
                     let other = SMBRemoteStorage(config: plain.storageConfig(password: password))
                     if let plainSpeed = try? await other.measureUploadSpeed(in: settings.rootFolder),
                        plainSpeed > speed * 1.3 {
+                        speedComparison = (speed, plainSpeed)
                         speedText += " Unverschlüsselt wären es " + SpeedMemory.format(plainSpeed)
                             + " (Einstellung „Verschlüsselt übertragen“)."
                     }
@@ -486,5 +501,38 @@ enum SpeedMemory {
         let hours = minutes / 60, rest = minutes % 60
         if hours >= 24 { return "noch ca. \(Int((Double(hours) / 24).rounded())) Tage" }
         return rest == 0 ? "noch ca. \(hours) Std." : "noch ca. \(hours) Std. \(rest) Min."
+    }
+}
+
+
+/// Wahl zwischen sicherer (verschlüsselt) und schneller Übertragung.
+/// Wird höchstens alle 14 Tage angeboten, damit es nicht nervt.
+enum EncryptionChoice {
+    private static let key = "encryptionChoiceOffered"
+    /// Darunter gilt die verschlüsselte Übertragung als langsam.
+    static let slowBytesPerSecond: Double = 5_000_000
+
+    @MainActor
+    static func shouldOffer(speed: Double, elapsed: TimeInterval, now: Date = Date()) -> Bool {
+        guard SyncSettings.load().encryptTransfer, elapsed > 45, speed > 0, speed < slowBytesPerSecond,
+              UIApplication.shared.applicationState == .active else { return false }
+        if let last = UserDefaults.standard.object(forKey: key) as? Date,
+           now.timeIntervalSince(last) < 14 * 24 * 60 * 60 { return false }
+        return true
+    }
+
+    static func markOffered(now: Date = Date()) {
+        UserDefaults.standard.set(now, forKey: key)
+    }
+
+    /// Text für beide Popups.
+    static func explanation(speed: Double, plain: Double? = nil) -> String {
+        var text = "Verschlüsselt sind es gerade " + SpeedMemory.format(speed) + "."
+        if let plain { text += " Ohne Verschlüsselung wären es " + SpeedMemory.format(plain) + "." }
+        else { text += " Ohne Verschlüsselung ist es meist ein Vielfaches schneller." }
+        return text + "\n\nSicher: Die Fotos werden auf dem Weg zum NAS verschlüsselt. Die FRITZ!Box muss "
+            + "jedes Stück entschlüsseln, das bremst.\n\nSchnell: Ohne diese Verschlüsselung. Dein WLAN bleibt "
+            + "mit WPA2/WPA3 geschützt, aber Geräte in deinem Heimnetz könnten mitlesen.\n\n"
+            + "Ändern kannst du das jederzeit in den Einstellungen unter „Verschlüsselt übertragen“."
     }
 }

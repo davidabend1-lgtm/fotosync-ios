@@ -8,6 +8,7 @@ struct ContentView: View {
     @State private var showErrors = SyncCoordinator.Demo.screen == "errors"
     @State private var showAwakeScreen = false
     @State private var pickedItems: [PhotosPickerItem] = []
+    @State private var transferRevision = 0
     @State private var photoRange = SyncSettings.load().photoRange
     /// Neu zeichnen, wenn man aus den iOS-Einstellungen zurückkommt (Fotozugriff geändert).
     @Environment(\.scenePhase) private var scenePhase
@@ -30,16 +31,20 @@ struct ContentView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    // Ohne Fotozugriff geht nichts: diese Karte ganz oben, bis der Zugriff da ist.
+                    if !SyncCoordinator.Demo.isActive && !PhotoLibrary.isAuthorized && scenePhase == .active {
+                        photoAccessCard
+                    }
                     StatusHero(sync: sync)
                     statTiles
                     backupButton
+                    TransferModeCard()
+                        .id(transferRevision) // nach Einstellungen/Popup neu laden
                     NightlyCard(settings: SyncSettings.load())
                     if !BackgroundSync.backgroundTasksUsable {
                         backgroundHintCard
                     }
-                    if !SyncCoordinator.Demo.isActive && !PhotoLibrary.isAuthorized && scenePhase == .active {
-                        photoAccessCard
-                    } else if PhotoLibrary.isLimited {
+                    if PhotoLibrary.isLimited {
                         limitedAccessCard
                     }
                     if !sync.recentErrors.isEmpty {
@@ -71,12 +76,32 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showSettings, onDismiss: {
                 photoRange = SyncSettings.load().photoRange
+                transferRevision += 1
                 BackgroundSync.scheduleNightly()
             }) {
                 SettingsView()
             }
+            .task {
+                // Noch nie gefragt (z. B. kam die Frage in der Begrüssung nicht): beim Öffnen
+                // der Startseite gleich die iOS-Frage zeigen, nicht erst auf einen Knopfdruck.
+                guard !SyncCoordinator.Demo.isActive, PhotoLibrary.isUndetermined else { return }
+                try? await Task.sleep(for: .seconds(0.8))
+                guard PhotoLibrary.isUndetermined, UIApplication.shared.applicationState == .active else { return }
+                await PhotoAccess.requestOrOpenSettings()
+            }
             .onAppear {
                 if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
+            }
+            .alert("Schneller sichern?", isPresented: Binding(
+                get: { sync.offerFasterTransfer != nil },
+                set: { if !$0 { sync.offerFasterTransfer = nil } })) {
+                Button("Schnell (ohne Verschlüsselung)") {
+                    SpeedChoice.chooseFast(restart: true)
+                    transferRevision += 1
+                }
+                Button("Sicher (verschlüsselt lassen)", role: .cancel) {}
+            } message: {
+                Text(EncryptionChoice.explanation(speed: sync.offerFasterTransfer ?? 0))
             }
             .onChange(of: sync.isRunning) { _, running in
                 ManualBackup.updateIdleTimer()
@@ -236,9 +261,14 @@ struct ContentView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.warning)
                 Text(PhotoLibrary.isUndetermined
-                     ? "Damit FotoNest deine Fotos sichern kann, braucht es den Zugriff. Bitte „Voller Zugriff“ wählen."
+                     ? "Damit FotoNest deine Fotos sichern kann, braucht es den Zugriff. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“."
                      : "Der Zugriff wurde abgelehnt. In den iOS-Einstellungen unter Fotos „Voller Zugriff“ wählen, dann hierher zurückkommen.")
                     .font(.caption).foregroundStyle(.secondary)
+                if PhotoLibrary.isUndetermined && PhotoAccess.state.promptMissing {
+                    Text("iOS hat die Frage nicht angezeigt. In den iOS-Einstellungen lässt sich das nicht ändern (dort steht nur „Privater Zugriff“), die Frage muss aus FotoNest kommen. So geht's: FotoNest in der App-Übersicht nach oben wegwischen, neu öffnen und nochmals „Zugriff erlauben“ tippen. Hilft das nicht: iPhone neu starten. Als letzte Möglichkeit FotoNest löschen und neu installieren (die NAS-Einstellungen musst du dann neu eintragen).")
+                        .font(.caption)
+                        .foregroundStyle(Theme.warning)
+                }
                 Button {
                     Task { await PhotoAccess.requestOrOpenSettings() }
                 } label: {
@@ -331,7 +361,9 @@ enum ManualBackup {
             if !PhotoLibrary.isAuthorized {
                 guard await PhotoAccess.requestOrOpenSettings() else {
                     sync.show(message: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. "
-                        + "Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“.")
+                        + (PhotoLibrary.isUndetermined
+                           ? "Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“."
+                           : "Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“."))
                     return
                 }
             }
@@ -377,18 +409,37 @@ enum ManualBackup {
 /// iOS-Einstellungen von FotoNest öffnen.
 @MainActor
 enum PhotoAccess {
+    /// iOS hat die Frage nach dem Fotozugriff nicht angezeigt (Stand bleibt „nicht gefragt“).
+    /// Die iOS-Einstellungen helfen dann nicht: Dort steht nur „Privater Zugriff“, bis die
+    /// App gefragt hat. Die Startseite erklärt dann, was zu tun ist.
+    static let state = PhotoAccessState()
+
     @discardableResult
     static func requestOrOpenSettings() async -> Bool {
         if PhotoLibrary.isAuthorized { return true }
-        if PhotoLibrary.isUndetermined, await PhotoLibrary.requestAuthorizationOnce() {
-            await SyncCoordinator.shared.refreshStats()
-            return true
+        if PhotoLibrary.isUndetermined {
+            if await PhotoLibrary.requestAuthorizationOnce() {
+                state.promptMissing = false
+                await SyncCoordinator.shared.refreshStats()
+                return true
+            }
+            // Keine Frage erschienen: Einstellungen nicht öffnen, sondern erklären.
+            if PhotoLibrary.isUndetermined {
+                state.promptMissing = true
+                return false
+            }
         }
         if !PhotoLibrary.isAuthorized, let url = URL(string: UIApplication.openSettingsURLString) {
             await UIApplication.shared.open(url)
         }
         return PhotoLibrary.isAuthorized
     }
+}
+
+@MainActor
+@Observable
+final class PhotoAccessState {
+    var promptMissing = false
 }
 
 /// Merkt sich die Kennung von `beginBackgroundTask`, damit sie genau einmal beendet wird.
@@ -872,5 +923,68 @@ private struct BatteryState: Equatable {
         case ..<0.8: return "battery.75percent"
         default: return "battery.100percent"
         }
+    }
+}
+
+
+/// „Schnell“ gewählt: Verschlüsselung aus und eine laufende Sicherung neu starten,
+/// damit die neue Einstellung sofort gilt. Offene Dateien gehen nicht verloren.
+@MainActor
+enum SpeedChoice {
+    static func chooseFast(restart: Bool) {
+        set(encrypted: false, restart: restart)
+    }
+
+    static func set(encrypted: Bool, restart: Bool) {
+        var settings = SyncSettings.load()
+        guard settings.encryptTransfer != encrypted else { return }
+        settings.encryptTransfer = encrypted
+        settings.save()
+        let sync = SyncCoordinator.shared
+        guard restart, sync.isRunning else { return }
+        sync.stopRun()
+        Task { @MainActor in
+            for _ in 0..<120 where SyncCoordinator.shared.isRunning {
+                try? await Task.sleep(for: .seconds(0.25))
+            }
+            guard !SyncCoordinator.shared.isRunning else { return }
+            ManualBackup.start()
+        }
+    }
+}
+
+
+/// Schalter auf der Startseite: verschlüsselt (sicher) oder schnell übertragen.
+/// Eine laufende Sicherung startet mit der neuen Einstellung neu.
+private struct TransferModeCard: View {
+    @State private var encrypted = SyncSettings.load().encryptTransfer
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        Card(padding: 14) {
+            Toggle(isOn: $encrypted) {
+                HStack(spacing: 12) {
+                    Image(systemName: encrypted ? "lock.fill" : "hare.fill")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 34, height: 34)
+                        .background((encrypted ? Color.green : Theme.accent).gradient,
+                                    in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Verschlüsselt übertragen").font(.subheadline.weight(.semibold))
+                        Text(encrypted ? "Sicher, aber langsamer" : "Schnell, nur durchs WLAN geschützt")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .tint(.green)
+        }
+        .onChange(of: encrypted) { _, value in
+            SpeedChoice.set(encrypted: value, restart: true)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { encrypted = SyncSettings.load().encryptTransfer }
+        }
+        .onAppear { encrypted = SyncSettings.load().encryptTransfer }
     }
 }

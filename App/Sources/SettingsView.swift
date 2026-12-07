@@ -7,6 +7,7 @@ struct SettingsView: View {
     @State private var settings = SyncSettings.load()
     @State private var password = Keychain.loadPassword() ?? ""
     @State private var test: ConnectionTest = .idle
+    @State private var showSpeedChoice = false
     @State private var folderBrowser: SMBRemoteStorage?
     @State private var folders = FolderSources.load()
     @State private var showFolderImporter = false
@@ -160,6 +161,15 @@ struct SettingsView: View {
 
                 AboutSection()
             }
+            .alert("Sicher oder schnell?", isPresented: $showSpeedChoice) {
+                Button("Schnell (ohne Verschlüsselung)") { settings.encryptTransfer = false }
+                Button("Sicher (verschlüsselt lassen)", role: .cancel) { settings.encryptTransfer = true }
+            } message: {
+                if let c = SyncCoordinator.shared.speedComparison {
+                    Text(EncryptionChoice.explanation(speed: c.encrypted, plain: c.plain)
+                         + "\n\nDie Wahl gilt, sobald du „Speichern“ tippst.")
+                }
+            }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
             .fileImporter(isPresented: $showFolderImporter, allowedContentTypes: [.folder]) { result in
@@ -250,6 +260,10 @@ struct SettingsView: View {
         Task {
             let result = await SyncCoordinator.shared.testConnection(settings: settings.normalized(), password: password)
             test = result.success ? .success(result.message) : .failure(result.message)
+            // Unverschlüsselt deutlich schneller: selbst wählen lassen.
+            if result.success, settings.encryptTransfer, SyncCoordinator.shared.speedComparison != nil {
+                showSpeedChoice = true
+            }
         }
     }
 }

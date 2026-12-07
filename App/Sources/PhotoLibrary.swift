@@ -70,15 +70,31 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     /// (kommt vor, etwa wenn gerade eine andere Anzeige wechselt). Solange die Frage zu
     /// sehen ist, ist die App nicht aktiv; ist sie nach kurzer Zeit noch aktiv, kam keine
     /// Frage. Gibt danach den aktuellen Stand zurück.
+    ///
+    /// Auf manchen iPhones erscheint die Frage erst nach mehreren Sekunden (etwa direkt nach
+    /// einer Neuinstallation). Deshalb wird bis zu `timeout` gewartet, ob die App inaktiv
+    /// wird; erscheint die Frage, wartet die App auf die Antwort, so lange sie dauert.
     @MainActor
-    static func requestAuthorizationOnce() async -> Bool {
+    static func requestAuthorizationOnce(timeout: TimeInterval = 8) async -> Bool {
+        let resigned = OnceFlag()
+        let observer = NotificationCenter.default.addObserver(
+            forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { _ in
+            _ = resigned.claim()
+        }
+        defer { NotificationCenter.default.removeObserver(observer) }
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             let once = OnceFlag()
             PHPhotoLibrary.requestAuthorization(for: .readWrite) { _ in
                 if once.claim() { continuation.resume() }
             }
             Task { @MainActor in
-                try? await Task.sleep(for: .seconds(1.5))
+                let start = Date()
+                // Warten, bis die Frage erscheint (App wird inaktiv) oder die Zeit um ist.
+                while !resigned.isClaimed && Date().timeIntervalSince(start) < timeout {
+                    try? await Task.sleep(for: .seconds(0.25))
+                    if !isUndetermined { break }
+                }
+                // Frage sichtbar: auf die Antwort warten (die Antwort kommt über den Callback).
                 while UIApplication.shared.applicationState != .active {
                     try? await Task.sleep(for: .seconds(0.5))
                 }
@@ -429,6 +445,11 @@ private final class ExportState: @unchecked Sendable {
 final class OnceFlag: @unchecked Sendable {
     private let lock = NSLock()
     private var done = false
+
+    var isClaimed: Bool {
+        lock.lock(); defer { lock.unlock() }
+        return done
+    }
 
     func claim() -> Bool {
         lock.lock(); defer { lock.unlock() }
