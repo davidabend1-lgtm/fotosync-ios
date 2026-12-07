@@ -177,6 +177,10 @@ smb2_decode_file_all_info(struct smb2_context *smb2,
         smb2_get_uint32(vec, 92, &fs->alignment_requirement);
         smb2_get_uint16(vec, 96, &name_len);
 
+        /* FotoNest: Namenslänge gegen die empfangenen Daten prüfen (Lesen über das Ende). */
+        if (vec->len < 100 || name_len > vec->len - 100) {
+                return -1;
+        }
         name = smb2_utf16_to_utf8((uint16_t *)&vec->buf[100], name_len / 2);
         fs->name = smb2_alloc_data(smb2, memctx, strlen(name) + 1);
         if (fs->name == NULL) {

@@ -11,7 +11,7 @@ public struct RemotePathBuilder: Sendable {
     public let timeZone: TimeZone
 
     public init(root: String, owner: String, timeZone: TimeZone = .current) {
-        self.root = Self.trimSlashes(root)
+        self.root = Self.sanitizePath(root)
         self.owner = Self.sanitize(owner)
         self.timeZone = timeZone
     }
@@ -92,5 +92,16 @@ public struct RemotePathBuilder: Sendable {
 
     static func trimSlashes(_ s: String) -> String {
         s.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+    }
+
+    /// Bereinigt einen mehrteiligen Ordnerpfad: jeder Teil wie `sanitize`, leere Teile sowie
+    /// "." und ".." fallen weg. So kann kein Eintrag (auch kein Ordnername vom NAS) aus dem
+    /// gewählten Ordner hinausführen.
+    public static func sanitizePath(_ s: String) -> String {
+        s.split(whereSeparator: { $0 == "/" || $0 == "\\" })
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty && $0 != "." && $0 != ".." }
+            .map { sanitize($0) }
+            .joined(separator: "/")
     }
 }

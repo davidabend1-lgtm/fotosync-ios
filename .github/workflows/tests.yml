@@ -5,8 +5,9 @@ on:
   push:
     branches: [main]
 
+# Grundsätzlich nur lesen; nur der iOS-Job darf die Bildschirmfotos ablegen.
 permissions:
-  contents: write
+  contents: read
 
 # Neuer Push auf denselben Zweig bricht den alten Lauf ab (spart Mac-Minuten).
 concurrency:
@@ -20,6 +21,9 @@ jobs:
     container: swift:6.0
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Kein GitHub-Schlüssel im Arbeitsordner, während fremder Code gebaut wird.
+          persist-credentials: false
       - name: Tests Sync-Kern
         working-directory: Packages/FotoSyncCore
         run: swift test
@@ -32,9 +36,14 @@ jobs:
     # macos-latest (Apple Silicon) bekam am 4.12.2026 stundenlang keinen Rechner
     # ("not acquired … capacity constraints"). Intel-Rechner mit macOS 26 sind verfügbar.
     runs-on: macos-26-intel
+    permissions:
+      contents: write
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Kein GitHub-Schlüssel im Arbeitsordner, während fremder Code gebaut wird.
+          persist-credentials: false
       - name: Neuestes Xcode wählen
         run: |
           XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)

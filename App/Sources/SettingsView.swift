@@ -221,7 +221,12 @@ struct SettingsView: View {
         switch test {
         case .success(let text): Text(text).foregroundStyle(.green)
         case .failure(let text): Text(text).foregroundStyle(.red)
-        default: Text("Benutzer und Passwort legst du in der Fritzbox unter System > FRITZ!Box-Benutzer an, mit Zugang zu NAS-Inhalten. Schritt für Schritt: siehe „Anleitung: FRITZ!Box einrichten“ unten.\n\n„Verschlüsselt übertragen“ aus: deutlich schneller, weil die FRITZ!Box nicht entschlüsseln muss. Im eigenen WLAN (WPA2/WPA3) ist die Verbindung trotzdem geschützt; nur Geräte in deinem Heimnetz könnten mitlesen.")
+        default:
+            if !settings.host.isEmpty, let problem = settings.addressProblem {
+                Text(problem).foregroundStyle(.red)
+            } else {
+                Text("Benutzer und Passwort legst du in der Fritzbox unter System > FRITZ!Box-Benutzer an, mit Zugang zu NAS-Inhalten. Schritt für Schritt: siehe „Anleitung: FRITZ!Box einrichten“ unten.\n\n„Verschlüsselt übertragen“ aus: deutlich schneller, weil die FRITZ!Box nicht entschlüsseln muss. Im eigenen WLAN (WPA2/WPA3) ist die Verbindung trotzdem geschützt; nur Geräte in deinem Heimnetz könnten mitlesen.")
+            }
         }
     }
 

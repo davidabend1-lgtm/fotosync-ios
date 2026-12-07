@@ -327,8 +327,15 @@ decode_dirents(struct smb2_context *smb2, struct smb2dir *dir,
                 tmp_vec.buf = &vec->buf[offset];
                 tmp_vec.len = vec->len - offset;
 
-                smb2_decode_fileidfulldirectoryinformation(smb2, &fs,
-                                                           &tmp_vec);
+                /* FotoNest: fehlerhafte Einträge ablehnen, statt einen alten
+                 * Namen ein zweites Mal zu übernehmen (doppeltes free). */
+                memset(&fs, 0, sizeof(fs));
+                if (smb2_decode_fileidfulldirectoryinformation(smb2, &fs,
+                                                               &tmp_vec) < 0 ||
+                    fs.name == NULL) {
+                        smb2_set_error(smb2, "Malformed query reply.");
+                        return -1;
+                }
                 /* steal the name */
                 ent->dirent.name = fs.name;
                 ent->dirent.st.smb2_type = SMB2_TYPE_FILE;
@@ -350,6 +357,13 @@ decode_dirents(struct smb2_context *smb2, struct smb2dir *dir,
                 ent->dirent.st.smb2_btime = fs.creation_time.tv_sec;
                 ent->dirent.st.smb2_btime_nsec = fs.creation_time.tv_usec * 1000;
 
+                /* FotoNest: kein Überlauf und kein Zurückspringen. */
+                if (fs.next_entry_offset > vec->len - offset) {
+                        if (fs.next_entry_offset != 0) {
+                                smb2_set_error(smb2, "Malformed query reply.");
+                                return -1;
+                        }
+                }
                 offset += fs.next_entry_offset;
         } while (fs.next_entry_offset);
 
