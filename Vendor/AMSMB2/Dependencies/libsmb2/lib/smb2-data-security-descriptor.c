@@ -245,6 +245,11 @@ decode_acl(struct smb2_context *smb2, void *memctx, struct smb2_iovec *vec)
                                "revision %d", revision);
                 return NULL;
         }
+        /* FotoNest: AclSize unter 8 liess v.len weiter unten unterlaufen (CVE-2026-110714). */
+        if (acl_size < 8) {
+                smb2_set_error(smb2, "invalid acl size %d", acl_size);
+                return NULL;
+        }
         if (v.len > acl_size) {
                 v.len = acl_size;
         }
