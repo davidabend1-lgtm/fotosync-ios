@@ -89,8 +89,12 @@ struct ContentView: View {
                 guard PhotoLibrary.isUndetermined, UIApplication.shared.applicationState == .active else { return }
                 await PhotoAccess.requestOrOpenSettings()
             }
-            .onAppear {
-                if SyncCoordinator.Demo.screen == "settings" { showSettings = true }
+            .task {
+                // Vorführmodus: Einstellungen erst nach dem ersten Bild öffnen, sonst geht
+                // das Blatt beim Start verloren.
+                guard SyncCoordinator.Demo.screen == "settings" else { return }
+                try? await Task.sleep(for: .seconds(1))
+                showSettings = true
             }
             .alert("Schneller sichern?", isPresented: Binding(
                 get: { sync.offerFasterTransfer != nil },
