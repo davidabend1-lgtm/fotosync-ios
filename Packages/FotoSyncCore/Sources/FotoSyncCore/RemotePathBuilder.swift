@@ -26,11 +26,19 @@ public struct RemotePathBuilder: Sendable {
     }
 
     /// Wo dasselbe Foto mit einer anderen Ordner-Einstellung oder Sprache liegen würde
-    /// (z. B. "2027/01" statt "2027/Jan2027"). Liegt es dort schon, wird es nicht noch
-    /// einmal hochgeladen. Leer für Dateien und Kontakte.
+    /// (z. B. "2027/01" statt "2027/Jan2027", "Dateien" statt "Files"). Liegt es dort
+    /// schon, wird es nicht noch einmal hochgeladen.
     public func alternativePaths(for asset: AssetDescriptor) -> [String] {
-        guard case .photo(let variant) = asset.kind else { return [] }
         let primary = path(for: asset)
+        guard case .photo(let variant) = asset.kind else {
+            // Dateien und Kontakte: derselbe Pfad unter dem Ordnernamen einer anderen Sprache.
+            var seen: Set<String> = [primary.lowercased()]
+            return MonthNames.languages.compactMap { lang in
+                let other = RemotePathBuilder(root: root, owner: owner, timeZone: timeZone,
+                                              monthStyle: monthStyle, language: lang).path(for: asset)
+                return seen.insert(other.lowercased()).inserted ? other : nil
+            }
+        }
         var seen: Set<String> = [primary.lowercased()]
         var result: [String] = []
         for style in MonthFolderStyle.allCases {
@@ -49,9 +57,9 @@ public struct RemotePathBuilder: Sendable {
         case .file:
             // Ordnerstruktur wie auf dem iPhone, jeder Teil bereinigt (kein "..").
             let parts = asset.originalFilename.split(separator: "/").map { Self.sanitize(String($0)) }
-            return ([root, owner, "Dateien"] + parts).filter { !$0.isEmpty }.joined(separator: "/")
+            return ([root, owner, FolderNames.files(language)] + parts).filter { !$0.isEmpty }.joined(separator: "/")
         case .contacts:
-            return [root, owner, "Kontakte", Self.sanitize(asset.originalFilename)]
+            return [root, owner, FolderNames.contacts(language), Self.sanitize(asset.originalFilename)]
                 .filter { !$0.isEmpty }.joined(separator: "/")
         case .photo(let variant):
             return photoPath(for: asset, variant: variant)
@@ -133,6 +141,16 @@ public struct RemotePathBuilder: Sendable {
             .map { sanitize($0) }
             .joined(separator: "/")
     }
+}
+
+/// Namen der Ordner für Dateien und Kontakte, in der Sprache der App.
+/// Fest hinterlegt, damit sich ein Name nie ändert (sonst entstünden doppelte Dateien).
+public enum FolderNames {
+    static let filesTable = ["de": "Dateien", "en": "Files", "fr": "Fichiers", "es": "Archivos", "it": "File"]
+    static let contactsTable = ["de": "Kontakte", "en": "Contacts", "fr": "Contacts", "es": "Contactos", "it": "Contatti"]
+
+    public static func files(_ language: String) -> String { filesTable[MonthNames.supportedLanguage(language)] ?? "Files" }
+    public static func contacts(_ language: String) -> String { contactsTable[MonthNames.supportedLanguage(language)] ?? "Contacts" }
 }
 
 /// Wie der Monatsordner auf dem NAS heisst.

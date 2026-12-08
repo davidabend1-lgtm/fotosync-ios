@@ -148,7 +148,7 @@ enum ContactsBackup {
         let id = AssetDescriptor.contactsPrefix + hash
         guard !known.contains(id) else { return nil }
         let stamp = now.formatted(.iso8601.year().month().day().dateSeparator(.dash))
-        return AssetDescriptor(id: id, creationDate: now, originalFilename: "Kontakte_\(stamp).vcf")
+        return AssetDescriptor(id: id, creationDate: now, originalFilename: "\(FolderNames.contacts(AppLanguage.code))_\(stamp).vcf")
     }
 }
 

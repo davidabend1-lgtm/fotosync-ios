@@ -346,18 +346,23 @@ public actor SyncEngine {
         return await task.value
     }
 
-    /// Ob dasselbe Foto mit gleicher Grösse schon unter einem anderen Monatsordner liegt
-    /// (frühere Einstellung oder andere Sprache). Fragt nur Ordner ab, die im Jahresordner
-    /// wirklich vorkommen; ohne Ordnerliste wird nicht gesucht.
+    /// Ob dieselbe Datei mit gleicher Grösse schon unter einem anderen Ordner liegt
+    /// (frühere Monatsordner-Einstellung oder andere Sprache, z. B. „Dateien“ statt „Files“).
+    /// Fragt nur Ordner ab, die im übergeordneten Ordner wirklich vorkommen; ohne Ordnerliste
+    /// wird nicht gesucht.
     private func existsElsewhere(_ asset: AssetDescriptor, size: Int64, with remote: RemoteStorage) async -> Bool {
+        let primary = pathBuilder.path(for: asset).split(separator: "/", omittingEmptySubsequences: false)
         for alternative in pathBuilder.alternativePaths(for: asset) {
-            let monthDir = Self.parent(of: alternative)
-            let yearDir = Self.parent(of: monthDir)
-            let monthName = String(monthDir.dropFirst(yearDir.isEmpty ? 0 : yearDir.count + 1)).lowercased()
-            guard let folders = await listing(of: yearDir, with: remote), folders.contains(monthName),
-                  let files = await listing(of: monthDir, with: remote) else { continue }
-            let file = String(alternative.dropFirst(monthDir.count + 1)).lowercased()
-            guard files.contains(file) else { continue }
+            let parts = alternative.split(separator: "/", omittingEmptySubsequences: false)
+            // Erster Ordner, der sich vom eigentlichen Pfad unterscheidet, muss existieren.
+            guard let diff = parts.indices.first(where: { $0 >= primary.count || parts[$0].lowercased() != primary[$0].lowercased() }),
+                  diff < parts.count - 1 else { continue }
+            let base = parts[..<diff].joined(separator: "/")
+            guard let folders = await listing(of: base, with: remote),
+                  folders.contains(parts[diff].lowercased()) else { continue }
+            let dir = Self.parent(of: alternative)
+            guard let files = await listing(of: dir, with: remote),
+                  files.contains(String(alternative.dropFirst(dir.count + 1)).lowercased()) else { continue }
             if let existing = try? await remote.fileSize(at: alternative), existing == size { return true }
         }
         return false

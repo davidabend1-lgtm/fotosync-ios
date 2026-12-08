@@ -137,7 +137,7 @@ struct SettingsView: View {
                         if settings.photoRange != .all {
                             Text("Gesichert werden nur Fotos und Videos, die in diesem Zeitraum vor der jeweiligen Sicherung aufgenommen wurden. Ältere, noch nicht gesicherte fallen aus der Warteschlange. Einzelne Fotos kannst du auf der Startseite mit „Fotos auswählen“ trotzdem sichern.")
                         }
-                        Text("Ordner, z. B. „Downloads“ oder Ordner in iCloud Drive, landen unter \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/Dateien, Kontakte unter …/Kontakte. Zum Entfernen eines Ordners nach links wischen.")
+                        Text("Ordner, z. B. „Downloads“ oder Ordner in iCloud Drive, landen unter \(settings.rootFolder)/\(settings.ownerName.isEmpty ? String(localized: "Name") : settings.ownerName)/\(FolderNames.files(AppLanguage.code)), Kontakte unter …/\(FolderNames.contacts(AppLanguage.code)). Zum Entfernen eines Ordners nach links wischen.")
                         Text("Nicht möglich, weil iOS es keiner App erlaubt: Chats von WhatsApp und Nachrichten, Daten anderer Apps, Kalender, Notizen und Einstellungen. WhatsApp-Chats sichert WhatsApp selbst in iCloud, den Rest das iCloud-Backup des iPhones.")
                     }
                 }

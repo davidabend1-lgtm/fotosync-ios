@@ -74,7 +74,7 @@ Hinweis: Die SMB-Verbindung und die Hintergrund-Aufgaben funktionieren nur auf e
 4. Store-Eintrag ausfüllen, Build auswählen, **Zur Prüfung einreichen**.
 5. Neue Version: `MARKETING_VERSION` in `project.yml` erhöhen (z. B. 1.0.1), dann wieder ab Schritt 2.
 
-Bildschirmfotos für den Store in voller Auflösung (6,9 Zoll) legt die CI bei jedem Pull Request im Zweig `screenshots` unter `store/` ab.
+Bildschirmfotos für den Store in voller Auflösung (6,9 Zoll) legt die CI bei jedem Pull Request im Zweig `screenshots` unter `store/<sprache>/` ab (de, en, fr, es, it).
 
 ## Vorführmodus
 

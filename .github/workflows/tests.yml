@@ -99,6 +99,17 @@ jobs:
               xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
             done
           done
+          # Store-Bildschirmfotos in den anderen Sprachen (nur hell).
+          xcrun simctl ui "$UDID" appearance light
+          for L in en:en_US fr:fr_FR es:es_ES it:it_IT; do
+            LANG_CODE=${L%%:*}; LOCALE=${L##*:}
+            mkdir -p "screenshots/$LANG_CODE"
+            for SCREEN in done uploading onboarding settings errors; do
+              xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen $SCREEN -AppleLanguages "($LANG_CODE)" -AppleLocale $LOCALE
+              sleep 5
+              xcrun simctl io "$UDID" screenshot "screenshots/$LANG_CODE/${SCREEN}.png"
+            done
+          done
           # Hängt die App nach „Los geht's“? Hauptthread-Stack ausgeben.
           xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen onboarding-start
           sleep 8
@@ -126,9 +137,13 @@ jobs:
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
           # Volle Auflösung für App Store Connect unter store/, verkleinerte Vorschau daneben.
-          mkdir -p screenshots/store
+          # Je Sprache ein Ordner (de, en, fr, es, it).
+          mkdir -p screenshots/store/de
           for SCREEN in done uploading onboarding settings errors; do
-            cp "screenshots/${SCREEN}-light.png" "screenshots/store/${SCREEN}.png"
+            cp "screenshots/${SCREEN}-light.png" "screenshots/store/de/${SCREEN}.png"
+          done
+          for LANG_CODE in en fr es it; do
+            mv "screenshots/$LANG_CODE" "screenshots/store/$LANG_CODE"
           done
           for f in screenshots/*.png; do sips -Z 1000 "$f" >/dev/null; done
           cd screenshots

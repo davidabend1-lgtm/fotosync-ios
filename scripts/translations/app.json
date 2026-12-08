@@ -1151,11 +1151,11 @@
   "fr": "Impossible de lire le dossier « %@ ».",
   "it": "Impossibile leggere la cartella «%@»."
  },
- "Ordner, z. B. „Downloads“ oder Ordner in iCloud Drive, landen unter %@/%@/Dateien, Kontakte unter …/Kontakte. Zum Entfernen eines Ordners nach links wischen.": {
-  "en": "Folders, e.g. “Downloads” or folders in iCloud Drive, go to %1$@/%2$@/Dateien, contacts to …/Kontakte. Swipe left to remove a folder.",
-  "es": "Las carpetas, p. ej. «Descargas» o carpetas de iCloud Drive, van a %1$@/%2$@/Dateien y los contactos a …/Kontakte. Desliza a la izquierda para quitar una carpeta.",
-  "fr": "Les dossiers, p. ex. « Téléchargements » ou des dossiers iCloud Drive, vont dans %1$@/%2$@/Dateien, les contacts dans …/Kontakte. Balayez vers la gauche pour retirer un dossier.",
-  "it": "Le cartelle, ad es. «Download» o cartelle di iCloud Drive, finiscono in %1$@/%2$@/Dateien, i contatti in …/Kontakte. Scorri a sinistra per rimuovere una cartella."
+ "Ordner, z. B. „Downloads“ oder Ordner in iCloud Drive, landen unter %@/%@/%@, Kontakte unter …/%@. Zum Entfernen eines Ordners nach links wischen.": {
+  "en": "Folders, e.g. “Downloads” or folders in iCloud Drive, go to %1$@/%2$@/%3$@, contacts to …/%4$@. Swipe left to remove a folder.",
+  "es": "Las carpetas, p. ej. «Descargas» o carpetas de iCloud Drive, van a %1$@/%2$@/%3$@ y los contactos a …/%4$@. Desliza a la izquierda para quitar una carpeta.",
+  "fr": "Les dossiers, p. ex. « Téléchargements » ou des dossiers iCloud Drive, vont dans %1$@/%2$@/%3$@, les contacts dans …/%4$@. Balayez vers la gauche pour retirer un dossier.",
+  "it": "Le cartelle, ad es. «Download» o cartelle di iCloud Drive, finiscono in %1$@/%2$@/%3$@, i contatti in …/%4$@. Scorri a sinistra per rimuovere una cartella."
  },
  "Passwort": {
   "en": "Password",

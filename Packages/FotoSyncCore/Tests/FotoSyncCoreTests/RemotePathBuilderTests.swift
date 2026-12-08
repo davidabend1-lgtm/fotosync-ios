@@ -81,6 +81,21 @@ final class RemotePathVariantTests: XCTestCase {
         XCTAssertEqual(path, "Fotos/David/Kontakte/Kontakte_2026-12-04.vcf")
     }
 
+    func testFolderNamesFollowLanguage() {
+        let utc = TimeZone(identifier: "UTC")!
+        let contacts = AssetDescriptor(id: "contacts:x", creationDate: date, originalFilename: "c.vcf")
+        let french = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc, language: "fr")
+        XCTAssertEqual(french.path(for: contacts), "Fotos/David/Contacts/c.vcf")
+        let italian = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc, language: "it")
+        XCTAssertEqual(italian.path(for: .init(id: "file:k:1:2:x", creationDate: date, originalFilename: "D/a.pdf")),
+                       "Fotos/David/File/D/a.pdf")
+        // Unbekannte Sprache fällt auf Englisch zurück, Alternativen enthalten jede Sprache einmal.
+        let alternatives = french.alternativePaths(for: contacts)
+        XCTAssertTrue(alternatives.contains("Fotos/David/Kontakte/c.vcf"))
+        XCTAssertTrue(alternatives.contains("Fotos/David/Contactos/c.vcf"))
+        XCTAssertEqual(Set(alternatives.map { $0.lowercased() }).count, alternatives.count)
+    }
+
     func testRootFolderCannotEscapeShare() {
         XCTAssertEqual(RemotePathBuilder.sanitizePath("../../etc"), "etc")
         XCTAssertEqual(RemotePathBuilder.sanitizePath("Fotos/../.."), "Fotos")
