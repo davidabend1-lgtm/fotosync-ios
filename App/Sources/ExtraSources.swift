@@ -148,7 +148,7 @@ enum ContactsBackup {
         let id = AssetDescriptor.contactsPrefix + hash
         guard !known.contains(id) else { return nil }
         let stamp = now.formatted(.iso8601.year().month().day().dateSeparator(.dash))
-        return AssetDescriptor(id: id, creationDate: now, originalFilename: "Kontakte_\(stamp).vcf")
+        return AssetDescriptor(id: id, creationDate: now, originalFilename: "\(FolderNames.contacts(AppLanguage.code))_\(stamp).vcf")
     }
 }
 
@@ -206,7 +206,10 @@ final class CombinedExporter: AssetExporter, @unchecked Sendable {
             defer { if accessing { root.stopAccessingSecurityScopedResource() } }
             let file = root.appendingPathComponent(relative)
             // Nur innerhalb des freigegebenen Ordners (kein „..“ im Pfad).
-            guard file.standardizedFileURL.path.hasPrefix(root.standardizedFileURL.path + "/") else {
+            // Auch symbolische Links auflösen: ein Link im Ordner darf nicht nach aussen zeigen.
+            let base = root.standardizedFileURL.resolvingSymlinksInPath().path + "/"
+            guard file.standardizedFileURL.path.hasPrefix(root.standardizedFileURL.path + "/"),
+                  file.standardizedFileURL.resolvingSymlinksInPath().path.hasPrefix(base) else {
                 throw FileError.fileGone
             }
             var coordinationError: NSError?

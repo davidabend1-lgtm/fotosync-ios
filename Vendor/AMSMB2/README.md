@@ -32,5 +32,11 @@ fälscht. Alle Stellen sind mit `FotoNest` markiert.
   verschlüsselte Antworten angenommen; ist sie signiert, nur noch signierte. Vorher genügte es,
   eine Antwort unverschlüsselt bzw. ohne Signatur-Flag einzuschleusen.
 - `lib/smb3-seal.c`: Nonce der Verschlüsselung aus `arc4random_buf` statt `random()`.
+- `lib/smb2-data-filesystem-info.c`: feste Felder der Volume-Info erst nach der Längenprüfung lesen
+  (CVE-2026-110713).
+- `lib/smb2-data-security-descriptor.c`: `AclSize` unter 8 wird abgewiesen, vorher lief die Länge
+  unter (CVE-2026-110714).
+- CVE-2026-115505 (`lib/dcerpc.c`, Freigaben auflisten) betrifft FotoNest nicht: Die App listet keine
+  Freigaben auf, `smb2_share_enum_async` wird nie aufgerufen.
 - `lib/ntlmssp.c`, `lib/smb2-cmd-negotiate.c` (nur Server-Modus, von FotoNest nicht genutzt):
   Längenprüfungen.

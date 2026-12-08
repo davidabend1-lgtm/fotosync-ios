@@ -477,6 +477,36 @@ final class SyncEngineTests: XCTestCase {
         }
     }
 
+    func testDoesNotReuploadFilesAfterLanguageChange() async throws {
+        // Früher "Dateien" und "Kontakte" (Deutsch), jetzt "Files"/"Contacts": nicht doppelt hochladen.
+        let remote = FakeRemoteStorage()
+        let utc = TimeZone(identifier: "UTC")!
+        let german = RemotePathBuilder(root: "Fotos", owner: "Test", timeZone: utc, language: "de")
+        let english = RemotePathBuilder(root: "Fotos", owner: "Test", timeZone: utc, language: "en")
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        let file = AssetDescriptor(id: "file:k:1:2:Rechnung.pdf", creationDate: date,
+                                   originalFilename: "Downloads/Rechnung.pdf")
+        let contacts = AssetDescriptor(id: "contacts:abc", creationDate: date, originalFilename: "Kontakte_2027-01-15.vcf")
+        let newFile = AssetDescriptor(id: "file:k:1:2:Neu.pdf", creationDate: date,
+                                      originalFilename: "Downloads/Neu.pdf")
+        await remote.put(FakeExporter.content(for: file), at: german.path(for: file))
+        await remote.put(FakeExporter.content(for: contacts), at: german.path(for: contacts))
+        XCTAssertEqual(german.path(for: file), "Fotos/Test/Dateien/Downloads/Rechnung.pdf")
+        XCTAssertEqual(english.path(for: file), "Fotos/Test/Files/Downloads/Rechnung.pdf")
+
+        let engine = SyncEngine(store: InMemoryQueueStore(), remote: remote, exporter: FakeExporter(),
+                                pathBuilder: english)
+        try await engine.enqueue([file, contacts, newFile])
+        let summary = try await engine.run()
+
+        XCTAssertEqual(summary.skippedAlreadyOnNAS, 2)
+        XCTAssertEqual(summary.uploaded, 1)
+        let files = await remote.files
+        XCTAssertNotNil(files["Fotos/Test/Files/Downloads/Neu.pdf"])
+        XCTAssertNil(files["Fotos/Test/Files/Downloads/Rechnung.pdf"])
+        XCTAssertNil(files["Fotos/Test/Contacts/Kontakte_2027-01-15.vcf"])
+    }
+
     func testDifferentSizeInOldFolderIsUploadedAgain() async throws {
         let remote = FakeRemoteStorage()
         let asset = makeAssets(1)[0]

@@ -94,12 +94,12 @@ final class SyncCoordinator {
         case "errors":
             stats.pending = 12
             stats.failed = 2
-            lastMessage = "Nachtlauf: 214 gesichert, 0 schon vorhanden, 2 Fehler"
+            lastMessage = "\(Trigger.nightly.title): " + [String(localized: "\(214) gesichert"), String(localized: "\(0) schon vorhanden"), String(localized: "\(2) Fehler")].joined(separator: ", ")
             let date = Date(timeIntervalSince1970: 1_764_000_000)
             recentErrors = [
                 QueueEntry(asset: .init(id: "demo-1", creationDate: date, originalFilename: "IMG_4821.MOV"),
                            remotePath: "", state: .failed(retryAfter: Date()), attempts: 2,
-                           lastError: "Original konnte nicht aus iCloud geladen werden."),
+                           lastError: "Das Original konnte nicht aus iCloud geladen werden (keine Antwort). Wird später erneut versucht."),
                 QueueEntry(asset: .init(id: "demo-2", creationDate: date, originalFilename: "IMG_4790.HEIC"),
                            remotePath: "", state: .failed(retryAfter: Date()), attempts: 1,
                            lastError: "NAS nicht erreichbar."),
@@ -108,7 +108,7 @@ final class SyncCoordinator {
             lastSuccess = nil
             stats = QueueStats()
         default:
-            lastMessage = "Nachtlauf: 37 gesichert, 0 schon vorhanden, 0 Fehler"
+            lastMessage = "\(Trigger.nightly.title): " + [String(localized: "\(37) gesichert"), String(localized: "\(0) schon vorhanden"), String(localized: "\(0) Fehler")].joined(separator: ", ")
         }
     }
     #endif

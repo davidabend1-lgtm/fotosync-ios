@@ -62,6 +62,10 @@ smb2_decode_file_fs_volume_info(struct smb2_context *smb2,
         uint64_t t;
         const char *name;
 
+        /* FotoNest: feste Felder erst lesen, wenn sie da sind (CVE-2026-110713). */
+        if (vec->len < 18) {
+                return -1;
+        }
         smb2_get_uint64(vec,  0, &t);
         smb2_win_to_timeval(t, &fs->creation_time);
  	      smb2_get_uint32(vec,  8, &fs->volume_serial_number);
