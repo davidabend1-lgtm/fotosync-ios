@@ -169,6 +169,34 @@
         }
       }
     },
+    "%lld Dateien auf dem NAS sind gleich gross, haben aber einen anderen Inhalt. Diese Fotos bleiben auf dem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld files on the NAS have the same size but different content. These photos stay on the iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld archivos del NAS tienen el mismo tamaño pero otro contenido. Estas fotos se quedan en el iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers sur le NAS ont la même taille mais un contenu différent. Ces photos restent sur l’iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file sul NAS hanno la stessa dimensione ma contenuto diverso. Queste foto restano sull’iPhone."
+          }
+        }
+      }
+    },
     "%lld Dateien mit Fehlern": {
       "localizations": {
         "en": {
@@ -4033,30 +4061,30 @@
         }
       }
     },
-    "Grosse Videos (ab 100 MB)": {
+    "Gründlich: Jede Datei wird vom NAS zurückgelesen und Byte für Byte (SHA-256) mit dem iPhone verglichen. Das dauert etwa so lange wie das Sichern selbst.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Large videos (100 MB or more)"
+            "value": "Thorough: every file is read back from the NAS and compared byte for byte (SHA-256) with the iPhone. This takes about as long as the backup itself."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vídeos grandes (100 MB o más)"
+            "value": "A fondo: cada archivo se vuelve a leer del NAS y se compara byte a byte (SHA-256) con el iPhone. Tarda más o menos lo mismo que la copia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grandes vidéos (100 Mo et plus)"
+            "value": "Approfondi : chaque fichier est relu depuis le NAS et comparé octet par octet (SHA-256) avec l’iPhone. Cela prend à peu près autant de temps que la sauvegarde."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Video grandi (da 100 MB)"
+            "value": "Accurato: ogni file viene riletto dal NAS e confrontato byte per byte (SHA-256) con l’iPhone. Richiede circa lo stesso tempo del backup."
           }
         }
       }
@@ -4309,6 +4337,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inserire in FotoNest"
+          }
+        }
+      }
+    },
+    "Inhalt vergleichen (gründlich)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare content (thorough)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparar contenido (a fondo)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparer le contenu (approfondi)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confronta il contenuto (accurato)"
           }
         }
       }
@@ -4841,6 +4897,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contatti (vCard)"
+          }
+        }
+      }
+    },
+    "Lange Videos (ab 1 Minute)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long videos (1 minute or more)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeos largos (1 minuto o más)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longues vidéos (1 minute et plus)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video lunghi (da 1 minuto)"
           }
         }
       }
@@ -6717,6 +6801,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Veloce, protetto solo dalla Wi‑Fi"
+          }
+        }
+      }
+    },
+    "Schnell: Verglichen werden nur Name und Grösse. Beschädigte Dateien auf dem NAS fallen so nicht auf.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick: only name and size are compared. Damaged files on the NAS are not detected this way."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rápido: solo se comparan nombre y tamaño. Así no se detectan archivos dañados en el NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapide : seuls le nom et la taille sont comparés. Les fichiers endommagés sur le NAS ne sont alors pas détectés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapido: vengono confrontati solo nome e dimensione. Così i file danneggiati sul NAS non vengono rilevati."
           }
         }
       }

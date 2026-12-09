@@ -80,6 +80,23 @@ final class SMBIntegrationTests: XCTestCase {
         await storage.disconnect()
     }
 
+    /// Die Prüfsumme, die vom NAS gelesen wird, stimmt mit der lokal berechneten überein
+    /// (über mehrere 8-MiB-Blöcke und bei einer Datei, die genau auf eine Blockgrenze fällt).
+    func testRemoteChecksumMatchesLocal() async throws {
+        let storage = SMBRemoteStorage(config: config)
+        try await storage.createDirectory(at: root)
+        for (i, size) in [1234, 8 * 1024 * 1024, 17 * 1024 * 1024 + 3].enumerated() {
+            let file = try makeFile(size, seed: UInt8(20 + i))
+            let path = "\(root)/sum_\(i).bin"
+            try await storage.write(from: file, to: path, offset: 0)
+            let remote = try await storage.sha256(at: path)
+            XCTAssertEqual(remote, try Checksum.sha256(of: file), "Grösse \(size)")
+        }
+        let missing = try? await storage.sha256(at: "\(root)/fehlt.bin")
+        XCTAssertNil(missing)
+        await storage.disconnect()
+    }
+
     /// Misst, wie lange die einzelnen SMB-Schritte pro Datei dauern (nur Ausgabe).
     func testPerFileOperationTimings() async throws {
         let storage = SMBRemoteStorage(config: config)

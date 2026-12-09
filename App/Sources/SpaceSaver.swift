@@ -24,10 +24,10 @@ enum SpaceAction: String, CaseIterable, Identifiable {
 }
 
 enum SpaceMedia: String, CaseIterable, Identifiable {
-    case all, photos, videos, screenshots, largeVideos
+    case all, photos, videos, screenshots, longVideos
 
-    /// Ab dieser Grösse gilt ein Video als gross.
-    static let largeVideoBytes: Int64 = 100_000_000
+    /// Ab dieser Dauer gilt ein Video als lang (belegt meist viel Speicher).
+    static let longVideoSeconds: TimeInterval = 60
 
     var id: String { rawValue }
     var title: String {
@@ -36,25 +36,20 @@ enum SpaceMedia: String, CaseIterable, Identifiable {
         case .photos: return String(localized: "Nur Fotos")
         case .videos: return String(localized: "Nur Videos")
         case .screenshots: return String(localized: "Bildschirmfotos")
-        case .largeVideos: return String(localized: "Grosse Videos (ab 100 MB)")
+        case .longVideos: return String(localized: "Lange Videos (ab 1 Minute)")
         }
     }
 
-    /// Grobe Auswahl ohne Dateigrösse (die ist teuer und folgt erst bei der Prüfung).
     func matches(_ asset: PHAsset) -> Bool {
         switch self {
         case .all: return asset.mediaType == .image || asset.mediaType == .video
         case .photos: return asset.mediaType == .image
-        case .videos, .largeVideos: return asset.mediaType == .video
+        case .videos: return asset.mediaType == .video
+        case .longVideos: return asset.mediaType == .video && asset.duration >= Self.longVideoSeconds
         case .screenshots: return asset.mediaType == .image && asset.mediaSubtypes.contains(.photoScreenshot)
         }
     }
 
-    /// Feine Auswahl mit der Grösse des Originals.
-    func matches(_ candidate: DeletionCandidate) -> Bool {
-        guard self == .largeVideos else { return true }
-        return (candidate.files.first?.size ?? 0) >= Self.largeVideoBytes
-    }
 }
 
 /// Kopien, die FotoNest selbst erstellt hat. Sie werden nicht noch einmal gesichert
@@ -97,6 +92,9 @@ final class SpaceSaverModel {
     var selectedYears: Set<Int> = []
     /// Favoriten nie löschen oder verkleinern.
     var keepFavorites = true
+    /// Inhalt jeder Datei vom NAS zurücklesen und vergleichen (SHA-256). Langsamer, aber
+    /// der einzige Beweis, dass die Datei auf dem NAS unversehrt ist.
+    var compareContent = true
     var pickedIDs: [String] = []
     var step: Step = .choosing
     private(set) var yearCounts: [YearCount] = []
@@ -124,9 +122,6 @@ final class SpaceSaverModel {
             PHAsset.fetchAssets(with: nil).enumerateObjects { asset, _, _ in
                 guard media.matches(asset), !copies.contains(asset.localIdentifier),
                       !(keepFavorites && asset.isFavorite), let date = asset.creationDate else { return }
-                if media == .largeVideos,
-                   let resource = PHAssetResource.assetResources(for: asset).first(where: { $0.type == .video }),
-                   (PhotoLibrary.fileSize(of: resource) ?? 0) < SpaceMedia.largeVideoBytes { return }
                 byYear[calendar.component(.year, from: date), default: 0] += 1
             }
             return byYear.sorted { $0.key > $1.key }.map { ($0.key, $0.value) }
@@ -156,6 +151,7 @@ final class SpaceSaverModel {
         let media = self.media
         let keepFavorites = self.keepFavorites
         let variants = settings.photoVariants
+        let mode: DeletionVerifier.Mode = compareContent ? .content : .quick
         checkedAction = action
         checkedAt = Date()
         step = .checking(done: 0, total: 0)
@@ -175,10 +171,23 @@ final class SpaceSaverModel {
         defer { Task { await remote.disconnect() } }
         do {
             let ids = candidates.flatMap { $0.files.map(\.asset.id) }
-            let recorded = (try? await sync.queueStore().remotePaths(for: ids)) ?? [:]
-            let verifier = DeletionVerifier(remote: remote, pathBuilder: settings.pathBuilder)
+            let store = try? sync.queueStore()
+            let recorded = (try? await store?.remotePaths(for: ids)) ?? [:]
+            let prints = (try? await store?.fingerprints(for: ids)) ?? [:]
+            let library = PhotoLibrary()
+            // Ohne gespeicherte Prüfsumme (vor dieser Version gesichert, oder Bearbeitungen):
+            // die Datei frisch vom iPhone exportieren und prüfen.
+            let localChecksum: DeletionVerifier.LocalChecksum = { asset in
+                let url = try await library.exportOriginal(of: asset)
+                defer { try? FileManager.default.removeItem(at: url) }
+                let size = (try FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.int64Value ?? 0
+                return Fingerprint(id: asset.id, size: size, sha256: try Checksum.sha256(of: url))
+            }
+            let verifier = DeletionVerifier(remote: remote, pathBuilder: settings.pathBuilder,
+                                            mode: mode, localChecksum: localChecksum)
             let total = candidates.count
-            let result = try await verifier.verify(candidates, recordedPaths: recorded) { done in
+            let result = try await verifier.verify(candidates, recordedPaths: recorded,
+                                                   fingerprints: prints) { done in
                 Task { @MainActor in
                     if case .checking = self.step { self.step = .checking(done: done, total: total) }
                 }
@@ -214,8 +223,7 @@ final class SpaceSaverModel {
             guard media.matches(asset), !copies.contains(asset.localIdentifier),
                   !(keepFavorites && asset.isFavorite && !pickedSet.contains(asset.localIdentifier)),
                   seen.insert(asset.localIdentifier).inserted else { return nil }
-            let candidate = PhotoLibrary.deletionCandidate(for: asset, variants: variants)
-            return media.matches(candidate) ? candidate : nil
+            return PhotoLibrary.deletionCandidate(for: asset, variants: variants)
         }
     }
 
@@ -406,10 +414,16 @@ struct SpaceSaverView: View {
                     ForEach(SpaceMedia.allCases) { Text($0.title).tag($0) }
                 }
                 Toggle("Favoriten behalten", isOn: $model.keepFavorites)
+                Toggle("Inhalt vergleichen (gründlich)", isOn: $model.compareContent)
             } footer: {
+                VStack(alignment: .leading, spacing: 6) {
                 Text(model.action == .delete
                      ? LocalizedStringKey("Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.")
                      : LocalizedStringKey("Fotos werden durch eine Kopie mit etwa 4 Megapixeln ersetzt, Videos durch eine Fassung in Full HD. Aufnahmedatum, Ort, Favorit und Alben bleiben. Live Photos werden zu normalen Fotos, Bearbeitungen werden fest übernommen. Ersetzt wird nur, was vollständig auf dem NAS liegt."))
+                Text(model.compareContent
+                     ? LocalizedStringKey("Gründlich: Jede Datei wird vom NAS zurückgelesen und Byte für Byte (SHA-256) mit dem iPhone verglichen. Das dauert etwa so lange wie das Sichern selbst.")
+                     : LocalizedStringKey("Schnell: Verglichen werden nur Name und Grösse. Beschädigte Dateien auf dem NAS fallen so nicht auf."))
+                }
             }
 
             Section("Jahre") {
@@ -463,6 +477,7 @@ struct SpaceSaverView: View {
             Task { await model.loadYears() }
         }
         .onChange(of: model.action) { _, _ in model.step = .choosing }
+        .onChange(of: model.compareContent) { _, _ in model.step = .choosing }
         .onChange(of: model.keepFavorites) { _, _ in
             model.step = .choosing
             Task { await model.loadYears() }
@@ -487,7 +502,7 @@ struct SpaceSaverView: View {
         switch model.media {
         case .all: return .any(of: [.images, .videos, .livePhotos])
         case .photos: return .any(of: [.images, .livePhotos])
-        case .videos, .largeVideos: return .videos
+        case .videos, .longVideos: return .videos
         case .screenshots: return .screenshots
         }
     }
@@ -535,6 +550,12 @@ struct SpaceSaverView: View {
             Label("\(report.safeIDs.count) Fotos und Videos liegen vollständig auf dem NAS (\(bytes) auf dem iPhone).",
                   systemImage: "checkmark.shield.fill")
                 .foregroundStyle(Theme.success)
+        }
+        if !report.contentMismatch.isEmpty {
+            Label("\(report.contentMismatch.count) Dateien auf dem NAS sind gleich gross, haben aber einen anderen Inhalt. Diese Fotos bleiben auf dem iPhone.",
+                  systemImage: "exclamationmark.octagon.fill")
+                .font(.footnote)
+                .foregroundStyle(Theme.warning)
         }
         if !report.notBackedUp.isEmpty {
             Text("\(report.notBackedUp.count) sind noch nicht vollständig gesichert und bleiben auf dem iPhone.")

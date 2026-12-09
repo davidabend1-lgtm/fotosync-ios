@@ -4,6 +4,17 @@ import Foundation
 /// dauerhafte Variante (SQLite) in der App.
 public actor InMemoryQueueStore: QueueStore {
     private var entries: [String: QueueEntry] = [:]
+    private var prints: [String: Fingerprint] = [:]
+
+    public func recordFingerprint(_ fingerprint: Fingerprint) async throws {
+        prints[fingerprint.id] = fingerprint
+    }
+
+    public func fingerprints(for ids: [String]) async throws -> [String: Fingerprint] {
+        var result: [String: Fingerprint] = [:]
+        for id in ids { result[id] = prints[id] }
+        return result
+    }
 
     public init() {}
 

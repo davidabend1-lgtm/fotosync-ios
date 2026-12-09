@@ -189,6 +189,8 @@ public actor SyncEngine {
             let file = try await export(entry.asset, prefetched: prefetched)
             tempFile = file
             let localSize = try Self.fileSize(of: file)
+            // Prüfsumme parallel zum Upload berechnen (für die Prüfung vor dem Löschen vom iPhone).
+            let digest = Task.detached(priority: .utility) { try? Checksum.sha256(of: file) }
 
             // Liegt laut Ordnerliste weder die Datei noch eine Teildatei auf dem NAS,
             // entfallen die beiden Rückfragen. (Ist die Liste veraltet, fangen das
@@ -236,6 +238,9 @@ public actor SyncEngine {
             entry.state = .done
             entry.lastError = nil
             try await store.update(entry)
+            if let sha = await digest.value {
+                try? await store.recordFingerprint(Fingerprint(id: entry.asset.id, size: localSize, sha256: sha))
+            }
         } catch is CancellationError {
             entry.state = .pending
             try await store.update(entry)

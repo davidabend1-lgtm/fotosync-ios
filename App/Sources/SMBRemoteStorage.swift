@@ -266,6 +266,25 @@ actor SMBRemoteStorage: RemoteStorage {
         return Double(bytes) / seconds
     }
 
+    /// SHA-256 einer Datei auf dem NAS, in Stücken von 8 MiB gelesen (wenig Speicher, auch
+    /// bei grossen Videos). Für die Prüfung vor dem Löschen vom iPhone.
+    func sha256(at path: String) async throws -> String? {
+        let chunk: UInt64 = 8 << 20
+        var checksum = Checksum()
+        var offset: UInt64 = 0
+        while true {
+            try Task.checkCancellation()
+            let start = offset
+            let data = try await withClient {
+                try await $0.contents(atPath: path, range: start..<(start + chunk), progress: nil)
+            }
+            checksum.update(data)
+            offset += UInt64(data.count)
+            if UInt64(data.count) < chunk { break }
+        }
+        return checksum.finalize()
+    }
+
     /// Liest eine ganze Datei vom NAS (für Prüfungen und Tests; nicht für grosse Dateien gedacht).
     func readAll(at path: String) async throws -> Data {
         try await withClient { try await $0.contents(atPath: path, range: Range<UInt64>?.none, progress: nil) }
