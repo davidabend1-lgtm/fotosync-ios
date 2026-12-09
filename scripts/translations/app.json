@@ -35,6 +35,12 @@
   "fr": "%lld %%",
   "it": "%lld %%"
  },
+ "%lld Dateien auf dem NAS sind gleich gross, haben aber einen anderen Inhalt. Diese Fotos bleiben auf dem iPhone.": {
+  "en": "%lld files on the NAS have the same size but different content. These photos stay on the iPhone.",
+  "es": "%lld archivos del NAS tienen el mismo tamaño pero otro contenido. Estas fotos se quedan en el iPhone.",
+  "fr": "%lld fichiers sur le NAS ont la même taille mais un contenu différent. Ces photos restent sur l’iPhone.",
+  "it": "%lld file sul NAS hanno la stessa dimensione ma contenuto diverso. Queste foto restano sull’iPhone."
+ },
  "%lld Dateien mit Fehlern": {
   "en": "%lld files with errors",
   "es": "%lld archivos con errores",
@@ -863,11 +869,11 @@
   "fr": "Supprimer ou réduire sur l’iPhone les photos et vidéos sauvegardées",
   "it": "Elimina o riduci sull’iPhone foto e video già salvati"
  },
- "Grosse Videos (ab 100 MB)": {
-  "en": "Large videos (100 MB or more)",
-  "es": "Vídeos grandes (100 MB o más)",
-  "fr": "Grandes vidéos (100 Mo et plus)",
-  "it": "Video grandi (da 100 MB)"
+ "Gründlich: Jede Datei wird vom NAS zurückgelesen und Byte für Byte (SHA-256) mit dem iPhone verglichen. Das dauert etwa so lange wie das Sichern selbst.": {
+  "en": "Thorough: every file is read back from the NAS and compared byte for byte (SHA-256) with the iPhone. This takes about as long as the backup itself.",
+  "es": "A fondo: cada archivo se vuelve a leer del NAS y se compara byte a byte (SHA-256) con el iPhone. Tarda más o menos lo mismo que la copia.",
+  "fr": "Approfondi : chaque fichier est relu depuis le NAS et comparé octet par octet (SHA-256) avec l’iPhone. Cela prend à peu près autant de temps que la sauvegarde.",
+  "it": "Accurato: ogni file viene riletto dal NAS e confrontato byte per byte (SHA-256) con l’iPhone. Richiede circa lo stesso tempo del backup."
  },
  "Hauptordner": {
   "en": "Main folder",
@@ -922,6 +928,12 @@
   "es": "Introducir en FotoNest",
   "fr": "Saisir dans FotoNest",
   "it": "Inserire in FotoNest"
+ },
+ "Inhalt vergleichen (gründlich)": {
+  "en": "Compare content (thorough)",
+  "es": "Comparar contenido (a fondo)",
+  "fr": "Comparer le contenu (approfondi)",
+  "it": "Confronta il contenuto (accurato)"
  },
  "Ist das iPhone im WLAN der FRITZ!Box und nicht in einem Gastnetz? Statt fritz.nas die IP-Adresse probieren. In iOS unter Einstellungen > Datenschutz > Lokales Netzwerk muss FotoNest erlaubt sein.": {
   "en": "Is the iPhone on the FRITZ!Box Wi‑Fi and not on a guest network? Try the IP address instead of fritz.nas. In iOS under Settings > Privacy > Local Network, FotoNest must be allowed.",
@@ -1036,6 +1048,12 @@
   "es": "Contactos (vCard)",
   "fr": "Contacts (vCard)",
   "it": "Contatti (vCard)"
+ },
+ "Lange Videos (ab 1 Minute)": {
+  "en": "Long videos (1 minute or more)",
+  "es": "Vídeos largos (1 minuto o más)",
+  "fr": "Longues vidéos (1 minute et plus)",
+  "it": "Video lunghi (da 1 minuto)"
  },
  "Letzte 2 Jahre": {
   "en": "Last 2 years",
@@ -1438,6 +1456,12 @@
   "es": "Rápido, protegido solo por la wifi",
   "fr": "Rapide, protégé seulement par le Wi‑Fi",
   "it": "Veloce, protetto solo dalla Wi‑Fi"
+ },
+ "Schnell: Verglichen werden nur Name und Grösse. Beschädigte Dateien auf dem NAS fallen so nicht auf.": {
+  "en": "Quick: only name and size are compared. Damaged files on the NAS are not detected this way.",
+  "es": "Rápido: solo se comparan nombre y tamaño. Así no se detectan archivos dañados en el NAS.",
+  "fr": "Rapide : seuls le nom et la taille sont comparés. Les fichiers endommagés sur le NAS ne sont alors pas détectés.",
+  "it": "Rapido: vengono confrontati solo nome e dimensione. Così i file danneggiati sul NAS non vengono rilevati."
  },
  "Schneller sichern?": {
   "en": "Back up faster?",

@@ -33,7 +33,7 @@ FotoNest sichert die Fotos und Videos deines iPhones auf das NAS deiner FRITZ!Bo
 • Sicher: SMB3-Verschlüsselung, Passwort nur im iOS-Schlüsselbund
 • Wach-Modus: dunkler Nachttisch-Bildschirm mit Uhr und Fortschritt für die erste grosse Sicherung
 • Zusätzlich: Ordner aus der Dateien-App und deine Kontakte (vCard) mitsichern
-• Speicher freigeben: Gesichertes vom iPhone löschen oder durch kleinere Kopien ersetzen, nach Jahren, einzeln, nur Fotos, Videos, Bildschirmfotos oder grosse Videos. Gelöscht wird nur, was nachweislich vollständig auf dem NAS liegt
+• Speicher freigeben: Gesichertes vom iPhone löschen oder durch kleinere Kopien ersetzen, nach Jahren, einzeln, nur Fotos, Videos, Bildschirmfotos oder lange Videos. Gelöscht wird nur, was Byte für Byte geprüft auf dem NAS liegt
 • Wähle selbst: alle Fotos, nur die letzten Tage, Monate oder Jahre, oder einzelne Fotos
 • Anleitung für die FRITZ!Box direkt in der App
 
@@ -66,7 +66,7 @@ FotoNest backs up your iPhone's photos and videos to the NAS of your FRITZ!Box o
 • Secure: SMB3 encryption, password kept only in the iOS Keychain
 • Awake mode: a dark bedside screen with clock and progress for the first big backup
 • Also: back up folders from the Files app and your contacts (vCard)
-• Free up space: delete backed-up items from the iPhone or replace them with smaller copies, by year, one by one, photos, videos, screenshots or large videos. Only items verified to be completely on the NAS are removed
+• Free up space: delete backed-up items from the iPhone or replace them with smaller copies, by year, one by one, photos, videos, screenshots or long videos. Only items verified byte for byte on the NAS are removed
 • Your choice: all photos, only the last days, months or years, or selected photos
 • FRITZ!Box setup guide right in the app
 
@@ -99,7 +99,7 @@ FotoNest sauvegarde les photos et vidéos de votre iPhone sur le NAS de votre FR
 • Sûr : chiffrement SMB3, mot de passe uniquement dans le trousseau iOS
 • Mode veille : écran de chevet sombre avec horloge et progression pour la première grande sauvegarde
 • En plus : sauvegarde de dossiers de l'app Fichiers et de vos contacts (vCard)
-• Libérer de l'espace : supprimer de l'iPhone ce qui est sauvegardé ou le remplacer par des copies réduites, par année, une à une, photos, vidéos, captures d'écran ou grandes vidéos. Seul ce qui est vérifié comme entièrement présent sur le NAS est retiré
+• Libérer de l'espace : supprimer de l'iPhone ce qui est sauvegardé ou le remplacer par des copies réduites, par année, une à une, photos, vidéos, captures d'écran ou longues vidéos. Seul ce qui est vérifié comme entièrement présent sur le NAS est retiré
 • À vous de choisir : toutes les photos, seulement les derniers jours, mois ou années, ou une sélection
 • Guide de configuration FRITZ!Box intégré
 
@@ -132,7 +132,7 @@ FotoNest hace copias de seguridad de las fotos y vídeos de tu iPhone en el NAS 
 • Seguro: cifrado SMB3, contraseña solo en el llavero de iOS
 • Modo vigilia: pantalla oscura de mesita con reloj y progreso para la primera copia grande
 • Además: copia carpetas de la app Archivos y tus contactos (vCard)
-• Liberar espacio: elimina del iPhone lo ya guardado o sustitúyelo por copias reducidas, por años, una a una, fotos, vídeos, capturas o vídeos grandes. Solo se quita lo que está comprobado como completo en el NAS
+• Liberar espacio: elimina del iPhone lo ya guardado o sustitúyelo por copias reducidas, por años, una a una, fotos, vídeos, capturas o vídeos largos. Solo se quita lo que está comprobado como completo en el NAS
 • Tú eliges: todas las fotos, solo los últimos días, meses o años, o fotos seleccionadas
 • Guía de configuración de la FRITZ!Box en la app
 
@@ -165,7 +165,7 @@ FotoNest esegue il backup di foto e video del tuo iPhone sul NAS della tua FRITZ
 • Sicuro: crittografia SMB3, password solo nel portachiavi di iOS
 • Modalità veglia: schermo scuro da comodino con orologio e avanzamento per il primo grande backup
 • In più: backup di cartelle dell'app File e dei tuoi contatti (vCard)
-• Libera spazio: elimina dall'iPhone ciò che è già salvato o sostituiscilo con copie ridotte, per anno, singolarmente, foto, video, screenshot o video grandi. Viene rimosso solo ciò che risulta completo sul NAS
+• Libera spazio: elimina dall'iPhone ciò che è già salvato o sostituiscilo con copie ridotte, per anno, singolarmente, foto, video, screenshot o video lunghi. Viene rimosso solo ciò che risulta completo sul NAS
 • Scegli tu: tutte le foto, solo gli ultimi giorni, mesi o anni, oppure foto selezionate
 • Guida alla configurazione della FRITZ!Box nell'app
 

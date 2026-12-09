@@ -25,7 +25,7 @@ final class DeletionVerifierTests: XCTestCase {
         await remote.put(Data(count: 100), at: builder.path(for: asset(1)))
         await remote.put(Data(count: 60), at: builder.path(for: asset(2)))
         await remote.put(Data(count: 100), at: builder.path(for: asset(4)) + ".partial")
-        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder)
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick)
             .verify([candidate(1), candidate(2), candidate(3), candidate(4)])
         XCTAssertEqual(report.safeIDs, ["P1"])
         XCTAssertEqual(report.safeBytes, 100)
@@ -35,7 +35,7 @@ final class DeletionVerifierTests: XCTestCase {
     func testUnknownSizeIsNeverDeleted() async throws {
         let remote = FakeRemoteStorage()
         await remote.put(Data(count: 100), at: builder.path(for: asset(1)))
-        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder)
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick)
             .verify([candidate(1, size: nil)])
         XCTAssertEqual(report.safeIDs, [])
         XCTAssertEqual(report.notBackedUp, ["P1"])
@@ -46,7 +46,7 @@ final class DeletionVerifierTests: XCTestCase {
         await remote.put(Data(count: 100), at: builder.path(for: asset(1)))
         await remote.put(Data(count: 100), at: builder.path(for: asset(2)))
         await remote.put(Data(count: 50), at: builder.path(for: asset(2, variant: .live)))
-        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder)
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick)
             .verify([candidate(1, live: true), candidate(2, live: true)])
         XCTAssertEqual(report.safeIDs, ["P2"])
         XCTAssertEqual(report.safeBytes, 150)
@@ -57,9 +57,56 @@ final class DeletionVerifierTests: XCTestCase {
         let numbered = RemotePathBuilder(root: "Fotos", owner: "Test", timeZone: utc, monthStyle: .number)
         await remote.put(Data(count: 100), at: numbered.path(for: asset(1)))
         await remote.put(Data(count: 100), at: "Alt/Name/IMG_2.HEIC")
-        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder)
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick)
             .verify([candidate(1), candidate(2)], recordedPaths: ["P2": "Alt/Name/IMG_2.HEIC"])
         XCTAssertEqual(report.safeIDs, ["P1", "P2"])
+    }
+
+    func testContentCheckUsesStoredChecksum() async throws {
+        let remote = FakeRemoteStorage()
+        let good = Data((0..<100).map { UInt8($0) })
+        var bad = good
+        bad[50] = 0xFF // gleich gross, anderer Inhalt
+        await remote.put(good, at: builder.path(for: asset(1)))
+        await remote.put(bad, at: builder.path(for: asset(2)))
+        let prints = [
+            "P1": Fingerprint(id: "P1", size: 100, sha256: Checksum.sha256(good)),
+            "P2": Fingerprint(id: "P2", size: 100, sha256: Checksum.sha256(good)),
+        ]
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder)
+            .verify([candidate(1), candidate(2), candidate(3)], fingerprints: prints)
+        XCTAssertEqual(report.safeIDs, ["P1"])
+        XCTAssertEqual(report.contentMismatch, ["P2"])
+        XCTAssertEqual(report.notBackedUp, ["P2", "P3"])
+    }
+
+    func testContentCheckWithoutStoredChecksumComputesLocally() async throws {
+        let remote = FakeRemoteStorage()
+        let data = Data(repeating: 7, count: 100)
+        await remote.put(data, at: builder.path(for: asset(1)))
+        await remote.put(data, at: builder.path(for: asset(2)))
+        // Ohne lokale Berechnung und ohne gespeicherte Prüfsumme: nichts löschen.
+        let none = try await DeletionVerifier(remote: remote, pathBuilder: builder)
+            .verify([candidate(1)])
+        XCTAssertEqual(none.safeIDs, [])
+        // Mit lokaler Berechnung, auch wenn die Grösse vorher unbekannt war.
+        let verifier = DeletionVerifier(remote: remote, pathBuilder: builder) { asset in
+            Fingerprint(id: asset.id, size: 100, sha256: Checksum.sha256(asset.id == "P1" ? data : Data(count: 100)))
+        }
+        let report = try await verifier.verify([candidate(1, size: nil), candidate(2)])
+        XCTAssertEqual(report.safeIDs, ["P1"])
+        XCTAssertEqual(report.contentMismatch, ["P2"])
+    }
+
+    func testQuickModeFallsBackToStoredSize() async throws {
+        let remote = FakeRemoteStorage()
+        await remote.put(Data(count: 100), at: builder.path(for: asset(1)))
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick)
+            .verify([candidate(1, size: nil)],
+                    fingerprints: ["P1": Fingerprint(id: "P1", size: 100, sha256: "x")])
+        XCTAssertEqual(report.safeIDs, ["P1"])
+        let reads = await remote.checksumReads
+        XCTAssertEqual(reads, 0)
     }
 
     func testUnreachableNASDeletesNothing() async throws {
@@ -67,7 +114,7 @@ final class DeletionVerifierTests: XCTestCase {
         await remote.put(Data(count: 100), at: builder.path(for: asset(1)))
         await remote.setAvailable(false)
         do {
-            _ = try await DeletionVerifier(remote: remote, pathBuilder: builder).verify([candidate(1)])
+            _ = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick).verify([candidate(1)])
             XCTFail("Ohne NAS darf die Prüfung nicht gelingen")
         } catch {}
     }

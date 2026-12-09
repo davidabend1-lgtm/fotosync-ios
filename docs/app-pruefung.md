@@ -31,7 +31,7 @@ Permissions:
 
 Free up space (optional): the user can delete backed-up photos from the iPhone or replace
 them with smaller copies. Before that, the app verifies on the NAS that every file exists
-with the same size; deletion always goes through the iOS system confirmation.
+with the same size and, by default, the same SHA-256 checksum (read back from the NAS); deletion always goes through the iOS system confirmation.
 
 Background: backups run overnight with BGProcessingTask while charging, and
 "Back up now" starts at once and uses BGContinuedProcessingTask so it can finish with system progress UI.

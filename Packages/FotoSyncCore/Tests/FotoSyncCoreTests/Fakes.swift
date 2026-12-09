@@ -51,6 +51,13 @@ actor FakeRemoteStorage: RemoteStorage {
         return files[path].map { Int64($0.count) }
     }
 
+    private(set) var checksumReads = 0
+    func sha256(at path: String) async throws -> String? {
+        guard available else { throw NotReachable() }
+        checksumReads += 1
+        return files[path].map(Checksum.sha256)
+    }
+
     func fileNames(inDirectory path: String) async throws -> Set<String>? {
         guard supportsListing else { return nil }
         guard available else { throw NotReachable() }

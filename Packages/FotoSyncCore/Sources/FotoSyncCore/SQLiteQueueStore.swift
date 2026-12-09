@@ -42,6 +42,11 @@ public actor SQLiteQueueStore: QueueStore {
                 last_error TEXT
             );
             CREATE INDEX IF NOT EXISTS entries_state_creation ON entries(state, creation);
+            CREATE TABLE IF NOT EXISTS fingerprints (
+                id TEXT PRIMARY KEY,
+                size INTEGER NOT NULL,
+                sha256 TEXT NOT NULL
+            );
             """)
     }
 
@@ -162,6 +167,29 @@ public actor SQLiteQueueStore: QueueStore {
             if let c = sqlite3_column_text(stmt, 0) { ids.insert(String(cString: c)) }
         }
         return ids
+    }
+
+    public func recordFingerprint(_ fingerprint: Fingerprint) async throws {
+        let stmt = try prepare("INSERT OR REPLACE INTO fingerprints (id, size, sha256) VALUES (?, ?, ?)")
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, fingerprint.id, -1, Self.transient)
+        sqlite3_bind_int64(stmt, 2, fingerprint.size)
+        sqlite3_bind_text(stmt, 3, fingerprint.sha256, -1, Self.transient)
+        try step(stmt)
+    }
+
+    public func fingerprints(for ids: [String]) async throws -> [String: Fingerprint] {
+        let stmt = try prepare("SELECT size, sha256 FROM fingerprints WHERE id = ?")
+        defer { sqlite3_finalize(stmt) }
+        var result: [String: Fingerprint] = [:]
+        for id in ids {
+            sqlite3_reset(stmt)
+            sqlite3_bind_text(stmt, 1, id, -1, Self.transient)
+            if sqlite3_step(stmt) == SQLITE_ROW, let c = sqlite3_column_text(stmt, 1) {
+                result[id] = Fingerprint(id: id, size: sqlite3_column_int64(stmt, 0), sha256: String(cString: c))
+            }
+        }
+        return result
     }
 
     /// Zielpfade der Einträge mit diesen IDs (für die Prüfung vor dem Löschen vom iPhone).

@@ -13,6 +13,28 @@ public protocol QueueStore: Sendable {
     /// Setzt Einträge, die bei einem Absturz auf `uploading` hängen blieben, zurück.
     func resetInterrupted() async throws -> Int
     func stats() async throws -> QueueStats
+    /// Merkt sich Grösse und Prüfsumme einer gesicherten Datei (für die Prüfung vor dem Löschen).
+    func recordFingerprint(_ fingerprint: Fingerprint) async throws
+    /// Gespeicherte Prüfsummen zu diesen Eintrags-IDs.
+    func fingerprints(for ids: [String]) async throws -> [String: Fingerprint]
+}
+
+/// Grösse und SHA-256 einer Datei, so wie sie aufs NAS geschrieben wurde.
+public struct Fingerprint: Sendable, Equatable {
+    public let id: String
+    public let size: Int64
+    public let sha256: String
+
+    public init(id: String, size: Int64, sha256: String) {
+        self.id = id
+        self.size = size
+        self.sha256 = sha256
+    }
+}
+
+extension QueueStore {
+    public func recordFingerprint(_ fingerprint: Fingerprint) async throws {}
+    public func fingerprints(for ids: [String]) async throws -> [String: Fingerprint] { [:] }
 }
 
 /// Das NAS. In der App: SMB über AMSMB2 oder SMBClient.
@@ -32,6 +54,8 @@ public protocol RemoteStorage: Sendable {
     func fileNames(inDirectory path: String) async throws -> Set<String>?
     /// Setzt Erstell- und Änderungsdatum der Datei (Aufnahmedatum des Fotos).
     func setFileDate(_ date: Date, at path: String) async throws
+    /// SHA-256 des Inhalts einer Datei auf dem NAS (ganz gelesen). `nil`: nicht unterstützt.
+    func sha256(at path: String) async throws -> String?
     /// Wie `write`, setzt danach das Datei-Datum. Das NAS kann beides in einem Zug erledigen.
     func write(from localFile: URL, to path: String, offset: Int64, fileDate: Date) async throws
 }
@@ -39,6 +63,7 @@ public protocol RemoteStorage: Sendable {
 public extension RemoteStorage {
     func fileNames(inDirectory path: String) async throws -> Set<String>? { nil }
     func setFileDate(_ date: Date, at path: String) async throws {}
+    func sha256(at path: String) async throws -> String? { nil }
     func write(from localFile: URL, to path: String, offset: Int64, fileDate: Date) async throws {
         try await write(from: localFile, to: path, offset: offset)
         try? await setFileDate(fileDate, at: path)
