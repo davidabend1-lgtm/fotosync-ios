@@ -1,0 +1,53 @@
+# FotoNest: App-Prüfung bei Apple
+
+Apples Prüfer haben kein NAS im Heimnetz. Ohne Hinweise und Video lehnen sie Apps wie
+FotoNest oft mit „App funktioniert nicht“ (Richtlinie 2.1) ab. Darum in App Store Connect
+unter *App-Prüfung > Hinweise* den englischen Text unten einfügen und das Video verlinken
+oder anhängen. Ein Demo-Konto ist nicht nötig, die App hat keine Anmeldung: bei
+„Anmeldung erforderlich“ das Häkchen weglassen.
+
+## Hinweise für die Prüfer (Englisch, zum Einfügen)
+
+```
+FotoNest backs up the user's photos and videos to their own NAS (network storage) on
+their home network over SMB2/SMB3, for example the USB storage of a FRITZ!Box router.
+There is no server, no account and no sign-in. Photos are never sent anywhere except
+to the NAS address the user enters.
+
+Testing without a NAS: the app needs an SMB share on the local network to back up.
+A short screen recording of the full flow on a real iPhone with a FRITZ!Box is
+attached / available here: <LINK ZUM VIDEO>
+
+If you have an SMB share available (e.g. macOS: System Settings > General > Sharing >
+File Sharing, add a folder and a user), enter in FotoNest:
+  Address: the Mac's IP address, Share: the shared folder name,
+  User and password: the macOS user, then tap "Test connection" and "Back up now".
+
+Permissions:
+- Photos: to read and back up photos and videos (limited access is supported).
+- Local Network: to reach the NAS on the home network.
+- Notifications (optional): reminder if no backup ran for several days.
+- Contacts (optional, off by default): only if the user turns on "Contacts (vCard)".
+
+Background: backups run overnight with BGProcessingTask while charging, and
+"Back up now" starts at once and uses BGContinuedProcessingTask so it can finish with system progress UI.
+
+Encryption: SMB3 encryption (AES via Apple's CommonCrypto) to the user's own NAS only.
+```
+
+## Drehbuch fürs Prüfvideo (1 bis 2 Minuten)
+
+Mit der Bildschirmaufnahme des iPhones (Kontrollzentrum) aufnehmen, ohne Ton.
+App-Sprache vorher auf Englisch stellen (iOS-Einstellungen > FotoNest > Sprache),
+damit die Prüfer alles lesen können. Passwort nicht zeigen.
+
+1. FotoNest frisch öffnen: Begrüssung, „Los geht's“, Fotozugriff erlauben.
+2. Einstellungen: Vorname, Adresse `fritz.nas`, Freigabe `FRITZ.NAS`, Benutzer,
+   Passwort eintragen, „Verbindung testen“ antippen, grünes Ergebnis zeigen.
+3. Zurück zur Startseite, „Jetzt sichern“ antippen, Fortschritt einige Sekunden zeigen.
+4. In die Dateien-App wechseln, Netzlaufwerk der FRITZ!Box öffnen und den Ordner
+   `Fotos/<Vorname>/<Jahr>/<Monat>` mit den gerade gesicherten Fotos zeigen.
+5. Zurück in FotoNest: „Alles gesichert“.
+
+Das Video z. B. als nicht gelistetes YouTube-Video hochladen und den Link oben einsetzen,
+oder in App Store Connect bei den Prüfhinweisen als Anhang hinzufügen.

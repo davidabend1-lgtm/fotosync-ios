@@ -1,11 +1,16 @@
 import SwiftUI
 
-/// Links, die vor dem App-Store-Start eingetragen werden müssen (siehe README, „Verkauf“).
+/// Datenschutz- und Hilfeseite, veröffentlicht mit GitHub Pages aus dem Ordner `docs/`
+/// (Repository-Einstellungen > Pages > Branch `main`, Ordner `/docs`).
+/// Deutsch für Deutsch, sonst die englische Fassung.
 enum AppLinks {
+    static let base = "https://davidabend1-lgtm.github.io/fotosync-ios/"
+    private static var german: Bool { AppLanguage.code == "de" }
+
     /// Datenschutzerklärung. Pflicht: muss auch in der App erreichbar sein.
-    static let privacyPolicy: URL? = nil
+    static var privacyPolicy: URL? { URL(string: base + (german ? "datenschutz.html" : "en/privacy.html")) }
     /// Support-Seite bzw. Kontakt. Pflicht in App Store Connect.
-    static let support: URL? = nil
+    static var support: URL? { URL(string: base + (german ? "support.html" : "en/support.html")) }
 }
 
 /// Abschnitt „Über FotoNest“ in den Einstellungen.
