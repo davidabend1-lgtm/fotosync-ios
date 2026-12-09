@@ -64,6 +64,14 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertEqual(stats.done, 1)
     }
 
+    func testRemotePathsForDeletionCheck() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        _ = try await store.insertIfMissing((0..<3).map { entry($0) })
+        let ids = makeAssets(3).map(\.id)
+        let paths = try await store.remotePaths(for: [ids[0], ids[2], "unbekannt"])
+        XCTAssertEqual(paths, [ids[0]: "Fotos/0", ids[2]: "Fotos/2"])
+    }
+
     func testAllIdentifiersListsEveryEntry() async throws {
         let store = try SQLiteQueueStore(url: url)
         _ = try await store.insertIfMissing((0..<5).map { entry($0) })

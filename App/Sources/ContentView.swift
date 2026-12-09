@@ -41,6 +41,27 @@ struct ContentView: View {
                     TransferModeCard()
                         .id(transferRevision) // nach Einstellungen/Popup neu laden
                     NightlyCard(settings: SyncSettings.load())
+                    NavigationLink {
+                        SpaceSaverView()
+                    } label: {
+                        Card {
+                            HStack(spacing: 12) {
+                                Image(systemName: "externaldrive.badge.checkmark")
+                                    .font(.title2)
+                                    .foregroundStyle(Theme.accent)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Speicher freigeben").font(.headline)
+                                    Text("Gesicherte Fotos und Videos vom iPhone löschen oder verkleinern")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(sync.isRunning)
                     if !BackgroundSync.backgroundTasksUsable {
                         backgroundHintCard
                     }

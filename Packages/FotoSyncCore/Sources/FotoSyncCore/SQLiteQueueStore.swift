@@ -164,6 +164,21 @@ public actor SQLiteQueueStore: QueueStore {
         return ids
     }
 
+    /// Zielpfade der Einträge mit diesen IDs (für die Prüfung vor dem Löschen vom iPhone).
+    public func remotePaths(for ids: [String]) throws -> [String: String] {
+        let stmt = try prepare("SELECT remote_path FROM entries WHERE id = ?")
+        defer { sqlite3_finalize(stmt) }
+        var result: [String: String] = [:]
+        for id in ids {
+            sqlite3_reset(stmt)
+            sqlite3_bind_text(stmt, 1, id, -1, Self.transient)
+            if sqlite3_step(stmt) == SQLITE_ROW, let c = sqlite3_column_text(stmt, 0) {
+                result[id] = String(cString: c)
+            }
+        }
+        return result
+    }
+
     /// Die zuletzt fehlgeschlagenen Einträge, für die Fehlerliste in der App.
     public func failedEntries(limit: Int = 100) throws -> [QueueEntry] {
         let stmt = try prepare("""

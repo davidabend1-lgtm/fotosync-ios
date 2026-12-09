@@ -29,6 +29,10 @@ Permissions:
 - Notifications (optional): reminder if no backup ran for several days.
 - Contacts (optional, off by default): only if the user turns on "Contacts (vCard)".
 
+Free up space (optional): the user can delete backed-up photos from the iPhone or replace
+them with smaller copies. Before that, the app verifies on the NAS that every file exists
+with the same size; deletion always goes through the iOS system confirmation.
+
 Background: backups run overnight with BGProcessingTask while charging, and
 "Back up now" starts at once and uses BGContinuedProcessingTask so it can finish with system progress UI.
 
