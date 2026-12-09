@@ -323,6 +323,12 @@
   "fr": "Désactivé",
   "it": "Disattivato"
  },
+ "Auswahl aufheben": {
+  "en": "Deselect",
+  "es": "Deseleccionar",
+  "fr": "Désélectionner",
+  "it": "Deseleziona"
+ },
  "Auswahl ist schon gesichert oder bereits in der Warteschlange.": {
   "en": "Selection is already backed up or already queued.",
   "es": "La selección ya está guardada o ya está en la cola.",
@@ -491,6 +497,12 @@
   "fr": "Activez la mémoire USB dans la liste si elle est désactivée.",
   "it": "Attiva la memoria USB nell'elenco se è disattivata."
  },
+ "Der Bildschirm bleibt während der Prüfung an. Bitte die App offen lassen.": {
+  "en": "The screen stays on during the check. Please keep the app open.",
+  "es": "La pantalla permanece encendida durante la comprobación. Mantén la app abierta.",
+  "fr": "L’écran reste allumé pendant la vérification. Veuillez laisser l’app ouverte.",
+  "it": "Lo schermo resta acceso durante la verifica. Tieni aperta l’app."
+ },
  "Der Fernanschluss für Speicher muss aus sein, sonst ist der Speicher für das NAS gesperrt.": {
   "en": "The remote connection for storage must be off, otherwise the storage is locked for the NAS.",
   "es": "La conexión remota para almacenamiento debe estar desactivada; si no, el almacenamiento queda bloqueado para el NAS.",
@@ -605,6 +617,12 @@
   "fr": "Vider la sélection",
   "it": "Svuota la selezione"
  },
+ "Einzeln auswählen": {
+  "en": "Select",
+  "es": "Seleccionar",
+  "fr": "Sélectionner",
+  "it": "Seleziona"
+ },
  "Einzelne Fotos": {
   "en": "Individual photos",
   "es": "Fotos sueltas",
@@ -701,6 +719,12 @@
   "fr": "Échec : %@",
   "it": "Non riuscito: %@"
  },
+ "Fertig": {
+  "en": "Done",
+  "es": "OK",
+  "fr": "OK",
+  "it": "Fine"
+ },
  "Festplatte am USB-3-Anschluss verwenden. Im WLAN nahe an der FRITZ!Box ist die Sicherung deutlich schneller.": {
   "en": "Use a hard drive on the USB 3 port. Close to the FRITZ!Box on Wi‑Fi, the backup is much faster.",
   "es": "Usa un disco duro en el puerto USB 3. Cerca de la FRITZ!Box en la wifi, la copia es mucho más rápida.",
@@ -796,6 +820,12 @@
   "es": "Buscando fotos …",
   "fr": "Recherche des photos …",
   "it": "Ricerca delle foto …"
+ },
+ "Fotos werden gesucht: %lld von %lld …": {
+  "en": "Finding photos: %1$lld of %2$lld …",
+  "es": "Buscando fotos: %1$lld de %2$lld …",
+  "fr": "Recherche des photos : %1$lld sur %2$lld …",
+  "it": "Ricerca foto: %1$lld di %2$lld …"
  },
  "Freigabe": {
   "en": "Share",
@@ -1048,6 +1078,12 @@
   "es": "Contactos (vCard)",
   "fr": "Contacts (vCard)",
   "it": "Contatti (vCard)"
+ },
+ "Kreis antippen, um das ganze Jahr auszuwählen. Jahreszahl antippen, um die Fotos anzusehen und einzelne auszuwählen.": {
+  "en": "Tap the circle to select the whole year. Tap the year to view its photos and select individual ones.",
+  "es": "Toca el círculo para seleccionar todo el año. Toca el año para ver sus fotos y elegir algunas.",
+  "fr": "Touchez le cercle pour sélectionner toute l’année. Touchez l’année pour voir ses photos et en choisir certaines.",
+  "it": "Tocca il cerchio per selezionare l’intero anno. Tocca l’anno per vedere le foto e sceglierne alcune."
  },
  "Lange Videos (ab 1 Minute)": {
   "en": "Long videos (1 minute or more)",
@@ -1432,6 +1468,12 @@
   "es": "Comprobando %1$lld de %2$lld …",
   "fr": "Vérification de %1$lld sur %2$lld …",
   "it": "Verifica di %1$lld su %2$lld …"
+ },
+ "Prüfung abgebrochen.": {
+  "en": "Check cancelled.",
+  "es": "Comprobación cancelada.",
+  "fr": "Vérification annulée.",
+  "it": "Verifica annullata."
  },
  "Prüfung nicht möglich: %@": {
   "en": "Check not possible: %@",

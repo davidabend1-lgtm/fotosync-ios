@@ -118,4 +118,38 @@ final class DeletionVerifierTests: XCTestCase {
             XCTFail("Ohne NAS darf die Prüfung nicht gelingen")
         } catch {}
     }
+
+    /// Viele Fotos, parallel geprüft: Reihenfolge, Fortschritt und Ergebnis stimmen.
+    func testManyPhotosInParallelKeepOrderAndProgress() async throws {
+        let remote = FakeRemoteStorage()
+        for n in 0..<300 where n % 3 != 0 {
+            await remote.put(Data(count: 100), at: builder.path(for: asset(n)))
+        }
+        let counter = ProgressCounter()
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick)
+            .verify((0..<300).map { candidate($0) }, parallel: 4) { done in counter.set(done) }
+        XCTAssertEqual(report.safeIDs, (0..<300).filter { $0 % 3 != 0 }.map { "P\($0)" })
+        XCTAssertEqual(report.notBackedUp, (0..<300).filter { $0 % 3 == 0 }.map { "P\($0)" })
+        XCTAssertEqual(report.safeBytes, 200 * 100)
+        XCTAssertEqual(counter.value, 300)
+    }
+
+    /// Abbrechen beendet die Prüfung mit einem Fehler statt mit einem halben Ergebnis.
+    func testCancelStopsVerification() async throws {
+        let remote = FakeRemoteStorage()
+        let verifier = DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick)
+        let task = Task { try await verifier.verify((0..<2000).map { candidate($0) }) }
+        task.cancel()
+        do {
+            _ = try await task.value
+            XCTFail("Abbruch erwartet")
+        } catch is CancellationError {}
+    }
+}
+
+final class ProgressCounter: @unchecked Sendable {
+    private let lock = NSLock()
+    private var highest = 0
+    var value: Int { lock.withLock { highest } }
+    func set(_ v: Int) { lock.withLock { highest = max(highest, v) } }
 }

@@ -1513,6 +1513,34 @@
         }
       }
     },
+    "Auswahl aufheben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deselect"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deseleccionar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désélectionner"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deseleziona"
+          }
+        }
+      }
+    },
     "Auswahl ist schon gesichert oder bereits in der Warteschlange.": {
       "localizations": {
         "en": {
@@ -2297,6 +2325,34 @@
         }
       }
     },
+    "Der Bildschirm bleibt während der Prüfung an. Bitte die App offen lassen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen stays on during the check. Please keep the app open."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pantalla permanece encendida durante la comprobación. Mantén la app abierta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’écran reste allumé pendant la vérification. Veuillez laisser l’app ouverte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo schermo resta acceso durante la verifica. Tieni aperta l’app."
+          }
+        }
+      }
+    },
     "Der Fernanschluss für Speicher muss aus sein, sonst ist der Speicher für das NAS gesperrt.": {
       "localizations": {
         "en": {
@@ -2829,6 +2885,34 @@
         }
       }
     },
+    "Einzeln auswählen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona"
+          }
+        }
+      }
+    },
     "Einzelne Fotos": {
       "localizations": {
         "en": {
@@ -3277,6 +3361,34 @@
         }
       }
     },
+    "Fertig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine"
+          }
+        }
+      }
+    },
     "Festplatte am USB-3-Anschluss verwenden. Im WLAN nahe an der FRITZ!Box ist die Sicherung deutlich schneller.": {
       "localizations": {
         "en": {
@@ -3721,6 +3833,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ricerca delle foto …"
+          }
+        }
+      }
+    },
+    "Fotos werden gesucht: %lld von %lld …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finding photos: %1$lld of %2$lld …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando fotos: %1$lld de %2$lld …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des photos : %1$lld sur %2$lld …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca foto: %1$lld di %2$lld …"
           }
         }
       }
@@ -4897,6 +5037,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contatti (vCard)"
+          }
+        }
+      }
+    },
+    "Kreis antippen, um das ganze Jahr auszuwählen. Jahreszahl antippen, um die Fotos anzusehen und einzelne auszuwählen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the circle to select the whole year. Tap the year to view its photos and select individual ones."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el círculo para seleccionar todo el año. Toca el año para ver sus fotos y elegir algunas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez le cercle pour sélectionner toute l’année. Touchez l’année pour voir ses photos et en choisir certaines."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca il cerchio per selezionare l’intero anno. Tocca l’anno per vedere le foto e sceglierne alcune."
           }
         }
       }
@@ -6689,6 +6857,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verifica di %1$lld su %2$lld …"
+          }
+        }
+      }
+    },
+    "Prüfung abgebrochen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check cancelled."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobación cancelada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification annulée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica annullata."
           }
         }
       }
