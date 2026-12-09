@@ -134,6 +134,35 @@ final class DeletionVerifierTests: XCTestCase {
         XCTAssertEqual(counter.value, 300)
     }
 
+    /// Lasttest: 3000 Fotos gründlich, die Hälfte ohne gespeicherte Prüfsumme (lokal
+    /// berechnet, parallel). Das NAS wird dabei nie gleichzeitig gefragt.
+    func testLoadThousandsContentCheckNeverOverlapsNASReads() async throws {
+        let remote = FakeRemoteStorage()
+        await remote.setReadDelay(20_000)
+        let count = 3000
+        var prints: [String: Fingerprint] = [:]
+        for n in 0..<count {
+            let data = Data(repeating: UInt8(n % 251), count: 100)
+            await remote.put(n == 7 ? Data(repeating: 9, count: 100) : data, at: builder.path(for: asset(n)))
+            if n.isMultiple(of: 2) {
+                prints[asset(n).id] = Fingerprint(id: asset(n).id, size: 100, sha256: Checksum.sha256(data))
+            }
+        }
+        let local: DeletionVerifier.LocalChecksum = { descriptor in
+            let n = Int(descriptor.id.dropFirst())!
+            try? await Task.sleep(nanoseconds: 10_000)
+            return Fingerprint(id: descriptor.id, size: 100,
+                               sha256: Checksum.sha256(Data(repeating: UInt8(n % 251), count: 100)))
+        }
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .content,
+                                                localChecksum: local)
+            .verify((0..<count).map { candidate($0, size: nil) }, fingerprints: prints, parallel: 3)
+        XCTAssertEqual(report.safeIDs.count, count - 1)
+        XCTAssertEqual(report.contentMismatch, ["P7"])
+        let overlap = await remote.maxInFlight
+        XCTAssertEqual(overlap, 1)
+    }
+
     /// Abbrechen beendet die Prüfung mit einem Fehler statt mit einem halben Ergebnis.
     func testCancelStopsVerification() async throws {
         let remote = FakeRemoteStorage()

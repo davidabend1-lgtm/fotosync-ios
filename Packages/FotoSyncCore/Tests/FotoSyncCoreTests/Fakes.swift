@@ -52,9 +52,18 @@ actor FakeRemoteStorage: RemoteStorage {
     }
 
     private(set) var checksumReads = 0
+    private(set) var maxInFlight = 0
+    private var inFlight = 0
+    var readDelayNanos: UInt64 = 0
+    func setReadDelay(_ nanos: UInt64) { readDelayNanos = nanos }
     func sha256(at path: String) async throws -> String? {
         guard available else { throw NotReachable() }
         checksumReads += 1
+        // Gleichzeitige Zugriffe sichtbar machen (das echte NAS hat nur eine Sitzung).
+        inFlight += 1
+        maxInFlight = max(maxInFlight, inFlight)
+        defer { inFlight -= 1 }
+        if readDelayNanos > 0 { try? await Task.sleep(nanoseconds: readDelayNanos) }
         return files[path].map(Checksum.sha256)
     }
 
