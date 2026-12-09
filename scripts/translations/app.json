@@ -515,6 +515,12 @@
   "fr": "La FRITZ!Box 7590 n'a pas de mémoire intégrée suffisante pour une sauvegarde.",
   "it": "La FRITZ!Box 7590 non ha una memoria interna sufficiente per un backup."
  },
+ "Die Fotos wurden seit der Prüfung geändert. Bitte zuerst sichern und erneut prüfen.": {
+  "en": "The photos were changed since the check. Please back them up first and check again.",
+  "es": "Las fotos han cambiado desde la comprobación. Guárdalas primero y vuelve a comprobar.",
+  "fr": "Les photos ont été modifiées depuis la vérification. Sauvegardez-les d’abord, puis vérifiez à nouveau.",
+  "it": "Le foto sono state modificate dopo la verifica. Esegui prima il backup e verifica di nuovo."
+ },
  "Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.": {
   "en": "The originals are removed from the iPhone and stay on the NAS. iOS will ask you once more.",
   "es": "Los originales desaparecen del iPhone y siguen en el NAS. iOS te lo preguntará otra vez.",
@@ -821,11 +827,11 @@
   "fr": "Pour beaucoup de photos et vidéos, prenez un disque dur ; une clé est vite pleine et lente.",
   "it": "Per molte foto e video usa un disco rigido; una chiavetta si riempie presto ed è lenta."
  },
- "Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone.": {
-  "en": "Only items that are completely on the NAS (file present, same size) are deleted. Everything else stays on the iPhone.",
-  "es": "Solo se elimina lo que está completo en el NAS (archivo presente, mismo tamaño). Lo demás se queda en el iPhone.",
-  "fr": "Seuls les éléments entièrement présents sur le NAS (fichier présent, même taille) sont supprimés. Tout le reste reste sur l’iPhone.",
-  "it": "Viene eliminato solo ciò che è completo sul NAS (file presente, stessa dimensione). Il resto rimane sull’iPhone."
+ "Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.": {
+  "en": "Only items that are completely on the NAS (file present, same size) are deleted. Everything else stays on the iPhone. Note: photos in a shared iCloud library also disappear for the other participants.",
+  "es": "Solo se elimina lo que está completo en el NAS (archivo presente, mismo tamaño). Lo demás se queda en el iPhone. Atención: las fotos de una fototeca compartida de iCloud también desaparecen para los demás participantes.",
+  "fr": "Seuls les éléments entièrement présents sur le NAS (fichier présent, même taille) sont supprimés. Tout le reste reste sur l’iPhone. Attention : les photos d’une photothèque partagée iCloud disparaissent aussi pour les autres participants.",
+  "it": "Viene eliminato solo ciò che è completo sul NAS (file presente, stessa dimensione). Il resto rimane sull’iPhone. Attenzione: le foto di una libreria condivisa di iCloud spariscono anche per gli altri partecipanti."
  },
  "Geschwindigkeit: %@.": {
   "en": "Speed: %@.",

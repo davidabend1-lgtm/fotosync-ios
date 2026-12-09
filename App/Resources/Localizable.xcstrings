@@ -2409,6 +2409,34 @@
         }
       }
     },
+    "Die Fotos wurden seit der Prüfung geändert. Bitte zuerst sichern und erneut prüfen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos were changed since the check. Please back them up first and check again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos han cambiado desde la comprobación. Guárdalas primero y vuelve a comprobar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les photos ont été modifiées depuis la vérification. Sauvegardez-les d’abord, puis vérifiez à nouveau."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le foto sono state modificate dopo la verifica. Esegui prima il backup e verifica di nuovo."
+          }
+        }
+      }
+    },
     "Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.": {
       "localizations": {
         "en": {
@@ -3837,30 +3865,30 @@
         }
       }
     },
-    "Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone.": {
+    "Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only items that are completely on the NAS (file present, same size) are deleted. Everything else stays on the iPhone."
+            "value": "Only items that are completely on the NAS (file present, same size) are deleted. Everything else stays on the iPhone. Note: photos in a shared iCloud library also disappear for the other participants."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo se elimina lo que está completo en el NAS (archivo presente, mismo tamaño). Lo demás se queda en el iPhone."
+            "value": "Solo se elimina lo que está completo en el NAS (archivo presente, mismo tamaño). Lo demás se queda en el iPhone. Atención: las fotos de una fototeca compartida de iCloud también desaparecen para los demás participantes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seuls les éléments entièrement présents sur le NAS (fichier présent, même taille) sont supprimés. Tout le reste reste sur l’iPhone."
+            "value": "Seuls les éléments entièrement présents sur le NAS (fichier présent, même taille) sont supprimés. Tout le reste reste sur l’iPhone. Attention : les photos d’une photothèque partagée iCloud disparaissent aussi pour les autres participants."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Viene eliminato solo ciò che è completo sul NAS (file presente, stessa dimensione). Il resto rimane sull’iPhone."
+            "value": "Viene eliminato solo ciò che è completo sul NAS (file presente, stessa dimensione). Il resto rimane sull’iPhone. Attenzione: le foto di una libreria condivisa di iCloud spariscono anche per gli altri partecipanti."
           }
         }
       }

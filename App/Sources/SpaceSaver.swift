@@ -102,6 +102,7 @@ final class SpaceSaverModel {
     private(set) var yearCounts: [YearCount] = []
     private(set) var report: DeletionReport?
     private var checkedAction: SpaceAction = .delete
+    private var checkedAt = Date()
 
     var hasSelection: Bool { !selectedYears.isEmpty || !pickedIDs.isEmpty }
     var isBusy: Bool {
@@ -156,6 +157,7 @@ final class SpaceSaverModel {
         let keepFavorites = self.keepFavorites
         let variants = settings.photoVariants
         checkedAction = action
+        checkedAt = Date()
         step = .checking(done: 0, total: 0)
         report = nil
 
@@ -194,6 +196,8 @@ final class SpaceSaverModel {
         let copies = ShrunkCopies.load()
         var seen = Set<String>()
         var assets: [PHAsset] = []
+        // Von Hand ausgewählte Fotos gelten auch, wenn sie Favoriten sind.
+        let pickedSet = Set(picked)
         let calendar = Calendar.current
         if !years.isEmpty {
             PHAsset.fetchAssets(with: nil).enumerateObjects { asset, _, _ in
@@ -208,7 +212,7 @@ final class SpaceSaverModel {
         }
         return assets.compactMap { asset in
             guard media.matches(asset), !copies.contains(asset.localIdentifier),
-                  !(keepFavorites && asset.isFavorite),
+                  !(keepFavorites && asset.isFavorite && !pickedSet.contains(asset.localIdentifier)),
                   seen.insert(asset.localIdentifier).inserted else { return nil }
             let candidate = PhotoLibrary.deletionCandidate(for: asset, variants: variants)
             return media.matches(candidate) ? candidate : nil
@@ -218,7 +222,12 @@ final class SpaceSaverModel {
     /// Löscht die geprüften Fotos oder ersetzt sie durch kleinere Kopien. iOS fragt vorher nach.
     func perform() async {
         guard let report, !report.safeIDs.isEmpty else { return }
-        let ids = report.safeIDs
+        // Seit der Prüfung bearbeitete Fotos (neue Fassung noch nicht auf dem NAS) bleiben.
+        let ids = Self.unchanged(report.safeIDs, since: checkedAt)
+        guard !ids.isEmpty else {
+            step = .failed(String(localized: "Die Fotos wurden seit der Prüfung geändert. Bitte zuerst sichern und erneut prüfen."))
+            return
+        }
         do {
             switch checkedAction {
             case .delete:
@@ -235,6 +244,14 @@ final class SpaceSaverModel {
         } catch {
             step = .failed(Self.describe(error))
         }
+    }
+
+    private static func unchanged(_ ids: [String], since date: Date) -> [String] {
+        var result: [String] = []
+        PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil).enumerateObjects { asset, _, _ in
+            if (asset.modificationDate ?? .distantPast) <= date { result.append(asset.localIdentifier) }
+        }
+        return result
     }
 
     private static func describe(_ error: Error) -> String {
@@ -391,7 +408,7 @@ struct SpaceSaverView: View {
                 Toggle("Favoriten behalten", isOn: $model.keepFavorites)
             } footer: {
                 Text(model.action == .delete
-                     ? LocalizedStringKey("Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone.")
+                     ? LocalizedStringKey("Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.")
                      : LocalizedStringKey("Fotos werden durch eine Kopie mit etwa 4 Megapixeln ersetzt, Videos durch eine Fassung in Full HD. Aufnahmedatum, Ort, Favorit und Alben bleiben. Live Photos werden zu normalen Fotos, Bearbeitungen werden fest übernommen. Ersetzt wird nur, was vollständig auf dem NAS liegt."))
             }
 
