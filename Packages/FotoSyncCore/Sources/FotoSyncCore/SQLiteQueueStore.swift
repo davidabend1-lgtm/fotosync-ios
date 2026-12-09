@@ -192,6 +192,20 @@ public actor SQLiteQueueStore: QueueStore {
         return result
     }
 
+    /// Die IDs, die laut Warteschlange fertig auf das NAS hochgeladen wurden
+    /// (für "Ohne Prüfung löschen": kein Zugriff aufs NAS).
+    public func doneIDs(among ids: [String]) throws -> Set<String> {
+        let stmt = try prepare("SELECT 1 FROM entries WHERE id = ? AND state = \(StateCode.done.rawValue)")
+        defer { sqlite3_finalize(stmt) }
+        var result = Set<String>()
+        for id in ids {
+            sqlite3_reset(stmt)
+            sqlite3_bind_text(stmt, 1, id, -1, Self.transient)
+            if sqlite3_step(stmt) == SQLITE_ROW { result.insert(id) }
+        }
+        return result
+    }
+
     /// Zielpfade der Einträge mit diesen IDs (für die Prüfung vor dem Löschen vom iPhone).
     public func remotePaths(for ids: [String]) throws -> [String: String] {
         let stmt = try prepare("SELECT remote_path FROM entries WHERE id = ?")

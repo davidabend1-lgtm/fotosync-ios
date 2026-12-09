@@ -119,6 +119,12 @@
   "fr": "%lld sauvegardés",
   "it": "%lld salvati"
  },
+ "%lld nicht gesicherte bleiben auf dem iPhone.": {
+  "en": "%lld not backed up stay on the iPhone.",
+  "es": "%lld sin copia se quedan en el iPhone.",
+  "fr": "%lld non sauvegardées restent sur l’iPhone.",
+  "it": "%lld non salvate restano sull’iPhone."
+ },
  "%lld schon vorhanden": {
   "en": "%lld already there",
   "es": "%lld ya existentes",
@@ -875,6 +881,12 @@
   "fr": "Seuls les éléments entièrement présents sur le NAS (fichier présent, même taille) sont supprimés. Tout le reste reste sur l’iPhone. Attention : les photos d’une photothèque partagée iCloud disparaissent aussi pour les autres participants.",
   "it": "Viene eliminato solo ciò che è completo sul NAS (file presente, stessa dimensione). Il resto rimane sull’iPhone. Attenzione: le foto di una libreria condivisa di iCloud spariscono anche per gli altri partecipanti."
  },
+ "Gelöscht wird, was FotoNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.": {
+  "en": "Deletes what FotoNest’s own records show as fully uploaded. It does not check whether the files are still on the NAS and intact. Photos that were not backed up stay on the iPhone.",
+  "es": "Elimina lo que FotoNest ha subido por completo según su propio registro. No se comprueba si los archivos siguen en el NAS ni si están intactos. Las fotos sin copia se quedan en el iPhone.",
+  "fr": "Supprime ce que FotoNest a entièrement transféré selon ses propres registres. La présence et l’intégrité des fichiers sur le NAS ne sont pas vérifiées. Les photos non sauvegardées restent sur l’iPhone.",
+  "it": "Elimina ciò che FotoNest ha caricato completamente secondo il proprio registro. Non verifica se i file sono ancora sul NAS e integri. Le foto non salvate restano sull’iPhone."
+ },
  "Geschwindigkeit: %@.": {
   "en": "Speed: %@.",
   "es": "Velocidad: %@.",
@@ -1079,6 +1091,12 @@
   "fr": "Aucune des photos sélectionnées n’est encore entièrement sur le NAS. Sauvegardez-les d’abord.",
   "it": "Nessuna delle foto scelte è ancora completa sul NAS. Prima esegui il backup."
  },
+ "Keines der ausgewählten Fotos wurde von FotoNest gesichert. Es wurde nichts gelöscht.": {
+  "en": "None of the selected photos was backed up by FotoNest. Nothing was deleted.",
+  "es": "FotoNest no ha guardado ninguna de las fotos seleccionadas. No se ha eliminado nada.",
+  "fr": "Aucune des photos sélectionnées n’a été sauvegardée par FotoNest. Rien n’a été supprimé.",
+  "it": "Nessuna delle foto selezionate è stata salvata da FotoNest. Non è stato eliminato nulla."
+ },
  "Kleinere Kopie behalten": {
   "en": "Keep smaller copy",
   "es": "Conservar copia reducida",
@@ -1259,6 +1277,18 @@
   "fr": "Activer la fonction NAS",
   "it": "Attivare la funzione NAS"
  },
+ "Nach der Prüfung direkt ersetzen": {
+  "en": "Replace right after the check",
+  "es": "Reemplazar justo después de comprobar",
+  "fr": "Remplacer juste après la vérification",
+  "it": "Sostituisci subito dopo la verifica"
+ },
+ "Nach der Prüfung direkt löschen": {
+  "en": "Delete right after the check",
+  "es": "Eliminar justo después de comprobar",
+  "fr": "Supprimer juste après la vérification",
+  "it": "Elimina subito dopo la verifica"
+ },
  "Nachtlauf": {
   "en": "Nightly run",
   "es": "Copia nocturna",
@@ -1366,6 +1396,18 @@
   "es": "Pendientes",
   "fr": "En attente",
   "it": "In attesa"
+ },
+ "Ohne Prüfung löschen": {
+  "en": "Delete without checking",
+  "es": "Eliminar sin comprobar",
+  "fr": "Supprimer sans vérifier",
+  "it": "Elimina senza verificare"
+ },
+ "Ohne Prüfung löschen?": {
+  "en": "Delete without checking?",
+  "es": "¿Eliminar sin comprobar?",
+  "fr": "Supprimer sans vérifier ?",
+  "it": "Eliminare senza verificare?"
  },
  "Ohne Verschlüsselung ist es meist ein Vielfaches schneller.": {
   "en": "Without encryption it is usually several times faster.",
@@ -1810,6 +1852,12 @@
   "es": "Frecuencia",
   "fr": "Fréquence",
   "it": "Frequenza"
+ },
+ "Wird gelöscht … Bitte in der Rückfrage von iOS bestätigen.": {
+  "en": "Deleting … Please confirm in the iOS prompt.",
+  "es": "Eliminando … Confirma en el aviso de iOS.",
+  "fr": "Suppression … Veuillez confirmer dans la demande d’iOS.",
+  "it": "Eliminazione … Conferma nella richiesta di iOS."
  },
  "Wird in %@ angelegt.": {
   "en": "Will be created in %@.",

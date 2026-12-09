@@ -85,6 +85,8 @@ final class SpaceSaverModel {
         case checking(done: Int, total: Int)
         case checked
         case working(done: Int, total: Int)
+        /// Löschen läuft (iOS fragt gerade nach).
+        case deleting
         case finished(String)
         case failed(String)
     }
@@ -97,6 +99,8 @@ final class SpaceSaverModel {
     /// Inhalt jeder Datei vom NAS zurücklesen und vergleichen (SHA-256). Langsamer, aber
     /// der einzige Beweis, dass die Datei auf dem NAS unversehrt ist.
     var compareContent = true
+    /// Nach erfolgreicher Prüfung gleich löschen bzw. ersetzen (iOS fragt trotzdem nach).
+    var performAfterCheck = false
     var pickedIDs: [String] = []
     var step: Step = .choosing
     private(set) var yearCounts: [YearCount] = []
@@ -107,7 +111,7 @@ final class SpaceSaverModel {
     var hasSelection: Bool { !selectedYears.isEmpty || !pickedIDs.isEmpty }
     var isBusy: Bool {
         switch step {
-        case .searching, .checking, .working: return true
+        case .searching, .checking, .working, .deleting: return true
         default: return false
         }
     }
@@ -144,7 +148,84 @@ final class SpaceSaverModel {
             defer { UIApplication.shared.isIdleTimerDisabled = screenWasKeptOn }
             await check()
             checkTask = nil
+            if performAfterCheck, case .checked = step, let report, !report.safeIDs.isEmpty {
+                await perform(action)
+            }
         }
+    }
+
+    /// Löscht ohne Blick aufs NAS alles, was FotoNest laut eigener Liste fertig hochgeladen
+    /// hat (alle Dateien des Fotos). Der Rest bleibt. iOS fragt vor dem Löschen nach.
+    func startQuickDelete() {
+        guard !isBusy else { return }
+        step = .searching(done: 0, total: 0)
+        report = nil
+        checkTask = Task {
+            await quickDelete()
+            checkTask = nil
+        }
+    }
+
+    private func quickDelete() async {
+        let sync = SyncCoordinator.shared
+        guard !sync.isRunning else {
+            step = .failed(String(localized: "Es läuft gerade eine Sicherung. Bitte warten, bis sie fertig ist."))
+            return
+        }
+        checkedAt = Date()
+        guard let candidates = await searchCandidates(variants: SyncSettings.load().photoVariants) else { return }
+        do {
+            let store = try sync.queueStore()
+            let done = try await store.doneIDs(among: candidates.flatMap { $0.files.map(\.asset.id) })
+            var result = DeletionReport()
+            for candidate in candidates {
+                if !candidate.files.isEmpty && candidate.files.allSatisfy({ done.contains($0.asset.id) }) {
+                    result.safeIDs.append(candidate.id)
+                } else {
+                    result.notBackedUp.append(candidate.id)
+                }
+            }
+            report = result
+            guard !result.safeIDs.isEmpty else {
+                step = .failed(String(localized: "Keines der ausgewählten Fotos wurde von FotoNest gesichert. Es wurde nichts gelöscht."))
+                return
+            }
+            step = .checked
+            await perform(.delete)
+            if case .finished(let message) = step, !result.notBackedUp.isEmpty {
+                step = .finished(message + " " + String(localized: "\(result.notBackedUp.count) nicht gesicherte bleiben auf dem iPhone."))
+            }
+        } catch {
+            step = .failed(String(localized: "Fehlgeschlagen: \(ErrorText.describe(error))"))
+        }
+    }
+
+    /// Stellt die ausgewählten Fotos zusammen. `nil`: abgebrochen oder nichts gefunden
+    /// (Meldung steht dann schon da).
+    private func searchCandidates(variants: Set<PhotoVariant>) async -> [DeletionCandidate]? {
+        let years = selectedYears
+        let picked = pickedIDs
+        let media = self.media
+        let keepFavorites = self.keepFavorites
+        step = .searching(done: 0, total: 0)
+        let search = Task.detached(priority: .userInitiated) {
+            Self.candidates(years: years, picked: picked, media: media, keepFavorites: keepFavorites,
+                            variants: variants) { done, total in
+                Task { @MainActor in
+                    if case .searching = self.step { self.step = .searching(done: done, total: total) }
+                }
+            }
+        }
+        let candidates = await withTaskCancellationHandler { await search.value } onCancel: { search.cancel() }
+        guard !Task.isCancelled else {
+            step = .failed(String(localized: "Prüfung abgebrochen."))
+            return nil
+        }
+        guard !candidates.isEmpty else {
+            step = .failed(String(localized: "Keine passenden Fotos oder Videos ausgewählt."))
+            return nil
+        }
+        return candidates
     }
 
     func cancelCheck() {
@@ -167,33 +248,10 @@ final class SpaceSaverModel {
             step = .failed(String(localized: "Nicht im WLAN. Ob die Fotos auf dem NAS liegen, lässt sich nur zu Hause prüfen."))
             return
         }
-        let years = selectedYears
-        let picked = pickedIDs
-        let media = self.media
-        let keepFavorites = self.keepFavorites
-        let variants = settings.photoVariants
         let mode: DeletionVerifier.Mode = compareContent ? .content : .quick
         checkedAt = Date()
-        step = .searching(done: 0, total: 0)
         report = nil
-
-        let search = Task.detached(priority: .userInitiated) {
-            Self.candidates(years: years, picked: picked, media: media, keepFavorites: keepFavorites,
-                            variants: variants) { done, total in
-                Task { @MainActor in
-                    if case .searching = self.step { self.step = .searching(done: done, total: total) }
-                }
-            }
-        }
-        let candidates = await withTaskCancellationHandler { await search.value } onCancel: { search.cancel() }
-        guard !Task.isCancelled else {
-            step = .failed(String(localized: "Prüfung abgebrochen."))
-            return
-        }
-        guard !candidates.isEmpty else {
-            step = .failed(String(localized: "Keine passenden Fotos oder Videos ausgewählt."))
-            return
-        }
+        guard let candidates = await searchCandidates(variants: settings.photoVariants) else { return }
         step = .checking(done: 0, total: candidates.count)
 
         let remote = SMBRemoteStorage(config: settings.storageConfig(password: password))
@@ -295,7 +353,7 @@ final class SpaceSaverModel {
         do {
             switch chosen {
             case .delete:
-                step = .working(done: 0, total: ids.count)
+                step = .deleting
                 try await Self.delete(ids)
                 step = .finished(String(localized: "\(ids.count) Fotos und Videos gelöscht. Sie liegen 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App und bleiben auf dem NAS."))
             case .shrink:
@@ -459,6 +517,7 @@ struct SpaceSaverView: View {
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var confirmShrink = false
     @State private var showInfo = false
+    @State private var confirmQuickDelete = false
 
     var body: some View {
         Form {
@@ -472,6 +531,8 @@ struct SpaceSaverView: View {
                 }
                 Toggle("Favoriten behalten", isOn: $model.keepFavorites)
                 Toggle("Inhalt vergleichen (gründlich)", isOn: $model.compareContent)
+                Toggle(model.action == .delete ? LocalizedStringKey("Nach der Prüfung direkt löschen")
+                       : LocalizedStringKey("Nach der Prüfung direkt ersetzen"), isOn: $model.performAfterCheck)
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                 Button {
@@ -537,7 +598,7 @@ struct SpaceSaverView: View {
             model.step = .choosing
             Task { await model.loadYears() }
         }
-        .onChange(of: model.compareContent) { _, _ in model.step = .choosing }
+        .onChange(of: model.compareContent) { _, _ in if !model.isBusy { model.step = .choosing } }
         .onChange(of: model.keepFavorites) { _, _ in
             model.step = .choosing
             Task { await model.loadYears() }
@@ -561,6 +622,12 @@ struct SpaceSaverView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .background(.bar)
+        }
+        .alert("Ohne Prüfung löschen?", isPresented: $confirmQuickDelete) {
+            Button("Löschen", role: .destructive) { model.startQuickDelete() }
+            Button("Abbrechen", role: .cancel) {}
+        } message: {
+            Text("Gelöscht wird, was FotoNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
         }
         .alert("Kleinere Kopien erstellen?", isPresented: $confirmShrink) {
             Button("Ersetzen", role: .destructive) { Task { await model.perform(.shrink) } }
@@ -619,6 +686,15 @@ struct SpaceSaverView: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .disabled(!model.hasSelection)
+            if model.hasSelection && model.action == .delete {
+                Button(role: .destructive) {
+                    confirmQuickDelete = true
+                } label: {
+                    Label("Ohne Prüfung löschen", systemImage: "trash")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+            }
             if !model.hasSelection {
                 Text("Jahre oder einzelne Fotos auswählen, dann prüfen und löschen.")
                     .font(.footnote)
@@ -645,6 +721,10 @@ struct SpaceSaverView: View {
         case .working(let done, let total):
             ProgressView(value: Double(done), total: Double(max(total, 1))) {
                 Text("Kleinere Kopien: \(done) von \(total)")
+            }
+        case .deleting:
+            ProgressView {
+                Text("Wird gelöscht … Bitte in der Rückfrage von iOS bestätigen.")
             }
         case .finished(let message):
             Label(message, systemImage: "checkmark.circle.fill").foregroundStyle(Theme.success)

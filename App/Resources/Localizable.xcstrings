@@ -561,6 +561,34 @@
         }
       }
     },
+    "%lld nicht gesicherte bleiben auf dem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld not backed up stay on the iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sin copia se quedan en el iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld non sauvegardées restent sur l’iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld non salvate restano sull’iPhone."
+          }
+        }
+      }
+    },
     "%lld schon vorhanden": {
       "localizations": {
         "en": {
@@ -4089,6 +4117,34 @@
         }
       }
     },
+    "Gelöscht wird, was FotoNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletes what FotoNest’s own records show as fully uploaded. It does not check whether the files are still on the NAS and intact. Photos that were not backed up stay on the iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina lo que FotoNest ha subido por completo según su propio registro. No se comprueba si los archivos siguen en el NAS ni si están intactos. Las fotos sin copia se quedan en el iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprime ce que FotoNest a entièrement transféré selon ses propres registres. La présence et l’intégrité des fichiers sur le NAS ne sont pas vérifiées. Les photos non sauvegardées restent sur l’iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina ciò che FotoNest ha caricato completamente secondo il proprio registro. Non verifica se i file sono ancora sul NAS e integri. Le foto non salvate restano sull’iPhone."
+          }
+        }
+      }
+    },
     "Geschwindigkeit: %@.": {
       "localizations": {
         "en": {
@@ -5041,6 +5097,34 @@
         }
       }
     },
+    "Keines der ausgewählten Fotos wurde von FotoNest gesichert. Es wurde nichts gelöscht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None of the selected photos was backed up by FotoNest. Nothing was deleted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FotoNest no ha guardado ninguna de las fotos seleccionadas. No se ha eliminado nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune des photos sélectionnées n’a été sauvegardée par FotoNest. Rien n’a été supprimé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna delle foto selezionate è stata salvata da FotoNest. Non è stato eliminato nulla."
+          }
+        }
+      }
+    },
     "Kleinere Kopie behalten": {
       "localizations": {
         "en": {
@@ -5881,6 +5965,62 @@
         }
       }
     },
+    "Nach der Prüfung direkt ersetzen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace right after the check"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemplazar justo después de comprobar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer juste après la vérification"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituisci subito dopo la verifica"
+          }
+        }
+      }
+    },
+    "Nach der Prüfung direkt löschen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete right after the check"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar justo después de comprobar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer juste après la vérification"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina subito dopo la verifica"
+          }
+        }
+      }
+    },
     "Nachtlauf": {
       "localizations": {
         "en": {
@@ -6381,6 +6521,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "In attesa"
+          }
+        }
+      }
+    },
+    "Ohne Prüfung löschen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete without checking"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar sin comprobar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer sans vérifier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina senza verificare"
+          }
+        }
+      }
+    },
+    "Ohne Prüfung löschen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete without checking?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar sin comprobar?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer sans vérifier ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare senza verificare?"
           }
         }
       }
@@ -8453,6 +8649,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Frequenza"
+          }
+        }
+      }
+    },
+    "Wird gelöscht … Bitte in der Rückfrage von iOS bestätigen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting … Please confirm in the iOS prompt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminando … Confirma en el aviso de iOS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suppression … Veuillez confirmer dans la demande d’iOS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminazione … Conferma nella richiesta di iOS."
           }
         }
       }

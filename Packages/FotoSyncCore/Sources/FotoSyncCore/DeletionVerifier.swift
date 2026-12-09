@@ -59,6 +59,8 @@ public actor DeletionVerifier {
     private let mode: Mode
     private let localChecksum: LocalChecksum?
     private var listings: [String: Set<String>?] = [:]
+    /// Fotos werden parallel geprüft (Export auf dem iPhone), das NAS aber nur nacheinander.
+    private let nas = AsyncGate()
 
     public init(remote: RemoteStorage, pathBuilder: RemotePathBuilder, mode: Mode = .content,
                 localChecksum: LocalChecksum? = nil) {
@@ -151,7 +153,8 @@ public actor DeletionVerifier {
               let path = await pathOnNAS(file.asset, size: size, recorded: recorded) else { return (.missing, 0) }
         guard mode == .content else { return (.safe, size) }
         guard let expected else { return (.missing, 0) }
-        guard let actual = try? await remote.sha256(at: path) else { return (.missing, 0) }
+        let remote = self.remote
+        guard let actual = try? await nas.run({ try await remote.sha256(at: path) }) else { return (.missing, 0) }
         return actual == expected ? (.safe, size) : (.mismatch, 0)
     }
 
@@ -163,7 +166,8 @@ public actor DeletionVerifier {
         var seen = Set<String>()
         for path in paths where seen.insert(path.lowercased()).inserted {
             guard await mayExist(path) else { continue }
-            if let existing = try? await remote.fileSize(at: path), existing == size { return path }
+            let remote = self.remote
+            if let existing = try? await nas.run({ try await remote.fileSize(at: path) }), existing == size { return path }
         }
         return nil
     }
@@ -177,7 +181,8 @@ public actor DeletionVerifier {
         if let cached = listings[dir] {
             names = cached
         } else {
-            let listed = (try? await remote.fileNames(inDirectory: dir))?.map { $0.lowercased() }
+            let remote = self.remote
+            let listed = (try? await nas.run({ try await remote.fileNames(inDirectory: dir) }))?.map { $0.lowercased() }
             names = listed.map(Set.init)
             listings[dir] = .some(names)
         }

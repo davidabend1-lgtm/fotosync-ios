@@ -72,6 +72,18 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertEqual(paths, [ids[0]: "Fotos/0", ids[2]: "Fotos/2"])
     }
 
+    func testDoneIDsOnlyListsFinishedUploads() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        _ = try await store.insertIfMissing((0..<3).map { entry($0) })
+        var done = entry(1); done.state = .done
+        try await store.update(done)
+        var skipped = entry(2); skipped.state = .skipped
+        try await store.update(skipped)
+        let ids = makeAssets(3).map(\.id)
+        let result = try await store.doneIDs(among: ids + ["unbekannt"])
+        XCTAssertEqual(result, [ids[1]])
+    }
+
     func testAllIdentifiersListsEveryEntry() async throws {
         let store = try SQLiteQueueStore(url: url)
         _ = try await store.insertIfMissing((0..<5).map { entry($0) })
