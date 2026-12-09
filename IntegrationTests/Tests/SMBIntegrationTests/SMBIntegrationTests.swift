@@ -97,6 +97,42 @@ final class SMBIntegrationTests: XCTestCase {
         await storage.disconnect()
     }
 
+    /// Grosse Videos prüfen darf den Speicher nicht füllen: Bei David belegten zwei
+    /// Videos 3 GB, bis iOS die App beendete. Hier: 300 MB dreimal lesen, der Speicher
+    /// der App darf dabei kaum wachsen.
+    func testRemoteChecksumOfLargeFileKeepsMemoryFlat() async throws {
+        let storage = SMBRemoteStorage(config: config)
+        try await storage.createDirectory(at: root)
+        let file = try makeFile(300 * 1024 * 1024, seed: 42)
+        let path = "\(root)/gross.bin"
+        try await storage.write(from: file, to: path, offset: 0)
+        let expected = try Checksum.sha256(of: file)
+        let before = Self.footprintMB()
+        for _ in 0..<3 {
+            let sum = try await storage.sha256(at: path)
+            XCTAssertEqual(sum, expected)
+        }
+        let after = Self.footprintMB()
+        print("Speicher vor \(before) MB, nach \(after) MB")
+        XCTAssertLessThan(after - before, 120, "Speicher wächst beim Lesen grosser Dateien")
+        await storage.disconnect()
+    }
+
+    private static func footprintMB() -> Int {
+        #if canImport(Darwin)
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let result = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
+        }
+        return result == KERN_SUCCESS ? Int(info.phys_footprint / 1_048_576) : 0
+        #else
+        return 0
+        #endif
+    }
+
     /// Misst, wie lange die einzelnen SMB-Schritte pro Datei dauern (nur Ausgabe).
     func testPerFileOperationTimings() async throws {
         let storage = SMBRemoteStorage(config: config)
