@@ -89,7 +89,10 @@ public class SMB2Manager: NSObject, NSSecureCoding, Codable, NSCopying, CustomRe
         }
         let hostLabel = url.host.map { "_" + $0 } ?? ""
         self.q = DispatchQueue(
-            label: "smb2_queue\(hostLabel)", qos: .default, attributes: .concurrent
+            label: "smb2_queue\(hostLabel)", qos: .default, attributes: .concurrent,
+            // FotoNest: Autorelease-Pool nach jedem Auftrag leeren. Sonst sammeln sich die
+            // Datenpuffer gelesener Dateien (NSData) an, bis iOS die App beendet.
+            autoreleaseFrequency: .workItem
         )
         self.url = url
 
@@ -147,7 +150,10 @@ public class SMB2Manager: NSObject, NSSecureCoding, Codable, NSCopying, CustomRe
 
         let hostLabel = url.host.map { "_" + $0 } ?? ""
         self.q = DispatchQueue(
-            label: "smb2_queue\(hostLabel)", qos: .default, attributes: .concurrent
+            label: "smb2_queue\(hostLabel)", qos: .default, attributes: .concurrent,
+            // FotoNest: Autorelease-Pool nach jedem Auftrag leeren. Sonst sammeln sich die
+            // Datenpuffer gelesener Dateien (NSData) an, bis iOS die App beendet.
+            autoreleaseFrequency: .workItem
         )
         self.url = url
         self._domain = aDecoder.decodeObject(of: NSString.self, forKey: CodingKeys.domain.stringValue) as String? ?? ""
@@ -189,7 +195,10 @@ public class SMB2Manager: NSObject, NSSecureCoding, Codable, NSCopying, CustomRe
 
         let hostLabel = url.host.map { "_" + $0 } ?? ""
         self.q = DispatchQueue(
-            label: "smb2_queue\(hostLabel)", qos: .default, attributes: .concurrent
+            label: "smb2_queue\(hostLabel)", qos: .default, attributes: .concurrent,
+            // FotoNest: Autorelease-Pool nach jedem Auftrag leeren. Sonst sammeln sich die
+            // Datenpuffer gelesener Dateien (NSData) an, bis iOS die App beendet.
+            autoreleaseFrequency: .workItem
         )
         self.url = url
         self._domain = try container.decodeIfPresent(String.self, forKey: .domain) ?? ""
@@ -956,12 +965,16 @@ public class SMB2Manager: NSObject, NSSecureCoding, Codable, NSCopying, CustomRe
             var shouldContinue = true
             try file.lseek(offset: offset, whence: .set)
             while shouldContinue {
-                let offset = try file.lseek(offset: 0, whence: .current)
-                let data = try file.read()
-                if data.isEmpty {
-                    break
+                // FotoNest: jedes Stück in einem eigenen Pool, damit auch ein 4-GB-Video
+                // nur ein Stück im Speicher hält.
+                shouldContinue = try fotoNestPool {
+                    let offset = try file.lseek(offset: 0, whence: .current)
+                    let data = try file.read()
+                    if data.isEmpty {
+                        return false
+                    }
+                    return fetchedData(offset, size, data)
                 }
-                shouldContinue = fetchedData(offset, size, data)
             }
         }
     }
@@ -1816,4 +1829,14 @@ extension smb2_stat_64 {
             timespec(tv_sec: Int(smb2_btime), tv_nsec: Int(smb2_btime_nsec))
         )
     }
+}
+
+/// FotoNest: Autorelease-Pool, wo es ihn gibt (Apple-Plattformen).
+@inline(__always)
+func fotoNestPool<T>(_ body: () throws -> T) rethrows -> T {
+    #if canImport(ObjectiveC)
+    return try autoreleasepool(invoking: body)
+    #else
+    return try body()
+    #endif
 }

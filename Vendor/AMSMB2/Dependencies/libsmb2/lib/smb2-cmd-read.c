@@ -268,6 +268,16 @@ smb2_process_read_variable(struct smb2_context *smb2,
         struct smb2_read_reply *rep = (struct smb2_read_reply*)pdu->payload;
         struct smb2_iovec *iov = &smb2->in.iov[smb2->in.niov - 1];
 
+        /* FotoNest: Als Client liegen die Daten schon im Puffer des Aufrufers
+         * (siehe "application provided iovectors" in socket.c). Die Kopie hier
+         * wurde nie freigegeben (smb2_free_pdu gibt nur die Antwort-Struktur
+         * frei): jedes gelesene Byte blieb im Speicher, bei grossen Videos
+         * mehrere GB, bis iOS die App beendete. */
+        if (!smb2_is_server(smb2)) {
+                rep->data = NULL;
+                return 0;
+        }
+
         rep->data = malloc(rep->data_length);
         if (rep->data) {
                 memcpy(rep->data, iov->buf, rep->data_length);
