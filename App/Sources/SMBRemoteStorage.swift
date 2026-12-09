@@ -269,20 +269,26 @@ actor SMBRemoteStorage: RemoteStorage {
     /// SHA-256 einer Datei auf dem NAS, in Stücken von 8 MiB gelesen (wenig Speicher, auch
     /// bei grossen Videos). Für die Prüfung vor dem Löschen vom iPhone.
     func sha256(at path: String) async throws -> String? {
-        let chunk: UInt64 = 8 << 20
-        var checksum = Checksum()
-        var offset: UInt64 = 0
-        while true {
-            try Task.checkCancellation()
-            let start = offset
-            let data = try await withClient {
-                try await $0.contents(atPath: path, range: start..<(start + chunk), progress: nil)
+        // Die Datei wird einmal geöffnet und in Blöcken gestreamt; jeder Block fliesst sofort
+        // in die Prüfsumme und wird wieder freigegeben (auch bei 4-GB-Videos wenig Speicher).
+        let box = StreamedChecksum()
+        try await withClient { client in
+            box.reset()
+            try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                    client.contents(atPath: path, offset: 0, fetchedData: { _, _, data in
+                        box.update(data)
+                        return !box.isCancelled
+                    }, completionHandler: { error in
+                        if let error { continuation.resume(throwing: error) } else { continuation.resume() }
+                    })
+                }
+            } onCancel: {
+                box.cancel()
             }
-            checksum.update(data)
-            offset += UInt64(data.count)
-            if UInt64(data.count) < chunk { break }
         }
-        return checksum.finalize()
+        try Task.checkCancellation()
+        return box.finalize()
     }
 
     /// Liest eine ganze Datei vom NAS (für Prüfungen und Tests; nicht für grosse Dateien gedacht).
@@ -353,5 +359,32 @@ final class CancelFlag: @unchecked Sendable {
 
     func set() {
         lock.lock(); value = true; lock.unlock()
+    }
+}
+
+/// Prüfsumme, die aus den Rückrufen von AMSMB2 (eigene Warteschlange) gefüttert wird.
+private final class StreamedChecksum: @unchecked Sendable {
+    private let lock = NSLock()
+    private var checksum = Checksum()
+    private var cancelled = false
+
+    var isCancelled: Bool { lock.lock(); defer { lock.unlock() }; return cancelled }
+
+    func cancel() { lock.lock(); cancelled = true; lock.unlock() }
+
+    func reset() { lock.lock(); checksum = Checksum(); lock.unlock() }
+
+    func update(_ data: Data) {
+        lock.lock(); defer { lock.unlock() }
+        #if canImport(ObjectiveC)
+        autoreleasepool { checksum.update(data) }
+        #else
+        checksum.update(data)
+        #endif
+    }
+
+    func finalize() -> String {
+        lock.lock(); defer { lock.unlock() }
+        return checksum.finalize()
     }
 }
