@@ -965,6 +965,18 @@
   "fr": "Saisir dans FotoNest",
   "it": "Inserire in FotoNest"
  },
+ "Info": {
+  "en": "Info",
+  "es": "Info",
+  "fr": "Infos",
+  "it": "Info"
+ },
+ "Info ausblenden": {
+  "en": "Hide info",
+  "es": "Ocultar info",
+  "fr": "Masquer les infos",
+  "it": "Nascondi info"
+ },
  "Inhalt vergleichen (gründlich)": {
   "en": "Compare content (thorough)",
   "es": "Comparar contenido (a fondo)",

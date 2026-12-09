@@ -458,6 +458,7 @@ struct SpaceSaverView: View {
     @State private var model = SpaceSaverModel()
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var confirmShrink = false
+    @State private var showInfo = false
 
     var body: some View {
         Form {
@@ -473,12 +474,22 @@ struct SpaceSaverView: View {
                 Toggle("Inhalt vergleichen (gründlich)", isOn: $model.compareContent)
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
+                Button {
+                    withAnimation { showInfo.toggle() }
+                } label: {
+                    Label(showInfo ? String(localized: "Info ausblenden") : String(localized: "Info"),
+                          systemImage: showInfo ? "info.circle.fill" : "info.circle")
+                        .font(.footnote)
+                }
+                .buttonStyle(.borderless)
+                if showInfo {
                 Text(model.action == .delete
                      ? LocalizedStringKey("Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.")
                      : LocalizedStringKey("Fotos werden durch eine Kopie mit etwa 4 Megapixeln ersetzt, Videos durch eine Fassung in Full HD. Aufnahmedatum, Ort, Favorit und Alben bleiben. Live Photos werden zu normalen Fotos, Bearbeitungen werden fest übernommen. Ersetzt wird nur, was vollständig auf dem NAS liegt."))
                 Text(model.compareContent
                      ? LocalizedStringKey("Gründlich: Jede Datei wird vom NAS zurückgelesen und Byte für Byte (SHA-256) mit dem iPhone verglichen. Das dauert etwa so lange wie das Sichern selbst.")
                      : LocalizedStringKey("Schnell: Verglichen werden nur Name und Grösse. Beschädigte Dateien auf dem NAS fallen so nicht auf."))
+                }
                 }
             }
 
