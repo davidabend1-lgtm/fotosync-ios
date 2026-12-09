@@ -470,7 +470,8 @@ struct SpaceSaverView: View {
         switch model.media {
         case .all: return .any(of: [.images, .videos, .livePhotos])
         case .photos: return .any(of: [.images, .livePhotos])
-        case .videos: return .videos
+        case .videos, .largeVideos: return .videos
+        case .screenshots: return .screenshots
         }
     }
 
