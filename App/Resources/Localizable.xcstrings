@@ -1541,6 +1541,34 @@
         }
       }
     },
+    "Ausblenden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi"
+          }
+        }
+      }
+    },
     "Auswahl aufheben": {
       "localizations": {
         "en": {
@@ -2493,6 +2521,34 @@
         }
       }
     },
+    "Diagnoseprotokoll teilen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share diagnostic log"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir registro de diagnóstico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager le journal de diagnostic"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi registro di diagnostica"
+          }
+        }
+      }
+    },
     "Die Datei kam nicht vollständig auf dem NAS an. Sie wird später erneut versucht.": {
       "localizations": {
         "en": {
@@ -2713,6 +2769,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le foto selezionate non sono condivise con FotoNest."
+          }
+        }
+      }
+    },
+    "Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll teilen, damit der Fehler gefunden werden kann.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last check ended unexpectedly. Please share the diagnostic log so the problem can be found."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La última comprobación terminó de forma inesperada. Comparte el registro de diagnóstico para encontrar el error."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dernière vérification s’est arrêtée de façon inattendue. Veuillez partager le journal de diagnostic pour trouver le problème."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ultima verifica si è interrotta inaspettatamente. Condividi il registro di diagnostica per trovare il problema."
           }
         }
       }

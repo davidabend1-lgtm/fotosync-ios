@@ -7,6 +7,7 @@ struct FotoSyncApp: App {
 
     init() {
         BackgroundSync.register()
+        Diagnostics.shared.start()
     }
 
     var body: some Scene {

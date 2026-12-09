@@ -329,6 +329,12 @@
   "fr": "Désactivé",
   "it": "Disattivato"
  },
+ "Ausblenden": {
+  "en": "Hide",
+  "es": "Ocultar",
+  "fr": "Masquer",
+  "it": "Nascondi"
+ },
  "Auswahl aufheben": {
   "en": "Deselect",
   "es": "Deseleccionar",
@@ -533,6 +539,12 @@
   "fr": "L'accès a été refusé. Dans les Réglages iOS, sous Photos, choisissez « Accès complet », puis revenez ici.",
   "it": "L'accesso è stato negato. Nelle Impostazioni di iOS, in Foto, scegli «Accesso completo», poi torna qui."
  },
+ "Diagnoseprotokoll teilen": {
+  "en": "Share diagnostic log",
+  "es": "Compartir registro de diagnóstico",
+  "fr": "Partager le journal de diagnostic",
+  "it": "Condividi registro di diagnostica"
+ },
  "Die Datei kam nicht vollständig auf dem NAS an. Sie wird später erneut versucht.": {
   "en": "The file did not arrive completely on the NAS. It will be retried later.",
   "es": "El archivo no llegó completo al NAS. Se volverá a intentar más tarde.",
@@ -580,6 +592,12 @@
   "es": "Las fotos seleccionadas no están compartidas con FotoNest.",
   "fr": "Les photos sélectionnées ne sont pas partagées avec FotoNest.",
   "it": "Le foto selezionate non sono condivise con FotoNest."
+ },
+ "Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll teilen, damit der Fehler gefunden werden kann.": {
+  "en": "The last check ended unexpectedly. Please share the diagnostic log so the problem can be found.",
+  "es": "La última comprobación terminó de forma inesperada. Comparte el registro de diagnóstico para encontrar el error.",
+  "fr": "La dernière vérification s’est arrêtée de façon inattendue. Veuillez partager le journal de diagnostic pour trouver le problème.",
+  "it": "L’ultima verifica si è interrotta inaspettatamente. Condividi il registro di diagnostica per trovare il problema."
  },
  "Diese Dateien werden automatisch erneut versucht.": {
   "en": "These files will be retried automatically.",

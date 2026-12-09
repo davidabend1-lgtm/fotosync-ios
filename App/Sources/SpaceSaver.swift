@@ -146,7 +146,11 @@ final class SpaceSaverModel {
             let screenWasKeptOn = UIApplication.shared.isIdleTimerDisabled
             UIApplication.shared.isIdleTimerDisabled = true
             defer { UIApplication.shared.isIdleTimerDisabled = screenWasKeptOn }
+            let log = Diagnostics.shared
+            log.begin("Prüfung")
+            log.note("Auswahl: Jahre \(selectedYears.sorted()), einzeln \(pickedIDs.count), \(media.rawValue), gründlich \(compareContent)")
             await check()
+            log.end("Prüfung")
             checkTask = nil
             if performAfterCheck, case .checked = step, let report, !report.safeIDs.isEmpty {
                 await perform(action)
@@ -254,8 +258,10 @@ final class SpaceSaverModel {
         guard let candidates = await searchCandidates(variants: settings.photoVariants) else { return }
         step = .checking(done: 0, total: candidates.count)
 
-        let remote = SMBRemoteStorage(config: settings.storageConfig(password: password))
-        defer { Task { await remote.disconnect() } }
+        Diagnostics.shared.note("\(candidates.count) Fotos zu prüfen")
+        let smb = SMBRemoteStorage(config: settings.storageConfig(password: password))
+        let remote = LoggingRemoteStorage(base: smb)
+        defer { Task { await smb.disconnect() } }
         do {
             let ids = candidates.flatMap { $0.files.map(\.asset.id) }
             let store = try? sync.queueStore()
@@ -267,10 +273,19 @@ final class SpaceSaverModel {
             // Frisch berechnete Prüfsummen von Originalen werden gespeichert: die nächste
             // Prüfung derselben Fotos muss sie nicht noch einmal exportieren.
             let localChecksum: DeletionVerifier.LocalChecksum = { asset in
-                let url = try await library.exportOriginal(of: asset)
+                let log = Diagnostics.shared
+                log.note("Export: \(asset.originalFilename)")
+                let url: URL
+                do {
+                    url = try await library.exportOriginal(of: asset)
+                } catch {
+                    log.note("Export fehlgeschlagen: \(asset.originalFilename): \(error.localizedDescription)")
+                    throw error
+                }
                 defer { try? FileManager.default.removeItem(at: url) }
                 let size = (try FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.int64Value ?? 0
                 let print = Fingerprint(id: asset.id, size: size, sha256: try Checksum.sha256(of: url))
+                log.note("Prüfsumme lokal: \(asset.originalFilename), \(size / 1_048_576) MB")
                 if asset.kind == .photo(variant: .original) { try? await store?.recordFingerprint(print) }
                 return print
             }
@@ -279,12 +294,14 @@ final class SpaceSaverModel {
             let total = candidates.count
             let result = try await verifier.verify(candidates, recordedPaths: recorded,
                                                    fingerprints: prints) { done in
+                if done % 25 == 0 || done == total { Diagnostics.shared.note("Geprüft: \(done) von \(total)") }
                 Task { @MainActor in
                     if case .checking = self.step { self.step = .checking(done: done, total: total) }
                 }
             }
             report = result
             step = .checked
+            Diagnostics.shared.note("Ergebnis: \(result.safeIDs.count) sicher, \(result.notBackedUp.count) nicht gesichert, \(result.contentMismatch.count) abweichend")
         } catch is CancellationError {
             step = .failed(String(localized: "Prüfung abgebrochen."))
         } catch {
@@ -518,6 +535,7 @@ struct SpaceSaverView: View {
     @State private var confirmShrink = false
     @State private var showInfo = false
     @State private var confirmQuickDelete = false
+    @State private var interruptedRun = Diagnostics.shared.interruptedRun
 
     var body: some View {
         Form {
@@ -550,6 +568,12 @@ struct SpaceSaverView: View {
                 Text(model.compareContent
                      ? LocalizedStringKey("Gründlich: Jede Datei wird vom NAS zurückgelesen und Byte für Byte (SHA-256) mit dem iPhone verglichen. Das dauert etwa so lange wie das Sichern selbst.")
                      : LocalizedStringKey("Schnell: Verglichen werden nur Name und Grösse. Beschädigte Dateien auf dem NAS fallen so nicht auf."))
+                if Diagnostics.shared.hasLog {
+                    ShareLink(item: Diagnostics.shared.logURL) {
+                        Label("Diagnoseprotokoll teilen", systemImage: "square.and.arrow.up")
+                            .font(.footnote)
+                    }
+                }
                 }
                 }
             }
@@ -571,6 +595,21 @@ struct SpaceSaverView: View {
                 Text("Jahre")
             } footer: {
                 Text("Kreis antippen, um das ganze Jahr auszuwählen. Jahreszahl antippen, um die Fotos anzusehen und einzelne auszuwählen.")
+            }
+
+            if interruptedRun != nil {
+                Section {
+                    Label("Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll teilen, damit der Fehler gefunden werden kann.",
+                          systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(Theme.warning)
+                    ShareLink(item: Diagnostics.shared.logURL) {
+                        Label("Diagnoseprotokoll teilen", systemImage: "square.and.arrow.up")
+                    }
+                    Button("Ausblenden") {
+                        Diagnostics.shared.clearInterrupted()
+                        interruptedRun = nil
+                    }
+                }
             }
 
             Section {
