@@ -251,6 +251,29 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         return result
     }
 
+    /// Alle Dateien eines Fotos, die vor dem Löschen vom iPhone auf dem NAS liegen müssen,
+    /// mit ihrer Grösse auf dem iPhone (unbekannt: `nil`, dann wird nicht gelöscht).
+    static func deletionCandidate(for asset: PHAsset, variants: Set<PhotoVariant>) -> DeletionCandidate {
+        let resources = PHAssetResource.assetResources(for: asset)
+        let files = descriptors(for: asset, variants: variants).map { descriptor -> DeletionCandidate.File in
+            guard case .photo(let variant) = descriptor.kind,
+                  let resource = resource(variant, of: asset, in: resources) else {
+                return .init(asset: descriptor, size: nil)
+            }
+            return .init(asset: descriptor, size: fileSize(of: resource))
+        }
+        return DeletionCandidate(id: asset.localIdentifier, files: files)
+    }
+
+    /// Grösse einer Datei der Mediathek. PhotoKit hat dafür keine offizielle Eigenschaft;
+    /// `fileSize` ist seit Jahren verfügbar. Fehlt sie, gilt die Grösse als unbekannt.
+    static func fileSize(of resource: PHAssetResource) -> Int64? {
+        guard resource.responds(to: NSSelectorFromString("fileSize")),
+              let number = resource.value(forKey: "fileSize") as? NSNumber else { return nil }
+        let size = number.int64Value
+        return size > 0 ? size : nil
+    }
+
     private static func resource(_ variant: PhotoVariant, of asset: PHAsset,
                                  in resources: [PHAssetResource]) -> PHAssetResource? {
         let isVideo = asset.mediaType == .video

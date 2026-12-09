@@ -201,7 +201,10 @@ final class SyncCoordinator {
             if scan.rangeChanged, let cutoff = range.cutoff() {
                 try await store.removeUnsentPhotos(createdBefore: cutoff)
             }
-            try await engine.enqueue(scan.assets + extraAssets)
+            // Von FotoNest verkleinerte Kopien nicht sichern: das Original liegt schon auf dem NAS.
+            let copies = ShrunkCopies.load()
+            let photoAssets = copies.isEmpty ? scan.assets : scan.assets.filter { !copies.contains($0.baseID) }
+            try await engine.enqueue(photoAssets + extraAssets)
             photos.commit(scan)
             folderProblems = problems
 
@@ -415,7 +418,7 @@ final class SyncCoordinator {
 
     // MARK: - Hilfen
 
-    private func queueStore() throws -> SQLiteQueueStore {
+    func queueStore() throws -> SQLiteQueueStore {
         if let store { return store }
         let dir = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                               appropriateFor: nil, create: true)

@@ -253,6 +253,90 @@
         }
       }
     },
+    "%lld Fotos und Videos durch kleinere Kopien ersetzt. Die Originale liegen 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App und bleiben auf dem NAS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos and videos replaced by smaller copies. The originals stay in “Recently Deleted” in the Photos app for 30 days and remain on the NAS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fotos y vídeos sustituidos por copias reducidas. Los originales quedan 30 días en «Eliminado» de la app Fotos y siguen en el NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos et vidéos remplacées par des copies réduites. Les originaux restent 30 jours dans « Supprimés récemment » de l’app Photos et restent sur le NAS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld foto e video sostituiti da copie ridotte. Gli originali restano 30 giorni in «Eliminati di recente» nell’app Foto e rimangono sul NAS."
+          }
+        }
+      }
+    },
+    "%lld Fotos und Videos gelöscht. Sie liegen 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App und bleiben auf dem NAS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos and videos deleted. They stay in “Recently Deleted” in the Photos app for 30 days and remain on the NAS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fotos y vídeos eliminados. Quedan 30 días en «Eliminado» de la app Fotos y siguen en el NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos et vidéos supprimées. Elles restent 30 jours dans « Supprimés récemment » de l’app Photos et restent sur le NAS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld foto e video eliminati. Restano 30 giorni in «Eliminati di recente» nell’app Foto e rimangono sul NAS."
+          }
+        }
+      }
+    },
+    "%lld Fotos und Videos liegen vollständig auf dem NAS (%@ auf dem iPhone).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld photos and videos are completely on the NAS (%2$@ on the iPhone)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld fotos y vídeos están completos en el NAS (%2$@ en el iPhone)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld photos et vidéos sont entièrement sur le NAS (%2$@ sur l’iPhone)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld foto e video sono completi sul NAS (%2$@ sull’iPhone)."
+          }
+        }
+      }
+    },
     "%lld Prozent gesichert": {
       "localizations": {
         "en": {
@@ -337,6 +421,62 @@
         }
       }
     },
+    "%lld durch kleinere Kopien ersetzen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace %lld with smaller copies"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustituir %lld por copias reducidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer %lld par des copies réduites"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituisci %lld con copie ridotte"
+          }
+        }
+      }
+    },
+    "%lld einzeln ausgewählt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld selected individually"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld elegidas una a una"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld choisies individuellement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld scelte singolarmente"
+          }
+        }
+      }
+    },
     "%lld gelöscht/übersprungen": {
       "localizations": {
         "en": {
@@ -417,6 +557,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld già presenti"
+          }
+        }
+      }
+    },
+    "%lld sind noch nicht vollständig gesichert und bleiben auf dem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld are not completely backed up yet and stay on the iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld aún no están guardados por completo y se quedan en el iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ne sont pas encore entièrement sauvegardées et restent sur l’iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld non sono ancora salvati del tutto e restano sull’iPhone."
+          }
+        }
+      }
+    },
+    "%lld vom iPhone löschen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %lld from iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar %lld del iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer %lld de l’iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina %lld dall’iPhone"
           }
         }
       }
@@ -645,6 +841,34 @@
         }
       }
     },
+    "Abgebrochen. Es wurde nichts gelöscht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled. Nothing was deleted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelado. No se ha eliminado nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulé. Rien n’a été supprimé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annullato. Non è stato eliminato nulla."
+          }
+        }
+      }
+    },
     "Adresse": {
       "localizations": {
         "en": {
@@ -781,6 +1005,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tutte le foto"
+          }
+        }
+      }
+    },
+    "Alle Jahre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All years"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los años"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les années"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti gli anni"
           }
         }
       }
@@ -1065,6 +1317,34 @@
         }
       }
     },
+    "Art": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
+          }
+        }
+      }
+    },
     "Auch bei zehntausenden Fotos und Abbrüchen.": {
       "localizations": {
         "en": {
@@ -1145,6 +1425,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il NAS è pieno."
+          }
+        }
+      }
+    },
+    "Auf dem NAS prüfen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check on the NAS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar en el NAS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier sur le NAS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica sul NAS"
           }
         }
       }
@@ -1565,6 +1873,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schermo acceso con «Salva ora»"
+          }
+        }
+      }
+    },
+    "Bildschirmfotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturas de pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captures d’écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot"
           }
         }
       }
@@ -2073,6 +2409,34 @@
         }
       }
     },
+    "Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The originals are removed from the iPhone and stay on the NAS. iOS will ask you once more."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los originales desaparecen del iPhone y siguen en el NAS. iOS te lo preguntará otra vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les originaux disparaissent de l’iPhone et restent sur le NAS. iOS vous demandera encore une fois."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli originali spariscono dall’iPhone e restano sul NAS. iOS te lo chiederà ancora una volta."
+          }
+        }
+      }
+    },
     "Die Sprache stellst du in den iOS-Einstellungen von FotoNest ein. Sie gilt auch für die Namen der Monatsordner.": {
       "localizations": {
         "en": {
@@ -2381,6 +2745,90 @@
         }
       }
     },
+    "Einzelauswahl leeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear individual selection"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaciar la selección"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vider la sélection"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svuota la selezione"
+          }
+        }
+      }
+    },
+    "Einzelne Fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Individual photos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos sueltas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos individuelles"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Singole foto"
+          }
+        }
+      }
+    },
+    "Einzelne Fotos auswählen …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select individual photos …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir fotos sueltas …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir des photos …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli singole foto …"
+          }
+        }
+      }
+    },
     "Erinnerung": {
       "localizations": {
         "en": {
@@ -2405,6 +2853,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Promemoria"
+          }
+        }
+      }
+    },
+    "Erneut prüfen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier à nouveau"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica di nuovo"
           }
         }
       }
@@ -2437,6 +2913,62 @@
         }
       }
     },
+    "Ersetzen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustituir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituisci"
+          }
+        }
+      }
+    },
+    "Es konnte keine kleinere Kopie erstellt werden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No smaller copy could be created."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido crear ninguna copia reducida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune copie réduite n’a pu être créée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile creare alcuna copia ridotta."
+          }
+        }
+      }
+    },
     "Es läuft bereits eine Sicherung.": {
       "localizations": {
         "en": {
@@ -2461,6 +2993,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "È già in corso un backup."
+          }
+        }
+      }
+    },
+    "Es läuft gerade eine Sicherung. Bitte warten, bis sie fertig ist.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A backup is running. Please wait until it has finished."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay una copia en curso. Espera a que termine."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une sauvegarde est en cours. Veuillez attendre qu’elle soit terminée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È in corso un backup. Attendi che sia terminato."
           }
         }
       }
@@ -2577,6 +3137,34 @@
         }
       }
     },
+    "Favoriten behalten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep favorites"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservar favoritos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder les favoris"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantieni i preferiti"
+          }
+        }
+      }
+    },
     "Fehler": {
       "localizations": {
         "en": {
@@ -2601,6 +3189,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Errori"
+          }
+        }
+      }
+    },
+    "Fehlgeschlagen: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non riuscito: %@"
           }
         }
       }
@@ -2941,6 +3557,34 @@
         }
       }
     },
+    "Fotos und Videos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos and videos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos y vídeos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos et vidéos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto e video"
+          }
+        }
+      }
+    },
     "Fotos und Videos (Originale)": {
       "localizations": {
         "en": {
@@ -2965,6 +3609,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto e video (originali)"
+          }
+        }
+      }
+    },
+    "Fotos werden durch eine Kopie mit etwa 4 Megapixeln ersetzt, Videos durch eine Fassung in Full HD. Aufnahmedatum, Ort, Favorit und Alben bleiben. Live Photos werden zu normalen Fotos, Bearbeitungen werden fest übernommen. Ersetzt wird nur, was vollständig auf dem NAS liegt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos are replaced by a copy of about 4 megapixels, videos by a Full HD version. Capture date, location, favorite and albums are kept. Live Photos become still photos, edits are applied permanently. Only items that are completely on the NAS are replaced."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos se sustituyen por una copia de unos 4 megapíxeles y los vídeos por una versión Full HD. Se conservan fecha de captura, ubicación, favorito y álbumes. Las Live Photos pasan a ser fotos fijas y las ediciones se aplican de forma permanente. Solo se sustituye lo que está completo en el NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les photos sont remplacées par une copie d’environ 4 mégapixels, les vidéos par une version Full HD. La date de prise de vue, le lieu, le favori et les albums sont conservés. Les Live Photos deviennent des photos fixes, les retouches sont appliquées définitivement. Seuls les éléments entièrement présents sur le NAS sont remplacés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le foto vengono sostituite da una copia di circa 4 megapixel, i video da una versione Full HD. Data di scatto, luogo, preferito e album restano. Le Live Photo diventano foto normali, le modifiche vengono applicate in modo definitivo. Viene sostituito solo ciò che è completo sul NAS."
+          }
+        }
+      }
+    },
+    "Fotos werden gesucht …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for photos …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando fotos …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des photos …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca delle foto …"
           }
         }
       }
@@ -3137,6 +3837,34 @@
         }
       }
     },
+    "Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only items that are completely on the NAS (file present, same size) are deleted. Everything else stays on the iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se elimina lo que está completo en el NAS (archivo presente, mismo tamaño). Lo demás se queda en el iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les éléments entièrement présents sur le NAS (fichier présent, même taille) sont supprimés. Tout le reste reste sur l’iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viene eliminato solo ciò che è completo sul NAS (file presente, stessa dimensione). Il resto rimane sull’iPhone."
+          }
+        }
+      }
+    },
     "Geschwindigkeit: %@.": {
       "localizations": {
         "en": {
@@ -3245,6 +3973,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ora vengono salvate solo le foto di: %@."
+          }
+        }
+      }
+    },
+    "Gesicherte Fotos und Videos vom iPhone löschen oder verkleinern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete or shrink backed-up photos and videos on the iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar o reducir en el iPhone las fotos y vídeos guardados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer ou réduire sur l’iPhone les photos et vidéos sauvegardées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina o riduci sull’iPhone foto e video già salvati"
+          }
+        }
+      }
+    },
+    "Grosse Videos (ab 100 MB)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large videos (100 MB or more)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeos grandes (100 MB o más)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grandes vidéos (100 Mo et plus)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video grandi (da 100 MB)"
           }
         }
       }
@@ -3529,6 +4313,34 @@
         }
       }
     },
+    "Jahre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Years"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Años"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Années"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anni"
+          }
+        }
+      }
+    },
     "Jede Nacht": {
       "localizations": {
         "en": {
@@ -3697,6 +4509,62 @@
         }
       }
     },
+    "Keine Fotos gefunden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No photos found."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han encontrado fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune photo trouvée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna foto trovata."
+          }
+        }
+      }
+    },
+    "Keine Jahre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No years"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún año"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune année"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun anno"
+          }
+        }
+      }
+    },
     "Keine Originaldatei gefunden.": {
       "localizations": {
         "en": {
@@ -3777,6 +4645,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessuna sottocartella."
+          }
+        }
+      }
+    },
+    "Keine passenden Fotos oder Videos ausgewählt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching photos or videos selected."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay fotos o vídeos que coincidan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune photo ou vidéo correspondante sélectionnée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna foto o video corrispondente selezionato."
+          }
+        }
+      }
+    },
+    "Keines der ausgewählten Fotos liegt schon vollständig auf dem NAS. Zuerst sichern.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None of the selected photos is completely on the NAS yet. Back them up first."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna de las fotos elegidas está todavía completa en el NAS. Guárdalas primero."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune des photos sélectionnées n’est encore entièrement sur le NAS. Sauvegardez-les d’abord."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna delle foto scelte è ancora completa sul NAS. Prima esegui il backup."
+          }
+        }
+      }
+    },
+    "Kleinere Kopie behalten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep smaller copy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservar copia reducida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder une copie réduite"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni copia ridotta"
+          }
+        }
+      }
+    },
+    "Kleinere Kopien erstellen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create smaller copies?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Crear copias reducidas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer des copies réduites ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creare copie ridotte?"
+          }
+        }
+      }
+    },
+    "Kleinere Kopien: %lld von %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smaller copies: %1$lld of %2$lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias reducidas: %1$lld de %2$lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies réduites : %1$lld sur %2$lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie ridotte: %1$lld su %2$lld"
           }
         }
       }
@@ -4169,6 +5177,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "In carica · %@"
+          }
+        }
+      }
+    },
+    "Löschen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina"
           }
         }
       }
@@ -4677,6 +5713,34 @@
         }
       }
     },
+    "Nicht im WLAN. Ob die Fotos auf dem NAS liegen, lässt sich nur zu Hause prüfen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not on Wi‑Fi. Whether the photos are on the NAS can only be checked at home."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin Wi‑Fi. Solo se puede comprobar en casa si las fotos están en el NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas en Wi‑Fi. La présence des photos sur le NAS ne peut être vérifiée qu’à la maison."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sei in Wi‑Fi. Si può verificare solo a casa se le foto sono sul NAS."
+          }
+        }
+      }
+    },
     "Nicht möglich, weil iOS es keiner App erlaubt: Chats von WhatsApp und Nachrichten, Daten anderer Apps, Kalender, Notizen und Einstellungen. WhatsApp-Chats sichert WhatsApp selbst in iCloud, den Rest das iCloud-Backup des iPhones.": {
       "localizations": {
         "en": {
@@ -4729,6 +5793,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessuno finora. Di solito iOS lo avvia solo dopo qualche notte."
+          }
+        }
+      }
+    },
+    "Nur Fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos only"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo fotos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos uniquement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo foto"
+          }
+        }
+      }
+    },
+    "Nur Videos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videos only"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo vídeos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidéos uniquement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo video"
           }
         }
       }
@@ -5433,6 +6553,62 @@
         }
       }
     },
+    "Prüfe %lld von %lld …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking %1$lld of %2$lld …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando %1$lld de %2$lld …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de %1$lld sur %2$lld …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica di %1$lld su %2$lld …"
+          }
+        }
+      }
+    },
+    "Prüfung nicht möglich: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check not possible: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede comprobar: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification impossible : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica non possibile: %@"
+          }
+        }
+      }
+    },
     "Restzeit wird berechnet …": {
       "localizations": {
         "en": {
@@ -5853,6 +7029,34 @@
         }
       }
     },
+    "Spart erfahrungsgemäss etwa 60 bis 80 Prozent. Die Originale liegen danach noch 30 Tage unter „Zuletzt gelöscht“; erst wenn sie dort weg sind, ist der Speicher frei.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usually saves about 60 to 80 percent. The originals then stay in “Recently Deleted” for 30 days; the space is only freed once they are gone from there."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suele ahorrar entre un 60 y un 80 por ciento. Los originales quedan luego 30 días en «Eliminado»; el espacio solo se libera cuando desaparecen de allí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Économise généralement 60 à 80 pour cent. Les originaux restent ensuite 30 jours dans « Supprimés récemment » ; l’espace n’est libéré qu’une fois qu’ils en ont disparu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di solito fa risparmiare dal 60 all’80 percento. Gli originali restano poi 30 giorni in «Eliminati di recente»; lo spazio si libera solo quando non sono più lì."
+          }
+        }
+      }
+    },
     "Speicher anschliessen": {
       "localizations": {
         "en": {
@@ -5877,6 +7081,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collegare la memoria"
+          }
+        }
+      }
+    },
+    "Speicher freigeben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free up space"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liberar espacio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libérer de l’espace"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libera spazio"
           }
         }
       }
@@ -6609,6 +7841,34 @@
         }
       }
     },
+    "Was soll passieren?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should happen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué debe pasar?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que faire ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa deve succedere?"
+          }
+        }
+      }
+    },
     "Was wird gesichert": {
       "localizations": {
         "en": {
@@ -6633,6 +7893,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cosa viene salvato"
+          }
+        }
+      }
+    },
+    "Weitere auswählen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select more"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En choisir d’autres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegline altre"
           }
         }
       }
@@ -7053,6 +8341,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "salvato"
+          }
+        }
+      }
+    },
+    "iOS fragt vor dem Löschen nach. Gelöschtes liegt danach noch 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS asks before deleting. Deleted items stay in “Recently Deleted” in the Photos app for 30 days."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS pregunta antes de eliminar. Lo eliminado queda 30 días en «Eliminado» de la app Fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS demande avant de supprimer. Les éléments supprimés restent 30 jours dans « Supprimés récemment » de l’app Photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS chiede prima di eliminare. Gli elementi eliminati restano 30 giorni in «Eliminati di recente» nell’app Foto."
           }
         }
       }

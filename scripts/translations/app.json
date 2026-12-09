@@ -53,6 +53,24 @@
   "fr": "%lld photos sélectionnées, sauvegarde en cours …",
   "it": "%lld foto selezionate, backup in corso …"
  },
+ "%lld Fotos und Videos durch kleinere Kopien ersetzt. Die Originale liegen 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App und bleiben auf dem NAS.": {
+  "en": "%lld photos and videos replaced by smaller copies. The originals stay in “Recently Deleted” in the Photos app for 30 days and remain on the NAS.",
+  "es": "%lld fotos y vídeos sustituidos por copias reducidas. Los originales quedan 30 días en «Eliminado» de la app Fotos y siguen en el NAS.",
+  "fr": "%lld photos et vidéos remplacées par des copies réduites. Les originaux restent 30 jours dans « Supprimés récemment » de l’app Photos et restent sur le NAS.",
+  "it": "%lld foto e video sostituiti da copie ridotte. Gli originali restano 30 giorni in «Eliminati di recente» nell’app Foto e rimangono sul NAS."
+ },
+ "%lld Fotos und Videos gelöscht. Sie liegen 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App und bleiben auf dem NAS.": {
+  "en": "%lld photos and videos deleted. They stay in “Recently Deleted” in the Photos app for 30 days and remain on the NAS.",
+  "es": "%lld fotos y vídeos eliminados. Quedan 30 días en «Eliminado» de la app Fotos y siguen en el NAS.",
+  "fr": "%lld photos et vidéos supprimées. Elles restent 30 jours dans « Supprimés récemment » de l’app Photos et restent sur le NAS.",
+  "it": "%lld foto e video eliminati. Restano 30 giorni in «Eliminati di recente» nell’app Foto e rimangono sul NAS."
+ },
+ "%lld Fotos und Videos liegen vollständig auf dem NAS (%@ auf dem iPhone).": {
+  "en": "%1$lld photos and videos are completely on the NAS (%2$@ on the iPhone).",
+  "es": "%1$lld fotos y vídeos están completos en el NAS (%2$@ en el iPhone).",
+  "fr": "%1$lld photos et vidéos sont entièrement sur le NAS (%2$@ sur l’iPhone).",
+  "it": "%1$lld foto e video sono completi sul NAS (%2$@ sull’iPhone)."
+ },
  "%lld Prozent gesichert": {
   "en": "%lld percent backed up",
   "es": "%lld por ciento guardado",
@@ -71,6 +89,18 @@
   "fr": "%lld jours après l'échéance",
   "it": "%lld giorni dopo la scadenza"
  },
+ "%lld durch kleinere Kopien ersetzen": {
+  "en": "Replace %lld with smaller copies",
+  "es": "Sustituir %lld por copias reducidas",
+  "fr": "Remplacer %lld par des copies réduites",
+  "it": "Sostituisci %lld con copie ridotte"
+ },
+ "%lld einzeln ausgewählt": {
+  "en": "%lld selected individually",
+  "es": "%lld elegidas una a una",
+  "fr": "%lld choisies individuellement",
+  "it": "%lld scelte singolarmente"
+ },
  "%lld gelöscht/übersprungen": {
   "en": "%lld deleted/skipped",
   "es": "%lld eliminados/omitidos",
@@ -88,6 +118,18 @@
   "es": "%lld ya existentes",
   "fr": "%lld déjà présents",
   "it": "%lld già presenti"
+ },
+ "%lld sind noch nicht vollständig gesichert und bleiben auf dem iPhone.": {
+  "en": "%lld are not completely backed up yet and stay on the iPhone.",
+  "es": "%lld aún no están guardados por completo y se quedan en el iPhone.",
+  "fr": "%lld ne sont pas encore entièrement sauvegardées et restent sur l’iPhone.",
+  "it": "%lld non sono ancora salvati del tutto e restano sull’iPhone."
+ },
+ "%lld vom iPhone löschen": {
+  "en": "Delete %lld from iPhone",
+  "es": "Eliminar %lld del iPhone",
+  "fr": "Supprimer %lld de l’iPhone",
+  "it": "Elimina %lld dall’iPhone"
  },
  "%lld von %lld": {
   "en": "%1$lld of %2$lld",
@@ -137,6 +179,12 @@
   "fr": "Annuler",
   "it": "Annulla"
  },
+ "Abgebrochen. Es wurde nichts gelöscht.": {
+  "en": "Cancelled. Nothing was deleted.",
+  "es": "Cancelado. No se ha eliminado nada.",
+  "fr": "Annulé. Rien n’a été supprimé.",
+  "it": "Annullato. Non è stato eliminato nulla."
+ },
  "Adresse": {
   "en": "Address",
   "es": "Dirección",
@@ -166,6 +214,12 @@
   "es": "Todas las fotos",
   "fr": "Toutes les photos",
   "it": "Tutte le foto"
+ },
+ "Alle Jahre": {
+  "en": "All years",
+  "es": "Todos los años",
+  "fr": "Toutes les années",
+  "it": "Tutti gli anni"
  },
  "Alle … Monate": {
   "en": "Every … months",
@@ -227,6 +281,12 @@
   "fr": "Ne modifiez pas le groupe de travail ni le nom (généralement « fritz.nas ») et touchez « Appliquer ».",
   "it": "Non modificare il gruppo di lavoro e il nome (di solito «fritz.nas») e tocca «Applica»."
  },
+ "Art": {
+  "en": "Type",
+  "es": "Tipo",
+  "fr": "Type",
+  "it": "Tipo"
+ },
  "Auch bei zehntausenden Fotos und Abbrüchen.": {
   "en": "Even with tens of thousands of photos and interruptions.",
   "es": "Incluso con decenas de miles de fotos e interrupciones.",
@@ -244,6 +304,12 @@
   "es": "El NAS está lleno.",
   "fr": "Le NAS est plein.",
   "it": "Il NAS è pieno."
+ },
+ "Auf dem NAS prüfen": {
+  "en": "Check on the NAS",
+  "es": "Comprobar en el NAS",
+  "fr": "Vérifier sur le NAS",
+  "it": "Verifica sul NAS"
  },
  "Aus": {
   "en": "Off",
@@ -334,6 +400,12 @@
   "es": "Pantalla encendida con «Guardar ahora»",
   "fr": "Écran allumé pendant « Sauvegarder »",
   "it": "Schermo acceso con «Salva ora»"
+ },
+ "Bildschirmfotos": {
+  "en": "Screenshots",
+  "es": "Capturas de pantalla",
+  "fr": "Captures d’écran",
+  "it": "Screenshot"
  },
  "Bitte die Adresse des NAS eintragen, z. B. fritz.nas.": {
   "en": "Please enter the NAS address, e.g. fritz.nas.",
@@ -443,6 +515,12 @@
   "fr": "La FRITZ!Box 7590 n'a pas de mémoire intégrée suffisante pour une sauvegarde.",
   "it": "La FRITZ!Box 7590 non ha una memoria interna sufficiente per un backup."
  },
+ "Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.": {
+  "en": "The originals are removed from the iPhone and stay on the NAS. iOS will ask you once more.",
+  "es": "Los originales desaparecen del iPhone y siguen en el NAS. iOS te lo preguntará otra vez.",
+  "fr": "Les originaux disparaissent de l’iPhone et restent sur le NAS. iOS vous demandera encore une fois.",
+  "it": "Gli originali spariscono dall’iPhone e restano sul NAS. iOS te lo chiederà ancora una volta."
+ },
  "Die Sprache stellst du in den iOS-Einstellungen von FotoNest ein. Sie gilt auch für die Namen der Monatsordner.": {
   "en": "You set the language in the iOS Settings for FotoNest. It also applies to the names of the month folders.",
   "es": "El idioma se ajusta en los Ajustes de iOS de FotoNest. También se aplica a los nombres de las carpetas de meses.",
@@ -509,11 +587,35 @@
   "fr": "Réglages",
   "it": "Impostazioni"
  },
+ "Einzelauswahl leeren": {
+  "en": "Clear individual selection",
+  "es": "Vaciar la selección",
+  "fr": "Vider la sélection",
+  "it": "Svuota la selezione"
+ },
+ "Einzelne Fotos": {
+  "en": "Individual photos",
+  "es": "Fotos sueltas",
+  "fr": "Photos individuelles",
+  "it": "Singole foto"
+ },
+ "Einzelne Fotos auswählen …": {
+  "en": "Select individual photos …",
+  "es": "Elegir fotos sueltas …",
+  "fr": "Choisir des photos …",
+  "it": "Scegli singole foto …"
+ },
  "Erinnerung": {
   "en": "Reminder",
   "es": "Recordatorio",
   "fr": "Rappel",
   "it": "Promemoria"
+ },
+ "Erneut prüfen": {
+  "en": "Check again",
+  "es": "Comprobar de nuevo",
+  "fr": "Vérifier à nouveau",
+  "it": "Verifica di nuovo"
  },
  "Erneut versuchen": {
   "en": "Try again",
@@ -521,11 +623,29 @@
   "fr": "Réessayer",
   "it": "Riprova"
  },
+ "Ersetzen": {
+  "en": "Replace",
+  "es": "Sustituir",
+  "fr": "Remplacer",
+  "it": "Sostituisci"
+ },
+ "Es konnte keine kleinere Kopie erstellt werden.": {
+  "en": "No smaller copy could be created.",
+  "es": "No se ha podido crear ninguna copia reducida.",
+  "fr": "Aucune copie réduite n’a pu être créée.",
+  "it": "Non è stato possibile creare alcuna copia ridotta."
+ },
  "Es läuft bereits eine Sicherung.": {
   "en": "A backup is already running.",
   "es": "Ya hay una copia en curso.",
   "fr": "Une sauvegarde est déjà en cours.",
   "it": "È già in corso un backup."
+ },
+ "Es läuft gerade eine Sicherung. Bitte warten, bis sie fertig ist.": {
+  "en": "A backup is running. Please wait until it has finished.",
+  "es": "Hay una copia en curso. Espera a que termine.",
+  "fr": "Une sauvegarde est en cours. Veuillez attendre qu’elle soit terminée.",
+  "it": "È in corso un backup. Attendi che sia terminato."
  },
  "Es werden alle Fotos gesichert.": {
   "en": "All photos are backed up.",
@@ -551,11 +671,23 @@
   "fr": "FRITZ.NAS",
   "it": "FRITZ.NAS"
  },
+ "Favoriten behalten": {
+  "en": "Keep favorites",
+  "es": "Conservar favoritos",
+  "fr": "Garder les favoris",
+  "it": "Mantieni i preferiti"
+ },
  "Fehler": {
   "en": "Errors",
   "es": "Errores",
   "fr": "Erreurs",
   "it": "Errori"
+ },
+ "Fehlgeschlagen: %@": {
+  "en": "Failed: %@",
+  "es": "Error: %@",
+  "fr": "Échec : %@",
+  "it": "Non riuscito: %@"
  },
  "Festplatte am USB-3-Anschluss verwenden. Im WLAN nahe an der FRITZ!Box ist die Sicherung deutlich schneller.": {
   "en": "Use a hard drive on the USB 3 port. Close to the FRITZ!Box on Wi‑Fi, the backup is much faster.",
@@ -629,11 +761,29 @@
   "fr": "Sauvegarder les photos",
   "it": "Salva foto"
  },
+ "Fotos und Videos": {
+  "en": "Photos and videos",
+  "es": "Fotos y vídeos",
+  "fr": "Photos et vidéos",
+  "it": "Foto e video"
+ },
  "Fotos und Videos (Originale)": {
   "en": "Photos and videos (originals)",
   "es": "Fotos y vídeos (originales)",
   "fr": "Photos et vidéos (originaux)",
   "it": "Foto e video (originali)"
+ },
+ "Fotos werden durch eine Kopie mit etwa 4 Megapixeln ersetzt, Videos durch eine Fassung in Full HD. Aufnahmedatum, Ort, Favorit und Alben bleiben. Live Photos werden zu normalen Fotos, Bearbeitungen werden fest übernommen. Ersetzt wird nur, was vollständig auf dem NAS liegt.": {
+  "en": "Photos are replaced by a copy of about 4 megapixels, videos by a Full HD version. Capture date, location, favorite and albums are kept. Live Photos become still photos, edits are applied permanently. Only items that are completely on the NAS are replaced.",
+  "es": "Las fotos se sustituyen por una copia de unos 4 megapíxeles y los vídeos por una versión Full HD. Se conservan fecha de captura, ubicación, favorito y álbumes. Las Live Photos pasan a ser fotos fijas y las ediciones se aplican de forma permanente. Solo se sustituye lo que está completo en el NAS.",
+  "fr": "Les photos sont remplacées par une copie d’environ 4 mégapixels, les vidéos par une version Full HD. La date de prise de vue, le lieu, le favori et les albums sont conservés. Les Live Photos deviennent des photos fixes, les retouches sont appliquées définitivement. Seuls les éléments entièrement présents sur le NAS sont remplacés.",
+  "it": "Le foto vengono sostituite da una copia di circa 4 megapixel, i video da una versione Full HD. Data di scatto, luogo, preferito e album restano. Le Live Photo diventano foto normali, le modifiche vengono applicate in modo definitivo. Viene sostituito solo ciò che è completo sul NAS."
+ },
+ "Fotos werden gesucht …": {
+  "en": "Looking for photos …",
+  "es": "Buscando fotos …",
+  "fr": "Recherche des photos …",
+  "it": "Ricerca delle foto …"
  },
  "Freigabe": {
   "en": "Share",
@@ -671,6 +821,12 @@
   "fr": "Pour beaucoup de photos et vidéos, prenez un disque dur ; une clé est vite pleine et lente.",
   "it": "Per molte foto e video usa un disco rigido; una chiavetta si riempie presto ed è lenta."
  },
+ "Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone.": {
+  "en": "Only items that are completely on the NAS (file present, same size) are deleted. Everything else stays on the iPhone.",
+  "es": "Solo se elimina lo que está completo en el NAS (archivo presente, mismo tamaño). Lo demás se queda en el iPhone.",
+  "fr": "Seuls les éléments entièrement présents sur le NAS (fichier présent, même taille) sont supprimés. Tout le reste reste sur l’iPhone.",
+  "it": "Viene eliminato solo ciò che è completo sul NAS (file presente, stessa dimensione). Il resto rimane sull’iPhone."
+ },
  "Geschwindigkeit: %@.": {
   "en": "Speed: %@.",
   "es": "Velocidad: %@.",
@@ -694,6 +850,18 @@
   "es": "Ahora solo se guardan fotos de: %@.",
   "fr": "Seules les photos de cette période sont désormais sauvegardées : %@.",
   "it": "Ora vengono salvate solo le foto di: %@."
+ },
+ "Gesicherte Fotos und Videos vom iPhone löschen oder verkleinern": {
+  "en": "Delete or shrink backed-up photos and videos on the iPhone",
+  "es": "Eliminar o reducir en el iPhone las fotos y vídeos guardados",
+  "fr": "Supprimer ou réduire sur l’iPhone les photos et vidéos sauvegardées",
+  "it": "Elimina o riduci sull’iPhone foto e video già salvati"
+ },
+ "Grosse Videos (ab 100 MB)": {
+  "en": "Large videos (100 MB or more)",
+  "es": "Vídeos grandes (100 MB o más)",
+  "fr": "Grandes vidéos (100 Mo et plus)",
+  "it": "Video grandi (da 100 MB)"
  },
  "Hauptordner": {
   "en": "Main folder",
@@ -755,6 +923,12 @@
   "fr": "L'iPhone est-il sur le Wi‑Fi de la FRITZ!Box et pas sur un réseau invité ? Essayez l'adresse IP au lieu de fritz.nas. Dans iOS, sous Réglages > Confidentialité > Réseau local, FotoNest doit être autorisé.",
   "it": "L'iPhone è nella Wi‑Fi della FRITZ!Box e non in una rete ospiti? Prova l'indirizzo IP invece di fritz.nas. In iOS, in Impostazioni > Privacy > Rete locale, FotoNest deve essere consentito."
  },
+ "Jahre": {
+  "en": "Years",
+  "es": "Años",
+  "fr": "Années",
+  "it": "Anni"
+ },
  "Jede Nacht": {
   "en": "Every night",
   "es": "Cada noche",
@@ -791,6 +965,18 @@
   "fr": "Pas de cloud. Rien n'est supprimé sur le NAS.",
   "it": "Nessun cloud. Nulla viene eliminato sul NAS."
  },
+ "Keine Fotos gefunden.": {
+  "en": "No photos found.",
+  "es": "No se han encontrado fotos.",
+  "fr": "Aucune photo trouvée.",
+  "it": "Nessuna foto trovata."
+ },
+ "Keine Jahre": {
+  "en": "No years",
+  "es": "Ningún año",
+  "fr": "Aucune année",
+  "it": "Nessun anno"
+ },
  "Keine Originaldatei gefunden.": {
   "en": "No original file found.",
   "es": "No se encontró el archivo original.",
@@ -808,6 +994,36 @@
   "es": "Sin subcarpetas.",
   "fr": "Aucun sous-dossier.",
   "it": "Nessuna sottocartella."
+ },
+ "Keine passenden Fotos oder Videos ausgewählt.": {
+  "en": "No matching photos or videos selected.",
+  "es": "No hay fotos o vídeos que coincidan.",
+  "fr": "Aucune photo ou vidéo correspondante sélectionnée.",
+  "it": "Nessuna foto o video corrispondente selezionato."
+ },
+ "Keines der ausgewählten Fotos liegt schon vollständig auf dem NAS. Zuerst sichern.": {
+  "en": "None of the selected photos is completely on the NAS yet. Back them up first.",
+  "es": "Ninguna de las fotos elegidas está todavía completa en el NAS. Guárdalas primero.",
+  "fr": "Aucune des photos sélectionnées n’est encore entièrement sur le NAS. Sauvegardez-les d’abord.",
+  "it": "Nessuna delle foto scelte è ancora completa sul NAS. Prima esegui il backup."
+ },
+ "Kleinere Kopie behalten": {
+  "en": "Keep smaller copy",
+  "es": "Conservar copia reducida",
+  "fr": "Garder une copie réduite",
+  "it": "Tieni copia ridotta"
+ },
+ "Kleinere Kopien erstellen?": {
+  "en": "Create smaller copies?",
+  "es": "¿Crear copias reducidas?",
+  "fr": "Créer des copies réduites ?",
+  "it": "Creare copie ridotte?"
+ },
+ "Kleinere Kopien: %lld von %lld": {
+  "en": "Smaller copies: %1$lld of %2$lld",
+  "es": "Copias reducidas: %1$lld de %2$lld",
+  "fr": "Copies réduites : %1$lld sur %2$lld",
+  "it": "Copie ridotte: %1$lld su %2$lld"
  },
  "Kontakte (vCard)": {
   "en": "Contacts (vCard)",
@@ -892,6 +1108,12 @@
   "es": "Cargando · %@",
   "fr": "En charge · %@",
   "it": "In carica · %@"
+ },
+ "Löschen": {
+  "en": "Delete",
+  "es": "Eliminar",
+  "fr": "Supprimer",
+  "it": "Elimina"
  },
  "Macht da weiter, wo es aufgehört hat": {
   "en": "Picks up where it left off",
@@ -1001,6 +1223,12 @@
   "fr": "Pas de Wi‑Fi. La sauvegarde ne se fait que sur le Wi‑Fi de la maison.",
   "it": "Nessuna Wi‑Fi. Il backup avviene solo nella Wi‑Fi di casa."
  },
+ "Nicht im WLAN. Ob die Fotos auf dem NAS liegen, lässt sich nur zu Hause prüfen.": {
+  "en": "Not on Wi‑Fi. Whether the photos are on the NAS can only be checked at home.",
+  "es": "Sin Wi‑Fi. Solo se puede comprobar en casa si las fotos están en el NAS.",
+  "fr": "Pas en Wi‑Fi. La présence des photos sur le NAS ne peut être vérifiée qu’à la maison.",
+  "it": "Non sei in Wi‑Fi. Si può verificare solo a casa se le foto sono sul NAS."
+ },
  "Nicht möglich, weil iOS es keiner App erlaubt: Chats von WhatsApp und Nachrichten, Daten anderer Apps, Kalender, Notizen und Einstellungen. WhatsApp-Chats sichert WhatsApp selbst in iCloud, den Rest das iCloud-Backup des iPhones.": {
   "en": "Not possible because iOS doesn't allow it for any app: chats in WhatsApp and Messages, data from other apps, calendars, notes and settings. WhatsApp backs up its chats to iCloud itself; the iPhone's iCloud backup covers the rest.",
   "es": "No es posible porque iOS no se lo permite a ninguna app: chats de WhatsApp y Mensajes, datos de otras apps, calendarios, notas y ajustes. WhatsApp guarda sus chats en iCloud por sí mismo; la copia de iCloud del iPhone cubre el resto.",
@@ -1012,6 +1240,18 @@
   "es": "Ninguna todavía. iOS suele iniciarla tras unas cuantas noches.",
   "fr": "Aucune pour l'instant. iOS la lance généralement après quelques nuits.",
   "it": "Nessuno finora. Di solito iOS lo avvia solo dopo qualche notte."
+ },
+ "Nur Fotos": {
+  "en": "Photos only",
+  "es": "Solo fotos",
+  "fr": "Photos uniquement",
+  "it": "Solo foto"
+ },
+ "Nur Videos": {
+  "en": "Videos only",
+  "es": "Solo vídeos",
+  "fr": "Vidéos uniquement",
+  "it": "Solo video"
  },
  "Nur ausgewählte Fotos freigegeben": {
   "en": "Only selected photos shared",
@@ -1163,6 +1403,18 @@
   "fr": "Mot de passe",
   "it": "Password"
  },
+ "Prüfe %lld von %lld …": {
+  "en": "Checking %1$lld of %2$lld …",
+  "es": "Comprobando %1$lld de %2$lld …",
+  "fr": "Vérification de %1$lld sur %2$lld …",
+  "it": "Verifica di %1$lld su %2$lld …"
+ },
+ "Prüfung nicht möglich: %@": {
+  "en": "Check not possible: %@",
+  "es": "No se puede comprobar: %@",
+  "fr": "Vérification impossible : %@",
+  "it": "Verifica non possibile: %@"
+ },
  "Restzeit wird berechnet …": {
   "en": "Calculating time remaining …",
   "es": "Calculando el tiempo restante …",
@@ -1253,11 +1505,23 @@
   "fr": "Voici comment faire de votre FRITZ!Box la destination de FotoNest. Environ 10 minutes. Les noms des menus peuvent varier légèrement selon la version de FRITZ!OS.",
   "it": "Ecco come rendere la FRITZ!Box la destinazione di FotoNest. Richiede circa 10 minuti. I nomi dei menu possono variare leggermente a seconda della versione di FRITZ!OS."
  },
+ "Spart erfahrungsgemäss etwa 60 bis 80 Prozent. Die Originale liegen danach noch 30 Tage unter „Zuletzt gelöscht“; erst wenn sie dort weg sind, ist der Speicher frei.": {
+  "en": "Usually saves about 60 to 80 percent. The originals then stay in “Recently Deleted” for 30 days; the space is only freed once they are gone from there.",
+  "es": "Suele ahorrar entre un 60 y un 80 por ciento. Los originales quedan luego 30 días en «Eliminado»; el espacio solo se libera cuando desaparecen de allí.",
+  "fr": "Économise généralement 60 à 80 pour cent. Les originaux restent ensuite 30 jours dans « Supprimés récemment » ; l’espace n’est libéré qu’une fois qu’ils en ont disparu.",
+  "it": "Di solito fa risparmiare dal 60 all’80 percento. Gli originali restano poi 30 giorni in «Eliminati di recente»; lo spazio si libera solo quando non sono più lì."
+ },
  "Speicher anschliessen": {
   "en": "Connect storage",
   "es": "Conectar almacenamiento",
   "fr": "Brancher la mémoire",
   "it": "Collegare la memoria"
+ },
+ "Speicher freigeben": {
+  "en": "Free up space",
+  "es": "Liberar espacio",
+  "fr": "Libérer de l’espace",
+  "it": "Libera spazio"
  },
  "Speichern": {
   "en": "Save",
@@ -1415,11 +1679,23 @@
   "fr": "Mode Éveil : l'écran s'assombrit, l'iPhone ne se verrouille pas et la sauvegarde continue. Idéal la nuit sur le chargeur.",
   "it": "Modalità Veglia: lo schermo si scurisce, l'iPhone non si blocca e il backup continua. Ideale di notte sotto carica."
  },
+ "Was soll passieren?": {
+  "en": "What should happen?",
+  "es": "¿Qué debe pasar?",
+  "fr": "Que faire ?",
+  "it": "Cosa deve succedere?"
+ },
  "Was wird gesichert": {
   "en": "What is backed up",
   "es": "Qué se guarda",
   "fr": "Ce qui est sauvegardé",
   "it": "Cosa viene salvato"
+ },
+ "Weitere auswählen": {
+  "en": "Select more",
+  "es": "Elegir más",
+  "fr": "En choisir d’autres",
+  "it": "Scegline altre"
  },
  "Wenn es nicht klappt": {
   "en": "If it doesn't work",
@@ -1510,6 +1786,12 @@
   "es": "guardado",
   "fr": "sauvegardé",
   "it": "salvato"
+ },
+ "iOS fragt vor dem Löschen nach. Gelöschtes liegt danach noch 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App.": {
+  "en": "iOS asks before deleting. Deleted items stay in “Recently Deleted” in the Photos app for 30 days.",
+  "es": "iOS pregunta antes de eliminar. Lo eliminado queda 30 días en «Eliminado» de la app Fotos.",
+  "fr": "iOS demande avant de supprimer. Les éléments supprimés restent 30 jours dans « Supprimés récemment » de l’app Photos.",
+  "it": "iOS chiede prima di eliminare. Gli elementi eliminati restano 30 giorni in «Eliminati di recente» nell’app Foto."
  },
  "iOS hat die Frage nicht angezeigt. In den iOS-Einstellungen lässt sich das nicht ändern (dort steht nur „Privater Zugriff“), die Frage muss aus FotoNest kommen. So geht's: FotoNest in der App-Übersicht nach oben wegwischen, neu öffnen und nochmals „Zugriff erlauben“ tippen. Hilft das nicht: iPhone neu starten. Als letzte Möglichkeit FotoNest löschen und neu installieren (die NAS-Einstellungen musst du dann neu eintragen).": {
   "en": "iOS did not show the prompt. This can't be changed in iOS Settings (it only shows “Private Access”); the prompt has to come from FotoNest. Here's how: swipe FotoNest up in the app switcher, open it again and tap “Allow access” once more. If that doesn't help: restart the iPhone. As a last resort, delete and reinstall FotoNest (you'll then need to enter the NAS settings again).",
