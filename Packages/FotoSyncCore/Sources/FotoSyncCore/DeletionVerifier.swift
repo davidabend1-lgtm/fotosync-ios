@@ -69,24 +69,37 @@ public actor DeletionVerifier {
     }
 
     /// `recordedPaths`: Zielpfade aus der Warteschlange (Eintrags-ID → Pfad), falls bekannt.
-    /// `onProgress` meldet die Zahl der geprüften Fotos.
     /// `fingerprints`: beim Sichern gespeicherte Prüfsummen (Eintrags-ID → Fingerabdruck).
+    /// `onProgress` meldet die Zahl der geprüften Fotos.
+    /// `parallel`: so viele Fotos werden gleichzeitig geprüft (Export auf dem iPhone und Lesen
+    /// vom NAS überlappen sich so).
     public func verify(_ candidates: [DeletionCandidate], recordedPaths: [String: String] = [:],
-                       fingerprints: [String: Fingerprint] = [:],
+                       fingerprints: [String: Fingerprint] = [:], parallel: Int = 3,
                        onProgress: (@Sendable (Int) -> Void)? = nil) async throws -> DeletionReport {
         try await remote.checkConnection()
-        var report = DeletionReport()
-        for (index, candidate) in candidates.enumerated() {
-            try Task.checkCancellation()
-            var outcome = Outcome.safe
-            var bytes: Int64 = 0
-            if candidate.files.isEmpty { outcome = .missing }
-            for file in candidate.files {
-                let (result, size) = await check(file, recorded: recordedPaths[file.asset.id],
-                                                 fingerprint: fingerprints[file.asset.id])
-                guard result == .safe else { outcome = result; break }
-                bytes += size
+        var outcomes = [(Outcome, Int64)](repeating: (.missing, 0), count: candidates.count)
+        try await withThrowingTaskGroup(of: (Int, Outcome, Int64).self) { group in
+            var next = 0
+            var done = 0
+            let width = max(1, parallel)
+            while next < candidates.count && next < width {
+                let index = next
+                group.addTask { try await self.evaluate(candidates[index], index: index, recordedPaths, fingerprints) }
+                next += 1
             }
+            while let (index, outcome, bytes) = try await group.next() {
+                outcomes[index] = (outcome, bytes)
+                done += 1
+                onProgress?(done)
+                if next < candidates.count {
+                    let index = next
+                    group.addTask { try await self.evaluate(candidates[index], index: index, recordedPaths, fingerprints) }
+                    next += 1
+                }
+            }
+        }
+        var report = DeletionReport()
+        for (candidate, (outcome, bytes)) in zip(candidates, outcomes) {
             switch outcome {
             case .safe:
                 report.safeIDs.append(candidate.id)
@@ -97,9 +110,23 @@ public actor DeletionVerifier {
                 report.notBackedUp.append(candidate.id)
                 report.contentMismatch.append(candidate.id)
             }
-            onProgress?(index + 1)
         }
         return report
+    }
+
+    private func evaluate(_ candidate: DeletionCandidate, index: Int, _ recordedPaths: [String: String],
+                          _ fingerprints: [String: Fingerprint]) async throws -> (Int, Outcome, Int64) {
+        try Task.checkCancellation()
+        guard !candidate.files.isEmpty else { return (index, .missing, 0) }
+        var bytes: Int64 = 0
+        for file in candidate.files {
+            let (result, size) = await check(file, recorded: recordedPaths[file.asset.id],
+                                             fingerprint: fingerprints[file.asset.id])
+            guard result == .safe else { return (index, result, 0) }
+            bytes += size
+        }
+        try Task.checkCancellation()
+        return (index, .safe, bytes)
     }
 
     private enum Outcome { case safe, missing, mismatch }

@@ -80,6 +80,8 @@ struct YearCount: Identifiable, Equatable {
 final class SpaceSaverModel {
     enum Step: Equatable {
         case choosing
+        /// Fotos der gewählten Jahre werden zusammengestellt.
+        case searching(done: Int, total: Int)
         case checking(done: Int, total: Int)
         case checked
         case working(done: Int, total: Int)
@@ -101,11 +103,12 @@ final class SpaceSaverModel {
     private(set) var report: DeletionReport?
     private var checkedAction: SpaceAction = .delete
     private var checkedAt = Date()
+    private var checkTask: Task<Void, Never>?
 
     var hasSelection: Bool { !selectedYears.isEmpty || !pickedIDs.isEmpty }
     var isBusy: Bool {
         switch step {
-        case .checking, .working: return true
+        case .searching, .checking, .working: return true
         default: return false
         }
     }
@@ -130,8 +133,27 @@ final class SpaceSaverModel {
         selectedYears = selectedYears.filter { year in counts.contains { $0.0 == year } }
     }
 
+    /// Startet die Prüfung (abbrechbar). Der Bildschirm bleibt so lange an, weil iOS eine
+    /// App im Hintergrund nach kurzer Zeit anhält und die Prüfung sonst stehen bliebe.
+    func startCheck() {
+        guard !isBusy else { return }
+        step = .searching(done: 0, total: 0)
+        report = nil
+        checkTask = Task {
+            let screenWasKeptOn = UIApplication.shared.isIdleTimerDisabled
+            UIApplication.shared.isIdleTimerDisabled = true
+            defer { UIApplication.shared.isIdleTimerDisabled = screenWasKeptOn }
+            await check()
+            checkTask = nil
+        }
+    }
+
+    func cancelCheck() {
+        checkTask?.cancel()
+    }
+
     /// Prüft für jedes ausgewählte Foto, ob es vollständig auf dem NAS liegt.
-    func check() async {
+    private func check() async {
         let sync = SyncCoordinator.shared
         guard !sync.isRunning else {
             step = .failed(String(localized: "Es läuft gerade eine Sicherung. Bitte warten, bis sie fertig ist."))
@@ -154,13 +176,22 @@ final class SpaceSaverModel {
         let mode: DeletionVerifier.Mode = compareContent ? .content : .quick
         checkedAction = action
         checkedAt = Date()
-        step = .checking(done: 0, total: 0)
+        step = .searching(done: 0, total: 0)
         report = nil
 
-        let candidates = await Task.detached {
+        let search = Task.detached(priority: .userInitiated) {
             Self.candidates(years: years, picked: picked, media: media, keepFavorites: keepFavorites,
-                            variants: variants)
-        }.value
+                            variants: variants) { done, total in
+                Task { @MainActor in
+                    if case .searching = self.step { self.step = .searching(done: done, total: total) }
+                }
+            }
+        }
+        let candidates = await withTaskCancellationHandler { await search.value } onCancel: { search.cancel() }
+        guard !Task.isCancelled else {
+            step = .failed(String(localized: "Prüfung abgebrochen."))
+            return
+        }
         guard !candidates.isEmpty else {
             step = .failed(String(localized: "Keine passenden Fotos oder Videos ausgewählt."))
             return
@@ -177,11 +208,15 @@ final class SpaceSaverModel {
             let library = PhotoLibrary()
             // Ohne gespeicherte Prüfsumme (vor dieser Version gesichert, oder Bearbeitungen):
             // die Datei frisch vom iPhone exportieren und prüfen.
+            // Frisch berechnete Prüfsummen von Originalen werden gespeichert: die nächste
+            // Prüfung derselben Fotos muss sie nicht noch einmal exportieren.
             let localChecksum: DeletionVerifier.LocalChecksum = { asset in
                 let url = try await library.exportOriginal(of: asset)
                 defer { try? FileManager.default.removeItem(at: url) }
                 let size = (try FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.int64Value ?? 0
-                return Fingerprint(id: asset.id, size: size, sha256: try Checksum.sha256(of: url))
+                let print = Fingerprint(id: asset.id, size: size, sha256: try Checksum.sha256(of: url))
+                if asset.kind == .photo(variant: .original) { try? await store?.recordFingerprint(print) }
+                return print
             }
             let verifier = DeletionVerifier(remote: remote, pathBuilder: settings.pathBuilder,
                                             mode: mode, localChecksum: localChecksum)
@@ -194,37 +229,60 @@ final class SpaceSaverModel {
             }
             report = result
             step = .checked
+        } catch is CancellationError {
+            step = .failed(String(localized: "Prüfung abgebrochen."))
         } catch {
             step = .failed(String(localized: "Prüfung nicht möglich: \(ErrorText.describe(error))"))
         }
     }
 
+    /// Alle Fotos der gewählten Jahre und die einzeln ausgewählten, mit ihren Dateien.
+    /// Pro Jahr wird nur dieses Jahr geladen (nicht die ganze Mediathek), und jedes Foto in
+    /// einem eigenen Autorelease-Pool, damit auch 50'000 Fotos den Speicher nicht füllen.
     nonisolated private static func candidates(years: Set<Int>, picked: [String], media: SpaceMedia,
-                                               keepFavorites: Bool,
-                                               variants: Set<PhotoVariant>) -> [DeletionCandidate] {
+                                               keepFavorites: Bool, variants: Set<PhotoVariant>,
+                                               progress: @escaping @Sendable (Int, Int) -> Void) -> [DeletionCandidate] {
         let copies = ShrunkCopies.load()
-        var seen = Set<String>()
-        var assets: [PHAsset] = []
         // Von Hand ausgewählte Fotos gelten auch, wenn sie Favoriten sind.
         let pickedSet = Set(picked)
-        let calendar = Calendar.current
-        if !years.isEmpty {
-            PHAsset.fetchAssets(with: nil).enumerateObjects { asset, _, _ in
-                guard let date = asset.creationDate, years.contains(calendar.component(.year, from: date)) else { return }
-                assets.append(asset)
-            }
-        }
+        var fetches: [PHFetchResult<PHAsset>] = years.sorted().map { fetchAssets(inYear: $0) }
         if !picked.isEmpty {
-            PHAsset.fetchAssets(withLocalIdentifiers: picked, options: nil).enumerateObjects { asset, _, _ in
-                assets.append(asset)
+            fetches.append(PHAsset.fetchAssets(withLocalIdentifiers: picked, options: nil))
+        }
+        let total = fetches.reduce(0) { $0 + $1.count }
+        var seen = Set<String>()
+        var result: [DeletionCandidate] = []
+        var done = 0
+        progress(0, total)
+        for fetch in fetches {
+            for index in 0..<fetch.count {
+                if Task.isCancelled { return [] }
+                autoreleasepool {
+                    let asset = fetch.object(at: index)
+                    let id = asset.localIdentifier
+                    if media.matches(asset), !copies.contains(id),
+                       !(keepFavorites && asset.isFavorite && !pickedSet.contains(id)),
+                       seen.insert(id).inserted {
+                        result.append(PhotoLibrary.deletionCandidate(for: asset, variants: variants))
+                    }
+                }
+                done += 1
+                if done % 250 == 0 { progress(done, total) }
             }
         }
-        return assets.compactMap { asset in
-            guard media.matches(asset), !copies.contains(asset.localIdentifier),
-                  !(keepFavorites && asset.isFavorite && !pickedSet.contains(asset.localIdentifier)),
-                  seen.insert(asset.localIdentifier).inserted else { return nil }
-            return PhotoLibrary.deletionCandidate(for: asset, variants: variants)
-        }
+        progress(total, total)
+        return result
+    }
+
+    /// Fotos und Videos eines Aufnahmejahres (Ortszeit), älteste zuerst.
+    nonisolated static func fetchAssets(inYear year: Int) -> PHFetchResult<PHAsset> {
+        let calendar = Calendar.current
+        let start = calendar.date(from: DateComponents(year: year, month: 1, day: 1)) ?? .distantPast
+        let end = calendar.date(from: DateComponents(year: year + 1, month: 1, day: 1)) ?? .distantFuture
+        let options = PHFetchOptions()
+        options.predicate = NSPredicate(format: "creationDate >= %@ AND creationDate < %@", start as NSDate, end as NSDate)
+        options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
+        return PHAsset.fetchAssets(with: options)
     }
 
     /// Löscht die geprüften Fotos oder ersetzt sie durch kleinere Kopien. iOS fragt vorher nach.
@@ -426,7 +484,7 @@ struct SpaceSaverView: View {
                 }
             }
 
-            Section("Jahre") {
+            Section {
                 if model.yearCounts.isEmpty {
                     Text("Keine Fotos gefunden.").foregroundStyle(.secondary)
                 } else {
@@ -437,15 +495,12 @@ struct SpaceSaverView: View {
                     }
                 }
                 ForEach(model.yearCounts) { entry in
-                    Toggle(isOn: Binding(
-                        get: { model.selectedYears.contains(entry.year) },
-                        set: { on in
-                            if on { model.selectedYears.insert(entry.year) } else { model.selectedYears.remove(entry.year) }
-                            model.step = .choosing
-                        })) {
-                        LabeledContent(String(entry.year), value: entry.count.formatted())
-                    }
+                    yearRow(entry)
                 }
+            } header: {
+                Text("Jahre")
+            } footer: {
+                Text("Kreis antippen, um das ganze Jahr auszuwählen. Jahreszahl antippen, um die Fotos anzusehen und einzelne auszuwählen.")
             }
 
             Section {
@@ -482,6 +537,9 @@ struct SpaceSaverView: View {
             model.step = .choosing
             Task { await model.loadYears() }
         }
+        .onChange(of: model.pickedIDs) { _, _ in
+            if !model.isBusy { model.step = .choosing }
+        }
         .onChange(of: pickerItems) { _, items in
             let ids = items.compactMap(\.itemIdentifier)
             guard !ids.isEmpty else { return }
@@ -498,6 +556,32 @@ struct SpaceSaverView: View {
         .interactiveDismissDisabled(model.isBusy)
     }
 
+    private func yearRow(_ entry: YearCount) -> some View {
+        let selected = model.selectedYears.contains(entry.year)
+        return NavigationLink {
+            YearPhotosView(year: entry.year, media: model.media, keepFavorites: model.keepFavorites,
+                           pickedIDs: $model.pickedIDs)
+        } label: {
+            HStack(spacing: 12) {
+                Button {
+                    if selected { model.selectedYears.remove(entry.year) } else { model.selectedYears.insert(entry.year) }
+                    model.step = .choosing
+                } label: {
+                    Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                        .font(.title2)
+                        .foregroundStyle(selected ? Theme.accent : .secondary)
+                }
+                .buttonStyle(.borderless)
+                .disabled(model.isBusy)
+                .accessibilityLabel(Text(String(entry.year)))
+                .accessibilityAddTraits(selected ? .isSelected : [])
+                Text(String(entry.year))
+                Spacer()
+                Text(entry.count.formatted()).foregroundStyle(.secondary)
+            }
+        }
+    }
+
     private var pickerFilter: PHPickerFilter {
         switch model.media {
         case .all: return .any(of: [.images, .videos, .livePhotos])
@@ -512,15 +596,25 @@ struct SpaceSaverView: View {
         switch model.step {
         case .choosing:
             Button {
-                Task { await model.check() }
+                model.startCheck()
             } label: {
                 Label("Auf dem NAS prüfen", systemImage: "checkmark.shield")
             }
             .disabled(!model.hasSelection)
-        case .checking(let done, let total):
-            ProgressView(value: total == 0 ? 0 : Double(done), total: Double(max(total, 1))) {
-                Text(total == 0 ? String(localized: "Fotos werden gesucht …") : String(localized: "Prüfe \(done) von \(total) …"))
+        case .searching(let done, let total):
+            ProgressView(value: Double(done), total: Double(max(total, 1))) {
+                Text(total == 0 ? String(localized: "Fotos werden gesucht …")
+                     : String(localized: "Fotos werden gesucht: \(done) von \(total) …"))
             }
+            cancelButton
+        case .checking(let done, let total):
+            ProgressView(value: Double(done), total: Double(max(total, 1))) {
+                Text("Prüfe \(done) von \(total) …")
+            }
+            Text("Der Bildschirm bleibt während der Prüfung an. Bitte die App offen lassen.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            cancelButton
         case .checked:
             if let report = model.report {
                 reportView(report)
@@ -534,9 +628,13 @@ struct SpaceSaverView: View {
             Button("Weitere auswählen") { model.step = .choosing }
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.warning)
-            Button("Erneut prüfen") { Task { await model.check() } }
+            Button("Erneut prüfen") { model.startCheck() }
                 .disabled(!model.hasSelection)
         }
+    }
+
+    private var cancelButton: some View {
+        Button("Abbrechen", role: .cancel) { model.cancelCheck() }
     }
 
     @ViewBuilder

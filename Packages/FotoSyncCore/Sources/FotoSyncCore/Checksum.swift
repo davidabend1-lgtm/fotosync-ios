@@ -35,13 +35,21 @@ public struct Checksum: Sendable {
     }
 
     /// Liest die Datei in Stücken (wenig Speicher, auch bei grossen Videos).
+    private static func readChunk(_ handle: FileHandle, _ size: Int, into c: inout Checksum) throws -> Bool {
+        try withPool {
+            guard let data = try handle.read(upToCount: size), !data.isEmpty else { return false }
+            c.update(data)
+            return true
+        }
+    }
+
     public static func sha256(of url: URL, chunkSize: Int = 4 << 20) throws -> String {
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }
         var c = Checksum()
-        while let data = try handle.read(upToCount: chunkSize), !data.isEmpty {
-            c.update(data)
-        }
+        // Jeder Block in einem eigenen Autorelease-Pool: sonst bleiben unter iOS alle gelesenen
+        // Blöcke bis zum Ende im Speicher (bei einem 4-GB-Video zu viel, die App würde beendet).
+        while try readChunk(handle, chunkSize, into: &c) {}
         return c.finalize()
     }
 }
@@ -117,4 +125,14 @@ struct PortableSHA256 {
     }
 
     private func rotr(_ x: UInt32, _ n: UInt32) -> UInt32 { (x >> n) | (x << (32 - n)) }
+}
+
+/// Führt `body` in einem Autorelease-Pool aus (nur auf Apple-Plattformen nötig).
+@inline(__always)
+func withPool<T>(_ body: () throws -> T) rethrows -> T {
+    #if canImport(ObjectiveC)
+    return try autoreleasepool(invoking: body)
+    #else
+    return try body()
+    #endif
 }
