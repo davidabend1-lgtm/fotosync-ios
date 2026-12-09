@@ -269,26 +269,31 @@ actor SMBRemoteStorage: RemoteStorage {
     /// SHA-256 einer Datei auf dem NAS, in Stücken von 8 MiB gelesen (wenig Speicher, auch
     /// bei grossen Videos). Für die Prüfung vor dem Löschen vom iPhone.
     func sha256(at path: String) async throws -> String? {
-        // Die Datei wird einmal geöffnet und in Blöcken gestreamt; jeder Block fliesst sofort
-        // in die Prüfsumme und wird wieder freigegeben (auch bei 4-GB-Videos wenig Speicher).
-        let box = StreamedChecksum()
-        try await withClient { client in
-            box.reset()
-            try await withTaskCancellationHandler {
-                try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-                    client.contents(atPath: path, offset: 0, fetchedData: { _, _, data in
-                        box.update(data)
-                        return !box.isCancelled
-                    }, completionHandler: { error in
-                        if let error { continuation.resume(throwing: error) } else { continuation.resume() }
-                    })
-                }
-            } onCancel: {
-                box.cancel()
+        // In 4-MiB-Stücken lesen: jedes Stück ist ein eigener Auftrag an AMSMB2, sein
+        // Speicher wird danach sofort freigegeben (auch bei 4-GB-Videos wenig Speicher).
+        let chunk: UInt64 = 4 << 20
+        var checksum = Checksum()
+        var offset: UInt64 = 0
+        while true {
+            try Task.checkCancellation()
+            let start = offset
+            let count = try await withClient { client in
+                let data = try await client.contents(atPath: path, range: start..<(start + chunk), progress: nil)
+                return Self.feed(data, into: &checksum)
             }
+            offset += UInt64(count)
+            if UInt64(count) < chunk { break }
         }
-        try Task.checkCancellation()
-        return box.finalize()
+        return checksum.finalize()
+    }
+
+    private static func feed(_ data: Data, into checksum: inout Checksum) -> Int {
+        #if canImport(ObjectiveC)
+        autoreleasepool { checksum.update(data) }
+        #else
+        checksum.update(data)
+        #endif
+        return data.count
     }
 
     /// Liest eine ganze Datei vom NAS (für Prüfungen und Tests; nicht für grosse Dateien gedacht).
@@ -362,29 +367,3 @@ final class CancelFlag: @unchecked Sendable {
     }
 }
 
-/// Prüfsumme, die aus den Rückrufen von AMSMB2 (eigene Warteschlange) gefüttert wird.
-private final class StreamedChecksum: @unchecked Sendable {
-    private let lock = NSLock()
-    private var checksum = Checksum()
-    private var cancelled = false
-
-    var isCancelled: Bool { lock.lock(); defer { lock.unlock() }; return cancelled }
-
-    func cancel() { lock.lock(); cancelled = true; lock.unlock() }
-
-    func reset() { lock.lock(); checksum = Checksum(); lock.unlock() }
-
-    func update(_ data: Data) {
-        lock.lock(); defer { lock.unlock() }
-        #if canImport(ObjectiveC)
-        autoreleasepool { checksum.update(data) }
-        #else
-        checksum.update(data)
-        #endif
-    }
-
-    func finalize() -> String {
-        lock.lock(); defer { lock.unlock() }
-        return checksum.finalize()
-    }
-}
