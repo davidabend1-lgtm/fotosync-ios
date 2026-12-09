@@ -1597,6 +1597,34 @@
         }
       }
     },
+    "Auswahl ändern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change selection"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar selección"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier la sélection"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifica selezione"
+          }
+        }
+      }
+    },
     "Automatische Sicherung": {
       "localizations": {
         "en": {
@@ -4561,6 +4589,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anni"
+          }
+        }
+      }
+    },
+    "Jahre oder einzelne Fotos auswählen, dann prüfen und löschen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select years or individual photos, then check and delete."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige años o fotos sueltas, luego comprueba y elimina."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez des années ou des photos, puis vérifiez et supprimez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli anni o singole foto, poi verifica ed elimina."
           }
         }
       }

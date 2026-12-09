@@ -101,7 +101,6 @@ final class SpaceSaverModel {
     var step: Step = .choosing
     private(set) var yearCounts: [YearCount] = []
     private(set) var report: DeletionReport?
-    private var checkedAction: SpaceAction = .delete
     private var checkedAt = Date()
     private var checkTask: Task<Void, Never>?
 
@@ -174,7 +173,6 @@ final class SpaceSaverModel {
         let keepFavorites = self.keepFavorites
         let variants = settings.photoVariants
         let mode: DeletionVerifier.Mode = compareContent ? .content : .quick
-        checkedAction = action
         checkedAt = Date()
         step = .searching(done: 0, total: 0)
         report = nil
@@ -286,7 +284,7 @@ final class SpaceSaverModel {
     }
 
     /// Löscht die geprüften Fotos oder ersetzt sie durch kleinere Kopien. iOS fragt vorher nach.
-    func perform() async {
+    func perform(_ chosen: SpaceAction) async {
         guard let report, !report.safeIDs.isEmpty else { return }
         // Seit der Prüfung bearbeitete Fotos (neue Fassung noch nicht auf dem NAS) bleiben.
         let ids = Self.unchanged(report.safeIDs, since: checkedAt)
@@ -295,7 +293,7 @@ final class SpaceSaverModel {
             return
         }
         do {
-            switch checkedAction {
+            switch chosen {
             case .delete:
                 step = .working(done: 0, total: ids.count)
                 try await Self.delete(ids)
@@ -520,9 +518,6 @@ struct SpaceSaverView: View {
                 Text("Einzelne Fotos")
             }
 
-            Section {
-                stepContent
-            }
         }
         .navigationTitle("Speicher freigeben")
         .navigationBarTitleDisplayMode(.inline)
@@ -531,7 +526,6 @@ struct SpaceSaverView: View {
             model.step = .choosing
             Task { await model.loadYears() }
         }
-        .onChange(of: model.action) { _, _ in model.step = .choosing }
         .onChange(of: model.compareContent) { _, _ in model.step = .choosing }
         .onChange(of: model.keepFavorites) { _, _ in
             model.step = .choosing
@@ -547,8 +541,18 @@ struct SpaceSaverView: View {
             pickerItems = []
             model.step = .choosing
         }
+        // Prüfen, Fortschritt und Löschen immer unten sichtbar, auch bei langer Jahresliste.
+        .safeAreaInset(edge: .bottom) {
+            VStack(alignment: .leading, spacing: 10) {
+                stepContent
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(.bar)
+        }
         .alert("Kleinere Kopien erstellen?", isPresented: $confirmShrink) {
-            Button("Ersetzen", role: .destructive) { Task { await model.perform() } }
+            Button("Ersetzen", role: .destructive) { Task { await model.perform(.shrink) } }
             Button("Abbrechen", role: .cancel) {}
         } message: {
             Text("Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.")
@@ -599,8 +603,16 @@ struct SpaceSaverView: View {
                 model.startCheck()
             } label: {
                 Label("Auf dem NAS prüfen", systemImage: "checkmark.shield")
+                    .frame(maxWidth: .infinity)
             }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
             .disabled(!model.hasSelection)
+            if !model.hasSelection {
+                Text("Jahre oder einzelne Fotos auswählen, dann prüfen und löschen.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         case .searching(let done, let total):
             ProgressView(value: Double(done), total: Double(max(total, 1))) {
                 Text(total == 0 ? String(localized: "Fotos werden gesucht …")
@@ -626,17 +638,22 @@ struct SpaceSaverView: View {
         case .finished(let message):
             Label(message, systemImage: "checkmark.circle.fill").foregroundStyle(Theme.success)
             Button("Weitere auswählen") { model.step = .choosing }
+                .buttonStyle(.bordered)
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.warning)
             Button("Erneut prüfen") { model.startCheck() }
+                .buttonStyle(.bordered)
                 .disabled(!model.hasSelection)
         }
     }
 
     private var cancelButton: some View {
         Button("Abbrechen", role: .cancel) { model.cancelCheck() }
+            .buttonStyle(.bordered)
     }
 
+    /// Ergebnis der Prüfung mit den Knöpfen zum Löschen und zum Ersetzen durch kleinere
+    /// Kopien. Die gewählte Aktion steht zuoberst, die andere ist trotzdem möglich.
     @ViewBuilder
     private func reportView(_ report: DeletionReport) -> some View {
         let bytes = ByteCountFormatter.string(fromByteCount: report.safeBytes, countStyle: .file)
@@ -661,25 +678,34 @@ struct SpaceSaverView: View {
                 .foregroundStyle(.secondary)
         }
         if !report.safeIDs.isEmpty {
+            let delete = Button(role: .destructive) {
+                Task { await model.perform(.delete) }
+            } label: {
+                Label("\(report.safeIDs.count) vom iPhone löschen", systemImage: "trash")
+                    .frame(maxWidth: .infinity)
+            }
+            let shrink = Button {
+                confirmShrink = true
+            } label: {
+                Label("\(report.safeIDs.count) durch kleinere Kopien ersetzen", systemImage: "arrow.down.right.and.arrow.up.left")
+                    .frame(maxWidth: .infinity)
+            }
             if model.action == .delete {
-                Button(role: .destructive) {
-                    Task { await model.perform() }
-                } label: {
-                    Label("\(report.safeIDs.count) vom iPhone löschen", systemImage: "trash")
-                }
+                delete.buttonStyle(.borderedProminent).controlSize(.large)
+                shrink.buttonStyle(.bordered)
                 Text("iOS fragt vor dem Löschen nach. Gelöschtes liegt danach noch 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } else {
-                Button(role: .destructive) {
-                    confirmShrink = true
-                } label: {
-                    Label("\(report.safeIDs.count) durch kleinere Kopien ersetzen", systemImage: "arrow.down.right.and.arrow.up.left")
-                }
+                shrink.buttonStyle(.borderedProminent).controlSize(.large)
+                delete.buttonStyle(.bordered)
                 Text("Spart erfahrungsgemäss etwa 60 bis 80 Prozent. Die Originale liegen danach noch 30 Tage unter „Zuletzt gelöscht“; erst wenn sie dort weg sind, ist der Speicher frei.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
         }
+        Button("Auswahl ändern") { model.step = .choosing }
+            .buttonStyle(.borderless)
+            .font(.footnote)
     }
 }

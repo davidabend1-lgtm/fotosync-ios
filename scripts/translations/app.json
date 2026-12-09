@@ -341,6 +341,12 @@
   "fr": "Impossible d'ajouter la sélection : %@",
   "it": "Impossibile aggiungere la selezione: %@"
  },
+ "Auswahl ändern": {
+  "en": "Change selection",
+  "es": "Cambiar selección",
+  "fr": "Modifier la sélection",
+  "it": "Modifica selezione"
+ },
  "Automatische Sicherung": {
   "en": "Automatic backup",
   "es": "Copia automática",
@@ -976,6 +982,12 @@
   "es": "Años",
   "fr": "Années",
   "it": "Anni"
+ },
+ "Jahre oder einzelne Fotos auswählen, dann prüfen und löschen.": {
+  "en": "Select years or individual photos, then check and delete.",
+  "es": "Elige años o fotos sueltas, luego comprueba y elimina.",
+  "fr": "Choisissez des années ou des photos, puis vérifiez et supprimez.",
+  "it": "Scegli anni o singole foto, poi verifica ed elimina."
  },
  "Jede Nacht": {
   "en": "Every night",
