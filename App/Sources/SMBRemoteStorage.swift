@@ -23,8 +23,10 @@ actor SMBRemoteStorage: RemoteStorage {
     enum SMBError: LocalizedError {
         case invalidHost(String)
         case encryptionRequired(underlying: Error)
+        case timedOut(seconds: Int)
         var errorDescription: String? {
             switch self {
+            case .timedOut(let seconds): return String(localized: "Das NAS hat \(seconds) Sekunden lang nicht geantwortet.")
             case .invalidHost(let host): return String(localized: "Ungültige NAS-Adresse: \(host)")
             case .encryptionRequired(let error):
                 return String(localized: "Verschlüsselte Verbindung zum NAS fehlgeschlagen (\(error.localizedDescription)). Aus Sicherheitsgründen wird nicht unverschlüsselt verbunden. Falls du das NAS gewechselt hast: in den Einstellungen „Verbindung testen“.")
@@ -119,8 +121,45 @@ actor SMBRemoteStorage: RemoteStorage {
         do {
             return try await withClient(body)
         } catch where !(error is CancellationError) && !Self.isNotFound(error) {
-            await disconnect()
+            abandonClient()
             throw error
+        }
+    }
+
+    /// Verbindung verwerfen, ohne zu warten. Hängt auf ihr noch ein Vorgang, würde ein
+    /// wartendes Trennen mit hängen (AMSMB2 arbeitet die Aufträge einer Verbindung
+    /// nacheinander ab). Die nächste Anfrage baut eine neue Verbindung auf.
+    private func abandonClient() {
+        guard let old = client else { return }
+        client = nil
+        Task.detached { try? await old.disconnectShare(gracefully: false) }
+    }
+
+    /// Protokoll für die Diagnose (von der App gesetzt). Nie mit Zugangsdaten.
+    nonisolated(unsafe) static var trace: (@Sendable (String) -> Void)?
+
+    /// Zeitlimit für ein 4-MiB-Stück beim Zurücklesen. Normal dauert eines unter einer
+    /// Sekunde. Greift auch dann, wenn libsmb2 selbst nicht abbricht.
+    static let chunkDeadline: Double = 20
+
+    /// Führt `op` aus, gibt aber nach `seconds` mit `SMBError.timedOut` auf, auch wenn `op`
+    /// nicht reagiert (der hängende Vorgang wird zurückgelassen, seine Verbindung verworfen).
+    static func withDeadline<T: Sendable>(seconds: Double,
+                                          _ op: @escaping @Sendable () async throws -> T) async throws -> T {
+        let once = ContinuationOnce<T>()
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                once.set(continuation)
+                let work = Task { () -> Void in
+                    do { once.resume(.success(try await op())) } catch { once.resume(.failure(error)) }
+                }
+                Task {
+                    try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+                    if once.resume(.failure(SMBError.timedOut(seconds: Int(seconds)))) { work.cancel() }
+                }
+            }
+        } onCancel: {
+            once.resume(.failure(CancellationError()))
         }
     }
 
@@ -288,6 +327,8 @@ actor SMBRemoteStorage: RemoteStorage {
         let chunk: UInt64 = 4 << 20
         var checksum = Checksum()
         var offset: UInt64 = 0
+        let started = Date()
+        var lastTrace = started
         while true {
             try Task.checkCancellation()
             let start = offset
@@ -296,6 +337,11 @@ actor SMBRemoteStorage: RemoteStorage {
             let data = try await readChunk(path, range: start..<(start + chunk))
             checksum.update(data)
             offset += UInt64(data.count)
+            if Date().timeIntervalSince(lastTrace) >= 10 {
+                lastTrace = Date()
+                let seconds = max(1, Int(lastTrace.timeIntervalSince(started)))
+                Self.trace?("… \(offset >> 20) MB gelesen in \(seconds) s (\((offset >> 20) / UInt64(seconds)) MB/s)")
+            }
             if UInt64(data.count) < chunk { break }
         }
         return checksum.finalize()
@@ -304,9 +350,18 @@ actor SMBRemoteStorage: RemoteStorage {
     private func readChunk(_ path: String, range: Range<UInt64>) async throws -> Data {
         var attempt = 0
         while true {
+            let started = Date()
             do {
-                return try await reading { try await $0.contents(atPath: path, range: range, progress: nil) }
-            } catch where !(error is CancellationError) && !Self.isNotFound(error) && attempt < 2 {
+                let client = try await connected()
+                return try await Self.withDeadline(seconds: Self.chunkDeadline) {
+                    try await client.contents(atPath: path, range: range, progress: nil)
+                }
+            } catch where !(error is CancellationError) && !Self.isNotFound(error) {
+                abandonClient()
+                let seconds = Int(Date().timeIntervalSince(started))
+                let mb = range.lowerBound >> 20
+                Self.trace?("Stück ab \(mb) MB fehlgeschlagen nach \(seconds) s (Versuch \(attempt + 1)): \(error.localizedDescription)")
+                guard attempt < 2 else { throw error }
                 attempt += 1
                 try await Task.sleep(nanoseconds: UInt64(attempt) * 2_000_000_000)
             }
@@ -385,3 +440,39 @@ final class CancelFlag: @unchecked Sendable {
 }
 
 
+
+/// Setzt eine Continuation genau einmal fort (Ergebnis, Zeitlimit oder Abbruch).
+final class ContinuationOnce<T>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<T, Error>?
+    private var pending: Result<T, Error>?
+    private var done = false
+
+    func set(_ continuation: CheckedContinuation<T, Error>) {
+        lock.lock()
+        if let pending {
+            lock.unlock()
+            continuation.resume(with: pending)
+            return
+        }
+        self.continuation = continuation
+        lock.unlock()
+    }
+
+    /// `true`, wenn dies das erste Ergebnis war.
+    @discardableResult
+    func resume(_ result: Result<T, Error>) -> Bool {
+        lock.lock()
+        guard !done else { lock.unlock(); return false }
+        done = true
+        if let continuation {
+            self.continuation = nil
+            lock.unlock()
+            continuation.resume(with: result)
+        } else {
+            pending = result
+            lock.unlock()
+        }
+        return true
+    }
+}

@@ -35,6 +35,9 @@ public struct DeletionReport: Sendable, Equatable {
     public var notBackedUp: [String] = []
     /// Davon: Datei auf dem NAS gleich gross, aber mit anderem Inhalt (beschädigt).
     public var contentMismatch: [String] = []
+    /// Davon: Datei liegt auf dem NAS, liess sich aber nicht zurücklesen (NAS antwortet
+    /// nicht, auch nach Wiederholungen). Nicht prüfbar, bleibt auf dem iPhone.
+    public var unreadable: [String] = []
 
     public init() {}
 }
@@ -67,7 +70,7 @@ public actor DeletionVerifier {
     private let retryDelays: [UInt64]
 
     public init(remote: RemoteStorage, pathBuilder: RemotePathBuilder, mode: Mode = .content,
-                retryDelays: [UInt64] = [2_000_000_000, 5_000_000_000, 15_000_000_000],
+                retryDelays: [UInt64] = [5_000_000_000],
                 localChecksum: LocalChecksum? = nil) {
         self.remote = remote
         self.pathBuilder = pathBuilder
@@ -134,6 +137,9 @@ public actor DeletionVerifier {
             case .mismatch:
                 report.notBackedUp.append(candidate.id)
                 report.contentMismatch.append(candidate.id)
+            case .unreadable:
+                report.notBackedUp.append(candidate.id)
+                report.unreadable.append(candidate.id)
             }
         }
         return report
@@ -154,7 +160,7 @@ public actor DeletionVerifier {
         return (index, .safe, bytes)
     }
 
-    private enum Outcome { case safe, missing, mismatch }
+    private enum Outcome { case safe, missing, mismatch, unreadable }
 
     private func check(_ file: DeletionCandidate.File, recorded: String?,
                        fingerprint: Fingerprint?) async throws -> (Outcome, Int64) {
@@ -183,7 +189,7 @@ public actor DeletionVerifier {
         } catch is CancellationError {
             throw CancellationError()
         } catch {
-            return (.missing, 0)
+            return (.unreadable, 0)
         }
         guard let actual else { return (.missing, 0) }
         return actual == expected ? (.safe, size) : (.mismatch, 0)

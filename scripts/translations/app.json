@@ -41,6 +41,12 @@
   "fr": "%lld fichiers sur le NAS ont la même taille mais un contenu différent. Ces photos restent sur l’iPhone.",
   "it": "%lld file sul NAS hanno la stessa dimensione ma contenuto diverso. Queste foto restano sull’iPhone."
  },
+ "%lld Dateien liessen sich nicht vom NAS zurücklesen (keine Antwort). Diese Fotos bleiben auf dem iPhone. Später nochmals prüfen.": {
+  "en": "%lld files could not be read back from the NAS (no response). These photos stay on the iPhone. Check again later.",
+  "es": "No se pudieron volver a leer %lld archivos del NAS (sin respuesta). Estas fotos se quedan en el iPhone. Vuelve a comprobarlo más tarde.",
+  "fr": "%lld fichiers n’ont pas pu être relus sur le NAS (pas de réponse). Ces photos restent sur l’iPhone. Vérifiez à nouveau plus tard.",
+  "it": "Non è stato possibile rileggere %lld file dal NAS (nessuna risposta). Queste foto restano sull’iPhone. Riprova più tardi."
+ },
  "%lld Dateien mit Fehlern": {
   "en": "%lld files with errors",
   "es": "%lld archivos con errores",
@@ -94,6 +100,12 @@
   "es": "%lld días después de la fecha prevista",
   "fr": "%lld jours après l'échéance",
   "it": "%lld giorni dopo la scadenza"
+ },
+ "%lld ausgewählt": {
+  "en": "%lld selected",
+  "es": "%lld seleccionados",
+  "fr": "%lld sélectionné(s)",
+  "it": "%lld selezionati"
  },
  "%lld durch kleinere Kopien ersetzen": {
   "en": "Replace %lld with smaller copies",
@@ -353,11 +365,23 @@
   "fr": "Impossible d'ajouter la sélection : %@",
   "it": "Impossibile aggiungere la selezione: %@"
  },
+ "Auswahl prüfen": {
+  "en": "Check selection",
+  "es": "Comprobar selección",
+  "fr": "Vérifier la sélection",
+  "it": "Verifica selezione"
+ },
  "Auswahl ändern": {
   "en": "Change selection",
   "es": "Cambiar selección",
   "fr": "Modifier la sélection",
   "it": "Modifica selezione"
+ },
+ "Auswählen": {
+  "en": "Select",
+  "es": "Seleccionar",
+  "fr": "Sélectionner",
+  "it": "Seleziona"
  },
  "Automatische Sicherung": {
   "en": "Automatic backup",
@@ -466,6 +490,12 @@
   "es": "FotoNest necesita acceso para guardar tus fotos. Toca «Permitir acceso» y elige «Acceso total».",
   "fr": "FotoNest a besoin d'un accès pour sauvegarder vos photos. Touchez « Autoriser l'accès » et choisissez « Accès complet ».",
   "it": "FotoNest ha bisogno dell'accesso per salvare le tue foto. Tocca «Consenti accesso» e scegli «Accesso completo»."
+ },
+ "Das NAS hat %lld Sekunden lang nicht geantwortet.": {
+  "en": "The NAS did not respond for %lld seconds.",
+  "es": "El NAS no respondió durante %lld segundos.",
+  "fr": "Le NAS n’a pas répondu pendant %lld secondes.",
+  "it": "Il NAS non ha risposto per %lld secondi."
  },
  "Das Original konnte nicht aus iCloud geladen werden (keine Antwort). Wird später erneut versucht.": {
   "en": "The original could not be loaded from iCloud (no response). Will try again later.",
