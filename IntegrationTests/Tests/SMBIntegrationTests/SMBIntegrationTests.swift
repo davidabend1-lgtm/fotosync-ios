@@ -82,6 +82,22 @@ final class SMBIntegrationTests: XCTestCase {
 
     /// Die Prüfsumme, die vom NAS gelesen wird, stimmt mit der lokal berechneten überein
     /// (über mehrere 8-MiB-Blöcke und bei einer Datei, die genau auf eine Blockgrenze fällt).
+    /// Das Zeitlimit greift auch, wenn der Vorgang nie zurückkommt (wie ein hängendes
+    /// Lesen auf der FRITZ!Box), und der Aufrufer läuft danach weiter.
+    func testDeadlineAbandonsOperationThatNeverReturns() async throws {
+        let started = Date()
+        do {
+            _ = try await SMBRemoteStorage.withDeadline(seconds: 0.5) { () async throws -> Int in
+                await withCheckedContinuation { (_: CheckedContinuation<Void, Never>) in }
+                return 1
+            }
+            XCTFail("Zeitlimit erwartet")
+        } catch SMBRemoteStorage.SMBError.timedOut {}
+        XCTAssertLessThan(Date().timeIntervalSince(started), 3)
+        let quick = try await SMBRemoteStorage.withDeadline(seconds: 5) { 42 }
+        XCTAssertEqual(quick, 42)
+    }
+
     func testRemoteChecksumMatchesLocal() async throws {
         let storage = SMBRemoteStorage(config: config)
         try await storage.createDirectory(at: root)

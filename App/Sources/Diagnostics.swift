@@ -1,6 +1,7 @@
 import FotoSyncCore
 import Foundation
 import MetricKit
+import UIKit
 
 /// Kleines Diagnoseprotokoll für Abstürze, das man aus der App teilen kann.
 ///
@@ -34,6 +35,15 @@ final class Diagnostics: NSObject, MXMetricManagerSubscriber, @unchecked Sendabl
             note("Neustart: \(running) wurde beim letzten Mal unerwartet beendet.")
         }
         MXMetricManager.shared.add(self)
+        SMBRemoteStorage.trace = { [weak self] in self?.note($0) }
+        // Wechsel in den Hintergrund und zurück: erklärt Pausen im Protokoll.
+        let center = NotificationCenter.default
+        center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: nil) { [weak self] _ in
+            self?.note("App im Hintergrund")
+        }
+        center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: nil) { [weak self] _ in
+            self?.note("App wieder im Vordergrund")
+        }
     }
 
     var hasLog: Bool { FileManager.default.fileExists(atPath: logURL.path) }

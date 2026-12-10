@@ -149,6 +149,22 @@ final class DeletionVerifierTests: XCTestCase {
         XCTAssertEqual(report.notBackedUp, ["P1"])
     }
 
+    /// Ein Video, das sich nicht lesen lässt, blockiert die übrigen nicht.
+    func testUnreadableFileDoesNotStopTheRest() async throws {
+        let remote = FakeRemoteStorage()
+        let data = Data(repeating: 3, count: 100)
+        var prints: [String: Fingerprint] = [:]
+        for n in 1...5 {
+            await remote.put(data, at: builder.path(for: asset(n)))
+            prints["P\(n)"] = Fingerprint(id: "P\(n)", size: 100, sha256: Checksum.sha256(data))
+        }
+        await remote.setUnreadable([builder.path(for: asset(1))])
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder, retryDelays: [1_000_000])
+            .verify((1...5).map { candidate($0) }, fingerprints: prints)
+        XCTAssertEqual(report.safeIDs, ["P2", "P3", "P4", "P5"])
+        XCTAssertEqual(report.unreadable, ["P1"])
+    }
+
     /// Viele Fotos, parallel geprüft: Reihenfolge, Fortschritt und Ergebnis stimmen.
     func testManyPhotosInParallelKeepOrderAndProgress() async throws {
         let remote = FakeRemoteStorage()

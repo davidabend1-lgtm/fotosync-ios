@@ -197,6 +197,34 @@
         }
       }
     },
+    "%lld Dateien liessen sich nicht vom NAS zurücklesen (keine Antwort). Diese Fotos bleiben auf dem iPhone. Später nochmals prüfen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld files could not be read back from the NAS (no response). These photos stay on the iPhone. Check again later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron volver a leer %lld archivos del NAS (sin respuesta). Estas fotos se quedan en el iPhone. Vuelve a comprobarlo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers n’ont pas pu être relus sur le NAS (pas de réponse). Ces photos restent sur l’iPhone. Vérifiez à nouveau plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile rileggere %lld file dal NAS (nessuna risposta). Queste foto restano sull’iPhone. Riprova più tardi."
+          }
+        }
+      }
+    },
     "%lld Dateien mit Fehlern": {
       "localizations": {
         "en": {
@@ -2181,6 +2209,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "FotoNest ha bisogno dell'accesso per salvare le tue foto. Tocca «Consenti accesso» e scegli «Accesso completo»."
+          }
+        }
+      }
+    },
+    "Das NAS hat %lld Sekunden lang nicht geantwortet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The NAS did not respond for %lld seconds."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El NAS no respondió durante %lld segundos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le NAS n’a pas répondu pendant %lld secondes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il NAS non ha risposto per %lld secondi."
           }
         }
       }

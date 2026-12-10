@@ -337,7 +337,7 @@ final class SpaceSaverModel {
             }
             report = result
             step = .checked
-            Diagnostics.shared.note("Ergebnis: \(result.safeIDs.count) sicher, \(result.notBackedUp.count) nicht gesichert, \(result.contentMismatch.count) abweichend")
+            Diagnostics.shared.note("Ergebnis: \(result.safeIDs.count) sicher, \(result.notBackedUp.count) nicht gesichert, \(result.contentMismatch.count) abweichend, \(result.unreadable.count) nicht lesbar")
         } catch is CancellationError {
             step = .failed(String(localized: "Prüfung abgebrochen."))
         } catch {
@@ -835,6 +835,12 @@ struct SpaceSaverView: View {
         if !report.contentMismatch.isEmpty {
             Label("\(report.contentMismatch.count) Dateien auf dem NAS sind gleich gross, haben aber einen anderen Inhalt. Diese Fotos bleiben auf dem iPhone.",
                   systemImage: "exclamationmark.octagon.fill")
+                .font(.footnote)
+                .foregroundStyle(Theme.warning)
+        }
+        if !report.unreadable.isEmpty {
+            Label("\(report.unreadable.count) Dateien liessen sich nicht vom NAS zurücklesen (keine Antwort). Diese Fotos bleiben auf dem iPhone. Später nochmals prüfen.",
+                  systemImage: "questionmark.circle.fill")
                 .font(.footnote)
                 .foregroundStyle(Theme.warning)
         }

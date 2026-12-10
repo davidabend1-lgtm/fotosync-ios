@@ -68,9 +68,14 @@ actor FakeRemoteStorage: RemoteStorage {
     private var inFlight = 0
     var readDelayNanos: UInt64 = 0
     func setReadDelay(_ nanos: UInt64) { readDelayNanos = nanos }
+    /// Diese Dateien lassen sich nie zurücklesen (Fehler statt Inhalt).
+    private(set) var unreadablePaths: Set<String> = []
+    func setUnreadable(_ paths: Set<String>) { unreadablePaths = paths }
+
     func sha256(at path: String) async throws -> String? {
         guard available else { throw NotReachable() }
         try failIfAsked()
+        if unreadablePaths.contains(path) { throw NotReachable() }
         checksumReads += 1
         // Gleichzeitige Zugriffe sichtbar machen (das echte NAS hat nur eine Sitzung).
         inFlight += 1
