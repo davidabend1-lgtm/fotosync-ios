@@ -61,13 +61,35 @@ public actor DeletionVerifier {
     private var listings: [String: Set<String>?] = [:]
     /// Fotos werden parallel geprüft (Export auf dem iPhone), das NAS aber nur nacheinander.
     private let nas = AsyncGate()
+    /// Wartezeiten vor erneuten Versuchen, wenn das NAS mit einem Fehler antwortet (nicht
+    /// "gibt es nicht"). Typisch nach einer Pause im Hintergrund: die Verbindung ist tot und
+    /// wird neu aufgebaut. Ohne Wiederholung gälte das Foto fälschlich als nicht gesichert.
+    private let retryDelays: [UInt64]
 
     public init(remote: RemoteStorage, pathBuilder: RemotePathBuilder, mode: Mode = .content,
+                retryDelays: [UInt64] = [2_000_000_000, 5_000_000_000, 15_000_000_000],
                 localChecksum: LocalChecksum? = nil) {
         self.remote = remote
         self.pathBuilder = pathBuilder
         self.mode = mode
+        self.retryDelays = retryDelays
         self.localChecksum = localChecksum
+    }
+
+    /// Eine NAS-Anfrage, nacheinander mit den anderen, bei Fehlern mit Wiederholungen.
+    /// Abbrechen beendet das Warten sofort.
+    private func nasCall<T: Sendable>(_ body: @escaping @Sendable () async throws -> T) async throws -> T {
+        var attempt = 0
+        while true {
+            do {
+                return try await nas.run(body)
+            } catch {
+                try Task.checkCancellation()
+                guard attempt < retryDelays.count else { throw error }
+                try await Task.sleep(nanoseconds: retryDelays[attempt])
+                attempt += 1
+            }
+        }
     }
 
     /// `recordedPaths`: Zielpfade aus der Warteschlange (Eintrags-ID → Pfad), falls bekannt.
@@ -78,7 +100,8 @@ public actor DeletionVerifier {
     public func verify(_ candidates: [DeletionCandidate], recordedPaths: [String: String] = [:],
                        fingerprints: [String: Fingerprint] = [:], parallel: Int = 3,
                        onProgress: (@Sendable (Int) -> Void)? = nil) async throws -> DeletionReport {
-        try await remote.checkConnection()
+        let remote = self.remote
+        try await nasCall { try await remote.checkConnection() }
         var outcomes = [(Outcome, Int64)](repeating: (.missing, 0), count: candidates.count)
         try await withThrowingTaskGroup(of: (Int, Outcome, Int64).self) { group in
             var next = 0
@@ -122,7 +145,7 @@ public actor DeletionVerifier {
         guard !candidate.files.isEmpty else { return (index, .missing, 0) }
         var bytes: Int64 = 0
         for file in candidate.files {
-            let (result, size) = await check(file, recorded: recordedPaths[file.asset.id],
+            let (result, size) = try await check(file, recorded: recordedPaths[file.asset.id],
                                              fingerprint: fingerprints[file.asset.id])
             guard result == .safe else { return (index, result, 0) }
             bytes += size
@@ -134,7 +157,7 @@ public actor DeletionVerifier {
     private enum Outcome { case safe, missing, mismatch }
 
     private func check(_ file: DeletionCandidate.File, recorded: String?,
-                       fingerprint: Fingerprint?) async -> (Outcome, Int64) {
+                       fingerprint: Fingerprint?) async throws -> (Outcome, Int64) {
         var size = file.size
         var expected: String?
         let isOriginal = file.asset.kind == .photo(variant: .original)
@@ -150,30 +173,46 @@ public actor DeletionVerifier {
             expected = local.sha256
         }
         guard let size, size > 0,
-              let path = await pathOnNAS(file.asset, size: size, recorded: recorded) else { return (.missing, 0) }
+              let path = try await pathOnNAS(file.asset, size: size, recorded: recorded) else { return (.missing, 0) }
         guard mode == .content else { return (.safe, size) }
         guard let expected else { return (.missing, 0) }
         let remote = self.remote
-        guard let actual = try? await nas.run({ try await remote.sha256(at: path) }) else { return (.missing, 0) }
+        let actual: String?
+        do {
+            actual = try await nasCall { try await remote.sha256(at: path) }
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            return (.missing, 0)
+        }
+        guard let actual else { return (.missing, 0) }
         return actual == expected ? (.safe, size) : (.mismatch, 0)
     }
 
-    private func pathOnNAS(_ asset: AssetDescriptor, size: Int64, recorded: String?) async -> String? {
+    private func pathOnNAS(_ asset: AssetDescriptor, size: Int64, recorded: String?) async throws -> String? {
         var paths: [String] = []
         if let recorded { paths.append(recorded) }
         paths.append(pathBuilder.path(for: asset))
         paths.append(contentsOf: pathBuilder.alternativePaths(for: asset))
         var seen = Set<String>()
         for path in paths where seen.insert(path.lowercased()).inserted {
-            guard await mayExist(path) else { continue }
+            guard try await mayExist(path) else { continue }
             let remote = self.remote
-            if let existing = try? await nas.run({ try await remote.fileSize(at: path) }), existing == size { return path }
+            let existing: Int64?
+            do {
+                existing = try await nasCall { try await remote.fileSize(at: path) }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                existing = nil
+            }
+            if let existing, existing == size { return path }
         }
         return nil
     }
 
     /// `false` nur, wenn die Ordnerliste sicher sagt, dass die Datei nicht da ist.
-    private func mayExist(_ path: String) async -> Bool {
+    private func mayExist(_ path: String) async throws -> Bool {
         guard let slash = path.lastIndex(of: "/") else { return true }
         let dir = String(path[..<slash])
         let name = String(path[path.index(after: slash)...]).lowercased()
@@ -182,8 +221,16 @@ public actor DeletionVerifier {
             names = cached
         } else {
             let remote = self.remote
-            let listed = (try? await nas.run({ try await remote.fileNames(inDirectory: dir) }))?.map { $0.lowercased() }
-            names = listed.map(Set.init)
+            let listed: Set<String>?
+            do {
+                listed = try await nasCall { try await remote.fileNames(inDirectory: dir) }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                // Unklar: nicht merken, beim nächsten Foto im selben Ordner neu fragen.
+                return true
+            }
+            names = listed.map { Set($0.map { $0.lowercased() }) }
             listings[dir] = .some(names)
         }
         guard let names else { return true }

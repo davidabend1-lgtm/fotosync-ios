@@ -13,6 +13,7 @@ enum BackgroundSync {
 
     static let nightlyID = permittedIdentifier(endingWith: ".nightly")
     static let manualID = permittedIdentifier(endingWith: ".manual")
+    static let checkID = permittedIdentifier(endingWith: ".check")
 
     /// Liest die Kennung aus `BGTaskSchedulerPermittedIdentifiers` in der Info.plist.
     /// Die Einträge werden beim Bauen festgelegt. Wird die App später mit einer anderen
@@ -46,6 +47,10 @@ enum BackgroundSync {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: manualID, using: nil) { task in
             guard let task = task as? BGContinuedProcessingTask else { return }
             handleManual(task)
+        }
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: checkID, using: nil) { task in
+            guard let task = task as? BGContinuedProcessingTask else { return }
+            handleCheck(task)
         }
     }
 
@@ -138,6 +143,50 @@ enum BackgroundSync {
             sync.manualProgress.setHandler(nil)
             sync.hasContinuedTask = false
             completion.complete(success: ok)
+        }
+    }
+
+    // MARK: - Prüfung vor dem Löschen
+
+    /// Bittet iOS, die laufende Prüfung („Speicher freigeben“) im Hintergrund mit
+    /// Fortschrittsanzeige weiterlaufen zu lassen. Direkt nach dem Antippen aufrufen.
+    @discardableResult
+    static func requestCheckContinuation() -> Bool {
+        let request = BGContinuedProcessingTaskRequest(identifier: checkID,
+                                                       title: String(localized: "Fotos prüfen"),
+                                                       subtitle: String(localized: "Wird vorbereitet …"))
+        request.strategy = .fail
+        do {
+            try BGTaskScheduler.shared.submit(request)
+            return true
+        } catch {
+            log.error("Prüfung im Hintergrund abgelehnt: \(error.localizedDescription, privacy: .private)")
+            return false
+        }
+    }
+
+    private static func handleCheck(_ task: BGContinuedProcessingTask) {
+        task.progress.totalUnitCount = 1
+        task.progress.completedUnitCount = 0
+        let completion = CompleteOnce(task)
+        task.expirationHandler = {
+            Task { @MainActor in SpaceSaverModel.running?.cancelCheck() }
+            completion.complete(success: false)
+        }
+        Task { @MainActor in
+            guard let model = SpaceSaverModel.running, let work = model.verifyTask else {
+                completion.complete(success: true)
+                return
+            }
+            Diagnostics.shared.note("Hintergrundaufgabe gestartet")
+            model.onProgress = { done, total in
+                task.progress.totalUnitCount = Int64(max(total, 1))
+                task.progress.completedUnitCount = Int64(min(done, max(total, 1)))
+                task.updateTitle(String(localized: "Fotos prüfen"), subtitle: String(localized: "\(done) von \(total)"))
+            }
+            await work.value
+            model.onProgress = nil
+            completion.complete(success: !work.isCancelled)
         }
     }
 }

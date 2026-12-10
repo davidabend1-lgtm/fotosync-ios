@@ -67,3 +67,4 @@ targets:
         BGTaskSchedulerPermittedIdentifiers:
           - $(PRODUCT_BUNDLE_IDENTIFIER).nightly
           - $(PRODUCT_BUNDLE_IDENTIFIER).manual
+          - $(PRODUCT_BUNDLE_IDENTIFIER).check
