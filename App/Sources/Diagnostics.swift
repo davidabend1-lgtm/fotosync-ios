@@ -147,6 +147,12 @@ struct LoggingRemoteStorage: RemoteStorage {
     func setFileDate(_ date: Date, at path: String) async throws { try await base.setFileDate(date, at: path) }
     func sha256(at path: String) async throws -> String? {
         Diagnostics.shared.note("NAS lesen: \(path)")
-        return try await traced("Lesen \(path)") { try await base.sha256(at: path) }
+        let start = Date()
+        let result = try await traced("Lesen \(path)") { try await base.sha256(at: path) }
+        let seconds = Date().timeIntervalSince(start)
+        if seconds >= 5 {
+            Diagnostics.shared.note("NAS gelesen in \(Int(seconds)) s: \(path)")
+        }
+        return result
     }
 }
