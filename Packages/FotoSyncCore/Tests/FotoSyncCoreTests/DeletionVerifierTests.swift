@@ -114,9 +114,39 @@ final class DeletionVerifierTests: XCTestCase {
         await remote.put(Data(count: 100), at: builder.path(for: asset(1)))
         await remote.setAvailable(false)
         do {
-            _ = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick).verify([candidate(1)])
+            _ = try await DeletionVerifier(remote: remote, pathBuilder: builder, mode: .quick,
+                                           retryDelays: [1_000_000]).verify([candidate(1)])
             XCTFail("Ohne NAS darf die Prüfung nicht gelingen")
         } catch {}
+    }
+
+    /// Nach einer Pause im Hintergrund ist die Verbindung tot: die ersten Anfragen schlagen
+    /// fehl. Mit Wiederholung gelten die Fotos trotzdem als gesichert, statt als fehlend.
+    func testTransientNASErrorsAreRetried() async throws {
+        let remote = FakeRemoteStorage()
+        let data = Data(repeating: 3, count: 100)
+        for n in 1...3 { await remote.put(data, at: builder.path(for: asset(n))) }
+        let prints = Dictionary(uniqueKeysWithValues: (1...3).map {
+            ("P\($0)", Fingerprint(id: "P\($0)", size: 100, sha256: Checksum.sha256(data)))
+        })
+        await remote.setReadFailures(3)
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder,
+                                                retryDelays: [1_000_000, 1_000_000, 1_000_000])
+            .verify([candidate(1), candidate(2), candidate(3)], fingerprints: prints)
+        XCTAssertEqual(report.safeIDs, ["P1", "P2", "P3"])
+    }
+
+    /// Bleibt das NAS stumm, wird nach den Wiederholungen nichts gelöscht.
+    func testPersistentNASErrorsKeepPhotos() async throws {
+        let remote = FakeRemoteStorage()
+        let data = Data(repeating: 3, count: 100)
+        await remote.put(data, at: builder.path(for: asset(1)))
+        await remote.setReadFailures(100)
+        let report = try await DeletionVerifier(remote: remote, pathBuilder: builder,
+                                                retryDelays: [1_000_000])
+            .verify([candidate(1)], fingerprints: ["P1": Fingerprint(id: "P1", size: 100, sha256: Checksum.sha256(data))])
+        XCTAssertEqual(report.safeIDs, [])
+        XCTAssertEqual(report.notBackedUp, ["P1"])
     }
 
     /// Viele Fotos, parallel geprüft: Reihenfolge, Fortschritt und Ergebnis stimmen.

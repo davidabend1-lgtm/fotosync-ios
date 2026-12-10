@@ -46,7 +46,19 @@ actor FakeRemoteStorage: RemoteStorage {
     var supportsListing = true
     func setSupportsListing(_ value: Bool) { supportsListing = value }
 
+    /// So viele der nächsten Lese-Anfragen schlagen mit einem Verbindungsfehler fehl
+    /// (wie nach einer Pause im Hintergrund, bis die Verbindung neu steht).
+    private(set) var readFailuresLeft = 0
+    func setReadFailures(_ n: Int) { readFailuresLeft = n }
+    private func failIfAsked() throws {
+        if readFailuresLeft > 0 {
+            readFailuresLeft -= 1
+            throw NotReachable()
+        }
+    }
+
     func fileSize(at path: String) async throws -> Int64? {
+        try failIfAsked()
         statCalls += 1
         return files[path].map { Int64($0.count) }
     }
@@ -58,6 +70,7 @@ actor FakeRemoteStorage: RemoteStorage {
     func setReadDelay(_ nanos: UInt64) { readDelayNanos = nanos }
     func sha256(at path: String) async throws -> String? {
         guard available else { throw NotReachable() }
+        try failIfAsked()
         checksumReads += 1
         // Gleichzeitige Zugriffe sichtbar machen (das echte NAS hat nur eine Sitzung).
         inFlight += 1

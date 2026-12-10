@@ -136,24 +136,58 @@ final class SpaceSaverModel {
         selectedYears = selectedYears.filter { year in counts.contains { $0.0 == year } }
     }
 
-    /// Startet die Prüfung (abbrechbar). Der Bildschirm bleibt so lange an, weil iOS eine
-    /// App im Hintergrund nach kurzer Zeit anhält und die Prüfung sonst stehen bliebe.
+    /// Die gerade laufende Prüfung, für die iOS-Hintergrundaufgabe (`BackgroundSync`).
+    static weak var running: SpaceSaverModel?
+    /// Nur die Prüfung selbst (ohne das anschliessende Löschen, das iOS nur im Vordergrund
+    /// bestätigen lässt).
+    private(set) var verifyTask: Task<Void, Never>?
+    /// Fortschritt für die Hintergrundaufgabe (geprüft, gesamt).
+    var onProgress: ((Int, Int) -> Void)?
+
+    /// Startet die Prüfung (abbrechbar). Sie läuft weiter, wenn man die App verlässt:
+    /// als iOS-Hintergrundaufgabe mit Fortschrittsanzeige (wie „Jetzt sichern“). Wo iOS das
+    /// nicht erlaubt (z. B. mit Sideloadly installiert), bleibt nur kurze Zeit; dann geht es
+    /// bei der Rückkehr weiter, unterbrochene NAS-Verbindungen werden neu aufgebaut.
     func startCheck() {
         guard !isBusy else { return }
         step = .searching(done: 0, total: 0)
         report = nil
-        checkTask = Task {
+        let verify = Task {
             let screenWasKeptOn = UIApplication.shared.isIdleTimerDisabled
             UIApplication.shared.isIdleTimerDisabled = true
             defer { UIApplication.shared.isIdleTimerDisabled = screenWasKeptOn }
+            // Kurze Gnadenfrist von iOS, falls die Hintergrundaufgabe nicht erlaubt ist.
+            let grace = BackgroundGrace.begin("Prüfung")
+            defer { grace.end() }
             let log = Diagnostics.shared
             log.begin("Prüfung")
             log.note("Auswahl: Jahre \(selectedYears.sorted()), einzeln \(pickedIDs.count), \(media.rawValue), gründlich \(compareContent)")
             await check()
             log.end("Prüfung")
+        }
+        verifyTask = verify
+        Self.running = self
+        checkTask = Task {
+            await withTaskCancellationHandler { await verify.value } onCancel: { verify.cancel() }
+            verifyTask = nil
+            onProgress = nil
+            if Self.running === self { Self.running = nil }
             checkTask = nil
             if performAfterCheck, case .checked = step, let report, !report.safeIDs.isEmpty {
+                // Löschen fragt iOS im Vordergrund nach: warten, bis die App wieder offen ist.
+                await Self.waitUntilActive()
                 await perform(action)
+            }
+        }
+        if BackgroundSync.requestCheckContinuation() {
+            Diagnostics.shared.note("Hintergrundaufgabe angemeldet")
+        }
+    }
+
+    static func waitUntilActive() async {
+        while UIApplication.shared.applicationState != .active {
+            for await _ in NotificationCenter.default.notifications(named: UIApplication.didBecomeActiveNotification) {
+                break
             }
         }
     }
@@ -257,6 +291,7 @@ final class SpaceSaverModel {
         report = nil
         guard let candidates = await searchCandidates(variants: settings.photoVariants) else { return }
         step = .checking(done: 0, total: candidates.count)
+        onProgress?(0, candidates.count)
 
         Diagnostics.shared.note("\(candidates.count) Fotos zu prüfen")
         let smb = SMBRemoteStorage(config: settings.storageConfig(password: password))
@@ -297,6 +332,7 @@ final class SpaceSaverModel {
                 if done % 25 == 0 || done == total { Diagnostics.shared.note("Geprüft: \(done) von \(total)") }
                 Task { @MainActor in
                     if case .checking = self.step { self.step = .checking(done: done, total: total) }
+                    self.onProgress?(done, total)
                 }
             }
             report = result
@@ -837,5 +873,26 @@ struct SpaceSaverView: View {
         Button("Auswahl ändern") { model.step = .choosing }
             .buttonStyle(.borderless)
             .font(.footnote)
+    }
+}
+
+/// Bittet iOS um etwas Zeit im Hintergrund (rund eine halbe Minute) und gibt sie wieder frei.
+@MainActor
+final class BackgroundGrace {
+    private var id = UIBackgroundTaskIdentifier.invalid
+
+    static func begin(_ name: String) -> BackgroundGrace {
+        let grace = BackgroundGrace()
+        grace.id = UIApplication.shared.beginBackgroundTask(withName: name) { [weak grace] in
+            // iOS ruft das auf dem Hauptthread auf und erwartet sofortiges Freigeben.
+            MainActor.assumeIsolated { grace?.end() }
+        }
+        return grace
+    }
+
+    func end() {
+        guard id != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(id)
+        id = .invalid
     }
 }
