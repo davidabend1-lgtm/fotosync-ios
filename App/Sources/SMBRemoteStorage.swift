@@ -111,6 +111,19 @@ actor SMBRemoteStorage: RemoteStorage {
         }
     }
 
+    /// Für Lese-Anfragen: Bei einem unklaren Fehler (nicht "gibt es nicht") die Verbindung
+    /// verwerfen, damit die nächste Anfrage sie neu aufbaut. Nach einer Pause im Hintergrund
+    /// meldet libsmb2 oft nur "Error code 1" statt eines Verbindungsfehlers, und jede weitere
+    /// Anfrage über dieselbe Verbindung schlüge ebenso fehl.
+    private func reading<T>(_ body: (SMB2Manager) async throws -> T) async throws -> T {
+        do {
+            return try await withClient(body)
+        } catch where !(error is CancellationError) && !Self.isNotFound(error) {
+            await disconnect()
+            throw error
+        }
+    }
+
     /// Prüft Adresse, Zugangsdaten und Freigabe. Für "Verbindung testen".
     /// Gibt zurück, ob die Verbindung verschlüsselt ist.
     @discardableResult
@@ -129,7 +142,7 @@ actor SMBRemoteStorage: RemoteStorage {
 
     func fileSize(at path: String) async throws -> Int64? {
         do {
-            let attrs = try await withClient { try await $0.attributesOfItem(atPath: path) }
+            let attrs = try await reading { try await $0.attributesOfItem(atPath: path) }
             if let size = attrs[.fileSizeKey] as? Int64 { return size }
             if let size = attrs[.fileSizeKey] as? Int { return Int64(size) }
             if let size = attrs[.fileSizeKey] as? NSNumber { return size.int64Value }
@@ -213,7 +226,7 @@ actor SMBRemoteStorage: RemoteStorage {
 
     func fileNames(inDirectory path: String) async throws -> Set<String>? {
         do {
-            let items = try await withClient { try await $0.contentsOfDirectory(atPath: path.isEmpty ? "/" : path) }
+            let items = try await reading { try await $0.contentsOfDirectory(atPath: path.isEmpty ? "/" : path) }
             return Set(items.compactMap { $0[.nameKey] as? String })
         } catch where Self.isNotFound(error) {
             return []
@@ -278,14 +291,26 @@ actor SMBRemoteStorage: RemoteStorage {
         while true {
             try Task.checkCancellation()
             let start = offset
-            let data = try await withClient { client in
-                try await client.contents(atPath: path, range: start..<(start + chunk), progress: nil)
-            }
+            // Bricht ein Stück ab (z. B. nach einer Pause im Hintergrund), wird nur dieses
+            // Stück über eine neue Verbindung wiederholt, nicht die ganze Datei.
+            let data = try await readChunk(path, range: start..<(start + chunk))
             checksum.update(data)
             offset += UInt64(data.count)
             if UInt64(data.count) < chunk { break }
         }
         return checksum.finalize()
+    }
+
+    private func readChunk(_ path: String, range: Range<UInt64>) async throws -> Data {
+        var attempt = 0
+        while true {
+            do {
+                return try await reading { try await $0.contents(atPath: path, range: range, progress: nil) }
+            } catch where !(error is CancellationError) && !Self.isNotFound(error) && attempt < 2 {
+                attempt += 1
+                try await Task.sleep(nanoseconds: UInt64(attempt) * 2_000_000_000)
+            }
+        }
     }
 
     /// Liest eine ganze Datei vom NAS (für Prüfungen und Tests; nicht für grosse Dateien gedacht).

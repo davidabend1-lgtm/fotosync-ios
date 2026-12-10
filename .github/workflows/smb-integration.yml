@@ -29,8 +29,11 @@ concurrency:
 
 jobs:
   samba:
+    # Apple-Silicon-Runner (macos-26) werden hier nicht zugeteilt. Homebrew liefert für
+    # Intel-Macs keine fertigen Pakete mehr, Samba wird dann aus dem Quelltext gebaut:
+    # darum das lange Zeitlimit.
     runs-on: macos-26-intel
-    timeout-minutes: 40
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
