@@ -101,6 +101,12 @@
   "fr": "%lld jours après l'échéance",
   "it": "%lld giorni dopo la scadenza"
  },
+ "%lld ausgewählt": {
+  "en": "%lld selected",
+  "es": "%lld seleccionados",
+  "fr": "%lld sélectionné(s)",
+  "it": "%lld selezionati"
+ },
  "%lld durch kleinere Kopien ersetzen": {
   "en": "Replace %lld with smaller copies",
   "es": "Sustituir %lld por copias reducidas",
@@ -359,11 +365,23 @@
   "fr": "Impossible d'ajouter la sélection : %@",
   "it": "Impossibile aggiungere la selezione: %@"
  },
+ "Auswahl prüfen": {
+  "en": "Check selection",
+  "es": "Comprobar selección",
+  "fr": "Vérifier la sélection",
+  "it": "Verifica selezione"
+ },
  "Auswahl ändern": {
   "en": "Change selection",
   "es": "Cambiar selección",
   "fr": "Modifier la sélection",
   "it": "Modifica selezione"
+ },
+ "Auswählen": {
+  "en": "Select",
+  "es": "Seleccionar",
+  "fr": "Sélectionner",
+  "it": "Seleziona"
  },
  "Automatische Sicherung": {
   "en": "Automatic backup",

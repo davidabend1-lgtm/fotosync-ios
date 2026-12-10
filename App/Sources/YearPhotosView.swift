@@ -4,16 +4,29 @@ import SwiftUI
 import UIKit
 
 /// Die Fotos und Videos eines Jahres als Raster (in "Speicher freigeben"). Antippen zeigt
-/// ein Foto gross; dort lässt es sich einzeln auswählen.
+/// ein Foto gross; dort lässt es sich einzeln auswählen. Mit „Auswählen“ wählt Antippen
+/// direkt aus; die Auswahl lässt sich dann gleich hier prüfen oder ohne Prüfung löschen.
 struct YearPhotosView: View {
     let year: Int
     let media: SpaceMedia
     let keepFavorites: Bool
     @Binding var pickedIDs: [String]
+    let model: SpaceSaverModel
 
+    @Environment(\.dismiss) private var dismiss
     @State private var assets: [PHAsset] = []
     @State private var loaded = false
     @State private var preview: PreviewItem?
+    @State private var selecting = false
+    @State private var confirmQuickDelete = false
+
+    private func toggle(_ id: String) {
+        if let index = pickedIDs.firstIndex(of: id) {
+            pickedIDs.remove(at: index)
+        } else {
+            pickedIDs.append(id)
+        }
+    }
 
     private let columns = [GridItem(.adaptive(minimum: 96), spacing: 2)]
 
@@ -23,7 +36,11 @@ struct YearPhotosView: View {
             LazyVGrid(columns: columns, spacing: 2) {
                 ForEach(assets, id: \.localIdentifier) { asset in
                     Button {
-                        preview = PreviewItem(asset: asset)
+                        if selecting {
+                            toggle(asset.localIdentifier)
+                        } else {
+                            preview = PreviewItem(asset: asset)
+                        }
                     } label: {
                         AssetThumbnail(asset: asset, picked: picked.contains(asset.localIdentifier))
                     }
@@ -43,9 +60,24 @@ struct YearPhotosView: View {
         .toolbar {
             if loaded && !assets.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Text(assets.count.formatted()).foregroundStyle(.secondary)
+                    Button(selecting ? "Fertig" : "Auswählen") { selecting.toggle() }
+                        .disabled(model.isBusy)
                 }
             }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if !pickedIDs.isEmpty {
+                selectionBar
+            }
+        }
+        .alert("Ohne Prüfung löschen?", isPresented: $confirmQuickDelete) {
+            Button("Löschen", role: .destructive) {
+                model.startQuickDelete(onlyPicked: true)
+                dismiss()
+            }
+            Button("Abbrechen", role: .cancel) {}
+        } message: {
+            Text("Gelöscht wird, was FotoNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
         }
         .task {
             guard !loaded else { return }
@@ -66,6 +98,42 @@ struct YearPhotosView: View {
                     }
                 }))
         }
+    }
+
+    /// Unten: Zahl der ausgewählten Fotos, prüfen oder direkt löschen. Fortschritt und
+    /// Ergebnis erscheinen auf der Seite „Speicher freigeben“.
+    private var selectionBar: some View {
+        VStack(spacing: 8) {
+            HStack {
+                Text("\(pickedIDs.count) ausgewählt").font(.subheadline.weight(.semibold))
+                Spacer()
+                Button("Auswahl aufheben") { pickedIDs.removeAll() }
+                    .font(.subheadline)
+                    .disabled(model.isBusy)
+            }
+            HStack(spacing: 10) {
+                Button {
+                    model.startCheck(onlyPicked: true)
+                    dismiss()
+                } label: {
+                    Label("Auswahl prüfen", systemImage: "checkmark.shield")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                Button(role: .destructive) {
+                    confirmQuickDelete = true
+                } label: {
+                    Label("Ohne Prüfung löschen", systemImage: "trash")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+            }
+            .disabled(model.isBusy)
+            .controlSize(.large)
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 10)
+        .background(.bar)
     }
 
     /// Gleiche Auswahl wie in der Jahresliste (Art, Favoriten, eigene Kopien).

@@ -148,8 +148,13 @@ final class SpaceSaverModel {
     /// als iOS-Hintergrundaufgabe mit Fortschrittsanzeige (wie „Jetzt sichern“). Wo iOS das
     /// nicht erlaubt (z. B. mit Sideloadly installiert), bleibt nur kurze Zeit; dann geht es
     /// bei der Rückkehr weiter, unterbrochene NAS-Verbindungen werden neu aufgebaut.
-    func startCheck() {
+    /// Nur die einzeln ausgewählten Fotos prüfen bzw. löschen, die Jahre bleiben aussen vor
+    /// (aus der Jahresansicht gestartet).
+    private(set) var onlyPicked = false
+
+    func startCheck(onlyPicked: Bool = false) {
         guard !isBusy else { return }
+        self.onlyPicked = onlyPicked
         step = .searching(done: 0, total: 0)
         report = nil
         let verify = Task {
@@ -161,7 +166,7 @@ final class SpaceSaverModel {
             defer { grace.end() }
             let log = Diagnostics.shared
             log.begin("Prüfung")
-            log.note("Auswahl: Jahre \(selectedYears.sorted()), einzeln \(pickedIDs.count), \(media.rawValue), gründlich \(compareContent)")
+            log.note("Auswahl: Jahre \(onlyPicked ? [] : selectedYears.sorted()), einzeln \(pickedIDs.count), \(media.rawValue), gründlich \(compareContent)")
             await check()
             log.end("Prüfung")
         }
@@ -194,8 +199,9 @@ final class SpaceSaverModel {
 
     /// Löscht ohne Blick aufs NAS alles, was FotoNest laut eigener Liste fertig hochgeladen
     /// hat (alle Dateien des Fotos). Der Rest bleibt. iOS fragt vor dem Löschen nach.
-    func startQuickDelete() {
+    func startQuickDelete(onlyPicked: Bool = false) {
         guard !isBusy else { return }
+        self.onlyPicked = onlyPicked
         step = .searching(done: 0, total: 0)
         report = nil
         checkTask = Task {
@@ -241,7 +247,7 @@ final class SpaceSaverModel {
     /// Stellt die ausgewählten Fotos zusammen. `nil`: abgebrochen oder nichts gefunden
     /// (Meldung steht dann schon da).
     private func searchCandidates(variants: Set<PhotoVariant>) async -> [DeletionCandidate]? {
-        let years = selectedYears
+        let years = onlyPicked ? [] : selectedYears
         let picked = pickedIDs
         let media = self.media
         let keepFavorites = self.keepFavorites
@@ -717,7 +723,7 @@ struct SpaceSaverView: View {
         let selected = model.selectedYears.contains(entry.year)
         return NavigationLink {
             YearPhotosView(year: entry.year, media: model.media, keepFavorites: model.keepFavorites,
-                           pickedIDs: $model.pickedIDs)
+                           pickedIDs: $model.pickedIDs, model: model)
         } label: {
             HStack(spacing: 12) {
                 Button {
@@ -807,7 +813,7 @@ struct SpaceSaverView: View {
                 .buttonStyle(.bordered)
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.warning)
-            Button("Erneut prüfen") { model.startCheck() }
+            Button("Erneut prüfen") { model.startCheck(onlyPicked: model.onlyPicked) }
                 .buttonStyle(.bordered)
                 .disabled(!model.hasSelection)
         }
