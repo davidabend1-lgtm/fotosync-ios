@@ -125,8 +125,8 @@ struct SyncSettings: Equatable, Sendable {
         if let screen = defaults.string(forKey: "demoScreen") {
             // Vorführmodus für Bildschirmfotos, nur in Debug-Builds
             if !screen.hasPrefix("onboarding") {
-                s.username = "david"
-                s.ownerName = "David"
+                s.username = "anna"
+                s.ownerName = "Anna"
             }
             return s
         }

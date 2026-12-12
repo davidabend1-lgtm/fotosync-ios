@@ -5,7 +5,7 @@ final class RemotePathBuilderTests: XCTestCase {
     let utc = TimeZone(identifier: "UTC")!
 
     func testBuildsDatedPathWithShortID() {
-        let builder = RemotePathBuilder(root: "/Fotos/", owner: "David", timeZone: utc)
+        let builder = RemotePathBuilder(root: "/Fotos/", owner: "Anna", timeZone: utc)
         // 2026-12-04 09:30:05 UTC
         let asset = AssetDescriptor(id: "ABC/L0/001",
                                     creationDate: Date(timeIntervalSince1970: 1_796_376_605),
@@ -13,7 +13,7 @@ final class RemotePathBuilderTests: XCTestCase {
         let path = builder.path(for: asset)
         let shortID = RemotePathBuilder.shortID("ABC/L0/001")
 
-        XCTAssertEqual(path, "Fotos/David/2026/12/20261204_093005_IMG_1234_\(shortID).HEIC")
+        XCTAssertEqual(path, "Fotos/Anna/2026/12/20261204_093005_IMG_1234_\(shortID).HEIC")
         XCTAssertEqual(shortID.count, 8)
     }
 
@@ -47,7 +47,7 @@ final class RemotePathBuilderTests: XCTestCase {
 }
 
 final class RemotePathVariantTests: XCTestCase {
-    private let builder = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: TimeZone(identifier: "UTC")!)
+    private let builder = RemotePathBuilder(root: "Fotos", owner: "Anna", timeZone: TimeZone(identifier: "UTC")!)
     private let date = Date(timeIntervalSince1970: 1_764_000_000) // 2025-11-24 16:00:00 UTC
 
     func testLivePhotoAndEditShareShortID() {
@@ -57,7 +57,7 @@ final class RemotePathVariantTests: XCTestCase {
         let id = String(photo.split(separator: "_").last!.split(separator: ".").first!)
         XCTAssertTrue(live.hasSuffix("_IMG_1_\(id).MOV"), live)
         XCTAssertTrue(edit.hasSuffix("_IMG_1_bearbeitet_\(id).JPG"), edit)
-        XCTAssertTrue(photo.hasPrefix("Fotos/David/2025/11/"))
+        XCTAssertTrue(photo.hasPrefix("Fotos/Anna/2025/11/"))
     }
 
     func testKinds() {
@@ -71,28 +71,28 @@ final class RemotePathVariantTests: XCTestCase {
     func testFilePathKeepsFoldersAndBlocksTraversal() {
         let path = builder.path(for: .init(id: "file:k:1:2:x", creationDate: date,
                                            originalFilename: "Downloads/../Rechnungen/a:b.pdf"))
-        XCTAssertEqual(path, "Fotos/David/Dateien/Downloads/_/Rechnungen/a_b.pdf")
+        XCTAssertEqual(path, "Fotos/Anna/Dateien/Downloads/_/Rechnungen/a_b.pdf")
         XCTAssertFalse(path.contains(".."))
     }
 
     func testContactsPath() {
         let path = builder.path(for: .init(id: "contacts:2026-12-04", creationDate: date,
                                            originalFilename: "Kontakte_2026-12-04.vcf"))
-        XCTAssertEqual(path, "Fotos/David/Kontakte/Kontakte_2026-12-04.vcf")
+        XCTAssertEqual(path, "Fotos/Anna/Kontakte/Kontakte_2026-12-04.vcf")
     }
 
     func testFolderNamesFollowLanguage() {
         let utc = TimeZone(identifier: "UTC")!
         let contacts = AssetDescriptor(id: "contacts:x", creationDate: date, originalFilename: "c.vcf")
-        let french = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc, language: "fr")
-        XCTAssertEqual(french.path(for: contacts), "Fotos/David/Contacts/c.vcf")
-        let italian = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc, language: "it")
+        let french = RemotePathBuilder(root: "Fotos", owner: "Anna", timeZone: utc, language: "fr")
+        XCTAssertEqual(french.path(for: contacts), "Fotos/Anna/Contacts/c.vcf")
+        let italian = RemotePathBuilder(root: "Fotos", owner: "Anna", timeZone: utc, language: "it")
         XCTAssertEqual(italian.path(for: .init(id: "file:k:1:2:x", creationDate: date, originalFilename: "D/a.pdf")),
-                       "Fotos/David/File/D/a.pdf")
+                       "Fotos/Anna/File/D/a.pdf")
         // Unbekannte Sprache fällt auf Englisch zurück, Alternativen enthalten jede Sprache einmal.
         let alternatives = french.alternativePaths(for: contacts)
-        XCTAssertTrue(alternatives.contains("Fotos/David/Kontakte/c.vcf"))
-        XCTAssertTrue(alternatives.contains("Fotos/David/Contactos/c.vcf"))
+        XCTAssertTrue(alternatives.contains("Fotos/Anna/Kontakte/c.vcf"))
+        XCTAssertTrue(alternatives.contains("Fotos/Anna/Contactos/c.vcf"))
         XCTAssertEqual(Set(alternatives.map { $0.lowercased() }).count, alternatives.count)
     }
 
@@ -118,19 +118,19 @@ final class MonthFolderTests: XCTestCase {
 
     func testMonthNamesPerLanguage() {
         func folder(_ style: MonthFolderStyle, _ lang: String) -> String {
-            let path = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc,
+            let path = RemotePathBuilder(root: "Fotos", owner: "Anna", timeZone: utc,
                                          monthStyle: style, language: lang).path(for: asset)
             return path.split(separator: "/").dropLast().joined(separator: "/")
         }
-        XCTAssertEqual(folder(.number, "de"), "Fotos/David/2027/03")
-        XCTAssertEqual(folder(.name, "de"), "Fotos/David/2027/Mär2027")
-        XCTAssertEqual(folder(.name, "de-CH"), "Fotos/David/2027/Mär2027")
-        XCTAssertEqual(folder(.name, "en"), "Fotos/David/2027/Mar2027")
-        XCTAssertEqual(folder(.name, "fr"), "Fotos/David/2027/Mars2027")
-        XCTAssertEqual(folder(.name, "es"), "Fotos/David/2027/Mar2027")
-        XCTAssertEqual(folder(.name, "it"), "Fotos/David/2027/Mar2027")
-        XCTAssertEqual(folder(.name, "ja"), "Fotos/David/2027/Mar2027")
-        XCTAssertEqual(folder(.numberAndName, "de"), "Fotos/David/2027/03_Mär2027")
+        XCTAssertEqual(folder(.number, "de"), "Fotos/Anna/2027/03")
+        XCTAssertEqual(folder(.name, "de"), "Fotos/Anna/2027/Mär2027")
+        XCTAssertEqual(folder(.name, "de-CH"), "Fotos/Anna/2027/Mär2027")
+        XCTAssertEqual(folder(.name, "en"), "Fotos/Anna/2027/Mar2027")
+        XCTAssertEqual(folder(.name, "fr"), "Fotos/Anna/2027/Mars2027")
+        XCTAssertEqual(folder(.name, "es"), "Fotos/Anna/2027/Mar2027")
+        XCTAssertEqual(folder(.name, "it"), "Fotos/Anna/2027/Mar2027")
+        XCTAssertEqual(folder(.name, "ja"), "Fotos/Anna/2027/Mar2027")
+        XCTAssertEqual(folder(.numberAndName, "de"), "Fotos/Anna/2027/03_Mär2027")
     }
 
     func testAllMonthsHaveNamesInEveryLanguage() {
@@ -143,19 +143,19 @@ final class MonthFolderTests: XCTestCase {
     }
 
     func testDefaultStaysNumbered() {
-        let path = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc).path(for: asset)
-        XCTAssertTrue(path.hasPrefix("Fotos/David/2027/03/"), path)
+        let path = RemotePathBuilder(root: "Fotos", owner: "Anna", timeZone: utc).path(for: asset)
+        XCTAssertTrue(path.hasPrefix("Fotos/Anna/2027/03/"), path)
     }
 
     func testAlternativesCoverOtherStylesButNotPrimary() {
-        let builder = RemotePathBuilder(root: "Fotos", owner: "David", timeZone: utc, monthStyle: .name, language: "de")
+        let builder = RemotePathBuilder(root: "Fotos", owner: "Anna", timeZone: utc, monthStyle: .name, language: "de")
         let primary = builder.path(for: asset)
         let alternatives = builder.alternativePaths(for: asset)
         XCTAssertFalse(alternatives.contains(primary))
         let file = (primary as NSString).lastPathComponent
-        XCTAssertTrue(alternatives.contains("Fotos/David/2027/03/" + file))
-        XCTAssertTrue(alternatives.contains("Fotos/David/2027/Mar2027/" + file))
-        XCTAssertTrue(alternatives.contains("Fotos/David/2027/03_Mär2027/" + file))
+        XCTAssertTrue(alternatives.contains("Fotos/Anna/2027/03/" + file))
+        XCTAssertTrue(alternatives.contains("Fotos/Anna/2027/Mar2027/" + file))
+        XCTAssertTrue(alternatives.contains("Fotos/Anna/2027/03_Mär2027/" + file))
         XCTAssertEqual(Set(alternatives.map { $0.lowercased() }).count, alternatives.count)
         XCTAssertTrue(alternatives.allSatisfy { ($0 as NSString).lastPathComponent == file })
     }
