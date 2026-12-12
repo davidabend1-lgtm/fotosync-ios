@@ -7,6 +7,9 @@ import UIKit
 /// Mail-Konto eingerichtet, öffnet sich stattdessen das Teilen-Menü mit dem Protokoll bzw.
 /// eine mailto-Adresse.
 struct ReportProblemButton<Label: View>: View {
+    /// Zusätzlicher Abschnitt für den Bericht, z. B. die Zusammenfassung der letzten Sicherung.
+    /// Wird vor dem Senden wie das Protokoll von privaten Angaben bereinigt.
+    var context: String? = nil
     @ViewBuilder var label: () -> Label
 
     @State private var showMail = false
@@ -18,17 +21,17 @@ struct ReportProblemButton<Label: View>: View {
                 showMail = true
             } else if Diagnostics.shared.hasLog {
                 showShare = true
-            } else if let url = ReportMail.mailtoURL {
+            } else if let url = ReportMail.mailtoURL(context: context) {
                 UIApplication.shared.open(url)
             }
         } label: {
             label()
         }
         .sheet(isPresented: $showMail) {
-            MailComposer().ignoresSafeArea()
+            MailComposer(context: context).ignoresSafeArea()
         }
         .sheet(isPresented: $showShare) {
-            ActivitySheet(items: [ReportMail.subject, ReportMail.attachmentURL() ?? Diagnostics.shared.logURL])
+            ActivitySheet(items: [ReportMail.body(context: context)] + (ReportMail.attachmentURL().map { [$0] } ?? []))
         }
     }
 }
@@ -38,11 +41,17 @@ enum ReportMail {
         "SwissPhotoSafe \(AppVersionFooter.versionText): " + String(localized: "Problembericht")
     }
 
-    static var body: String {
+    /// Text der E-Mail. Enthält nur App-Version, Gerätetyp, iOS-Version und die bereinigte
+    /// Zusammenfassung, keine Namen, Adressen oder Dateinamen.
+    static func body(context: String?) -> String {
         let device = UIDevice.current
-        return String(localized: "Bitte beschreibe kurz, was passiert ist:")
-            + "\n\n\n\n"
-            + "SwissPhotoSafe \(AppVersionFooter.versionText), \(device.model), \(device.systemName) \(device.systemVersion)"
+        var text = String(localized: "Bitte beschreibe kurz, was passiert ist:")
+            + "\n\n\n\n---\n"
+            + "SwissPhotoSafe \(AppVersionFooter.versionText), \(device.model), \(device.systemName) \(device.systemVersion)\n"
+        if let context, !context.isEmpty {
+            text += ReportPrivacy.scrub(context) + "\n"
+        }
+        return text
     }
 
     /// Höchstens so viel Protokoll geht mit (nur das Ende, dort steht der Fehler).
@@ -61,7 +70,8 @@ enum ReportMail {
         if start > 0, let newline = data.firstIndex(of: 0x0A) {
             data = Data("[…]\n".utf8) + data[data.index(after: newline)...]
         }
-        return data
+        // Private Angaben entfernen, bevor etwas das iPhone verlässt.
+        return Data(ReportPrivacy.scrub(String(decoding: data, as: UTF8.self)).utf8)
     }
 
     /// Gekürzte Kopie als Datei, für das Teilen-Menü.
@@ -72,18 +82,19 @@ enum ReportMail {
         return (try? data.write(to: url, options: .atomic)) != nil ? url : nil
     }
 
-    static var mailtoURL: URL? {
+    static func mailtoURL(context: String?) -> URL? {
         var parts = URLComponents()
         parts.scheme = "mailto"
         parts.path = AppLinks.supportEmail
         parts.queryItems = [URLQueryItem(name: "subject", value: subject),
-                            URLQueryItem(name: "body", value: body)]
+                            URLQueryItem(name: "body", value: body(context: context))]
         return parts.url
     }
 }
 
 /// Apple-Mailfenster mit vorausgefülltem Bericht.
 private struct MailComposer: UIViewControllerRepresentable {
+    let context: String?
     @Environment(\.dismiss) private var dismiss
 
     func makeCoordinator() -> Coordinator { Coordinator(dismiss: dismiss) }
@@ -93,7 +104,7 @@ private struct MailComposer: UIViewControllerRepresentable {
         mail.mailComposeDelegate = context.coordinator
         mail.setToRecipients([AppLinks.supportEmail])
         mail.setSubject(ReportMail.subject)
-        mail.setMessageBody(ReportMail.body, isHTML: false)
+        mail.setMessageBody(ReportMail.body(context: context), isHTML: false)
         if let data = ReportMail.attachmentData() {
             mail.addAttachmentData(data, mimeType: "text/plain",
                                    fileName: Diagnostics.shared.logURL.lastPathComponent)
@@ -123,4 +134,39 @@ private struct ActivitySheet: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+/// Entfernt alles Private aus Berichten: NAS-Adresse, Freigabe, Benutzername, Name der Person,
+/// Ordnernamen, IP- und E-Mail-Adressen, Pfade und Dateinamen. Kennwörter stehen nie im Protokoll.
+enum ReportPrivacy {
+    static func scrub(_ input: String) -> String {
+        var text = input
+        let settings = SyncSettings.load()
+        let known: [(String, String)] = [
+            (settings.host, "[NAS]"), (settings.share, "[Freigabe]"), (settings.username, "[Benutzer]"),
+            (settings.ownerName, "[Name]"), (settings.rootFolder, "[Ordner]"),
+        ]
+        // Längere Werte zuerst, damit ein kurzer Wert nicht in einem längeren ersetzt wird.
+        for (value, placeholder) in known.sorted(by: { $0.0.count > $1.0.count }) {
+            let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard trimmed.count >= 2 else { continue }
+            text = text.replacingOccurrences(of: trimmed, with: placeholder, options: [.caseInsensitive])
+        }
+        for (pattern, replacement) in patterns {
+            text = text.replacingOccurrences(of: pattern, with: replacement,
+                                             options: [.regularExpression, .caseInsensitive])
+        }
+        return text
+    }
+
+    /// Reihenfolge wichtig: zuerst ganze Adressen und Pfade, dann einzelne Dateinamen.
+    static let patterns: [(String, String)] = [
+        (#"[a-z][a-z0-9+.-]*://[^\s"'<>]+"#, "[Adresse]"),
+        (#"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#, "[E-Mail]"),
+        (#"\b(?:\d{1,3}\.){3}\d{1,3}\b"#, "[IP]"),
+        (#"(?<![\w:])(?=[0-9a-f:]*[a-f])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}(?![\w:])"#, "[IP]"),
+        (#"(?:[^\s/\\"'<>:]*[/\\])+[^\s/\\"'<>:]+\.[a-z0-9]{2,5}\b"#, "[Pfad]"),
+        (#"(?:[/\\][^\s/\\"'<>:]+){2,}"#, "[Pfad]"),
+        (#"[^\s/\\"'<>:()\[\]]+\.(heic|heif|jpe?g|png|gif|tiff?|dng|raw|webp|mov|mp4|m4v|avi|aae|vcf|pdf|txt|zip)\b"#, "[Datei].$1"),
+    ]
 }

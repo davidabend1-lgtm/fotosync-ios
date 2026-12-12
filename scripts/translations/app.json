@@ -803,6 +803,12 @@
   "fr": "Erreurs",
   "it": "Errori"
  },
+ "Fehlerbericht senden": {
+  "en": "Send error report",
+  "es": "Enviar informe de error",
+  "fr": "Envoyer un rapport d’erreur",
+  "it": "Invia segnalazione di errore"
+ },
  "Fehlgeschlagen: %@": {
   "en": "Failed: %@",
   "es": "Error: %@",

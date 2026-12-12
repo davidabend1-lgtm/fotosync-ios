@@ -315,18 +315,18 @@ final class SpaceSaverModel {
             // Prüfung derselben Fotos muss sie nicht noch einmal exportieren.
             let localChecksum: DeletionVerifier.LocalChecksum = { asset in
                 let log = Diagnostics.shared
-                log.note("Export: \(asset.originalFilename)")
+                log.note("Export: Datei .\((asset.originalFilename as NSString).pathExtension.lowercased())")
                 let url: URL
                 do {
                     url = try await library.exportOriginal(of: asset)
                 } catch {
-                    log.note("Export fehlgeschlagen: \(asset.originalFilename): \(error.localizedDescription)")
+                    log.note("Export fehlgeschlagen: Datei .\((asset.originalFilename as NSString).pathExtension.lowercased()): \(error.localizedDescription)")
                     throw error
                 }
                 defer { try? FileManager.default.removeItem(at: url) }
                 let size = (try FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.int64Value ?? 0
                 let print = Fingerprint(id: asset.id, size: size, sha256: try Checksum.sha256(of: url))
-                log.note("Prüfsumme lokal: \(asset.originalFilename), \(size / 1_048_576) MB")
+                log.note("Prüfsumme lokal: Datei .\((asset.originalFilename as NSString).pathExtension.lowercased()), \(size / 1_048_576) MB")
                 if asset.kind == .photo(variant: .original) { try? await store?.recordFingerprint(print) }
                 return print
             }

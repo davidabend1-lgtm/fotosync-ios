@@ -345,6 +345,10 @@ struct ContentView: View {
                     }
                     Text("Diese Dateien werden automatisch erneut versucht.")
                         .font(.caption).foregroundStyle(.secondary)
+                    ReportProblemButton(context: sync.reportSummary) {
+                        Label("Fehlerbericht senden", systemImage: "envelope")
+                            .font(.caption.weight(.semibold))
+                    }
                 }
                 .padding(.top, 8)
             } label: {
@@ -512,6 +516,12 @@ private struct StatusHero: View {
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
                         .background(.quaternary.opacity(0.5), in: Capsule())
+                }
+                if sync.lastRunFailed, !sync.isRunning {
+                    ReportProblemButton(context: sync.reportSummary) {
+                        Label("Fehlerbericht senden", systemImage: "envelope")
+                            .font(.caption.weight(.semibold))
+                    }
                 }
             }
             .frame(maxWidth: .infinity)

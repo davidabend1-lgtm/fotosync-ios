@@ -3753,6 +3753,34 @@
         }
       }
     },
+    "Fehlerbericht senden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send error report"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar informe de error"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer un rapport d’erreur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia segnalazione di errore"
+          }
+        }
+      }
+    },
     "Fehlgeschlagen: %@": {
       "localizations": {
         "en": {
