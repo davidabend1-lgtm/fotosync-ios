@@ -106,6 +106,76 @@
         }
       }
     },
+    "NSLocationAlwaysAndWhenInUseUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit SwissPhotoSafe beim Heimkommen sichern kann, meldet iOS der App, wenn du dein Zuhause betrittst. Der Standort bleibt auf diesem iPhone und wird nie weitergegeben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So SwissPhotoSafe can back up when you get home, iOS tells the app when you arrive home. The location stays on this iPhone and is never shared."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que SwissPhotoSafe pueda guardar al llegar a casa, iOS avisa a la app cuando llegas. La ubicación se queda en este iPhone y nunca se comparte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour que SwissPhotoSafe puisse sauvegarder à votre retour, iOS signale à l'app quand vous arrivez chez vous. L'emplacement reste sur cet iPhone et n'est jamais transmis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per poter salvare al tuo rientro, iOS avvisa SwissPhotoSafe quando arrivi a casa. La posizione resta su questo iPhone e non viene mai condivisa."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe merkt sich den Standort von Zuhause, nur wenn du „Beim Heimkommen sichern“ einschaltest. Er bleibt auf diesem iPhone und wird nie weitergegeben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe remembers your home location only if you turn on “Back up when I get home”. It stays on this iPhone and is never shared."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe recuerda la ubicación de tu casa solo si activas «Guardar al llegar a casa». Se queda en este iPhone y nunca se comparte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe mémorise l'emplacement de votre domicile uniquement si vous activez « Sauvegarder en rentrant ». Il reste sur cet iPhone et n'est jamais transmis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe memorizza la posizione di casa solo se attivi «Salva al rientro a casa». Resta su questo iPhone e non viene mai condivisa."
+          }
+        }
+      }
+    },
     "NSPhotoLibraryUsageDescription": {
       "extractionState": "extracted_with_value",
       "localizations": {

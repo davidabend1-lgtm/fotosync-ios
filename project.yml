@@ -65,6 +65,8 @@ targets:
         NSPhotoLibraryUsageDescription: SwissPhotoSafe liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte. Auf Wunsch löscht oder verkleinert SwissPhotoSafe gesicherte Fotos auf dem iPhone.
         NSLocalNetworkUsageDescription: SwissPhotoSafe verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
         NSContactsUsageDescription: SwissPhotoSafe sichert deine Kontakte als vCard-Datei auf das NAS deiner Fritzbox, nur wenn du das in den Einstellungen einschaltest. Sie gehen nie an uns oder Dritte.
+        NSLocationWhenInUseUsageDescription: SwissPhotoSafe merkt sich den Standort von Zuhause, nur wenn du „Beim Heimkommen sichern“ einschaltest. Er bleibt auf diesem iPhone und wird nie weitergegeben.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Damit SwissPhotoSafe beim Heimkommen sichern kann, meldet iOS der App, wenn du dein Zuhause betrittst. Der Standort bleibt auf diesem iPhone und wird nie weitergegeben.
         UIBackgroundModes: [processing]
         # Kontrollzentrum, Widget und Kurzbefehle öffnen die App mit swissphotosafe://backup
         CFBundleURLTypes:

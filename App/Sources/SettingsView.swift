@@ -203,6 +203,8 @@ struct SettingsView: View {
                     }
                 }
 
+                HomeArrivalSection()
+
                 Section {
                     NavigationLink {
                         FritzBoxGuideView()

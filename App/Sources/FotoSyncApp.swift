@@ -7,6 +7,7 @@ struct FotoSyncApp: App {
 
     init() {
         BackgroundSync.register()
+        HomeArrival.shared.start()
         Diagnostics.shared.start()
     }
 

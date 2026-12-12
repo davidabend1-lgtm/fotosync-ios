@@ -118,8 +118,14 @@ final class SyncCoordinator {
     // MARK: - Lauf
 
     enum Trigger: String {
-        case manual, nightly
-        var title: String { self == .manual ? String(localized: "Manuell") : String(localized: "Nachtlauf") }
+        case manual, nightly, arrival
+        var title: String {
+            switch self {
+            case .manual: return String(localized: "Manuell")
+            case .nightly: return String(localized: "Nachtlauf")
+            case .arrival: return String(localized: "Heimkommen")
+            }
+        }
     }
 
     /// Ein Sicherungslauf. `onProgress` liefert (erledigt, gesamt) für die Live-Aktivität.

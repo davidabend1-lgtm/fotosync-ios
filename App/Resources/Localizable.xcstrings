@@ -281,6 +281,34 @@
         }
       }
     },
+    "%lld Dateien warten auf die Sicherung. Tippe, um jetzt zu sichern.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld files are waiting to be backed up. Tap to back up now."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld archivos esperan la copia. Toca para guardar ahora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers attendent la sauvegarde. Touchez pour sauvegarder maintenant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file attendono il backup. Tocca per salvare ora."
+          }
+        }
+      }
+    },
     "%lld Dateien warten noch.": {
       "localizations": {
         "en": {
@@ -1033,6 +1061,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 file in attesa"
+          }
+        }
+      }
+    },
+    "1 Datei wartet auf die Sicherung. Tippe, um jetzt zu sichern.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file is waiting to be backed up. Tap to back up now."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 archivo espera la copia. Toca para guardar ahora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fichier attend la sauvegarde. Touchez pour sauvegarder maintenant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file attende il backup. Tocca per salvare ora."
           }
         }
       }
@@ -2577,6 +2633,34 @@
         }
       }
     },
+    "Beim Heimkommen sichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up when I get home"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar al llegar a casa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarder en rentrant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva al rientro a casa"
+          }
+        }
+      }
+    },
     "Benutzer": {
       "localizations": {
         "en": {
@@ -2993,6 +3077,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "SwissPhotoSafe ha bisogno dell'accesso per salvare le tue foto. Tocca «Consenti accesso» e scegli «Accesso completo»."
+          }
+        }
+      }
+    },
+    "Damit es klappt, braucht SwissPhotoSafe den Standort „Immer“. Tippe unten auf „iOS-Einstellungen öffnen“ und wähle bei Standort „Immer“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For this to work, SwissPhotoSafe needs location access “Always”. Tap “Open iOS Settings” below and choose “Always” under Location."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que funcione, SwissPhotoSafe necesita la ubicación «Siempre». Toca «Abrir Ajustes de iOS» abajo y elige «Siempre» en Ubicación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour que cela fonctionne, SwissPhotoSafe a besoin de la localisation « Toujours ». Touchez « Ouvrir les Réglages iOS » ci-dessous et choisissez « Toujours » sous Position."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perché funzioni, SwissPhotoSafe ha bisogno della posizione «Sempre». Tocca «Apri Impostazioni di iOS» qui sotto e scegli «Sempre» in Posizione."
           }
         }
       }
@@ -3777,6 +3889,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Questa installazione ha un identificativo dell'app modificato (%@). Per questo iOS non permette a SwissPhotoSafe di salvare in background o di notte. Per backup grandi lascia l'app aperta; lo schermo resta acceso. Meglio sotto carica."
+          }
+        }
+      }
+    },
+    "Dieses iPhone kann Orte nicht überwachen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone can't monitor locations."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este iPhone no puede vigilar ubicaciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet iPhone ne peut pas surveiller des lieux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo iPhone non può monitorare luoghi."
           }
         }
       }
@@ -5125,6 +5265,34 @@
         }
       }
     },
+    "Freiwillig. Steh dazu zu Hause und schalte es ein. Kommst du heim, sichert SwissPhotoSafe kurz im Hintergrund und erinnert dich an den Rest. Der Standort von Zuhause bleibt nur auf diesem iPhone, die App verfolgt dich nicht und sendet keinen Standort weg. Ausschalten löscht ihn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Turn it on while you are at home. When you get home, SwissPhotoSafe backs up briefly in the background and reminds you about the rest. Your home location stays only on this iPhone; the app does not track you and never sends a location anywhere. Turning it off deletes it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. Actívalo estando en casa. Cuando llegues, SwissPhotoSafe guarda un momento en segundo plano y te recuerda el resto. La ubicación de tu casa se queda solo en este iPhone; la app no te sigue y nunca envía ninguna ubicación. Desactivarlo la borra."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif. Activez-le lorsque vous êtes chez vous. À votre retour, SwissPhotoSafe sauvegarde brièvement en arrière-plan et vous rappelle le reste. L'emplacement du domicile reste uniquement sur cet iPhone ; l'app ne vous suit pas et n'envoie aucune position. Le désactiver l'efface."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativo. Attivalo quando sei a casa. Al tuo rientro SwissPhotoSafe salva brevemente in background e ti ricorda il resto. La posizione di casa resta solo su questo iPhone; l'app non ti segue e non invia mai la posizione. Disattivarlo la cancella."
+          }
+        }
+      }
+    },
     "Fritzbox-Benutzer": {
       "localizations": {
         "en": {
@@ -5513,6 +5681,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cartella principale"
+          }
+        }
+      }
+    },
+    "Heimkommen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriving home"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llegada a casa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour à la maison"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rientro a casa"
           }
         }
       }
@@ -8149,6 +8345,34 @@
         }
       }
     },
+    "Ohne Erlaubnis für den Standort geht das nicht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This doesn't work without location permission."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin permiso de ubicación no funciona."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible sans autorisation de localisation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza permesso per la posizione non funziona."
+          }
+        }
+      }
+    },
     "Ohne Namen": {
       "localizations": {
         "en": {
@@ -9745,6 +9969,62 @@
         }
       }
     },
+    "Standort konnte nicht bestimmt werden. Versuch es draussen oder am Fenster noch einmal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't determine your location. Try again outside or near a window."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido obtener la ubicación. Inténtalo de nuevo fuera o junto a una ventana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de déterminer la position. Réessayez dehors ou près d'une fenêtre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile rilevare la posizione. Riprova all'aperto o vicino a una finestra."
+          }
+        }
+      }
+    },
+    "Standort wird bestimmt …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finding location …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obteniendo ubicación …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localisation en cours …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rilevamento posizione …"
+          }
+        }
+      }
+    },
     "SwissPhotoSafe": {
       "localizations": {
         "en": {
@@ -10893,6 +11173,34 @@
         }
       }
     },
+    "Willkommen zu Hause": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome home"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenido a casa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue à la maison"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bentornato a casa"
+          }
+        }
+      }
+    },
     "Wird gelöscht … Bitte in der Rückfrage von iOS bestätigen.": {
       "localizations": {
         "en": {
@@ -11253,6 +11561,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Consenti accesso"
+          }
+        }
+      }
+    },
+    "Zuhause = aktueller Standort": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home = current location"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Casa = ubicación actual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domicile = position actuelle"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Casa = posizione attuale"
           }
         }
       }

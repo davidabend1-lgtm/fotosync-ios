@@ -59,6 +59,12 @@
   "fr": "%lld fichiers en erreur",
   "it": "%lld file con errori"
  },
+ "%lld Dateien warten auf die Sicherung. Tippe, um jetzt zu sichern.": {
+  "en": "%lld files are waiting to be backed up. Tap to back up now.",
+  "es": "%lld archivos esperan la copia. Toca para guardar ahora.",
+  "fr": "%lld fichiers attendent la sauvegarde. Touchez pour sauvegarder maintenant.",
+  "it": "%lld file attendono il backup. Tocca per salvare ora."
+ },
  "%lld Dateien warten noch.": {
   "en": "%lld files are still waiting.",
   "es": "Quedan %lld archivos pendientes.",
@@ -220,6 +226,12 @@
   "es": "1 archivo en espera",
   "fr": "1 fichier en attente",
   "it": "1 file in attesa"
+ },
+ "1 Datei wartet auf die Sicherung. Tippe, um jetzt zu sichern.": {
+  "en": "1 file is waiting to be backed up. Tap to back up now.",
+  "es": "1 archivo espera la copia. Toca para guardar ahora.",
+  "fr": "1 fichier attend la sauvegarde. Touchez pour sauvegarder maintenant.",
+  "it": "1 file attende il backup. Tocca per salvare ora."
  },
  "1 Datei wartet noch.": {
   "en": "1 file is still waiting.",
@@ -551,6 +563,12 @@
   "fr": "Autorisez « Écriture » pour les répertoires de l'utilisateur.",
   "it": "Consenti «Scrittura» nelle directory dell'utente."
  },
+ "Beim Heimkommen sichern": {
+  "en": "Back up when I get home",
+  "es": "Guardar al llegar a casa",
+  "fr": "Sauvegarder en rentrant",
+  "it": "Salva al rientro a casa"
+ },
  "Benutzer": {
   "en": "User",
   "es": "Usuario",
@@ -640,6 +658,12 @@
   "es": "SwissPhotoSafe necesita acceso para guardar tus fotos. Toca «Permitir acceso» y elige «Acceso total».",
   "fr": "SwissPhotoSafe a besoin d'un accès pour sauvegarder vos photos. Touchez « Autoriser l'accès » et choisissez « Accès complet ».",
   "it": "SwissPhotoSafe ha bisogno dell'accesso per salvare le tue foto. Tocca «Consenti accesso» e scegli «Accesso completo»."
+ },
+ "Damit es klappt, braucht SwissPhotoSafe den Standort „Immer“. Tippe unten auf „iOS-Einstellungen öffnen“ und wähle bei Standort „Immer“.": {
+  "en": "For this to work, SwissPhotoSafe needs location access “Always”. Tap “Open iOS Settings” below and choose “Always” under Location.",
+  "es": "Para que funcione, SwissPhotoSafe necesita la ubicación «Siempre». Toca «Abrir Ajustes de iOS» abajo y elige «Siempre» en Ubicación.",
+  "fr": "Pour que cela fonctionne, SwissPhotoSafe a besoin de la localisation « Toujours ». Touchez « Ouvrir les Réglages iOS » ci-dessous et choisissez « Toujours » sous Position.",
+  "it": "Perché funzioni, SwissPhotoSafe ha bisogno della posizione «Sempre». Tocca «Apri Impostazioni di iOS» qui sotto e scegli «Sempre» in Posizione."
  },
  "Das NAS hat %lld Sekunden lang nicht geantwortet.": {
   "en": "The NAS did not respond for %lld seconds.",
@@ -808,6 +832,12 @@
   "es": "Esta instalación tiene un identificador de app cambiado (%@). Por eso iOS no deja que SwissPhotoSafe guarde en segundo plano ni de noche. Para copias grandes, deja la app abierta; la pantalla se queda encendida. Mejor con el cargador.",
   "fr": "Cette installation a un identifiant d'app modifié (%@). C'est pourquoi iOS ne laisse pas SwissPhotoSafe sauvegarder en arrière-plan ni la nuit. Pour les grosses sauvegardes, laissez l'app ouverte ; l'écran reste allumé. Idéalement sur le chargeur.",
   "it": "Questa installazione ha un identificativo dell'app modificato (%@). Per questo iOS non permette a SwissPhotoSafe di salvare in background o di notte. Per backup grandi lascia l'app aperta; lo schermo resta acceso. Meglio sotto carica."
+ },
+ "Dieses iPhone kann Orte nicht überwachen.": {
+  "en": "This iPhone can't monitor locations.",
+  "es": "Este iPhone no puede vigilar ubicaciones.",
+  "fr": "Cet iPhone ne peut pas surveiller des lieux.",
+  "it": "Questo iPhone non può monitorare luoghi."
  },
  "Du darfst diese Bibliotheken verändern und SwissPhotoSafe mit deiner veränderten Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien von SwissPhotoSafe und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt drei Jahre ab der letzten Auslieferung der jeweiligen Version. Anfrage an: infoofficeswiss@gmail.com": {
   "en": "You may modify these libraries and relink SwissPhotoSafe with your modified version. On request, we will provide the SwissPhotoSafe object files and instructions free of charge. This offer is valid for three years from the last distribution of the respective version. Requests to: infoofficeswiss@gmail.com",
@@ -1097,6 +1127,12 @@
   "fr": "Partage : FRITZ.NAS",
   "it": "Condivisione: FRITZ.NAS"
  },
+ "Freiwillig. Steh dazu zu Hause und schalte es ein. Kommst du heim, sichert SwissPhotoSafe kurz im Hintergrund und erinnert dich an den Rest. Der Standort von Zuhause bleibt nur auf diesem iPhone, die App verfolgt dich nicht und sendet keinen Standort weg. Ausschalten löscht ihn.": {
+  "en": "Optional. Turn it on while you are at home. When you get home, SwissPhotoSafe backs up briefly in the background and reminds you about the rest. Your home location stays only on this iPhone; the app does not track you and never sends a location anywhere. Turning it off deletes it.",
+  "es": "Opcional. Actívalo estando en casa. Cuando llegues, SwissPhotoSafe guarda un momento en segundo plano y te recuerda el resto. La ubicación de tu casa se queda solo en este iPhone; la app no te sigue y nunca envía ninguna ubicación. Desactivarlo la borra.",
+  "fr": "Facultatif. Activez-le lorsque vous êtes chez vous. À votre retour, SwissPhotoSafe sauvegarde brièvement en arrière-plan et vous rappelle le reste. L'emplacement du domicile reste uniquement sur cet iPhone ; l'app ne vous suit pas et n'envoie aucune position. Le désactiver l'efface.",
+  "it": "Facoltativo. Attivalo quando sei a casa. Al tuo rientro SwissPhotoSafe salva brevemente in background e ti ricorda il resto. La posizione di casa resta solo su questo iPhone; l'app non ti segue e non invia mai la posizione. Disattivarlo la cancella."
+ },
  "Fritzbox-Benutzer": {
   "en": "FRITZ!Box user",
   "es": "Usuario de FRITZ!Box",
@@ -1180,6 +1216,12 @@
   "es": "Carpeta principal",
   "fr": "Dossier principal",
   "it": "Cartella principale"
+ },
+ "Heimkommen": {
+  "en": "Arriving home",
+  "es": "Llegada a casa",
+  "fr": "Retour à la maison",
+  "it": "Rientro a casa"
  },
  "Heimnetz > USB / Speicher > Reiter „Geräte und Einstellungen“ (oder „Speicher (NAS)“).": {
   "en": "Home Network > USB / Storage > tab “Devices and Settings” (or “Storage (NAS)”).",
@@ -1745,6 +1787,12 @@
   "fr": "En attente",
   "it": "In attesa"
  },
+ "Ohne Erlaubnis für den Standort geht das nicht.": {
+  "en": "This doesn't work without location permission.",
+  "es": "Sin permiso de ubicación no funciona.",
+  "fr": "Impossible sans autorisation de localisation.",
+  "it": "Senza permesso per la posizione non funziona."
+ },
  "Ohne Namen": {
   "en": "Untitled",
   "es": "Sin nombre",
@@ -2087,6 +2135,18 @@
   "fr": "Langue",
   "it": "Lingua"
  },
+ "Standort konnte nicht bestimmt werden. Versuch es draussen oder am Fenster noch einmal.": {
+  "en": "Couldn't determine your location. Try again outside or near a window.",
+  "es": "No se ha podido obtener la ubicación. Inténtalo de nuevo fuera o junto a una ventana.",
+  "fr": "Impossible de déterminer la position. Réessayez dehors ou près d'une fenêtre.",
+  "it": "Impossibile rilevare la posizione. Riprova all'aperto o vicino a una finestra."
+ },
+ "Standort wird bestimmt …": {
+  "en": "Finding location …",
+  "es": "Obteniendo ubicación …",
+  "fr": "Localisation en cours …",
+  "it": "Rilevamento posizione …"
+ },
  "SwissPhotoSafe": {
   "en": "SwissPhotoSafe",
   "es": "SwissPhotoSafe",
@@ -2333,6 +2393,12 @@
   "fr": "Restaurer",
   "it": "Ripristina"
  },
+ "Willkommen zu Hause": {
+  "en": "Welcome home",
+  "es": "Bienvenido a casa",
+  "fr": "Bienvenue à la maison",
+  "it": "Bentornato a casa"
+ },
  "Wird gelöscht … Bitte in der Rückfrage von iOS bestätigen.": {
   "en": "Deleting … Please confirm in the iOS prompt.",
   "es": "Eliminando … Confirma en el aviso de iOS.",
@@ -2410,6 +2476,12 @@
   "es": "Permitir acceso",
   "fr": "Autoriser l'accès",
   "it": "Consenti accesso"
+ },
+ "Zuhause = aktueller Standort": {
+  "en": "Home = current location",
+  "es": "Casa = ubicación actual",
+  "fr": "Domicile = position actuelle",
+  "it": "Casa = posizione attuale"
  },
  "Zuletzt vollständig %@": {
   "en": "Last complete %@",
