@@ -14,38 +14,73 @@ enum AppLinks {
     static var support: URL? { URL(string: base + (german ? "support.html" : "en/support.html")) }
 }
 
-/// Abschnitt „Allgemein“ in den Einstellungen: Datenschutz, Support, Impressum, Lizenzen, Version.
+/// Abschnitt „Allgemein“ in den Einstellungen: Hilfe, Datenschutz, Impressum, Lizenzen,
+/// darunter zentriert Name, Version und Build (antippen kopiert die Version).
 /// Kein Konto löschen (FotoNest hat keine Konten) und keine AGB (im App Store gilt Apples Standard-EULA).
 struct AboutSection: View {
     var body: some View {
         Section {
-            if let url = AppLinks.privacyPolicy {
-                Link(destination: url) { Label("Datenschutzerklärung", systemImage: "hand.raised.fill") }
-            }
             if let url = AppLinks.support {
-                Link(destination: url) { Label("Hilfe und Kontakt", systemImage: "questionmark.circle") }
+                Link(destination: url) {
+                    GeneralRow(title: "Hilfe und Kontakt", systemImage: "envelope", external: true)
+                }
+            }
+            if let url = AppLinks.privacyPolicy {
+                Link(destination: url) {
+                    GeneralRow(title: "Datenschutzerklärung", systemImage: "checkmark.shield", external: true)
+                }
             }
             NavigationLink {
                 ImprintView()
             } label: {
-                Label("Impressum", systemImage: "building.columns")
+                GeneralRow(title: "Impressum", systemImage: "building.columns")
             }
             NavigationLink {
                 LicensesView()
             } label: {
-                Label("Open-Source-Lizenzen", systemImage: "doc.text")
+                GeneralRow(title: "Open-Source-Lizenzen", systemImage: "doc.text")
             }
-            AppVersionRow()
         } header: {
             Text("Allgemein")
         } footer: {
-            Text("FotoNest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
+            AppVersionFooter()
         }
     }
 }
 
-/// Version und Build-Nummer, z. B. „1.0.0 (72)“, mit Knopf zum Kopieren (praktisch für Support-Anfragen).
-struct AppVersionRow: View {
+/// Zeile mit kleinem, getöntem Symbolfeld wie in den iOS-Einstellungen.
+/// Weblinks zeigen rechts ein Pfeil-aus-dem-Kasten-Symbol, App-Seiten den üblichen Chevron.
+struct GeneralRow: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    var external = false
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: systemImage)
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(Theme.accent)
+                .frame(width: 32, height: 32)
+                .background(Theme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .accessibilityHidden(true)
+            Text(title)
+                .foregroundStyle(.primary)
+            Spacer(minLength: 8)
+            if external {
+                Image(systemName: "arrow.up.right.square")
+                    .font(.footnote)
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(.vertical, 2)
+        .contentShape(Rectangle())
+    }
+}
+
+/// „FotoNest 1.0.0 (72)“ zentriert unter dem Abschnitt. Antippen kopiert die Version
+/// (praktisch für Support-Anfragen).
+struct AppVersionFooter: View {
     @State private var copied = false
 
     static var versionText: String {
@@ -56,23 +91,29 @@ struct AppVersionRow: View {
     }
 
     var body: some View {
-        HStack {
-            Label("App-Version: \(Self.versionText)", systemImage: "number")
-            Spacer()
-            Button {
-                UIPasteboard.general.string = Self.versionText
-                copied = true
-                Task {
-                    try? await Task.sleep(for: .seconds(2))
-                    copied = false
-                }
-            } label: {
-                Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                    .contentTransition(.symbolEffect(.replace))
+        Button {
+            UIPasteboard.general.string = "FotoNest " + Self.versionText
+            copied = true
+            Task {
+                try? await Task.sleep(for: .seconds(2))
+                copied = false
             }
-            .buttonStyle(.borderless)
-            .accessibilityLabel(copied ? Text("Kopiert") : Text("Version kopieren"))
+        } label: {
+            Group {
+                if copied {
+                    Label("Kopiert", systemImage: "checkmark")
+                } else {
+                    Text(verbatim: "FotoNest \(Self.versionText)")
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 16)
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("App-Version: \(Self.versionText)"))
+        .accessibilityHint(Text("Version kopieren"))
     }
 }
 
@@ -100,6 +141,9 @@ struct ImprintView: View {
                 }
             }
             Section {
+                Text("FotoNest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 Text("FotoNest wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
