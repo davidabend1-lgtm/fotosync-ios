@@ -77,7 +77,8 @@ final class SQLiteQueueStoreTests: XCTestCase {
         try await store.update(sent)
         let removed = try await store.removeUnsentPhotos(notIn: ["keep"])
         XCTAssertEqual(removed, 2)
-        XCTAssertEqual(try store.allIdentifiers(), ["keep", "keep#live", "sent", "file:k:1:2:a.pdf", "contacts:1"])
+        let remaining = try await store.allIdentifiers()
+        XCTAssertEqual(remaining, ["keep", "keep#live", "sent", "file:k:1:2:a.pdf", "contacts:1"])
     }
 
     func testDoneIdentifiersInRemoteFolder() async throws {
@@ -93,7 +94,8 @@ final class SQLiteQueueStoreTests: XCTestCase {
             make("c", "F/A/2027/03/sub/z.jpg", done: true),
             make("d", "F/A/2027/031/w.jpg", done: true),
         ])
-        XCTAssertEqual(try store.doneIdentifiers(inRemoteFolder: "F/A/2027/03"), ["x.jpg": "a"])
+        let names = try await store.doneIdentifiers(inRemoteFolder: "F/A/2027/03")
+        XCTAssertEqual(names, ["x.jpg": "a"])
     }
 
     func testRemotePathsForDeletionCheck() async throws {

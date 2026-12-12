@@ -280,7 +280,7 @@ struct RestoreFolderView: View {
     /// Welche Fotos des Ordners sind laut Warteschlange von diesem iPhone und noch da?
     private static func stillOnDevice(items: [RestoreItem], folder: String) async -> Set<String> {
         guard let store = try? SyncCoordinator.shared.queueStore(),
-              let byName = try? store.doneIdentifiers(inRemoteFolder: folder) else { return [] }
+              let byName = try? await store.doneIdentifiers(inRemoteFolder: folder) else { return [] }
         var idForItem: [String: String] = [:]
         for item in items {
             if let id = byName[item.mainFile] {
