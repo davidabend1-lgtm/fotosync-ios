@@ -40,6 +40,8 @@ struct SyncSettings: Equatable, Sendable {
     var encryptTransfer = true
     /// Monatsordner auf dem NAS: "03", "Mär2027" oder "03_Mär2027".
     var monthFolderStyle = MonthFolderStyle.name
+    /// Aufbau der Dateinamen auf dem NAS.
+    var fileNameStyle = FileNameStyle.standard
     /// Gleichzeitige Uploads (Verbindungen zum NAS).
     static let parallelUploads = 3
 
@@ -88,7 +90,8 @@ struct SyncSettings: Equatable, Sendable {
 
     /// Zielpfade auf dem NAS, Monatsnamen in der Sprache der App.
     var pathBuilder: RemotePathBuilder {
-        RemotePathBuilder(root: rootFolder, owner: ownerName, monthStyle: monthFolderStyle, language: AppLanguage.code)
+        RemotePathBuilder(root: rootFolder, owner: ownerName, monthStyle: monthFolderStyle, language: AppLanguage.code,
+                          nameStyle: fileNameStyle)
     }
 
     /// Verbindungsdaten zum NAS.
@@ -120,6 +123,7 @@ struct SyncSettings: Equatable, Sendable {
         static let photoRange = "photoRange"
         static let photoFilter = "photoFilter"
         static let monthStyle = "monthFolderStyle"
+        static let fileNames = "fileNameStyle"
     }
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
@@ -167,6 +171,9 @@ struct SyncSettings: Equatable, Sendable {
         if let style = defaults.string(forKey: Key.monthStyle).flatMap(MonthFolderStyle.init(rawValue:)) {
             s.monthFolderStyle = style
         }
+        if let names = defaults.string(forKey: Key.fileNames).flatMap(FileNameStyle.init(rawValue:)) {
+            s.fileNameStyle = names
+        }
         return s
     }
 
@@ -212,6 +219,7 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(photoRange.rawValue, forKey: Key.photoRange)
         defaults.set(photoFilter.encoded(), forKey: Key.photoFilter)
         defaults.set(monthFolderStyle.rawValue, forKey: Key.monthStyle)
+        defaults.set(fileNameStyle.rawValue, forKey: Key.fileNames)
     }
 
     /// Zeitpunkt der letzten vollständigen Sicherung (setzt `SyncCoordinator`).

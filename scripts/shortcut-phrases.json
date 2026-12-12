@@ -21,6 +21,6 @@
   "en": "When did ${applicationName} last back up",
   "es": "Cuándo guardó ${applicationName} por última vez",
   "fr": "Quand ${applicationName} a-t-il sauvegardé pour la dernière fois",
-  "it": "Quando ha salvato ${applicationName} l’ultima volta"
+  "it": "Quando ha salvato ${applicationName} l'ultima volta"
  }
 }

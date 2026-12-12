@@ -45,10 +45,18 @@ struct SettingsView: View {
                     } label: {
                         Label("Monatsordner", systemImage: "calendar")
                     }
+                    Picker(selection: $settings.fileNameStyle) {
+                        ForEach(FileNameStyle.allCases, id: \.self) { style in
+                            Text(verbatim: style.example).tag(style)
+                        }
+                    } label: {
+                        Label("Dateinamen", systemImage: "textformat")
+                    }
+                    .pickerStyle(.navigationLink)
                 } header: {
                     Label("Wer bist du?", systemImage: "person.fill")
                 } footer: {
-                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/\(Self.example(settings.monthFolderStyle)). Jede Person braucht einen eigenen Namen. Name, Hauptordner oder Monatsordner später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.")
+                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/\(Self.example(settings.monthFolderStyle)). Jede Person braucht einen eigenen Namen. Name, Hauptordner, Monatsordner oder Dateinamen später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.")
                 }
 
                 Section {

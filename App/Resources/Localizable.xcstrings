@@ -382,7 +382,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld photos sont de retour dans l’app Photos."
+            "value": "%lld photos sont de retour dans l'app Photos."
           }
         },
         "it": {
@@ -494,7 +494,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remettre %lld photos sur l’iPhone"
+            "value": "Remettre %lld photos sur l'iPhone"
           }
         },
         "it": {
@@ -1138,7 +1138,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 photo est de retour dans l’app Photos."
+            "value": "1 photo est de retour dans l'app Photos."
           }
         },
         "it": {
@@ -1166,7 +1166,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remettre 1 photo sur l’iPhone"
+            "value": "Remettre 1 photo sur l'iPhone"
           }
         },
         "it": {
@@ -1670,7 +1670,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajoute l’action SwissPhotoSafe « Sauvegarder les photos maintenant »."
+            "value": "Ajoutez l'action SwissPhotoSafe « Sauvegarder les photos maintenant »."
           }
         },
         "it": {
@@ -2034,7 +2034,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appuie longuement sur l’écran d’accueil, touche « Modifier », « Ajouter un widget » et choisis SwissPhotoSafe. Le widget existe aussi pour l’écran verrouillé."
+            "value": "Appuyez longuement sur l'écran d'accueil, touchez « Modifier », « Ajouter un widget » et choisissez SwissPhotoSafe. Le widget existe aussi pour l'écran verrouillé."
           }
         },
         "it": {
@@ -2090,7 +2090,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune photo sauvegardée sur le NAS pour l’instant."
+            "value": "Aucune photo sauvegardée sur le NAS pour l'instant."
           }
         },
         "it": {
@@ -2146,7 +2146,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Installe SwissPhotoSafe sur l’autre iPhone, puis scanne le QR code avec l’appareil photo ou touche le lien. L’adresse du NAS, le partage, le dossier et le type de dossiers sont repris. Chaque personne saisit elle-même son utilisateur, son mot de passe et son nom."
+            "value": "Installez SwissPhotoSafe sur l'autre iPhone, puis scannez le QR code avec l'appareil photo ou touchez le lien. L'adresse du NAS, le partage, le dossier et le type de dossiers sont repris. Chaque personne saisit elle-même son utilisateur, son mot de passe et son nom."
           }
         },
         "it": {
@@ -2818,7 +2818,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignorer les captures d’écran"
+            "value": "Ignorer les captures d'écran"
           }
         },
         "it": {
@@ -3137,6 +3137,34 @@
         }
       }
     },
+    "Dateinamen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File names"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombres de archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noms de fichiers"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomi dei file"
+          }
+        }
+      }
+    },
     "Datenschutzerklärung": {
       "localizations": {
         "en": {
@@ -3165,30 +3193,30 @@
         }
       }
     },
-    "Deine Fotos landen im Ordner %@/%@/%@. Jede Person braucht einen eigenen Namen. Name, Hauptordner oder Monatsordner später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.": {
+    "Deine Fotos landen im Ordner %@/%@/%@. Jede Person braucht einen eigenen Namen. Name, Hauptordner, Monatsordner oder Dateinamen später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your photos go into the folder %1$@/%2$@/%3$@. Each person needs their own name. Changing the name, main folder or month folders later only applies to new photos; photos already backed up stay where they are and are not uploaded twice."
+            "value": "Your photos go into the folder %1$@/%2$@/%3$@. Each person needs their own name. Changing the name, main folder, month folders or file names later only applies to new photos; photos already backed up stay where they are and are not uploaded twice."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tus fotos van a la carpeta %1$@/%2$@/%3$@. Cada persona necesita su propio nombre. Si más adelante cambias el nombre, la carpeta principal o las carpetas de meses, solo afecta a las fotos nuevas; las ya guardadas se quedan donde están y no se suben dos veces."
+            "value": "Tus fotos van a la carpeta %1$@/%2$@/%3$@. Cada persona necesita su propio nombre. Si más adelante cambias el nombre, la carpeta principal, las carpetas de meses o los nombres de archivo, solo afecta a las fotos nuevas; las ya guardadas se quedan donde están y no se suben dos veces."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos photos vont dans le dossier %1$@/%2$@/%3$@. Chaque personne a besoin de son propre nom. Modifier plus tard le nom, le dossier principal ou les dossiers mensuels ne s'applique qu'aux nouvelles photos ; celles déjà sauvegardées restent où elles sont et ne sont pas envoyées deux fois."
+            "value": "Vos photos vont dans le dossier %1$@/%2$@/%3$@. Chaque personne a besoin de son propre nom. Modifier plus tard le nom, le dossier principal, les dossiers mensuels ou les noms de fichiers ne s'applique qu'aux nouvelles photos ; celles déjà sauvegardées restent où elles sont et ne sont pas envoyées deux fois."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le tue foto finiscono nella cartella %1$@/%2$@/%3$@. Ogni persona ha bisogno di un nome proprio. Cambiare in seguito nome, cartella principale o cartelle dei mesi vale solo per le nuove foto; quelle già salvate restano dove sono e non vengono caricate due volte."
+            "value": "Le tue foto finiscono nella cartella %1$@/%2$@/%3$@. Ogni persona ha bisogno di un nome proprio. Cambiare in seguito nome, cartella principale, cartelle dei mesi o nomi dei file vale solo per le nuove foto; quelle già salvate restano dove sono e non vengono caricate due volte."
           }
         }
       }
@@ -3518,7 +3546,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’app Photos n’a pas accepté le fichier."
+            "value": "L'app Photos n'a pas accepté le fichier."
           }
         },
         "it": {
@@ -3826,7 +3854,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un toucher ouvre l’app et sauvegarde les nouvelles photos et vidéos."
+            "value": "Un toucher ouvre l'app et sauvegarde les nouvelles photos et vidéos."
           }
         },
         "it": {
@@ -3994,7 +4022,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configuration reprise. Dans les réglages, saisis ton utilisateur FRITZ!Box, le mot de passe et ton nom, puis touche « Tester la connexion »."
+            "value": "Configuration reprise. Dans les réglages, saisissez votre utilisateur FRITZ!Box, le mot de passe et votre nom, puis touchez « Tester la connexion »."
           }
         },
         "it": {
@@ -4946,7 +4974,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Récupérer les photos et vidéos du NAS sur l’iPhone"
+            "value": "Récupérer les photos et vidéos du NAS sur l'iPhone"
           }
         },
         "it": {
@@ -6570,7 +6598,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvre le centre de contrôle, touche « + » en haut à gauche, puis « Ajouter une commande » et choisis « Sauvegarder les photos »."
+            "value": "Ouvrez le centre de contrôle, touchez « + » en haut à gauche, puis « Ajouter une commande » et choisissez « Sauvegarder les photos »."
           }
         },
         "it": {
@@ -6710,7 +6738,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvre l’app Raccourcis, touche « Automatisation » en bas, puis « + »."
+            "value": "Ouvrez l'app Raccourcis, touchez « Automatisation » en bas, puis « + »."
           }
         },
         "it": {
@@ -7774,7 +7802,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas en Wi-Fi. Le NAS n’est accessible qu’à la maison."
+            "value": "Pas en Wi-Fi. Le NAS n'est accessible qu'à la maison."
           }
         },
         "it": {
@@ -7886,7 +7914,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune sauvegarde complète pour l’instant."
+            "value": "Aucune sauvegarde complète pour l'instant."
           }
         },
         "it": {
@@ -9006,7 +9034,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dis par exemple « Sauvegarder les photos avec SwissPhotoSafe » ou « État de la sauvegarde SwissPhotoSafe »."
+            "value": "Dites par exemple « Sauvegarder les photos avec SwissPhotoSafe » ou « État de la sauvegarde SwissPhotoSafe »."
           }
         },
         "it": {
@@ -9986,7 +10014,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touche pour sauvegarder"
+            "value": "Touchez pour sauvegarder"
           }
         },
         "it": {
@@ -11022,7 +11050,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisis les photos et vidéos à remettre dans l’app Photos. Les Live Photos reviennent en Live Photos. Ce qui est encore sur l’iPhone est signalé."
+            "value": "Choisissez les photos et vidéos à remettre dans l'app Photos. Les Live Photos reviennent en Live Photos. Ce qui est encore sur l'iPhone est signalé."
           }
         },
         "it": {
@@ -11050,7 +11078,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sélectionne toutes les photos qui ne sont plus sur l’iPhone."
+            "value": "Sélectionne toutes les photos qui ne sont plus sur l'iPhone."
           }
         },
         "it": {
@@ -11498,7 +11526,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "encore sur l’iPhone"
+            "value": "encore sur l'iPhone"
           }
         },
         "it": {
@@ -11722,7 +11750,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvre l’app et sauvegarde les nouvelles photos et vidéos sur ton NAS."
+            "value": "Ouvre l'app et sauvegarde les nouvelles photos et vidéos sur votre NAS."
           }
         },
         "it": {
@@ -11778,7 +11806,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "N’accepte la configuration que si elle vient de quelqu’un de ta famille et que l’adresse correspond à votre NAS. Ton mot de passe n’est pas transmis."
+            "value": "N'acceptez la configuration que si elle vient de quelqu'un de votre famille et que l'adresse correspond à votre NAS. Votre mot de passe n'est pas transmis."
           }
         },
         "it": {
@@ -11834,7 +11862,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« Sauvegarder les photos maintenant » ouvre l’app et lance la sauvegarde. « État de la sauvegarde » indique la dernière sauvegarde complète sans ouvrir l’app."
+            "value": "« Sauvegarder les photos maintenant » ouvre l'app et lance la sauvegarde. « État de la sauvegarde » indique la dernière sauvegarde complète sans ouvrir l'app."
           }
         },
         "it": {
@@ -11974,7 +12002,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisis « Wi-Fi », sélectionne ton Wi-Fi de la maison et règle « Exécuter immédiatement »."
+            "value": "Choisissez « Wi-Fi », sélectionnez votre Wi-Fi de la maison et réglez « Exécuter immédiatement »."
           }
         },
         "it": {

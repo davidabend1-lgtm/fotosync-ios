@@ -70,32 +70,47 @@ public enum RestoreCatalog {
                              files: [String: Int64], timeZone: TimeZone) -> RestoreItem {
         let parsed = parse(stem: stem, timeZone: timeZone)
         let ext = RemotePathBuilder.splitExtension(main).1
-        let display = (parsed?.name ?? stem) + (ext.isEmpty ? "" : "." + ext)
+        let base = parsed.map { $0.name.isEmpty ? stem : $0.name } ?? stem
+        let display = base + (ext.isEmpty ? "" : "." + ext)
         let size = (files[main] ?? 0) + (paired.flatMap { files[$0] } ?? 0)
         return RestoreItem(kind: kind, mainFile: main, pairedVideo: paired, isEdited: parsed?.edited ?? false,
-                           captureDate: parsed?.date, displayName: display, size: size)
+                           captureDate: parsed?.date ?? nil, displayName: display, size: size)
     }
 
-    /// Zerlegt `JJJJMMTT_HHMMSS_<Name>[_bearbeitet]_<8 Hex>`.
-    static func parse(stem: String, timeZone: TimeZone) -> (date: Date, name: String, edited: Bool)? {
-        let parts = stem.split(separator: "_", omittingEmptySubsequences: false).map(String.init)
-        guard parts.count >= 4,
-              parts[0].count == 8, parts[0].allSatisfy(\.isNumber),
-              parts[1].count == 6, parts[1].allSatisfy(\.isNumber),
-              let last = parts.last, last.count == 8, last.allSatisfy(\.isHexDigit) else { return nil }
-        var middle = Array(parts[2..<(parts.count - 1)])
+    /// Zerlegt die Dateinamen aller `FileNameStyle`:
+    /// `JJJJMMTT_HHMMSS_<Name>`, `JJJJ-MM-TT_HH-MM-SS_<Name>`, `<Name>` oder `JJJJ-MM-TT_HH-MM-SS`,
+    /// jeweils mit optionalem `_bearbeitet` und der Kurz-ID (8 Hex) am Ende.
+    /// `nil`, wenn der Name nicht von SwissPhotoSafe stammt.
+    static func parse(stem: String, timeZone: TimeZone) -> (date: Date?, name: String, edited: Bool)? {
+        var parts = stem.split(separator: "_", omittingEmptySubsequences: false).map(String.init)
+        guard parts.count >= 2, let last = parts.last, last.count == 8, last.allSatisfy(\.isHexDigit) else { return nil }
+        parts.removeLast()
+        var date: Date?
+        if parts.count >= 2, let d = Self.date(day: parts[0], time: parts[1], timeZone: timeZone) {
+            date = d
+            parts.removeFirst(2)
+        }
         var edited = false
-        if middle.count > 1, middle.last == "bearbeitet" {
-            middle.removeLast()
+        if parts.last == "bearbeitet" {
+            parts.removeLast()
             edited = true
         }
-        let d = parts[0], t = parts[1]
+        if date == nil && parts.isEmpty { return nil }
+        return (date, parts.joined(separator: "_"), edited)
+    }
+
+    /// "20270301" + "101500" oder "2027-03-01" + "10-15-00".
+    private static func date(day: String, time: String, timeZone: TimeZone) -> Date? {
+        let d = day.replacingOccurrences(of: "-", with: "")
+        let t = time.replacingOccurrences(of: "-", with: "")
+        let dashed = day.contains("-")
+        guard d.count == 8, t.count == 6, d.allSatisfy(\.isNumber), t.allSatisfy(\.isNumber),
+              dashed ? (day.count == 10 && time.count == 8) : (day.count == 8 && time.count == 6) else { return nil }
         var c = DateComponents()
         c.year = Int(d.prefix(4)); c.month = Int(d.dropFirst(4).prefix(2)); c.day = Int(d.suffix(2))
         c.hour = Int(t.prefix(2)); c.minute = Int(t.dropFirst(2).prefix(2)); c.second = Int(t.suffix(2))
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
-        guard let date = calendar.date(from: c) else { return nil }
-        return (date, middle.joined(separator: "_"), edited)
+        return calendar.date(from: c)
     }
 }

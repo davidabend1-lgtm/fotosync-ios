@@ -43,4 +43,31 @@ final class RestoreCatalogTests: XCTestCase {
         XCTAssertNil(foreign.captureDate)
         XCTAssertEqual(foreign.displayName, "Urlaub.jpg")
     }
+
+    func testAllFileNameStylesRoundTrip() {
+        let asset = AssetDescriptor(id: "ABC-123/L0/001", creationDate: Date(timeIntervalSince1970: 1_803_891_600),
+                                    originalFilename: "IMG_0001.HEIC")
+        for style in FileNameStyle.allCases {
+            let builder = RemotePathBuilder(root: "Fotos", owner: "Anna", timeZone: utc, nameStyle: style)
+            let name = (builder.path(for: asset) as NSString).lastPathComponent
+            let item = RestoreCatalog.items(from: [name: 1], timeZone: utc).first
+            XCTAssertNotNil(item, "\(style)")
+            if style == .originalName {
+                XCTAssertNil(item?.captureDate)
+            } else {
+                XCTAssertEqual(item?.captureDate, asset.creationDate, "\(style)")
+            }
+            if style != .dateOnly { XCTAssertEqual(item?.displayName, "IMG_0001.HEIC", "\(style)") }
+        }
+    }
+
+    func testFileNameStylesAreAlternatives() {
+        let asset = AssetDescriptor(id: "ABC", creationDate: Date(timeIntervalSince1970: 1_803_891_600),
+                                    originalFilename: "IMG_0001.HEIC")
+        let standard = RemotePathBuilder(root: "Fotos", owner: "Anna", timeZone: utc)
+        let readable = RemotePathBuilder(root: "Fotos", owner: "Anna", timeZone: utc, nameStyle: .readableDate)
+        XCTAssertTrue(readable.alternativePaths(for: asset).contains(standard.path(for: asset)))
+        XCTAssertEqual(readable.path(for: asset),
+                       "Fotos/Anna/2027/03/2027-03-01_09-00-00_IMG_0001_" + RemotePathBuilder.shortID("ABC") + ".HEIC")
+    }
 }

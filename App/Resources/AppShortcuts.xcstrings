@@ -108,7 +108,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quando ha salvato ${applicationName} l’ultima volta"
+            "value": "Quando ha salvato ${applicationName} l'ultima volta"
           }
         }
       }
