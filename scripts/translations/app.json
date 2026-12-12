@@ -263,6 +263,12 @@
   "fr": "Tout est sauvegardé",
   "it": "Tutto salvato"
  },
+ "Allgemein": {
+  "en": "General",
+  "es": "General",
+  "fr": "Général",
+  "it": "Generali"
+ },
  "Am Ladegerät, voll": {
   "en": "Charging, full",
   "es": "Cargando, llena",
@@ -274,6 +280,12 @@
   "es": "Ciertos días",
   "fr": "Certains jours",
   "it": "In certi giorni"
+ },
+ "Anbieter": {
+  "en": "Provider",
+  "es": "Proveedor",
+  "fr": "Éditeur",
+  "it": "Fornitore"
  },
  "Angehalten. Beim nächsten Mal geht es dort weiter.": {
   "en": "Paused. It will continue from there next time.",
@@ -298,6 +310,12 @@
   "es": "Guía: configurar la FRITZ!Box",
   "fr": "Guide : configurer la FRITZ!Box",
   "it": "Guida: configurare la FRITZ!Box"
+ },
+ "App-Version: %@": {
+  "en": "App version: %@",
+  "es": "Versión de la app: %@",
+  "fr": "Version de l’app : %@",
+  "it": "Versione dell’app: %@"
  },
  "Arbeitsgruppe und Name (meist „fritz.nas“) nicht ändern und „Übernehmen“ antippen.": {
   "en": "Leave the workgroup and name (usually “fritz.nas”) unchanged and tap “Apply”.",
@@ -827,6 +845,12 @@
   "fr": "FotoNest utilise AMSMB2 (Amir Abbas Mousavian) et libsmb2 (Ronnie Sahlberg) pour accéder au NAS. Les deux sont sous licence GNU Lesser General Public License, version 2.1. Le code source est disponible sur github.com/amosavian/AMSMB2 et github.com/sahlberg/libsmb2.",
   "it": "FotoNest usa AMSMB2 (Amir Abbas Mousavian) e libsmb2 (Ronnie Sahlberg) per accedere al NAS. Entrambe sono rilasciate con licenza GNU Lesser General Public License, versione 2.1. Il codice sorgente è su github.com/amosavian/AMSMB2 e github.com/sahlberg/libsmb2."
  },
+ "FotoNest wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.": {
+  "en": "FotoNest is distributed through the App Store. Use of the app is governed by Apple’s standard licensed application end user licence agreement.",
+  "es": "FotoNest se distribuye a través de la App Store. El uso de la app se rige por el contrato de licencia estándar de Apple para apps.",
+  "fr": "FotoNest est distribuée via l’App Store. Son utilisation est régie par le contrat de licence standard d’Apple pour les apps.",
+  "it": "FotoNest è distribuita tramite l’App Store. L’uso dell’app è regolato dal contratto di licenza standard di Apple per le app."
+ },
  "FotoNest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.": {
   "en": "FotoNest only sends your photos to your own NAS. There are no accounts, no ads and no analytics.",
   "es": "FotoNest solo envía tus fotos a tu propio NAS. Sin cuentas, sin publicidad y sin análisis.",
@@ -1025,6 +1049,12 @@
   "fr": "Sur le Wi‑Fi de la maison, ouvrez http://fritz.box dans le navigateur et connectez-vous avec le mot de passe de la FRITZ!Box.",
   "it": "Nella Wi‑Fi di casa apri http://fritz.box nel browser e accedi con la password della FRITZ!Box."
  },
+ "Impressum": {
+  "en": "Legal notice",
+  "es": "Aviso legal",
+  "fr": "Mentions légales",
+  "it": "Note legali"
+ },
  "In FotoNest eintragen": {
   "en": "Enter in FotoNest",
   "es": "Introducir en FotoNest",
@@ -1169,11 +1199,23 @@
   "fr": "Copies réduites : %1$lld sur %2$lld",
   "it": "Copie ridotte: %1$lld su %2$lld"
  },
+ "Kontakt": {
+  "en": "Contact",
+  "es": "Contacto",
+  "fr": "Contact",
+  "it": "Contatto"
+ },
  "Kontakte (vCard)": {
   "en": "Contacts (vCard)",
   "es": "Contactos (vCard)",
   "fr": "Contacts (vCard)",
   "it": "Contatti (vCard)"
+ },
+ "Kopiert": {
+  "en": "Copied",
+  "es": "Copiado",
+  "fr": "Copié",
+  "it": "Copiato"
  },
  "Kreis antippen, um das ganze Jahr auszuwählen. Jahreszahl antippen, um die Fotos anzusehen und einzelne auszuwählen.": {
   "en": "Tap the circle to select the whole year. Tap the year to view its photos and select individual ones.",
@@ -1631,6 +1673,12 @@
   "fr": "Sauvegarder plus vite ?",
   "it": "Salvare più velocemente?"
  },
+ "Schweiz": {
+  "en": "Switzerland",
+  "es": "Suiza",
+  "fr": "Suisse",
+  "it": "Svizzera"
+ },
  "Sehr langsam": {
   "en": "Very slow",
   "es": "Muy lento",
@@ -1853,6 +1901,12 @@
   "fr": "La connexion chiffrée au NAS a échoué (%@). Pour des raisons de sécurité, aucune connexion non chiffrée n'est établie. Si vous avez changé de NAS : « Tester la connexion » dans les réglages.",
   "it": "Connessione crittografata al NAS non riuscita (%@). Per sicurezza non ci si collega senza crittografia. Se hai cambiato NAS: «Prova connessione» nelle impostazioni."
  },
+ "Version kopieren": {
+  "en": "Copy version",
+  "es": "Copiar versión",
+  "fr": "Copier la version",
+  "it": "Copia versione"
+ },
  "Vorname": {
   "en": "First name",
   "es": "Nombre",
@@ -2050,12 +2104,6 @@
   "es": "·",
   "fr": "·",
   "it": "·"
- },
- "Über FotoNest": {
-  "en": "About FotoNest",
-  "es": "Acerca de FotoNest",
-  "fr": "À propos de FotoNest",
-  "it": "Informazioni su FotoNest"
  },
  "„Anmeldung fehlgeschlagen“": {
   "en": "“Login failed”",
