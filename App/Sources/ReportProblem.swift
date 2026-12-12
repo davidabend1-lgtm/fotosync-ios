@@ -28,10 +28,10 @@ struct ReportProblemButton<Label: View>: View {
             label()
         }
         .sheet(isPresented: $showMail) {
-            MailComposer(context: context).ignoresSafeArea()
+            MailComposer(summary: context).ignoresSafeArea()
         }
         .sheet(isPresented: $showShare) {
-            ActivitySheet(items: [ReportMail.body(context: context)] + (ReportMail.attachmentURL().map { [$0] } ?? []))
+            ActivitySheet(items: [ReportMail.body(context: context) as Any] + (ReportMail.attachmentURL().map { [$0 as Any] } ?? []))
         }
     }
 }
@@ -94,7 +94,7 @@ enum ReportMail {
 
 /// Apple-Mailfenster mit vorausgefülltem Bericht.
 private struct MailComposer: UIViewControllerRepresentable {
-    let context: String?
+    let summary: String?
     @Environment(\.dismiss) private var dismiss
 
     func makeCoordinator() -> Coordinator { Coordinator(dismiss: dismiss) }
@@ -104,7 +104,7 @@ private struct MailComposer: UIViewControllerRepresentable {
         mail.mailComposeDelegate = context.coordinator
         mail.setToRecipients([AppLinks.supportEmail])
         mail.setSubject(ReportMail.subject)
-        mail.setMessageBody(ReportMail.body(context: context), isHTML: false)
+        mail.setMessageBody(ReportMail.body(context: summary), isHTML: false)
         if let data = ReportMail.attachmentData() {
             mail.addAttachmentData(data, mimeType: "text/plain",
                                    fileName: Diagnostics.shared.logURL.lastPathComponent)
