@@ -256,6 +256,23 @@ public actor SQLiteQueueStore: QueueStore {
         return result
     }
 
+    /// Gesicherte Einträge in einem NAS-Ordner: Dateiname → ID (für „Wiederherstellen“,
+    /// um zu zeigen, welche Fotos noch auf dem iPhone sind).
+    public func doneIdentifiers(inRemoteFolder folder: String) throws -> [String: String] {
+        let prefix = folder.hasSuffix("/") ? folder : folder + "/"
+        let stmt = try prepare("SELECT id, remote_path FROM entries WHERE state = 2 AND substr(remote_path, 1, length(?1)) = ?1")
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, prefix, -1, Self.transient)
+        var result: [String: String] = [:]
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            guard let i = sqlite3_column_text(stmt, 0), let p = sqlite3_column_text(stmt, 1) else { continue }
+            let name = String(String(cString: p).dropFirst(prefix.count))
+            guard !name.contains("/") else { continue }
+            result[name] = String(cString: i)
+        }
+        return result
+    }
+
     /// Die zuletzt fehlgeschlagenen Einträge, für die Fehlerliste in der App.
     public func failedEntries(limit: Int = 100) throws -> [QueueEntry] {
         let stmt = try prepare("""

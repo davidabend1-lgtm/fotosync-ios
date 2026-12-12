@@ -365,6 +365,34 @@
         }
       }
     },
+    "%lld Fotos sind wieder in der Fotos-App.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos are back in the Photos app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fotos han vuelto a la app Fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos sont de retour dans l’app Photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld foto sono di nuovo nell’app Foto."
+          }
+        }
+      }
+    },
     "%lld Fotos und Videos durch kleinere Kopien ersetzt. Die Originale liegen 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App und bleiben auf dem NAS.": {
       "localizations": {
         "en": {
@@ -445,6 +473,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld foto e video sono completi sul NAS (%2$@ sull’iPhone)."
+          }
+        }
+      }
+    },
+    "%lld Fotos zurück aufs iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore %lld photos to iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver %lld fotos al iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre %lld photos sur l’iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riporta %lld foto sull’iPhone"
           }
         }
       }
@@ -813,6 +869,62 @@
         }
       }
     },
+    "%lld von %lld zurückgeholt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld restored"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld recuperadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld sur %2$lld récupérées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld di %2$lld ripristinate"
+          }
+        }
+      }
+    },
+    "%lld zurückgeholt, %lld fehlgeschlagen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld restored, %2$lld failed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld recuperadas, %2$lld fallidas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld récupérées, %2$lld en échec."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld ripristinate, %2$lld non riuscite."
+          }
+        }
+      }
+    },
     "%lld. %@": {
       "localizations": {
         "en": {
@@ -1005,6 +1117,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 foto selezionata, backup in corso …"
+          }
+        }
+      }
+    },
+    "1 Foto ist wieder in der Fotos-App.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 photo is back in the Photos app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 foto ha vuelto a la app Fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 photo est de retour dans l’app Photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 foto è di nuovo nell’app Foto."
+          }
+        }
+      }
+    },
+    "1 Foto zurück aufs iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore 1 photo to iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver 1 foto al iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre 1 photo sur l’iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riporta 1 foto sull’iPhone"
           }
         }
       }
@@ -1901,6 +2069,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il NAS è pieno."
+          }
+        }
+      }
+    },
+    "Auf dem NAS liegen noch keine gesicherten Fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no backed-up photos on the NAS yet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay fotos guardadas en el NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune photo sauvegardée sur le NAS pour l’instant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sul NAS non ci sono ancora foto salvate."
           }
         }
       }
@@ -3277,6 +3473,34 @@
         }
       }
     },
+    "Die Fotos-App hat die Datei nicht übernommen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Photos app did not accept the file."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app Fotos no ha aceptado el archivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app Photos n’a pas accepté le fichier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app Foto non ha accettato il file."
+          }
+        }
+      }
+    },
     "Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.": {
       "localizations": {
         "en": {
@@ -4117,6 +4341,34 @@
         }
       }
     },
+    "Fehlende": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltantes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manquantes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mancanti"
+          }
+        }
+      }
+    },
     "Fehler": {
       "localizations": {
         "en": {
@@ -4533,6 +4785,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto e video (originali)"
+          }
+        }
+      }
+    },
+    "Fotos und Videos vom NAS zurück aufs iPhone holen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring photos and videos back from the NAS to your iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar fotos y vídeos del NAS en el iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupérer les photos et vidéos du NAS sur l’iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riporta foto e video dal NAS all’iPhone"
           }
         }
       }
@@ -5321,6 +5601,34 @@
         }
       }
     },
+    "In diesem Ordner liegen keine Fotos oder Videos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder contains no photos or videos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta carpeta no contiene fotos ni vídeos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce dossier ne contient ni photos ni vidéos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa cartella non contiene foto né video."
+          }
+        }
+      }
+    },
     "Info": {
       "localizations": {
         "en": {
@@ -5625,6 +5933,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessun accesso alle foto. Consentilo nelle Impostazioni."
+          }
+        }
+      }
+    },
+    "Keine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna"
           }
         }
       }
@@ -6917,6 +7253,34 @@
         }
       }
     },
+    "NAS nicht erreichbar: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS not reachable: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS no accesible: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS inaccessible : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS non raggiungibile: %@"
+          }
+        }
+      }
+    },
     "NAS nicht gefunden": {
       "localizations": {
         "en": {
@@ -7221,6 +7585,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non in carica · %@"
+          }
+        }
+      }
+    },
+    "Nicht im WLAN. Das NAS ist nur zu Hause erreichbar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not on Wi-Fi. The NAS can only be reached at home."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin Wi-Fi. El NAS solo está accesible en casa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas en Wi-Fi. Le NAS n’est accessible qu’à la maison."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sei in Wi-Fi. Il NAS è raggiungibile solo a casa."
           }
         }
       }
@@ -9577,6 +9969,34 @@
         }
       }
     },
+    "Verbinde mit dem NAS …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to the NAS …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectando con el NAS …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion au NAS …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione al NAS …"
+          }
+        }
+      }
+    },
     "Verbindung erfolgreich (unverschlüsselt, wie eingestellt).": {
       "localizations": {
         "en": {
@@ -10193,6 +10613,34 @@
         }
       }
     },
+    "Wiederherstellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina"
+          }
+        }
+      }
+    },
     "Wird gelöscht … Bitte in der Rückfrage von iOS bestätigen.": {
       "localizations": {
         "en": {
@@ -10301,6 +10749,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preparazione …"
+          }
+        }
+      }
+    },
+    "Wähle Fotos und Videos aus, die wieder in die Fotos-App sollen. Live Photos kommen als Live Photos zurück. Was noch auf dem iPhone ist, ist markiert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the photos and videos that should go back into the Photos app. Live Photos come back as Live Photos. Items still on the iPhone are marked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige las fotos y vídeos que deben volver a la app Fotos. Las Live Photos vuelven como Live Photos. Lo que sigue en el iPhone está marcado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis les photos et vidéos à remettre dans l’app Photos. Les Live Photos reviennent en Live Photos. Ce qui est encore sur l’iPhone est signalé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli le foto e i video da riportare nell’app Foto. Le Live Photo tornano come Live Photo. Ciò che è ancora sull’iPhone è contrassegnato."
+          }
+        }
+      }
+    },
+    "Wählt alle Fotos aus, die nicht mehr auf dem iPhone sind.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selects all photos that are no longer on the iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona todas las fotos que ya no están en el iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionne toutes les photos qui ne sont plus sur l’iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona tutte le foto che non sono più sull’iPhone."
           }
         }
       }
@@ -10721,6 +11225,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "con eccezioni"
+          }
+        }
+      }
+    },
+    "noch auf dem iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "still on the iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aún en el iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "encore sur l’iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ancora sull’iPhone"
           }
         }
       }

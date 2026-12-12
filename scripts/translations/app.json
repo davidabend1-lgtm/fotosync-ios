@@ -77,6 +77,12 @@
   "fr": "%lld photos sélectionnées, sauvegarde en cours …",
   "it": "%lld foto selezionate, backup in corso …"
  },
+ "%lld Fotos sind wieder in der Fotos-App.": {
+  "en": "%lld photos are back in the Photos app.",
+  "es": "%lld fotos han vuelto a la app Fotos.",
+  "fr": "%lld photos sont de retour dans l’app Photos.",
+  "it": "%lld foto sono di nuovo nell’app Foto."
+ },
  "%lld Fotos und Videos durch kleinere Kopien ersetzt. Die Originale liegen 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App und bleiben auf dem NAS.": {
   "en": "%lld photos and videos replaced by smaller copies. The originals stay in “Recently Deleted” in the Photos app for 30 days and remain on the NAS.",
   "es": "%lld fotos y vídeos sustituidos por copias reducidas. Los originales quedan 30 días en «Eliminado» de la app Fotos y siguen en el NAS.",
@@ -94,6 +100,12 @@
   "es": "%1$lld fotos y vídeos están completos en el NAS (%2$@ en el iPhone).",
   "fr": "%1$lld photos et vidéos sont entièrement sur le NAS (%2$@ sur l’iPhone).",
   "it": "%1$lld foto e video sono completi sul NAS (%2$@ sull’iPhone)."
+ },
+ "%lld Fotos zurück aufs iPhone": {
+  "en": "Restore %lld photos to iPhone",
+  "es": "Devolver %lld fotos al iPhone",
+  "fr": "Remettre %lld photos sur l’iPhone",
+  "it": "Riporta %lld foto sull’iPhone"
  },
  "%lld Prozent gesichert": {
   "en": "%lld percent backed up",
@@ -173,6 +185,18 @@
   "fr": "%1$lld sur %2$lld",
   "it": "%1$lld di %2$lld"
  },
+ "%lld von %lld zurückgeholt": {
+  "en": "%1$lld of %2$lld restored",
+  "es": "%1$lld de %2$lld recuperadas",
+  "fr": "%1$lld sur %2$lld récupérées",
+  "it": "%1$lld di %2$lld ripristinate"
+ },
+ "%lld zurückgeholt, %lld fehlgeschlagen.": {
+  "en": "%1$lld restored, %2$lld failed.",
+  "es": "%1$lld recuperadas, %2$lld fallidas.",
+  "fr": "%1$lld récupérées, %2$lld en échec.",
+  "it": "%1$lld ripristinate, %2$lld non riuscite."
+ },
  "%lld. %@": {
   "en": "%lld. %@",
   "es": "%lld. %@",
@@ -214,6 +238,18 @@
   "es": "1 foto seleccionada, guardando …",
   "fr": "1 photo sélectionnée, sauvegarde en cours …",
   "it": "1 foto selezionata, backup in corso …"
+ },
+ "1 Foto ist wieder in der Fotos-App.": {
+  "en": "1 photo is back in the Photos app.",
+  "es": "1 foto ha vuelto a la app Fotos.",
+  "fr": "1 photo est de retour dans l’app Photos.",
+  "it": "1 foto è di nuovo nell’app Foto."
+ },
+ "1 Foto zurück aufs iPhone": {
+  "en": "Restore 1 photo to iPhone",
+  "es": "Devolver 1 foto al iPhone",
+  "fr": "Remettre 1 photo sur l’iPhone",
+  "it": "Riporta 1 foto sull’iPhone"
  },
  "AMSMB2 und libsmb2": {
   "en": "AMSMB2 and libsmb2",
@@ -406,6 +442,12 @@
   "es": "El NAS está lleno.",
   "fr": "Le NAS est plein.",
   "it": "Il NAS è pieno."
+ },
+ "Auf dem NAS liegen noch keine gesicherten Fotos.": {
+  "en": "There are no backed-up photos on the NAS yet.",
+  "es": "Todavía no hay fotos guardadas en el NAS.",
+  "fr": "Aucune photo sauvegardée sur le NAS pour l’instant.",
+  "it": "Sul NAS non ci sono ancora foto salvate."
  },
  "Auf dem NAS prüfen": {
   "en": "Check on the NAS",
@@ -701,6 +743,12 @@
   "fr": "Les photos ont été modifiées depuis la vérification. Sauvegardez-les d’abord, puis vérifiez à nouveau.",
   "it": "Le foto sono state modificate dopo la verifica. Esegui prima il backup e verifica di nuovo."
  },
+ "Die Fotos-App hat die Datei nicht übernommen.": {
+  "en": "The Photos app did not accept the file.",
+  "es": "La app Fotos no ha aceptado el archivo.",
+  "fr": "L’app Photos n’a pas accepté le fichier.",
+  "it": "L’app Foto non ha accettato il file."
+ },
  "Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.": {
   "en": "The originals are removed from the iPhone and stay on the NAS. iOS will ask you once more.",
   "es": "Los originales desaparecen del iPhone y siguen en el NAS. iOS te lo preguntará otra vez.",
@@ -881,6 +929,12 @@
   "fr": "Garder les favoris",
   "it": "Mantieni i preferiti"
  },
+ "Fehlende": {
+  "en": "Missing",
+  "es": "Faltantes",
+  "fr": "Manquantes",
+  "it": "Mancanti"
+ },
  "Fehler": {
   "en": "Errors",
   "es": "Errores",
@@ -970,6 +1024,12 @@
   "es": "Fotos y vídeos (originales)",
   "fr": "Photos et vidéos (originaux)",
   "it": "Foto e video (originali)"
+ },
+ "Fotos und Videos vom NAS zurück aufs iPhone holen": {
+  "en": "Bring photos and videos back from the NAS to your iPhone",
+  "es": "Recuperar fotos y vídeos del NAS en el iPhone",
+  "fr": "Récupérer les photos et vidéos du NAS sur l’iPhone",
+  "it": "Riporta foto e video dal NAS all’iPhone"
  },
  "Fotos werden durch eine Kopie mit etwa 4 Megapixeln ersetzt, Videos durch eine Fassung in Full HD. Aufnahmedatum, Ort, Favorit und Alben bleiben. Live Photos werden zu normalen Fotos, Bearbeitungen werden fest übernommen. Ersetzt wird nur, was vollständig auf dem NAS liegt.": {
   "en": "Photos are replaced by a copy of about 4 megapixels, videos by a Full HD version. Capture date, location, favorite and albums are kept. Live Photos become still photos, edits are applied permanently. Only items that are completely on the NAS are replaced.",
@@ -1139,6 +1199,12 @@
   "fr": "Saisir dans SwissPhotoSafe",
   "it": "Inserire in SwissPhotoSafe"
  },
+ "In diesem Ordner liegen keine Fotos oder Videos.": {
+  "en": "This folder contains no photos or videos.",
+  "es": "Esta carpeta no contiene fotos ni vídeos.",
+  "fr": "Ce dossier ne contient ni photos ni vidéos.",
+  "it": "Questa cartella non contiene foto né video."
+ },
  "Info": {
   "en": "Info",
   "es": "Info",
@@ -1204,6 +1270,12 @@
   "es": "Sin acceso a las fotos. Permítelo en Ajustes.",
   "fr": "Pas d'accès aux photos. Veuillez l'autoriser dans les Réglages.",
   "it": "Nessun accesso alle foto. Consentilo nelle Impostazioni."
+ },
+ "Keine": {
+  "en": "None",
+  "es": "Ninguna",
+  "fr": "Aucune",
+  "it": "Nessuna"
  },
  "Keine Alben gefunden.": {
   "en": "No albums found.",
@@ -1481,6 +1553,12 @@
   "fr": "NAS injoignable. Êtes-vous sur le Wi‑Fi de la maison et la FRITZ!Box est-elle allumée ? La sauvegarde reprendra là la prochaine fois.",
   "it": "NAS non raggiungibile. Sei nella Wi‑Fi di casa e la FRITZ!Box è accesa? La prossima volta riprenderà da lì."
  },
+ "NAS nicht erreichbar: %@": {
+  "en": "NAS not reachable: %@",
+  "es": "NAS no accesible: %@",
+  "fr": "NAS inaccessible : %@",
+  "it": "NAS non raggiungibile: %@"
+ },
  "NAS nicht gefunden": {
   "en": "NAS not found",
   "es": "NAS no encontrado",
@@ -1546,6 +1624,12 @@
   "es": "Sin cargar · %@",
   "fr": "Pas en charge · %@",
   "it": "Non in carica · %@"
+ },
+ "Nicht im WLAN. Das NAS ist nur zu Hause erreichbar.": {
+  "en": "Not on Wi-Fi. The NAS can only be reached at home.",
+  "es": "Sin Wi-Fi. El NAS solo está accesible en casa.",
+  "fr": "Pas en Wi-Fi. Le NAS n’est accessible qu’à la maison.",
+  "it": "Non sei in Wi-Fi. Il NAS è raggiungibile solo a casa."
  },
  "Nicht im WLAN. Gesichert wird nur zu Hause im WLAN.": {
   "en": "Not on Wi‑Fi. Backups only run on your home Wi‑Fi.",
@@ -2051,6 +2135,12 @@
   "fr": "Sans chiffrement, ce serait %@ (réglage « Transfert chiffré »).",
   "it": "Senza crittografia sarebbero %@ (impostazione «Trasferimento crittografato»)."
  },
+ "Verbinde mit dem NAS …": {
+  "en": "Connecting to the NAS …",
+  "es": "Conectando con el NAS …",
+  "fr": "Connexion au NAS …",
+  "it": "Connessione al NAS …"
+ },
  "Verbindung erfolgreich (unverschlüsselt, wie eingestellt).": {
   "en": "Connection successful (unencrypted, as set).",
   "es": "Conexión correcta (sin cifrar, según el ajuste).",
@@ -2183,6 +2273,12 @@
   "fr": "Fréquence",
   "it": "Frequenza"
  },
+ "Wiederherstellen": {
+  "en": "Restore",
+  "es": "Restaurar",
+  "fr": "Restaurer",
+  "it": "Ripristina"
+ },
  "Wird gelöscht … Bitte in der Rückfrage von iOS bestätigen.": {
   "en": "Deleting … Please confirm in the iOS prompt.",
   "es": "Eliminando … Confirma en el aviso de iOS.",
@@ -2206,6 +2302,18 @@
   "es": "Preparando …",
   "fr": "Préparation …",
   "it": "Preparazione …"
+ },
+ "Wähle Fotos und Videos aus, die wieder in die Fotos-App sollen. Live Photos kommen als Live Photos zurück. Was noch auf dem iPhone ist, ist markiert.": {
+  "en": "Choose the photos and videos that should go back into the Photos app. Live Photos come back as Live Photos. Items still on the iPhone are marked.",
+  "es": "Elige las fotos y vídeos que deben volver a la app Fotos. Las Live Photos vuelven como Live Photos. Lo que sigue en el iPhone está marcado.",
+  "fr": "Choisis les photos et vidéos à remettre dans l’app Photos. Les Live Photos reviennent en Live Photos. Ce qui est encore sur l’iPhone est signalé.",
+  "it": "Scegli le foto e i video da riportare nell’app Foto. Le Live Photo tornano come Live Photo. Ciò che è ancora sull’iPhone è contrassegnato."
+ },
+ "Wählt alle Fotos aus, die nicht mehr auf dem iPhone sind.": {
+  "en": "Selects all photos that are no longer on the iPhone.",
+  "es": "Selecciona todas las fotos que ya no están en el iPhone.",
+  "fr": "Sélectionne toutes les photos qui ne sont plus sur l’iPhone.",
+  "it": "Seleziona tutte le foto che non sono più sull’iPhone."
  },
  "Während das iPhone lädt und im WLAN ist.": {
   "en": "While the iPhone is charging and on Wi‑Fi.",
@@ -2296,6 +2404,12 @@
   "es": "con excepciones",
   "fr": "avec exceptions",
   "it": "con eccezioni"
+ },
+ "noch auf dem iPhone": {
+  "en": "still on the iPhone",
+  "es": "aún en el iPhone",
+  "fr": "encore sur l’iPhone",
+  "it": "ancora sull’iPhone"
  },
  "noch ca. %lld Min.": {
   "en": "about %lld min left",
