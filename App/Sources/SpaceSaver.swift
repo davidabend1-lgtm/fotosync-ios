@@ -52,7 +52,7 @@ enum SpaceMedia: String, CaseIterable, Identifiable {
 
 }
 
-/// Kopien, die FotoNest selbst erstellt hat. Sie werden nicht noch einmal gesichert
+/// Kopien, die PicNest selbst erstellt hat. Sie werden nicht noch einmal gesichert
 /// (das Original liegt schon auf dem NAS) und nicht noch einmal verkleinert.
 enum ShrunkCopies {
     private static let key = "shrunkCopies"
@@ -197,7 +197,7 @@ final class SpaceSaverModel {
         }
     }
 
-    /// Löscht ohne Blick aufs NAS alles, was FotoNest laut eigener Liste fertig hochgeladen
+    /// Löscht ohne Blick aufs NAS alles, was PicNest laut eigener Liste fertig hochgeladen
     /// hat (alle Dateien des Fotos). Der Rest bleibt. iOS fragt vor dem Löschen nach.
     func startQuickDelete(onlyPicked: Bool = false) {
         guard !isBusy else { return }
@@ -231,7 +231,7 @@ final class SpaceSaverModel {
             }
             report = result
             guard !result.safeIDs.isEmpty else {
-                step = .failed(String(localized: "Keines der ausgewählten Fotos wurde von FotoNest gesichert. Es wurde nichts gelöscht."))
+                step = .failed(String(localized: "Keines der ausgewählten Fotos wurde von PicNest gesichert. Es wurde nichts gelöscht."))
                 return
             }
             step = .checked
@@ -708,7 +708,7 @@ struct SpaceSaverView: View {
             Button("Löschen", role: .destructive) { model.startQuickDelete() }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Gelöscht wird, was FotoNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
+            Text("Gelöscht wird, was PicNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
         }
         .alert("Kleinere Kopien erstellen?", isPresented: $confirmShrink) {
             Button("Ersetzen", role: .destructive) { Task { await model.perform(.shrink) } }

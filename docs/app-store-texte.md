@@ -1,4 +1,4 @@
-# FotoNest: Texte für App Store Connect
+# PicNest: Texte für App Store Connect
 
 Zum Einfügen in App Store Connect unter *App-Informationen* und *Version* je Sprache
 (Deutsch ist die Hauptsprache; Englisch, Französisch, Spanisch und Italienisch als weitere
@@ -16,14 +16,14 @@ Bildschirmfotos: Zweig `screenshots`, Ordner `store/<sprache>/` (6,9 Zoll).
 
 ## Deutsch (de-DE, auch für de-CH)
 
-**Name:** FotoNest
+**Name:** PicNest
 **Untertitel:** Fotos aufs FRITZ!Box-NAS
 
 **Werbetext:**
-Deine Fotos sicher zu Hause: FotoNest kopiert Fotos und Videos nachts beim Laden auf dein eigenes NAS. Ohne Cloud, ohne Abo, ohne Konto.
+Deine Fotos sicher zu Hause: PicNest kopiert Fotos und Videos nachts beim Laden auf dein eigenes NAS. Ohne Cloud, ohne Abo, ohne Konto.
 
 **Beschreibung:**
-FotoNest sichert die Fotos und Videos deines iPhones auf das NAS deiner FRITZ!Box oder ein anderes Netzlaufwerk (SMB) in deinem Heimnetz. Deine Bilder bleiben bei dir: keine Cloud, kein Konto, keine Werbung, kein Tracking.
+PicNest sichert die Fotos und Videos deines iPhones auf das NAS deiner FRITZ!Box oder ein anderes Netzlaufwerk (SMB) in deinem Heimnetz. Deine Bilder bleiben bei dir: keine Cloud, kein Konto, keine Werbung, kein Tracking.
 
 • Automatisch: nachts am Ladegerät, nach deinem Zeitplan, oder jederzeit mit „Jetzt sichern“
 • Originale: jedes Foto und Video unverändert, mit Aufnahmedatum, Ort und Kameradaten. Auf Wunsch auch die Videos von Live Photos und bearbeitete Fassungen
@@ -49,14 +49,14 @@ Erste Version im App Store.
 
 ## English (en-US, en-GB)
 
-**Name:** FotoNest
+**Name:** PicNest
 **Subtitle:** Back up photos to your NAS
 
 **Promotional text:**
-Keep your photos safe at home: FotoNest copies photos and videos to your own NAS overnight while charging. No cloud, no subscription, no account.
+Keep your photos safe at home: PicNest copies photos and videos to your own NAS overnight while charging. No cloud, no subscription, no account.
 
 **Description:**
-FotoNest backs up your iPhone's photos and videos to the NAS of your FRITZ!Box or any other SMB network drive on your home network. Your pictures stay with you: no cloud, no account, no ads, no tracking.
+PicNest backs up your iPhone's photos and videos to the NAS of your FRITZ!Box or any other SMB network drive on your home network. Your pictures stay with you: no cloud, no account, no ads, no tracking.
 
 • Automatic: overnight while charging, on your own schedule, or any time with “Back up now”
 • Originals: every photo and video unchanged, with capture date, location and camera data. Optionally also Live Photo videos and edited versions
@@ -82,14 +82,14 @@ First release on the App Store.
 
 ## Français (fr-FR, fr-CA)
 
-**Nom :** FotoNest
+**Nom :** PicNest
 **Sous-titre :** Sauvegarder vos photos sur NAS
 
 **Texte promotionnel :**
-Vos photos en sécurité chez vous : FotoNest copie photos et vidéos sur votre propre NAS la nuit pendant la recharge. Sans cloud, sans abonnement, sans compte.
+Vos photos en sécurité chez vous : PicNest copie photos et vidéos sur votre propre NAS la nuit pendant la recharge. Sans cloud, sans abonnement, sans compte.
 
 **Description :**
-FotoNest sauvegarde les photos et vidéos de votre iPhone sur le NAS de votre FRITZ!Box ou tout autre lecteur réseau SMB de votre réseau domestique. Vos images restent chez vous : pas de cloud, pas de compte, pas de publicité, pas de suivi.
+PicNest sauvegarde les photos et vidéos de votre iPhone sur le NAS de votre FRITZ!Box ou tout autre lecteur réseau SMB de votre réseau domestique. Vos images restent chez vous : pas de cloud, pas de compte, pas de publicité, pas de suivi.
 
 • Automatique : la nuit pendant la recharge, selon votre planning, ou à tout moment avec « Sauvegarder »
 • Originaux : chaque photo et vidéo intacte, avec date de prise de vue, lieu et données de l'appareil. En option, les vidéos des Live Photos et les versions modifiées
@@ -115,14 +115,14 @@ Première version sur l'App Store.
 
 ## Español (es-ES, es-MX)
 
-**Nombre:** FotoNest
+**Nombre:** PicNest
 **Subtítulo:** Copia tus fotos en tu NAS
 
 **Texto promocional:**
-Tus fotos seguras en casa: FotoNest copia fotos y vídeos a tu propio NAS por la noche mientras se carga. Sin nube, sin suscripción, sin cuenta.
+Tus fotos seguras en casa: PicNest copia fotos y vídeos a tu propio NAS por la noche mientras se carga. Sin nube, sin suscripción, sin cuenta.
 
 **Descripción:**
-FotoNest hace copias de seguridad de las fotos y vídeos de tu iPhone en el NAS de tu FRITZ!Box o en cualquier otra unidad de red SMB de tu red doméstica. Tus imágenes se quedan contigo: sin nube, sin cuenta, sin anuncios, sin rastreo.
+PicNest hace copias de seguridad de las fotos y vídeos de tu iPhone en el NAS de tu FRITZ!Box o en cualquier otra unidad de red SMB de tu red doméstica. Tus imágenes se quedan contigo: sin nube, sin cuenta, sin anuncios, sin rastreo.
 
 • Automático: por la noche mientras se carga, según tu horario o en cualquier momento con «Guardar ahora»
 • Originales: cada foto y vídeo sin cambios, con fecha de captura, ubicación y datos de la cámara. Opcionalmente también los vídeos de Live Photos y las versiones editadas
@@ -148,14 +148,14 @@ Primera versión en el App Store.
 
 ## Italiano (it)
 
-**Nome:** FotoNest
+**Nome:** PicNest
 **Sottotitolo:** Backup delle foto sul tuo NAS
 
 **Testo promozionale:**
-Le tue foto al sicuro a casa: FotoNest copia foto e video sul tuo NAS di notte mentre l'iPhone è in carica. Senza cloud, senza abbonamento, senza account.
+Le tue foto al sicuro a casa: PicNest copia foto e video sul tuo NAS di notte mentre l'iPhone è in carica. Senza cloud, senza abbonamento, senza account.
 
 **Descrizione:**
-FotoNest esegue il backup di foto e video del tuo iPhone sul NAS della tua FRITZ!Box o su qualsiasi altra unità di rete SMB della tua rete domestica. Le tue immagini restano con te: niente cloud, niente account, niente pubblicità, nessun tracciamento.
+PicNest esegue il backup di foto e video del tuo iPhone sul NAS della tua FRITZ!Box o su qualsiasi altra unità di rete SMB della tua rete domestica. Le tue immagini restano con te: niente cloud, niente account, niente pubblicità, nessun tracciamento.
 
 • Automatico: di notte in carica, secondo la tua pianificazione o in qualsiasi momento con «Salva ora»
 • Originali: ogni foto e video invariati, con data di scatto, luogo e dati della fotocamera. A scelta anche i video delle Live Photo e le versioni modificate

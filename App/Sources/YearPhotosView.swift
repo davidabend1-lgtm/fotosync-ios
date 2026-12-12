@@ -77,7 +77,7 @@ struct YearPhotosView: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Gelöscht wird, was FotoNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
+            Text("Gelöscht wird, was PicNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
         }
         .task {
             guard !loaded else { return }

@@ -1,8 +1,8 @@
-# FotoNest neu verlinken (LGPL 2.1)
+# PicNest neu verlinken (LGPL 2.1)
 
-FotoNest verwendet die Bibliotheken [AMSMB2](https://github.com/amosavian/AMSMB2) und [libsmb2](https://github.com/sahlberg/libsmb2). Beide stehen unter der GNU Lesser General Public License 2.1. Du darfst sie verändern und FotoNest mit deiner veränderten Fassung neu verlinken.
+PicNest verwendet die Bibliotheken [AMSMB2](https://github.com/amosavian/AMSMB2) und [libsmb2](https://github.com/sahlberg/libsmb2). Beide stehen unter der GNU Lesser General Public License 2.1. Du darfst sie verändern und PicNest mit deiner veränderten Fassung neu verlinken.
 
-Dieses Paket enthält dafür die Objektdateien (`objects/*.o`) von FotoNest ohne AMSMB2/libsmb2 sowie die Liste der gelinkten Dateien (`*.LinkFileList`).
+Dieses Paket enthält dafür die Objektdateien (`objects/*.o`) von PicNest ohne AMSMB2/libsmb2 sowie die Liste der gelinkten Dateien (`*.LinkFileList`).
 
 ## So geht's (macOS mit Xcode)
 

@@ -84,7 +84,7 @@ struct ContentView: View {
                 .padding(.bottom, 24)
             }
             .background(Theme.background.ignoresSafeArea())
-            .navigationTitle("FotoNest")
+            .navigationTitle("PicNest")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -245,7 +245,7 @@ struct ContentView: View {
             Task {
                 if !PhotoLibrary.isAuthorized {
                     guard await PhotoAccess.requestOrOpenSettings() else {
-                        sync.show(message: String(localized: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern."))
+                        sync.show(message: String(localized: "Ohne Zugriff auf deine Fotos kann PicNest nichts sichern."))
                         return
                     }
                 }
@@ -270,7 +270,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Sicherung nur bei offener App", systemImage: "iphone.slash")
                     .font(.subheadline.weight(.semibold))
-                Text("Diese Installation hat eine geänderte App-Kennung (\(Bundle.main.bundleIdentifier ?? "?")). Deshalb lässt iOS FotoNest nicht im Hintergrund oder nachts sichern. Für grosse Sicherungen die App offen lassen, der Bildschirm bleibt dabei an. Am besten am Ladegerät.")
+                Text("Diese Installation hat eine geänderte App-Kennung (\(Bundle.main.bundleIdentifier ?? "?")). Deshalb lässt iOS PicNest nicht im Hintergrund oder nachts sichern. Für grosse Sicherungen die App offen lassen, der Bildschirm bleibt dabei an. Am besten am Ladegerät.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -286,11 +286,11 @@ struct ContentView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.warning)
                 Text(PhotoLibrary.isUndetermined
-                     ? String(localized: "Damit FotoNest deine Fotos sichern kann, braucht es den Zugriff. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.")
+                     ? String(localized: "Damit PicNest deine Fotos sichern kann, braucht es den Zugriff. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.")
                      : String(localized: "Der Zugriff wurde abgelehnt. In den iOS-Einstellungen unter Fotos „Voller Zugriff“ wählen, dann hierher zurückkommen."))
                     .font(.caption).foregroundStyle(.secondary)
                 if PhotoLibrary.isUndetermined && PhotoAccess.state.promptMissing {
-                    Text("iOS hat die Frage nicht angezeigt. In den iOS-Einstellungen lässt sich das nicht ändern (dort steht nur „Privater Zugriff“), die Frage muss aus FotoNest kommen. So geht's: FotoNest in der App-Übersicht nach oben wegwischen, neu öffnen und nochmals „Zugriff erlauben“ tippen. Hilft das nicht: iPhone neu starten. Als letzte Möglichkeit FotoNest löschen und neu installieren (die NAS-Einstellungen musst du dann neu eintragen).")
+                    Text("iOS hat die Frage nicht angezeigt. In den iOS-Einstellungen lässt sich das nicht ändern (dort steht nur „Privater Zugriff“), die Frage muss aus PicNest kommen. So geht's: PicNest in der App-Übersicht nach oben wegwischen, neu öffnen und nochmals „Zugriff erlauben“ tippen. Hilft das nicht: iPhone neu starten. Als letzte Möglichkeit PicNest löschen und neu installieren (die NAS-Einstellungen musst du dann neu eintragen).")
                         .font(.caption)
                         .foregroundStyle(Theme.warning)
                 }
@@ -314,7 +314,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Nur ausgewählte Fotos freigegeben", systemImage: "photo.badge.exclamationmark")
                     .font(.subheadline.weight(.semibold))
-                Text("FotoNest sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter FotoNest > Fotos „Voller Zugriff“ wählen.")
+                Text("PicNest sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter PicNest > Fotos „Voller Zugriff“ wählen.")
                     .font(.caption).foregroundStyle(.secondary)
                 Button(String(localized: "iOS-Einstellungen öffnen")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -386,8 +386,8 @@ enum ManualBackup {
             if !PhotoLibrary.isAuthorized {
                 guard await PhotoAccess.requestOrOpenSettings() else {
                     sync.show(message: PhotoLibrary.isUndetermined
-                        ? String(localized: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.")
-                        : String(localized: "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“."))
+                        ? String(localized: "Ohne Zugriff auf deine Fotos kann PicNest nichts sichern. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.")
+                        : String(localized: "Ohne Zugriff auf deine Fotos kann PicNest nichts sichern. Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“."))
                     return
                 }
             }
@@ -409,7 +409,7 @@ enum ManualBackup {
             _ = await work.value
             holder.end()
             if holder.interrupted {
-                sync.show(message: String(localized: "iOS hat die Sicherung im Hintergrund angehalten. Sie geht automatisch weiter, sobald FotoNest wieder offen ist."))
+                sync.show(message: String(localized: "iOS hat die Sicherung im Hintergrund angehalten. Sie geht automatisch weiter, sobald PicNest wieder offen ist."))
             }
         }
     }
@@ -429,7 +429,7 @@ enum ManualBackup {
 }
 
 /// Fotozugriff: iOS fragen lassen; kam keine Frage oder wurde abgelehnt, die
-/// iOS-Einstellungen von FotoNest öffnen.
+/// iOS-Einstellungen von PicNest öffnen.
 @MainActor
 enum PhotoAccess {
     /// iOS hat die Frage nach dem Fotozugriff nicht angezeigt (Stand bleibt „nicht gefragt“).

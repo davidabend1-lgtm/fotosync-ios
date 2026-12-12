@@ -21,7 +21,7 @@ final class Diagnostics: NSObject, MXMetricManagerSubscriber, @unchecked Sendabl
         let dir = (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                 appropriateFor: nil, create: true))
             ?? FileManager.default.temporaryDirectory
-        return dir.appendingPathComponent("FotoNest-Diagnose.txt")
+        return dir.appendingPathComponent("PicNest-Diagnose.txt")
     }()
 
     /// Name der Aufgabe, die beim letzten Mal nicht zu Ende kam (z. B. "Prüfung"), sonst nil.

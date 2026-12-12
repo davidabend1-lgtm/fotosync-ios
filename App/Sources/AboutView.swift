@@ -13,7 +13,7 @@ enum AppLinks {
     static var support: URL? { URL(string: base + (german ? "support.html" : "en/support.html")) }
 }
 
-/// Abschnitt „Über FotoNest“ in den Einstellungen.
+/// Abschnitt „Über PicNest“ in den Einstellungen.
 struct AboutSection: View {
     var body: some View {
         Section {
@@ -29,9 +29,9 @@ struct AboutSection: View {
                 Label("Open-Source-Lizenzen", systemImage: "doc.text")
             }
         } header: {
-            Label("Über FotoNest", systemImage: "info.circle")
+            Label("Über PicNest", systemImage: "info.circle")
         } footer: {
-            Text("FotoNest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
+            Text("PicNest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
         }
     }
 }
@@ -49,16 +49,16 @@ struct LicensesView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("AMSMB2 und libsmb2").font(.headline)
                 Text("""
-                    FotoNest verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) \
+                    PicNest verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) \
                     für den Zugriff auf das NAS. Beide stehen unter der GNU Lesser General Public \
                     License, Version 2.1. Den Quelltext gibt es unter \
                     github.com/amosavian/AMSMB2 und github.com/sahlberg/libsmb2.
                     """)
                     .font(.subheadline)
                 Text("""
-                    Du darfst diese Bibliotheken verändern und FotoNest mit deiner veränderten \
+                    Du darfst diese Bibliotheken verändern und PicNest mit deiner veränderten \
                     Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien \
-                    von FotoNest und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt \
+                    von PicNest und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt \
                     drei Jahre ab der letzten Auslieferung der jeweiligen Version. \
                     Anfrage an: DavidAbend1@gmail.com
                     """)

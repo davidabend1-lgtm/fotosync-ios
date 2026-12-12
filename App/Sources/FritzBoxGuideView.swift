@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Schritt-für-Schritt-Anleitung: FRITZ!Box (z. B. 7590) als NAS für FotoNest einrichten.
+/// Schritt-für-Schritt-Anleitung: FRITZ!Box (z. B. 7590) als NAS für PicNest einrichten.
 /// Die Menünamen gelten für aktuelle FRITZ!OS-Versionen; je nach Version heissen sie leicht anders.
 struct FritzBoxGuideView: View {
     private struct Step: Identifiable {
@@ -28,7 +28,7 @@ struct FritzBoxGuideView: View {
         Step(id: 4, title: String(localized: "Netzlaufwerk (SMB) erlauben"), symbol: "network", lines: [
             String(localized: "Heimnetz > USB / Speicher > Reiter „Heimnetzfreigabe“."),
             String(localized: "„Zugriff über ein Netzlaufwerk (SMB) aktiv“ einschalten."),
-            String(localized: "„SMBv1 aktiv“ ausgeschaltet lassen (unsicher, FotoNest braucht es nicht)."),
+            String(localized: "„SMBv1 aktiv“ ausgeschaltet lassen (unsicher, PicNest braucht es nicht)."),
             String(localized: "Arbeitsgruppe und Name (meist „fritz.nas“) nicht ändern und „Übernehmen“ antippen."),
         ]),
         Step(id: 5, title: String(localized: "USB-Fernanschluss aus"), symbol: "cable.connector.slash", lines: [
@@ -37,16 +37,16 @@ struct FritzBoxGuideView: View {
         ]),
         Step(id: 6, title: String(localized: "Eigenen Benutzer anlegen"), symbol: "person.badge.plus", lines: [
             String(localized: "System > FRITZ!Box-Benutzer > „Benutzer hinzufügen“."),
-            String(localized: "Einen Namen (z. B. „fotos“) und ein langes Kennwort vergeben. Jedes Familienmitglied kann denselben Benutzer nehmen, die Ordner trennt FotoNest selbst."),
+            String(localized: "Einen Namen (z. B. „fotos“) und ein langes Kennwort vergeben. Jedes Familienmitglied kann denselben Benutzer nehmen, die Ordner trennt PicNest selbst."),
             String(localized: "Bei „Berechtigungen“ nur „Zugang zu NAS-Inhalten“ einschalten; „Zugang auch aus dem Internet erlaubt“ aus lassen."),
             String(localized: "Bei den Verzeichnissen „Lesen“ und „Schreiben“ erlauben, entweder für alle Speicher oder nur für einen eigenen Ordner."),
             String(localized: "Speichern. Die FRITZ!Box verlangt dafür eine Bestätigung am Gerät (Taste drücken) oder am Telefon."),
         ]),
-        Step(id: 7, title: String(localized: "In FotoNest eintragen"), symbol: "checkmark.seal", lines: [
+        Step(id: 7, title: String(localized: "In PicNest eintragen"), symbol: "checkmark.seal", lines: [
             String(localized: "Adresse: fritz.nas (klappt es nicht, die IP-Adresse der FRITZ!Box nehmen, meist 192.168.178.1)."),
             String(localized: "Freigabe: FRITZ.NAS"),
             String(localized: "Benutzer und Kennwort aus Schritt 6."),
-            String(localized: "„Verbindung testen“ antippen. Der Test prüft auch, ob FotoNest schreiben darf, und misst die Geschwindigkeit."),
+            String(localized: "„Verbindung testen“ antippen. Der Test prüft auch, ob PicNest schreiben darf, und misst die Geschwindigkeit."),
             String(localized: "Mit „Ordner auf dem NAS wählen“ den Zielordner aussuchen, z. B. einen Ordner auf der Festplatte."),
         ]),
     ]
@@ -54,14 +54,14 @@ struct FritzBoxGuideView: View {
     private let problems: [(String, String)] = [
         (String(localized: "„Anmeldung fehlgeschlagen“"), String(localized: "Benutzername und Kennwort prüfen. Beim Benutzer muss „Zugang zu NAS-Inhalten“ eingeschaltet sein.")),
         (String(localized: "„Keine Schreibrechte“"), String(localized: "Beim Benutzer bei den Verzeichnissen „Schreiben“ erlauben.")),
-        (String(localized: "NAS nicht gefunden"), String(localized: "Ist das iPhone im WLAN der FRITZ!Box und nicht in einem Gastnetz? Statt fritz.nas die IP-Adresse probieren. In iOS unter Einstellungen > Datenschutz > Lokales Netzwerk muss FotoNest erlaubt sein.")),
+        (String(localized: "NAS nicht gefunden"), String(localized: "Ist das iPhone im WLAN der FRITZ!Box und nicht in einem Gastnetz? Statt fritz.nas die IP-Adresse probieren. In iOS unter Einstellungen > Datenschutz > Lokales Netzwerk muss PicNest erlaubt sein.")),
         (String(localized: "Sehr langsam"), String(localized: "Festplatte am USB-3-Anschluss verwenden. Im WLAN nahe an der FRITZ!Box ist die Sicherung deutlich schneller.")),
     ]
 
     var body: some View {
         List {
             Section {
-                Text("So wird deine FRITZ!Box zum Ziel für FotoNest. Dauert etwa 10 Minuten. Die Namen der Menüs können je nach FRITZ!OS-Version leicht abweichen.")
+                Text("So wird deine FRITZ!Box zum Ziel für PicNest. Dauert etwa 10 Minuten. Die Namen der Menüs können je nach FRITZ!OS-Version leicht abweichen.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
