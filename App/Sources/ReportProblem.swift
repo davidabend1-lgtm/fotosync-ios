@@ -28,7 +28,7 @@ struct ReportProblemButton<Label: View>: View {
             MailComposer().ignoresSafeArea()
         }
         .sheet(isPresented: $showShare) {
-            ActivitySheet(items: [ReportMail.subject, Diagnostics.shared.logURL])
+            ActivitySheet(items: [ReportMail.subject, ReportMail.attachmentURL() ?? Diagnostics.shared.logURL])
         }
     }
 }
@@ -43,6 +43,33 @@ enum ReportMail {
         return String(localized: "Bitte beschreibe kurz, was passiert ist:")
             + "\n\n\n\n"
             + "SwissPhotoSafe \(AppVersionFooter.versionText), \(device.model), \(device.systemName) \(device.systemVersion)"
+    }
+
+    /// Höchstens so viel Protokoll geht mit (nur das Ende, dort steht der Fehler).
+    /// Hält jeden Bericht deutlich unter 5 MB.
+    static let maxAttachmentBytes = 1_000_000
+
+    /// Das Ende des Diagnoseprotokolls, auf `maxAttachmentBytes` gekürzt.
+    static func attachmentData() -> Data? {
+        let log = Diagnostics.shared.logURL
+        guard Diagnostics.shared.hasLog, let handle = try? FileHandle(forReadingFrom: log) else { return nil }
+        defer { try? handle.close() }
+        let size = (try? handle.seekToEnd()) ?? 0
+        let start = size > UInt64(maxAttachmentBytes) ? size - UInt64(maxAttachmentBytes) : 0
+        try? handle.seek(toOffset: start)
+        guard var data = try? handle.readToEnd() else { return nil }
+        if start > 0, let newline = data.firstIndex(of: 0x0A) {
+            data = Data("[…]\n".utf8) + data[data.index(after: newline)...]
+        }
+        return data
+    }
+
+    /// Gekürzte Kopie als Datei, für das Teilen-Menü.
+    static func attachmentURL() -> URL? {
+        guard let data = attachmentData() else { return nil }
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent(Diagnostics.shared.logURL.lastPathComponent)
+        return (try? data.write(to: url, options: .atomic)) != nil ? url : nil
     }
 
     static var mailtoURL: URL? {
@@ -67,9 +94,9 @@ private struct MailComposer: UIViewControllerRepresentable {
         mail.setToRecipients([AppLinks.supportEmail])
         mail.setSubject(ReportMail.subject)
         mail.setMessageBody(ReportMail.body, isHTML: false)
-        let log = Diagnostics.shared.logURL
-        if Diagnostics.shared.hasLog, let data = try? Data(contentsOf: log) {
-            mail.addAttachmentData(data, mimeType: "text/plain", fileName: log.lastPathComponent)
+        if let data = ReportMail.attachmentData() {
+            mail.addAttachmentData(data, mimeType: "text/plain",
+                                   fileName: Diagnostics.shared.logURL.lastPathComponent)
         }
         return mail
     }
