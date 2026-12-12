@@ -137,6 +137,41 @@ public actor SQLiteQueueStore: QueueStore {
         return Int(sqlite3_changes(db))
     }
 
+    /// Entfernt noch nicht gesicherte Fotos (offen oder mit Fehler), deren Foto nicht in
+    /// `allowed` (PhotoKit-IDs ohne Zusatz) steht, z. B. wenn nur noch bestimmte Alben
+    /// gesichert werden. Dateien aus Ordnern und Kontakte bleiben.
+    @discardableResult
+    public func removeUnsentPhotos(notIn allowed: Set<String>) async throws -> Int {
+        let select = try prepare("""
+            SELECT id FROM entries WHERE state IN (0, 3)
+            AND id NOT LIKE 'file:%' AND id NOT LIKE 'contacts:%'
+            """)
+        var drop: [String] = []
+        while sqlite3_step(select) == SQLITE_ROW {
+            guard let c = sqlite3_column_text(select, 0) else { continue }
+            let id = String(cString: c)
+            let base = AssetDescriptor(id: id, creationDate: Date(), originalFilename: "").baseID
+            if !allowed.contains(base) { drop.append(id) }
+        }
+        sqlite3_finalize(select)
+        guard !drop.isEmpty else { return 0 }
+        let delete = try prepare("DELETE FROM entries WHERE id = ?")
+        defer { sqlite3_finalize(delete) }
+        try Self.exec(db, "BEGIN")
+        do {
+            for id in drop {
+                sqlite3_reset(delete)
+                sqlite3_bind_text(delete, 1, id, -1, Self.transient)
+                try step(delete)
+            }
+            try Self.exec(db, "COMMIT")
+        } catch {
+            try? Self.exec(db, "ROLLBACK")
+            throw error
+        }
+        return drop.count
+    }
+
     public func stats() async throws -> QueueStats {
         let stmt = try prepare("SELECT state, COUNT(*) FROM entries GROUP BY state")
         defer { sqlite3_finalize(stmt) }
@@ -217,6 +252,23 @@ public actor SQLiteQueueStore: QueueStore {
             if sqlite3_step(stmt) == SQLITE_ROW, let c = sqlite3_column_text(stmt, 0) {
                 result[id] = String(cString: c)
             }
+        }
+        return result
+    }
+
+    /// Gesicherte Einträge in einem NAS-Ordner: Dateiname → ID (für „Wiederherstellen“,
+    /// um zu zeigen, welche Fotos noch auf dem iPhone sind).
+    public func doneIdentifiers(inRemoteFolder folder: String) throws -> [String: String] {
+        let prefix = folder.hasSuffix("/") ? folder : folder + "/"
+        let stmt = try prepare("SELECT id, remote_path FROM entries WHERE state = 2 AND substr(remote_path, 1, length(?1)) = ?1")
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, prefix, -1, Self.transient)
+        var result: [String: String] = [:]
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            guard let i = sqlite3_column_text(stmt, 0), let p = sqlite3_column_text(stmt, 1) else { continue }
+            let name = String(String(cString: p).dropFirst(prefix.count))
+            guard !name.contains("/") else { continue }
+            result[name] = String(cString: i)
         }
         return result
     }

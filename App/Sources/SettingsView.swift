@@ -45,10 +45,18 @@ struct SettingsView: View {
                     } label: {
                         Label("Monatsordner", systemImage: "calendar")
                     }
+                    Picker(selection: $settings.fileNameStyle) {
+                        ForEach(FileNameStyle.allCases, id: \.self) { style in
+                            Text(verbatim: style.example).tag(style)
+                        }
+                    } label: {
+                        Label("Dateinamen", systemImage: "textformat")
+                    }
+                    .pickerStyle(.navigationLink)
                 } header: {
                     Label("Wer bist du?", systemImage: "person.fill")
                 } footer: {
-                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/\(Self.example(settings.monthFolderStyle)). Jede Person braucht einen eigenen Namen. Name, Hauptordner oder Monatsordner später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.")
+                    Text("Deine Fotos landen im Ordner \(settings.rootFolder)/\(settings.ownerName.isEmpty ? "Name" : settings.ownerName)/\(Self.example(settings.monthFolderStyle)). Jede Person braucht einen eigenen Namen. Name, Hauptordner, Monatsordner oder Dateinamen später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.")
                 }
 
                 Section {
@@ -107,6 +115,15 @@ struct SettingsView: View {
                         }
                     } label: {
                         Label("Fotos und Videos (Originale)", systemImage: "photo.on.rectangle")
+                    }
+                    NavigationLink {
+                        PhotoFilterView(filter: $settings.photoFilter)
+                    } label: {
+                        LabeledContent {
+                            Text(PhotoFilterView.summary(settings.photoFilter))
+                        } label: {
+                            Label("Alben und Filter", systemImage: "line.3.horizontal.decrease.circle")
+                        }
                     }
                     Toggle(isOn: $settings.includeLiveVideos) {
                         Label("Live-Photo-Videos", systemImage: "livephoto")
@@ -186,11 +203,26 @@ struct SettingsView: View {
                     }
                 }
 
+                HomeArrivalSection()
+
                 Section {
                     NavigationLink {
                         FritzBoxGuideView()
                     } label: {
                         Label("Anleitung: FRITZ!Box einrichten", systemImage: "book.pages")
+                    }
+                    NavigationLink {
+                        let s = settings.normalized()
+                        SetupShareView(link: SetupLink(host: s.host, share: s.share, rootFolder: s.rootFolder,
+                                                       monthStyle: s.monthFolderStyle, encrypt: s.encryptTransfer))
+                    } label: {
+                        Label("Einrichtung an Familie weitergeben", systemImage: "qrcode")
+                    }
+                    .disabled(settings.host.isEmpty || settings.share.isEmpty || settings.addressProblem != nil)
+                    NavigationLink {
+                        ShortcutsGuideView()
+                    } label: {
+                        Label("Kurzbefehle, Siri und Kontrollzentrum", systemImage: "square.grid.2x2")
                     }
                 }
 

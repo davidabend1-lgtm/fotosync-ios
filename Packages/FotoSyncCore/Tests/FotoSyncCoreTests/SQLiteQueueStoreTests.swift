@@ -64,6 +64,40 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertEqual(stats.done, 1)
     }
 
+    func testRemoveUnsentPhotosNotInFilter() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        let date = Date(timeIntervalSince1970: 1_600_000_000)
+        func make(_ id: String) -> QueueEntry {
+            QueueEntry(asset: AssetDescriptor(id: id, creationDate: date, originalFilename: "a.jpg"),
+                       remotePath: "x/" + id, state: .pending)
+        }
+        _ = try await store.insertIfMissing(["keep", "keep#live", "drop", "drop#edit", "sent",
+                                             "file:k:1:2:a.pdf", "contacts:1"].map(make))
+        var sent = make("sent"); sent.state = .done
+        try await store.update(sent)
+        let removed = try await store.removeUnsentPhotos(notIn: ["keep"])
+        XCTAssertEqual(removed, 2)
+        let remaining = try await store.allIdentifiers()
+        XCTAssertEqual(remaining, ["keep", "keep#live", "sent", "file:k:1:2:a.pdf", "contacts:1"])
+    }
+
+    func testDoneIdentifiersInRemoteFolder() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        let date = Date(timeIntervalSince1970: 1_600_000_000)
+        func make(_ id: String, _ path: String, done: Bool) -> QueueEntry {
+            QueueEntry(asset: AssetDescriptor(id: id, creationDate: date, originalFilename: "a.jpg"),
+                       remotePath: path, state: done ? .done : .pending)
+        }
+        _ = try await store.insertIfMissing([
+            make("a", "F/A/2027/03/x.jpg", done: true),
+            make("b", "F/A/2027/03/y.jpg", done: false),
+            make("c", "F/A/2027/03/sub/z.jpg", done: true),
+            make("d", "F/A/2027/031/w.jpg", done: true),
+        ])
+        let names = try await store.doneIdentifiers(inRemoteFolder: "F/A/2027/03")
+        XCTAssertEqual(names, ["x.jpg": "a"])
+    }
+
     func testRemotePathsForDeletionCheck() async throws {
         let store = try SQLiteQueueStore(url: url)
         _ = try await store.insertIfMissing((0..<3).map { entry($0) })

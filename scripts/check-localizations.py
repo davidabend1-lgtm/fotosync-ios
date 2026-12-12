@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vergleicht die von Xcode gesammelten Texte mit dem String-Katalog.
 
-Aufruf: check-localizations.py <Exportordner> <Localizable.xcstrings>
+Aufruf: check-localizations.py <Exportordner> <Katalog.xcstrings> [weitere Kataloge …]
 Gibt jeden fehlenden Text als Zeile "FEHLT <sprache>\t<schlüssel>" aus und
 alle gesammelten Schlüssel als JSON-Zeilen ("KEY {...}"), endet mit Fehler,
 wenn etwas fehlt.
@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 LANGS = ["en", "fr", "es", "it"]
 NS = {"x": "urn:oasis:names:tc:xliff:document:1.2"}
 
-export_dir, catalog_path = sys.argv[1], sys.argv[2]
+export_dir, catalog_paths = sys.argv[1], sys.argv[2:]
 keys = {}
 for xliff in glob.glob(os.path.join(export_dir, "**", "*.xliff"), recursive=True):
     root = ET.parse(xliff).getroot()
@@ -30,9 +30,10 @@ for xliff in glob.glob(os.path.join(export_dir, "**", "*.xliff"), recursive=True
             keys[unit.get("id")] = src.text or ""
 
 catalog = {}
-if os.path.exists(catalog_path):
-    with open(catalog_path, encoding="utf-8") as fh:
-        catalog = json.load(fh).get("strings", {})
+for catalog_path in catalog_paths:
+    if os.path.exists(catalog_path):
+        with open(catalog_path, encoding="utf-8") as fh:
+            catalog.update(json.load(fh).get("strings", {}))
 
 missing = 0
 for key in sorted(keys):

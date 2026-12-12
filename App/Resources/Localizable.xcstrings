@@ -169,6 +169,34 @@
         }
       }
     },
+    "%lld Alben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld albums"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld álbumes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld albums"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld album"
+          }
+        }
+      }
+    },
     "%lld Dateien auf dem NAS sind gleich gross, haben aber einen anderen Inhalt. Diese Fotos bleiben auf dem iPhone.": {
       "localizations": {
         "en": {
@@ -253,6 +281,62 @@
         }
       }
     },
+    "%lld Dateien warten auf die Sicherung. Tippe, um jetzt zu sichern.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld files are waiting to be backed up. Tap to back up now."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld archivos esperan la copia. Toca para guardar ahora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers attendent la sauvegarde. Touchez pour sauvegarder maintenant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file attendono il backup. Tocca per salvare ora."
+          }
+        }
+      }
+    },
+    "%lld Dateien warten noch.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld files are still waiting."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan %lld archivos pendientes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers sont encore en attente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file sono ancora in attesa."
+          }
+        }
+      }
+    },
     "%lld Fehler": {
       "localizations": {
         "en": {
@@ -305,6 +389,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld foto selezionate, backup in corso …"
+          }
+        }
+      }
+    },
+    "%lld Fotos sind wieder in der Fotos-App.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos are back in the Photos app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fotos han vuelto a la app Fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos sont de retour dans l'app Photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld foto sono di nuovo nell’app Foto."
           }
         }
       }
@@ -389,6 +501,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld foto e video sono completi sul NAS (%2$@ sull’iPhone)."
+          }
+        }
+      }
+    },
+    "%lld Fotos zurück aufs iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore %lld photos to iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver %lld fotos al iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre %lld photos sur l'iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riporta %lld foto sull’iPhone"
           }
         }
       }
@@ -757,6 +897,62 @@
         }
       }
     },
+    "%lld von %lld zurückgeholt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld restored"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld recuperadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld sur %2$lld récupérées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld di %2$lld ripristinate"
+          }
+        }
+      }
+    },
+    "%lld zurückgeholt, %lld fehlgeschlagen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld restored, %2$lld failed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld recuperadas, %2$lld fallidas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld récupérées, %2$lld en échec."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld ripristinate, %2$lld non riuscite."
+          }
+        }
+      }
+    },
     "%lld. %@": {
       "localizations": {
         "en": {
@@ -781,6 +977,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld. %@"
+          }
+        }
+      }
+    },
+    "1 Album": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 album"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 álbum"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 album"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 album"
           }
         }
       }
@@ -841,6 +1065,62 @@
         }
       }
     },
+    "1 Datei wartet auf die Sicherung. Tippe, um jetzt zu sichern.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file is waiting to be backed up. Tap to back up now."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 archivo espera la copia. Toca para guardar ahora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fichier attend la sauvegarde. Touchez pour sauvegarder maintenant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file attende il backup. Tocca per salvare ora."
+          }
+        }
+      }
+    },
+    "1 Datei wartet noch.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file is still waiting."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queda 1 archivo pendiente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fichier est encore en attente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file è ancora in attesa."
+          }
+        }
+      }
+    },
     "1 Fehler": {
       "localizations": {
         "en": {
@@ -893,6 +1173,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 foto selezionata, backup in corso …"
+          }
+        }
+      }
+    },
+    "1 Foto ist wieder in der Fotos-App.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 photo is back in the Photos app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 foto ha vuelto a la app Fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 photo est de retour dans l'app Photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 foto è di nuovo nell’app Foto."
+          }
+        }
+      }
+    },
+    "1 Foto zurück aufs iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore 1 photo to iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver 1 foto al iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre 1 photo sur l'iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riporta 1 foto sull’iPhone"
           }
         }
       }
@@ -1033,6 +1369,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indirizzo: fritz.nas (se non funziona, usa l'indirizzo IP della FRITZ!Box, di solito 192.168.178.1)."
+          }
+        }
+      }
+    },
+    "Alben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbumes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album"
+          }
+        }
+      }
+    },
+    "Alben und Filter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums and filters"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbumes y filtros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums et filtres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album e filtri"
+          }
+        }
+      }
+    },
+    "Alle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto"
           }
         }
       }
@@ -1233,6 +1653,34 @@
         }
       }
     },
+    "Alles gesichert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is backed up."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo está guardado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est sauvegardé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto è salvato."
+          }
+        }
+      }
+    },
     "Allgemein": {
       "localizations": {
         "en": {
@@ -1257,6 +1705,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Generali"
+          }
+        }
+      }
+    },
+    "Als Aktion „Fotos jetzt sichern“ von SwissPhotoSafe hinzufügen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the SwissPhotoSafe action “Back up photos now”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade la acción de SwissPhotoSafe «Guardar fotos ahora»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez l'action SwissPhotoSafe « Sauvegarder les photos maintenant »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi l’azione di SwissPhotoSafe «Salva le foto ora»."
           }
         }
       }
@@ -1597,6 +2073,34 @@
         }
       }
     },
+    "Auf dem Homescreen lange drücken, „Bearbeiten“, „Widget hinzufügen“ und SwissPhotoSafe wählen. Das Widget gibt es auch für den Sperrbildschirm.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long-press the Home Screen, tap “Edit”, “Add Widget” and choose SwissPhotoSafe. The widget is also available for the Lock Screen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsada la pantalla de inicio, toca «Editar», «Añadir widget» y elige SwissPhotoSafe. El widget también está disponible para la pantalla bloqueada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez longuement sur l'écran d'accueil, touchez « Modifier », « Ajouter un widget » et choisissez SwissPhotoSafe. Le widget existe aussi pour l'écran verrouillé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuto sulla schermata Home, tocca «Modifica», «Aggiungi widget» e scegli SwissPhotoSafe. Il widget è disponibile anche per la schermata di blocco."
+          }
+        }
+      }
+    },
     "Auf dem NAS ist kein Platz mehr frei.": {
       "localizations": {
         "en": {
@@ -1625,6 +2129,34 @@
         }
       }
     },
+    "Auf dem NAS liegen noch keine gesicherten Fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no backed-up photos on the NAS yet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay fotos guardadas en el NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune photo sauvegardée sur le NAS pour l'instant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sul NAS non ci sono ancora foto salvate."
+          }
+        }
+      }
+    },
     "Auf dem NAS prüfen": {
       "localizations": {
         "en": {
@@ -1649,6 +2181,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verifica sul NAS"
+          }
+        }
+      }
+    },
+    "Auf dem anderen iPhone SwissPhotoSafe installieren, dann den QR-Code mit der Kamera scannen oder den Link antippen. Übernommen werden NAS-Adresse, Freigabe, Ordner und Ordnerart. Benutzer, Passwort und Name trägt jede Person selbst ein.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install SwissPhotoSafe on the other iPhone, then scan the QR code with the Camera or tap the link. The NAS address, share, folder and folder style are taken over. Each person enters their own user, password and name."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instala SwissPhotoSafe en el otro iPhone y escanea el código QR con la cámara o toca el enlace. Se copian la dirección del NAS, el recurso compartido, la carpeta y el tipo de carpetas. Cada persona introduce su propio usuario, contraseña y nombre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installez SwissPhotoSafe sur l'autre iPhone, puis scannez le QR code avec l'appareil photo ou touchez le lien. L'adresse du NAS, le partage, le dossier et le type de dossiers sont repris. Chaque personne saisit elle-même son utilisateur, son mot de passe et son nom."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installa SwissPhotoSafe sull’altro iPhone, poi scansiona il codice QR con la fotocamera o tocca il link. Vengono ripresi indirizzo del NAS, condivisione, cartella e tipo di cartelle. Ognuno inserisce da sé utente, password e nome."
           }
         }
       }
@@ -1705,6 +2265,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nascondi"
+          }
+        }
+      }
+    },
+    "Ausgeblendete Fotos auslassen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip hidden photos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir fotos ocultas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les photos masquées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escludi foto nascoste"
           }
         }
       }
@@ -1877,6 +2465,34 @@
         }
       }
     },
+    "Automatisch beim Heimkommen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatically when you get home"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automáticamente al llegar a casa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatiquement en rentrant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automaticamente al rientro a casa"
+          }
+        }
+      }
+    },
     "Automatische Sicherung": {
       "localizations": {
         "en": {
@@ -2013,6 +2629,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Consenti «Scrittura» nelle directory dell'utente."
+          }
+        }
+      }
+    },
+    "Beim Heimkommen sichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up when I get home"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar al llegar a casa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarder en rentrant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva al rientro a casa"
           }
         }
       }
@@ -2241,6 +2885,34 @@
         }
       }
     },
+    "Bildschirmfotos auslassen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip screenshots"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir capturas de pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les captures d'écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escludi screenshot"
+          }
+        }
+      }
+    },
     "Bitte beschreibe kurz, was passiert ist:": {
       "localizations": {
         "en": {
@@ -2409,6 +3081,34 @@
         }
       }
     },
+    "Damit es klappt, braucht SwissPhotoSafe den Standort „Immer“. Tippe unten auf „iOS-Einstellungen öffnen“ und wähle bei Standort „Immer“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For this to work, SwissPhotoSafe needs location access “Always”. Tap “Open iOS Settings” below and choose “Always” under Location."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que funcione, SwissPhotoSafe necesita la ubicación «Siempre». Toca «Abrir Ajustes de iOS» abajo y elige «Siempre» en Ubicación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour que cela fonctionne, SwissPhotoSafe a besoin de la localisation « Toujours ». Touchez « Ouvrir les Réglages iOS » ci-dessous et choisissez « Toujours » sous Position."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perché funzioni, SwissPhotoSafe ha bisogno della posizione «Sempre». Tocca «Apri Impostazioni di iOS» qui sotto e scegli «Sempre» in Posizione."
+          }
+        }
+      }
+    },
     "Das NAS hat %lld Sekunden lang nicht geantwortet.": {
       "localizations": {
         "en": {
@@ -2549,6 +3249,34 @@
         }
       }
     },
+    "Dateinamen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File names"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombres de archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noms de fichiers"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomi dei file"
+          }
+        }
+      }
+    },
     "Datenschutzerklärung": {
       "localizations": {
         "en": {
@@ -2577,30 +3305,30 @@
         }
       }
     },
-    "Deine Fotos landen im Ordner %@/%@/%@. Jede Person braucht einen eigenen Namen. Name, Hauptordner oder Monatsordner später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.": {
+    "Deine Fotos landen im Ordner %@/%@/%@. Jede Person braucht einen eigenen Namen. Name, Hauptordner, Monatsordner oder Dateinamen später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your photos go into the folder %1$@/%2$@/%3$@. Each person needs their own name. Changing the name, main folder or month folders later only applies to new photos; photos already backed up stay where they are and are not uploaded twice."
+            "value": "Your photos go into the folder %1$@/%2$@/%3$@. Each person needs their own name. Changing the name, main folder, month folders or file names later only applies to new photos; photos already backed up stay where they are and are not uploaded twice."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tus fotos van a la carpeta %1$@/%2$@/%3$@. Cada persona necesita su propio nombre. Si más adelante cambias el nombre, la carpeta principal o las carpetas de meses, solo afecta a las fotos nuevas; las ya guardadas se quedan donde están y no se suben dos veces."
+            "value": "Tus fotos van a la carpeta %1$@/%2$@/%3$@. Cada persona necesita su propio nombre. Si más adelante cambias el nombre, la carpeta principal, las carpetas de meses o los nombres de archivo, solo afecta a las fotos nuevas; las ya guardadas se quedan donde están y no se suben dos veces."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos photos vont dans le dossier %1$@/%2$@/%3$@. Chaque personne a besoin de son propre nom. Modifier plus tard le nom, le dossier principal ou les dossiers mensuels ne s'applique qu'aux nouvelles photos ; celles déjà sauvegardées restent où elles sont et ne sont pas envoyées deux fois."
+            "value": "Vos photos vont dans le dossier %1$@/%2$@/%3$@. Chaque personne a besoin de son propre nom. Modifier plus tard le nom, le dossier principal, les dossiers mensuels ou les noms de fichiers ne s'applique qu'aux nouvelles photos ; celles déjà sauvegardées restent où elles sont et ne sont pas envoyées deux fois."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le tue foto finiscono nella cartella %1$@/%2$@/%3$@. Ogni persona ha bisogno di un nome proprio. Cambiare in seguito nome, cartella principale o cartelle dei mesi vale solo per le nuove foto; quelle già salvate restano dove sono e non vengono caricate due volte."
+            "value": "Le tue foto finiscono nella cartella %1$@/%2$@/%3$@. Ogni persona ha bisogno di un nome proprio. Cambiare in seguito nome, cartella principale, cartelle dei mesi o nomi dei file vale solo per le nuove foto; quelle già salvate restano dove sono e non vengono caricate due volte."
           }
         }
       }
@@ -2913,6 +3641,34 @@
         }
       }
     },
+    "Die Fotos-App hat die Datei nicht übernommen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Photos app did not accept the file."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app Fotos no ha aceptado el archivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app Photos n'a pas accepté le fichier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app Foto non ha accettato il file."
+          }
+        }
+      }
+    },
     "Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.": {
       "localizations": {
         "en": {
@@ -3137,6 +3893,34 @@
         }
       }
     },
+    "Dieses iPhone kann Orte nicht überwachen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone can't monitor locations."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este iPhone no puede vigilar ubicaciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet iPhone ne peut pas surveiller des lieux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo iPhone non può monitorare luoghi."
+          }
+        }
+      }
+    },
     "Du darfst diese Bibliotheken verändern und SwissPhotoSafe mit deiner veränderten Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien von SwissPhotoSafe und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt drei Jahre ab der letzten Auslieferung der jeweiligen Version. Anfrage an: infoofficeswiss@gmail.com": {
       "localizations": {
         "en": {
@@ -3193,6 +3977,34 @@
         }
       }
     },
+    "Ein Tippen öffnet die App und sichert neue Fotos und Videos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One tap opens the app and backs up new photos and videos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un toque abre la app y guarda las fotos y vídeos nuevos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un toucher ouvre l'app et sauvegarde les nouvelles photos et vidéos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un tocco apre l’app e salva le nuove foto e i nuovi video."
+          }
+        }
+      }
+    },
     "Einen Namen (z. B. „fotos“) und ein langes Kennwort vergeben. Jedes Familienmitglied kann denselben Benutzer nehmen, die Ordner trennt SwissPhotoSafe selbst.": {
       "localizations": {
         "en": {
@@ -3245,6 +4057,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collega una chiavetta USB o un disco rigido USB alla FRITZ!Box, meglio alla porta USB 3 blu."
+          }
+        }
+      }
+    },
+    "Einrichtung an Familie weitergeben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share setup with family"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir configuración con la familia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager la configuration avec la famille"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi configurazione con la famiglia"
+          }
+        }
+      }
+    },
+    "Einrichtung weitergeben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share setup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir configuración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager la configuration"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi configurazione"
+          }
+        }
+      }
+    },
+    "Einrichtung übernehmen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply setup?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Aplicar configuración?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre la configuration ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applicare la configurazione?"
+          }
+        }
+      }
+    },
+    "Einrichtung übernommen. Trag in den Einstellungen deinen FRITZ!Box-Benutzer, das Passwort und deinen Namen ein und tippe auf „Verbindung testen“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setup applied. In Settings, enter your FRITZ!Box user, password and name, then tap “Test connection”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuración aplicada. En Ajustes, introduce tu usuario de FRITZ!Box, la contraseña y tu nombre y toca «Probar conexión»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration reprise. Dans les réglages, saisissez votre utilisateur FRITZ!Box, le mot de passe et votre nom, puis touchez « Tester la connexion »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurazione applicata. Nelle impostazioni inserisci il tuo utente FRITZ!Box, la password e il tuo nome, poi tocca «Prova connessione»."
           }
         }
       }
@@ -3725,6 +4649,34 @@
         }
       }
     },
+    "Fehlende": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltantes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manquantes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mancanti"
+          }
+        }
+      }
+    },
     "Fehler": {
       "localizations": {
         "en": {
@@ -3977,6 +4929,34 @@
         }
       }
     },
+    "Fotos jetzt sichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up photos now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar fotos ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarder les photos maintenant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva le foto ora"
+          }
+        }
+      }
+    },
     "Fotos nicht gesichert": {
       "localizations": {
         "en": {
@@ -4113,6 +5093,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto e video (originali)"
+          }
+        }
+      }
+    },
+    "Fotos und Videos vom NAS zurück aufs iPhone holen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring photos and videos back from the NAS to your iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar fotos y vídeos del NAS en el iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupérer les photos et vidéos du NAS sur l'iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riporta foto e video dal NAS all’iPhone"
           }
         }
       }
@@ -4257,6 +5265,34 @@
         }
       }
     },
+    "Freiwillig. Steh dazu zu Hause und schalte es ein. Kommst du heim, sichert SwissPhotoSafe kurz im Hintergrund und erinnert dich an den Rest. Der Standort von Zuhause bleibt nur auf diesem iPhone, die App verfolgt dich nicht und sendet keinen Standort weg. Ausschalten löscht ihn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Turn it on while you are at home. When you get home, SwissPhotoSafe backs up briefly in the background and reminds you about the rest. Your home location stays only on this iPhone; the app does not track you and never sends a location anywhere. Turning it off deletes it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. Actívalo estando en casa. Cuando llegues, SwissPhotoSafe guarda un momento en segundo plano y te recuerda el resto. La ubicación de tu casa se queda solo en este iPhone; la app no te sigue y nunca envía ninguna ubicación. Desactivarlo la borra."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif. Activez-le lorsque vous êtes chez vous. À votre retour, SwissPhotoSafe sauvegarde brièvement en arrière-plan et vous rappelle le reste. L'emplacement du domicile reste uniquement sur cet iPhone ; l'app ne vous suit pas et n'envoie aucune position. Le désactiver l'efface."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativo. Attivalo quando sei a casa. Al tuo rientro SwissPhotoSafe salva brevemente in background e ti ricorda il resto. La posizione di casa resta solo su questo iPhone; l'app non ti segue e non invia mai la posizione. Disattivarlo la cancella."
+          }
+        }
+      }
+    },
     "Fritzbox-Benutzer": {
       "localizations": {
         "en": {
@@ -4365,6 +5401,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per molte foto e video usa un disco rigido; una chiavetta si riempie presto ed è lenta."
+          }
+        }
+      }
+    },
+    "Ganze Mediathek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entire library"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda la fototeca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toute la photothèque"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intera libreria"
           }
         }
       }
@@ -4621,6 +5685,34 @@
         }
       }
     },
+    "Heimkommen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriving home"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llegada a casa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour à la maison"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rientro a casa"
+          }
+        }
+      }
+    },
     "Heimnetz > USB / Speicher > Reiter „Geräte und Einstellungen“ (oder „Speicher (NAS)“).": {
       "localizations": {
         "en": {
@@ -4869,6 +5961,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inserire in SwissPhotoSafe"
+          }
+        }
+      }
+    },
+    "In diesem Ordner liegen keine Fotos oder Videos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder contains no photos or videos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta carpeta no contiene fotos ni vídeos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce dossier ne contient ni photos ni vidéos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa cartella non contiene foto né video."
           }
         }
       }
@@ -5177,6 +6297,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessun accesso alle foto. Consentilo nelle Impostazioni."
+          }
+        }
+      }
+    },
+    "Keine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna"
+          }
+        }
+      }
+    },
+    "Keine Alben gefunden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No albums found."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han encontrado álbumes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun album trouvé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun album trovato."
           }
         }
       }
@@ -5573,6 +6749,62 @@
         }
       }
     },
+    "Kontrollzentrum und Widget": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control Center and widget"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro de control y widget"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centre de contrôle et widget"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro di Controllo e widget"
+          }
+        }
+      }
+    },
+    "Kontrollzentrum öffnen, oben links „+“ antippen, „Steuerelement hinzufügen“ und „Fotos sichern“ wählen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Control Center, tap “+” at the top left, then “Add a Control” and choose “Back up photos”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el centro de control, toca «+» arriba a la izquierda, luego «Añadir un control» y elige «Guardar fotos»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez le centre de contrôle, touchez « + » en haut à gauche, puis « Ajouter une commande » et choisissez « Sauvegarder les photos »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri il Centro di Controllo, tocca «+» in alto a sinistra, poi «Aggiungi un controllo» e scegli «Salva foto»."
+          }
+        }
+      }
+    },
     "Kopiert": {
       "localizations": {
         "en": {
@@ -5625,6 +6857,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tocca il cerchio per selezionare l’intero anno. Tocca l’anno per vedere le foto e sceglierne alcune."
+          }
+        }
+      }
+    },
+    "Kurzbefehle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comandi rapidi"
+          }
+        }
+      }
+    },
+    "Kurzbefehle, Siri und Kontrollzentrum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcuts, Siri and Control Center"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos, Siri y centro de control"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcis, Siri et centre de contrôle"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comandi rapidi, Siri e Centro di Controllo"
+          }
+        }
+      }
+    },
+    "Kurzbefehle-App öffnen, unten „Automation“ und dann „+“ antippen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the Shortcuts app, tap “Automation” at the bottom, then “+”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la app Atajos, toca «Automatización» abajo y luego «+»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez l'app Raccourcis, touchez « Automatisation » en bas, puis « + »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri l’app Comandi Rapidi, tocca «Automazione» in basso e poi «+»."
           }
         }
       }
@@ -5877,6 +7193,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ultimo anno"
+          }
+        }
+      }
+    },
+    "Link senden …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send link …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar enlace …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer le lien …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia link …"
           }
         }
       }
@@ -6161,6 +7505,34 @@
         }
       }
     },
+    "Mit gewählten Alben werden nur deren Fotos gesichert. Schon gesicherte Fotos bleiben auf dem NAS. Noch nicht gesicherte, die nicht mehr dazugehören, werden beim nächsten Lauf aus der Warteschlange genommen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With albums selected, only their photos are backed up. Photos already backed up stay on the NAS. Photos not yet backed up that no longer match are removed from the queue on the next run."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con álbumes elegidos, solo se guardan sus fotos. Las fotos ya guardadas se quedan en el NAS. Las que aún no se han guardado y ya no coinciden salen de la cola en la próxima copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec des albums choisis, seules leurs photos sont sauvegardées. Les photos déjà sauvegardées restent sur le NAS. Celles pas encore sauvegardées qui ne correspondent plus sont retirées de la file au prochain passage."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con album scelti, vengono salvate solo le loro foto. Le foto già salvate restano sul NAS. Quelle non ancora salvate che non corrispondono più vengono tolte dalla coda al prossimo backup."
+          }
+        }
+      }
+    },
     "Mit „Ordner auf dem NAS wählen“ den Zielordner aussuchen, z. B. einen Ordner auf der Festplatte.": {
       "localizations": {
         "en": {
@@ -6269,6 +7641,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "NAS non raggiungibile. Sei nella Wi‑Fi di casa e la FRITZ!Box è accesa? La prossima volta riprenderà da lì."
+          }
+        }
+      }
+    },
+    "NAS nicht erreichbar: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS not reachable: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS no accesible: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS inaccessible : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS non raggiungibile: %@"
           }
         }
       }
@@ -6581,6 +7981,34 @@
         }
       }
     },
+    "Nicht im WLAN. Das NAS ist nur zu Hause erreichbar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not on Wi-Fi. The NAS can only be reached at home."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin Wi-Fi. El NAS solo está accesible en casa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas en Wi-Fi. Le NAS n'est accessible qu'à la maison."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sei in Wi-Fi. Il NAS è raggiungibile solo a casa."
+          }
+        }
+      }
+    },
     "Nicht im WLAN. Gesichert wird nur zu Hause im WLAN.": {
       "localizations": {
         "en": {
@@ -6661,6 +8089,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non possibile perché iOS non lo consente a nessuna app: chat di WhatsApp e Messaggi, dati di altre app, calendari, note e impostazioni. WhatsApp salva da sé le chat in iCloud; il backup iCloud dell'iPhone copre il resto."
+          }
+        }
+      }
+    },
+    "Noch keine vollständige Sicherung.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No complete backup yet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay ninguna copia completa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune sauvegarde complète pour l'instant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessun backup completo."
           }
         }
       }
@@ -6885,6 +8341,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "In attesa"
+          }
+        }
+      }
+    },
+    "Ohne Erlaubnis für den Standort geht das nicht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This doesn't work without location permission."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin permiso de ubicación no funciona."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible sans autorisation de localisation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza permesso per la posizione non funziona."
+          }
+        }
+      }
+    },
+    "Ohne Namen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untitled"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin nombre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans nom"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza nome"
           }
         }
       }
@@ -7137,6 +8649,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Licenze open source"
+          }
+        }
+      }
+    },
+    "Ordner": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella"
           }
         }
       }
@@ -7645,6 +9185,34 @@
         }
       }
     },
+    "QR-Code mit der Einrichtung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR code with the setup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código QR con la configuración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR code avec la configuration"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codice QR con la configurazione"
+          }
+        }
+      }
+    },
     "Restzeit wird berechnet …": {
       "localizations": {
         "en": {
@@ -7669,6 +9237,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calcolo del tempo rimanente …"
+          }
+        }
+      }
+    },
+    "Sag z. B. „Fotos sichern mit SwissPhotoSafe“ oder „Sicherungsstatus von SwissPhotoSafe“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For example, say “Back up photos with SwissPhotoSafe” or “SwissPhotoSafe backup status”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di por ejemplo «Guardar fotos con SwissPhotoSafe» o «Estado de la copia de SwissPhotoSafe»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dites par exemple « Sauvegarder les photos avec SwissPhotoSafe » ou « État de la sauvegarde SwissPhotoSafe »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di’ ad esempio «Salva le foto con SwissPhotoSafe» o «Stato del backup di SwissPhotoSafe»."
+          }
+        }
+      }
+    },
+    "Sagt, wann zuletzt vollständig gesichert wurde und wie viele Dateien noch warten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells you when the last complete backup was and how many files are still waiting."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indica cuándo se hizo la última copia completa y cuántos archivos quedan pendientes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indique la date de la dernière sauvegarde complète et le nombre de fichiers en attente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indica quando è stato fatto l’ultimo backup completo e quanti file sono ancora in attesa."
           }
         }
       }
@@ -8093,6 +9717,62 @@
         }
       }
     },
+    "Sicherungsstatus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup status"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado de la copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État de la sauvegarde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato del backup"
+          }
+        }
+      }
+    },
+    "Siri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        }
+      }
+    },
     "So wird deine FRITZ!Box zum Ziel für SwissPhotoSafe. Dauert etwa 10 Minuten. Die Namen der Menüs können je nach FRITZ!OS-Version leicht abweichen.": {
       "localizations": {
         "en": {
@@ -8285,6 +9965,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lingua"
+          }
+        }
+      }
+    },
+    "Standort konnte nicht bestimmt werden. Versuch es draussen oder am Fenster noch einmal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't determine your location. Try again outside or near a window."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido obtener la ubicación. Inténtalo de nuevo fuera o junto a una ventana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de déterminer la position. Réessayez dehors ou près d'une fenêtre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile rilevare la posizione. Riprova all'aperto o vicino a una finestra."
+          }
+        }
+      }
+    },
+    "Standort wird bestimmt …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finding location …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obteniendo ubicación …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localisation en cours …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rilevamento posizione …"
           }
         }
       }
@@ -8541,6 +10277,34 @@
         }
       }
     },
+    "Tippen, um jetzt zu sichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to back up now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para guardar ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez pour sauvegarder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca per salvare ora"
+          }
+        }
+      }
+    },
     "USB-Fernanschluss aus": {
       "localizations": {
         "en": {
@@ -8733,6 +10497,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Senza crittografia sarebbero %@ (impostazione «Trasferimento crittografato»)."
+          }
+        }
+      }
+    },
+    "Verbinde mit dem NAS …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to the NAS …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectando con el NAS …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion au NAS …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione al NAS …"
           }
         }
       }
@@ -9045,6 +10837,34 @@
         }
       }
     },
+    "Von Hand mit „Fotos auswählen“ gewählte Fotos werden immer gesichert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos you pick with “Choose photos” are always backed up."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos elegidas con «Elegir fotos» se guardan siempre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les photos choisies avec « Choisir des photos » sont toujours sauvegardées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le foto scelte con «Scegli foto» vengono sempre salvate."
+          }
+        }
+      }
+    },
     "Vorname": {
       "localizations": {
         "en": {
@@ -9125,6 +10945,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modalità Veglia: lo schermo si scurisce, l'iPhone non si blocca e il backup continua. Ideale di notte sotto carica."
+          }
+        }
+      }
+    },
+    "Was": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quoi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa"
           }
         }
       }
@@ -9297,6 +11145,62 @@
         }
       }
     },
+    "Wiederherstellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina"
+          }
+        }
+      }
+    },
+    "Willkommen zu Hause": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome home"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenido a casa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue à la maison"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bentornato a casa"
+          }
+        }
+      }
+    },
     "Wird gelöscht … Bitte in der Rückfrage von iOS bestätigen.": {
       "localizations": {
         "en": {
@@ -9405,6 +11309,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preparazione …"
+          }
+        }
+      }
+    },
+    "Wird weitergegeben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se comparte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transmis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viene condiviso"
+          }
+        }
+      }
+    },
+    "Wähle Fotos und Videos aus, die wieder in die Fotos-App sollen. Live Photos kommen als Live Photos zurück. Was noch auf dem iPhone ist, ist markiert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the photos and videos that should go back into the Photos app. Live Photos come back as Live Photos. Items still on the iPhone are marked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige las fotos y vídeos que deben volver a la app Fotos. Las Live Photos vuelven como Live Photos. Lo que sigue en el iPhone está marcado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez les photos et vidéos à remettre dans l'app Photos. Les Live Photos reviennent en Live Photos. Ce qui est encore sur l'iPhone est signalé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli le foto e i video da riportare nell’app Foto. Le Live Photo tornano come Live Photo. Ciò che è ancora sull’iPhone è contrassegnato."
+          }
+        }
+      }
+    },
+    "Wählt alle Fotos aus, die nicht mehr auf dem iPhone sind.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selects all photos that are no longer on the iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona todas las fotos que ya no están en el iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionne toutes les photos qui ne sont plus sur l'iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona tutte le foto che non sono più sull’iPhone."
           }
         }
       }
@@ -9577,6 +11565,34 @@
         }
       }
     },
+    "Zuhause = aktueller Standort": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home = current location"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Casa = ubicación actual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domicile = position actuelle"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Casa = posizione attuale"
+          }
+        }
+      }
+    },
     "Zuletzt vollständig %@": {
       "localizations": {
         "en": {
@@ -9601,6 +11617,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ultimo backup completo %@"
+          }
+        }
+      }
+    },
+    "Zuletzt vollständig gesichert: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last complete backup: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última copia completa: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière sauvegarde complète : %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo backup completo: %@."
           }
         }
       }
@@ -9769,6 +11813,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apri Impostazioni di iOS"
+          }
+        }
+      }
+    },
+    "mit Ausnahmen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "with exceptions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "con excepciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "avec exceptions"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "con eccezioni"
+          }
+        }
+      }
+    },
+    "noch auf dem iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "still on the iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aún en el iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "encore sur l'iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ancora sull’iPhone"
           }
         }
       }
@@ -9969,6 +12069,90 @@
         }
       }
     },
+    "Öffnet die App und sichert neue Fotos und Videos auf dein NAS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the app and backs up new photos and videos to your NAS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la app y guarda las fotos y vídeos nuevos en tu NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre l'app et sauvegarde les nouvelles photos et vidéos sur votre NAS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apre l’app e salva le nuove foto e i nuovi video sul tuo NAS."
+          }
+        }
+      }
+    },
+    "Übernehmen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appliquer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applica"
+          }
+        }
+      }
+    },
+    "Übernimm die Einrichtung nur, wenn sie von jemandem aus deiner Familie kommt und die Adresse zu eurem NAS passt. Dein Passwort wird nicht übertragen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only apply the setup if it comes from someone in your family and the address matches your NAS. Your password is not transferred."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplica la configuración solo si viene de alguien de tu familia y la dirección corresponde a vuestro NAS. Tu contraseña no se transmite."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N'acceptez la configuration que si elle vient de quelqu'un de votre famille et que l'adresse correspond à votre NAS. Votre mot de passe n'est pas transmis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applica la configurazione solo se viene da qualcuno della tua famiglia e l’indirizzo corrisponde al vostro NAS. La tua password non viene trasmessa."
+          }
+        }
+      }
+    },
     "„Anmeldung fehlgeschlagen“": {
       "localizations": {
         "en": {
@@ -9993,6 +12177,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "«Accesso non riuscito»"
+          }
+        }
+      }
+    },
+    "„Fotos jetzt sichern“ öffnet die App und startet die Sicherung. „Sicherungsstatus“ sagt, wann zuletzt vollständig gesichert wurde, ohne die App zu öffnen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Back up photos now” opens the app and starts the backup. “Backup status” tells you when the last complete backup was, without opening the app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Guardar fotos ahora» abre la app e inicia la copia. «Estado de la copia» indica cuándo se hizo la última copia completa sin abrir la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Sauvegarder les photos maintenant » ouvre l'app et lance la sauvegarde. « État de la sauvegarde » indique la dernière sauvegarde complète sans ouvrir l'app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Salva le foto ora» apre l’app e avvia il backup. «Stato del backup» indica quando è stato fatto l’ultimo backup completo, senza aprire l’app."
           }
         }
       }
@@ -10105,6 +12317,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tocca «Prova connessione». Il test verifica anche se SwissPhotoSafe può scrivere e misura la velocità."
+          }
+        }
+      }
+    },
+    "„WLAN“ wählen, dein WLAN zu Hause auswählen und „Sofort ausführen“ einstellen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose “Wi-Fi”, select your home Wi-Fi and set “Run Immediately”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige «Wi-Fi», selecciona la red Wi-Fi de casa y ajusta «Ejecutar inmediatamente»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez « Wi-Fi », sélectionnez votre Wi-Fi de la maison et réglez « Exécuter immédiatement »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli «Wi-Fi», seleziona il Wi-Fi di casa e imposta «Esegui subito»."
           }
         }
       }

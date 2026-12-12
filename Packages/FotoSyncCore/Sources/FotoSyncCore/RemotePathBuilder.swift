@@ -15,19 +15,23 @@ public struct RemotePathBuilder: Sendable {
     public let monthStyle: MonthFolderStyle
     /// Sprachcode für Monatsnamen ("de", "en", "fr", "es", "it").
     public let language: String
+    /// Aufbau der Dateinamen von Fotos, siehe `FileNameStyle`.
+    public let nameStyle: FileNameStyle
 
     public init(root: String, owner: String, timeZone: TimeZone = .current,
-                monthStyle: MonthFolderStyle = .number, language: String = "de") {
+                monthStyle: MonthFolderStyle = .number, language: String = "de",
+                nameStyle: FileNameStyle = .standard) {
         self.root = Self.sanitizePath(root)
         self.owner = Self.sanitize(owner)
         self.timeZone = timeZone
         self.monthStyle = monthStyle
         self.language = MonthNames.supportedLanguage(language)
+        self.nameStyle = nameStyle
     }
 
-    /// Wo dasselbe Foto mit einer anderen Ordner-Einstellung oder Sprache liegen würde
-    /// (z. B. "2027/01" statt "2027/Jan2027", "Dateien" statt "Files"). Liegt es dort
-    /// schon, wird es nicht noch einmal hochgeladen.
+    /// Wo dasselbe Foto mit einer anderen Ordner-Einstellung, Sprache oder Art der
+    /// Dateinamen liegen würde (z. B. "2027/01" statt "2027/Jan2027", "Dateien" statt "Files").
+    /// Liegt es dort schon, wird es nicht noch einmal hochgeladen.
     public func alternativePaths(for asset: AssetDescriptor) -> [String] {
         let primary = path(for: asset)
         guard case .photo(let variant) = asset.kind else {
@@ -41,12 +45,15 @@ public struct RemotePathBuilder: Sendable {
         }
         var seen: Set<String> = [primary.lowercased()]
         var result: [String] = []
-        for style in MonthFolderStyle.allCases {
-            for lang in MonthNames.languages {
-                let other = RemotePathBuilder(root: root, owner: owner, timeZone: timeZone,
-                                              monthStyle: style, language: lang)
-                let candidate = other.photoPath(for: asset, variant: variant)
-                if seen.insert(candidate.lowercased()).inserted { result.append(candidate) }
+        // Zuerst nur der Dateiname anders (gleicher Ordner), dann andere Ordner.
+        for names in [nameStyle] + FileNameStyle.allCases.filter({ $0 != nameStyle }) {
+            for style in [monthStyle] + MonthFolderStyle.allCases.filter({ $0 != monthStyle }) {
+                for lang in [language] + MonthNames.languages.filter({ $0 != language }) {
+                    let other = RemotePathBuilder(root: root, owner: owner, timeZone: timeZone,
+                                                  monthStyle: style, language: lang, nameStyle: names)
+                    let candidate = other.photoPath(for: asset, variant: variant)
+                    if seen.insert(candidate.lowercased()).inserted { result.append(candidate) }
+                }
             }
         }
         return result
@@ -73,15 +80,28 @@ public struct RemotePathBuilder: Sendable {
                                         from: asset.creationDate)
         let year = Self.pad(c.year ?? 0, 4)
         let month = Self.pad(c.month ?? 0, 2)
-        let stamp = year + month + Self.pad(c.day ?? 0, 2) + "_"
-            + Self.pad(c.hour ?? 0, 2) + Self.pad(c.minute ?? 0, 2) + Self.pad(c.second ?? 0, 2)
+        let day = Self.pad(c.day ?? 0, 2)
+        let hms = (Self.pad(c.hour ?? 0, 2), Self.pad(c.minute ?? 0, 2), Self.pad(c.second ?? 0, 2))
 
         let (base, ext) = Self.splitExtension(asset.originalFilename)
-        var name = Self.sanitize(base)
-        if variant == .edit || variant == .editlive { name += "_bearbeitet" }
+        let edited = variant == .edit || variant == .editlive
         // Gleiche Kurz-ID für Foto, Live-Video und bearbeitete Fassung: gehören sichtbar zusammen.
+        // Sie bleibt in jeder Art von Dateiname, damit nie zwei Fotos gleich heissen.
         let shortID = Self.shortID(asset.baseID)
-        var file = "\(stamp)_\(name)_\(shortID)"
+        var parts: [String]
+        switch nameStyle {
+        case .standard:
+            parts = [year + month + day, hms.0 + hms.1 + hms.2, Self.sanitize(base)]
+        case .readableDate:
+            parts = ["\(year)-\(month)-\(day)", "\(hms.0)-\(hms.1)-\(hms.2)", Self.sanitize(base)]
+        case .originalName:
+            parts = [Self.sanitize(base)]
+        case .dateOnly:
+            parts = ["\(year)-\(month)-\(day)", "\(hms.0)-\(hms.1)-\(hms.2)"]
+        }
+        if edited { parts.append("bearbeitet") }
+        parts.append(shortID)
+        var file = parts.joined(separator: "_")
         if !ext.isEmpty { file += "." + Self.sanitize(ext) }
 
         let folder = MonthNames.folder(month: c.month ?? 1, year: year, style: monthStyle, language: language)
@@ -151,6 +171,28 @@ public enum FolderNames {
 
     public static func files(_ language: String) -> String { filesTable[MonthNames.supportedLanguage(language)] ?? "Files" }
     public static func contacts(_ language: String) -> String { contactsTable[MonthNames.supportedLanguage(language)] ?? "Contacts" }
+}
+
+/// Wie die Dateien von Fotos auf dem NAS heissen. Die Kurz-ID am Ende bleibt immer.
+public enum FileNameStyle: String, CaseIterable, Sendable {
+    /// "20270301_101500_IMG_0001_a1b2c3d4.HEIC" (bis Dezember 2026 die einzige Möglichkeit)
+    case standard
+    /// "2027-03-01_10-15-00_IMG_0001_a1b2c3d4.HEIC"
+    case readableDate
+    /// "IMG_0001_a1b2c3d4.HEIC"
+    case originalName
+    /// "2027-03-01_10-15-00_a1b2c3d4.HEIC"
+    case dateOnly
+
+    /// Beispiel für die Einstellungen.
+    public var example: String {
+        switch self {
+        case .standard: return "20270301_101500_IMG_0001_a1b2c3d4.HEIC"
+        case .readableDate: return "2027-03-01_10-15-00_IMG_0001_a1b2c3d4.HEIC"
+        case .originalName: return "IMG_0001_a1b2c3d4.HEIC"
+        case .dateOnly: return "2027-03-01_10-15-00_a1b2c3d4.HEIC"
+        }
+    }
 }
 
 /// Wie der Monatsordner auf dem NAS heisst.

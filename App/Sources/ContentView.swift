@@ -62,6 +62,27 @@ struct ContentView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(sync.isRunning)
+                    NavigationLink {
+                        RestoreView()
+                    } label: {
+                        Card {
+                            HStack(spacing: 12) {
+                                Image(systemName: "arrow.down.to.line.circle")
+                                    .font(.title2)
+                                    .foregroundStyle(Theme.accent)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Wiederherstellen").font(.headline)
+                                    Text("Fotos und Videos vom NAS zurück aufs iPhone holen")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(sync.isRunning)
                     if !BackgroundSync.backgroundTasksUsable {
                         backgroundHintCard
                     }

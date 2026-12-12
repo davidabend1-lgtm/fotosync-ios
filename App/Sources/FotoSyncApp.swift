@@ -7,6 +7,7 @@ struct FotoSyncApp: App {
 
     init() {
         BackgroundSync.register()
+        HomeArrival.shared.start()
         Diagnostics.shared.start()
     }
 
@@ -16,6 +17,19 @@ struct FotoSyncApp: App {
                 .task {
                     guard !SyncCoordinator.Demo.isActive else { return }
                     await SyncCoordinator.shared.refreshStats()
+                }
+                // Knopf im Kontrollzentrum, Widget: swissphotosafe://backup
+                // Einrichtungs-Link oder QR-Code eines Familienmitglieds: swissphotosafe://setup?…
+                .onOpenURL { url in
+                    if BackupLink.isBackupRequest(url) {
+                        BackupLink.startBackup()
+                    } else {
+                        _ = IncomingSetup.shared.receive(url)
+                    }
+                }
+                .sheet(item: Binding(get: { IncomingSetup.shared.pending },
+                                     set: { IncomingSetup.shared.pending = $0 })) { pending in
+                    SetupImportView(link: pending.link) { IncomingSetup.shared.pending = nil }
                 }
         }
         .onChange(of: scenePhase) { _, phase in
