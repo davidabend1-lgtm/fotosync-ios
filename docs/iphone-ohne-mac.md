@@ -1,6 +1,6 @@
-# FotoNest ohne Mac testen (Windows-PC + kostenlose Apple-ID)
+# SwissPhotoSafe ohne Mac testen (Windows-PC + kostenlose Apple-ID)
 
-So kommt FotoNest auf dein iPhone, ohne Mac und ohne bezahltes Entwicklerkonto. GitHub baut die App, du installierst sie mit dem Gratis-Programm **Sideloadly** und deiner normalen Apple-ID.
+So kommt SwissPhotoSafe auf dein iPhone, ohne Mac und ohne bezahltes Entwicklerkonto. GitHub baut die App, du installierst sie mit dem Gratis-Programm **Sideloadly** und deiner normalen Apple-ID.
 
 ## Was du wissen solltest
 
@@ -28,19 +28,19 @@ So kommt FotoNest auf dein iPhone, ohne Mac und ohne bezahltes Entwicklerkonto. 
 ## App herunterladen
 
 1. Auf GitHub im Repository rechts auf **Releases** und dort **Testversion** öffnen.
-2. **FotoNest.ipa** herunterladen. Dort liegt immer der neueste Stand von `main`.
+2. **SwissPhotoSafe.ipa** herunterladen. Dort liegt immer der neueste Stand von `main`.
 
-(Alternativ: **Actions > Testversion (.ipa)** > neuester Lauf > Artefakt **FotoNest-ipa**. Das ist eine ZIP-Datei, darin liegt die .ipa.)
+(Alternativ: **Actions > Testversion (.ipa)** > neuester Lauf > Artefakt **SwissPhotoSafe-ipa**. Das ist eine ZIP-Datei, darin liegt die .ipa.)
 
 ## Installieren
 
 1. Sideloadly öffnen. Oben sollte dein iPhone stehen.
-2. Die Datei **FotoNest.ipa** in das Sideloadly-Fenster ziehen.
+2. Die Datei **SwissPhotoSafe.ipa** in das Sideloadly-Fenster ziehen.
 3. Bei **Apple account** deine Apple-ID eintragen und auf **Start** klicken. Passwort eingeben, bei Zwei-Faktor-Code den Code vom iPhone eintragen.
    Sideloadly meldet sich damit bei Apple an, um die App für dein Gerät zu signieren. Wer vorsichtig ist, legt dafür eine zweite, kostenlose Apple-ID an.
 4. Warten bis „Done“ erscheint.
 5. Auf dem iPhone: **Einstellungen > Allgemein > VPN und Geräteverwaltung**, deine Apple-ID antippen und **Vertrauen**.
-6. FotoNest öffnen, Zugriff auf alle Fotos und aufs lokale Netzwerk erlauben, Mitteilungen erlauben, NAS-Daten eintragen und „Verbindung testen“.
+6. SwissPhotoSafe öffnen, Zugriff auf alle Fotos und aufs lokale Netzwerk erlauben, Mitteilungen erlauben, NAS-Daten eintragen und „Verbindung testen“.
 
 ## Nach 7 Tagen erneuern
 

@@ -5,6 +5,8 @@ import UIKit
 /// (Repository-Einstellungen > Pages > Branch `main`, Ordner `/docs`).
 /// Deutsch für Deutsch, sonst die englische Fassung.
 enum AppLinks {
+    /// Adresse für Support, Anfragen und Fehlerberichte.
+    static let supportEmail = "infoofficeswiss@gmail.com"
     static let base = "https://davidabend1-lgtm.github.io/fotosync-ios/"
     private static var german: Bool { AppLanguage.code == "de" }
 
@@ -16,7 +18,7 @@ enum AppLinks {
 
 /// Abschnitt „Allgemein“ in den Einstellungen: Hilfe, Datenschutz, Impressum, Lizenzen,
 /// darunter zentriert Name, Version und Build (antippen kopiert die Version).
-/// Kein Konto löschen (FotoNest hat keine Konten) und keine AGB (im App Store gilt Apples Standard-EULA).
+/// Kein Konto löschen (SwissPhotoSafe hat keine Konten) und keine AGB (im App Store gilt Apples Standard-EULA).
 struct AboutSection: View {
     var body: some View {
         Section {
@@ -29,6 +31,9 @@ struct AboutSection: View {
                 Link(destination: url) {
                     GeneralRow(title: "Datenschutzerklärung", systemImage: "checkmark.shield", external: true)
                 }
+            }
+            ReportProblemButton {
+                GeneralRow(title: "Problem melden", systemImage: "ladybug")
             }
             NavigationLink {
                 ImprintView()
@@ -78,7 +83,7 @@ struct GeneralRow: View {
     }
 }
 
-/// „FotoNest 1.0.0 (72)“ zentriert unter dem Abschnitt. Antippen kopiert die Version
+/// „SwissPhotoSafe 1.0.0 (72)“ zentriert unter dem Abschnitt. Antippen kopiert die Version
 /// (praktisch für Support-Anfragen).
 struct AppVersionFooter: View {
     @State private var copied = false
@@ -92,7 +97,7 @@ struct AppVersionFooter: View {
 
     var body: some View {
         Button {
-            UIPasteboard.general.string = "FotoNest " + Self.versionText
+            UIPasteboard.general.string = "SwissPhotoSafe " + Self.versionText
             copied = true
             Task {
                 try? await Task.sleep(for: .seconds(2))
@@ -103,7 +108,7 @@ struct AppVersionFooter: View {
                 if copied {
                     Label("Kopiert", systemImage: "checkmark")
                 } else {
-                    Text(verbatim: "FotoNest \(Self.versionText)")
+                    Text(verbatim: "SwissPhotoSafe \(Self.versionText)")
                 }
             }
             .font(.footnote)
@@ -119,7 +124,7 @@ struct AppVersionFooter: View {
 
 /// Anbieterkennzeichnung. Steht auch auf der Support-Seite, hier zusätzlich offline lesbar.
 struct ImprintView: View {
-    private static let email = "DavidAbend1@gmail.com"
+    private static let email = AppLinks.supportEmail
 
     var body: some View {
         List {
@@ -141,10 +146,10 @@ struct ImprintView: View {
                 }
             }
             Section {
-                Text("FotoNest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
+                Text("SwissPhotoSafe überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text("FotoNest wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.")
+                Text("SwissPhotoSafe wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -167,18 +172,18 @@ struct LicensesView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("AMSMB2 und libsmb2").font(.headline)
                 Text("""
-                    FotoNest verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) \
+                    SwissPhotoSafe verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) \
                     für den Zugriff auf das NAS. Beide stehen unter der GNU Lesser General Public \
                     License, Version 2.1. Den Quelltext gibt es unter \
                     github.com/amosavian/AMSMB2 und github.com/sahlberg/libsmb2.
                     """)
                     .font(.subheadline)
                 Text("""
-                    Du darfst diese Bibliotheken verändern und FotoNest mit deiner veränderten \
+                    Du darfst diese Bibliotheken verändern und SwissPhotoSafe mit deiner veränderten \
                     Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien \
-                    von FotoNest und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt \
+                    von SwissPhotoSafe und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt \
                     drei Jahre ab der letzten Auslieferung der jeweiligen Version. \
-                    Anfrage an: DavidAbend1@gmail.com
+                    Anfrage an: infoofficeswiss@gmail.com
                     """)
                     .font(.subheadline)
                 Text(lgpl)

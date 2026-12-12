@@ -2241,6 +2241,34 @@
         }
       }
     },
+    "Bitte beschreibe kurz, was passiert ist:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please briefly describe what happened:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Describe brevemente lo que ha pasado:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décrivez brièvement ce qui s’est passé :"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descrivi brevemente cosa è successo:"
+          }
+        }
+      }
+    },
     "Bitte die Adresse des NAS eintragen, z. B. fritz.nas.": {
       "localizations": {
         "en": {
@@ -2353,30 +2381,30 @@
         }
       }
     },
-    "Damit FotoNest deine Fotos sichern kann, braucht es den Zugriff. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.": {
+    "Damit SwissPhotoSafe deine Fotos sichern kann, braucht es den Zugriff. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "FotoNest needs access to back up your photos. Tap “Allow access” and choose “Full Access”."
+            "value": "SwissPhotoSafe needs access to back up your photos. Tap “Allow access” and choose “Full Access”."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "FotoNest necesita acceso para guardar tus fotos. Toca «Permitir acceso» y elige «Acceso total»."
+            "value": "SwissPhotoSafe necesita acceso para guardar tus fotos. Toca «Permitir acceso» y elige «Acceso total»."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FotoNest a besoin d'un accès pour sauvegarder vos photos. Touchez « Autoriser l'accès » et choisissez « Accès complet »."
+            "value": "SwissPhotoSafe a besoin d'un accès pour sauvegarder vos photos. Touchez « Autoriser l'accès » et choisissez « Accès complet »."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "FotoNest ha bisogno dell'accesso per salvare le tue foto. Tocca «Consenti accesso» e scegli «Accesso completo»."
+            "value": "SwissPhotoSafe ha bisogno dell'accesso per salvare le tue foto. Tocca «Consenti accesso» e scegli «Accesso completo»."
           }
         }
       }
@@ -2745,6 +2773,34 @@
         }
       }
     },
+    "Diagnoseprotokoll senden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send diagnostic log"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar registro de diagnóstico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer le journal de diagnostic"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia registro di diagnostica"
+          }
+        }
+      }
+    },
     "Diagnoseprotokoll teilen": {
       "localizations": {
         "en": {
@@ -2885,30 +2941,30 @@
         }
       }
     },
-    "Die Sprache stellst du in den iOS-Einstellungen von FotoNest ein. Sie gilt auch für die Namen der Monatsordner.": {
+    "Die Sprache stellst du in den iOS-Einstellungen von SwissPhotoSafe ein. Sie gilt auch für die Namen der Monatsordner.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You set the language in the iOS Settings for FotoNest. It also applies to the names of the month folders."
+            "value": "You set the language in the iOS Settings for SwissPhotoSafe. It also applies to the names of the month folders."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El idioma se ajusta en los Ajustes de iOS de FotoNest. También se aplica a los nombres de las carpetas de meses."
+            "value": "El idioma se ajusta en los Ajustes de iOS de SwissPhotoSafe. También se aplica a los nombres de las carpetas de meses."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La langue se règle dans les Réglages iOS de FotoNest. Elle s'applique aussi aux noms des dossiers mensuels."
+            "value": "La langue se règle dans les Réglages iOS de SwissPhotoSafe. Elle s'applique aussi aux noms des dossiers mensuels."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La lingua si imposta nelle Impostazioni di iOS di FotoNest. Vale anche per i nomi delle cartelle dei mesi."
+            "value": "La lingua si imposta nelle Impostazioni di iOS di SwissPhotoSafe. Vale anche per i nomi delle cartelle dei mesi."
           }
         }
       }
@@ -2969,58 +3025,58 @@
         }
       }
     },
-    "Die ausgewählten Fotos sind für FotoNest nicht freigegeben.": {
+    "Die ausgewählten Fotos sind für SwissPhotoSafe nicht freigegeben.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The selected photos are not shared with FotoNest."
+            "value": "The selected photos are not shared with SwissPhotoSafe."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las fotos seleccionadas no están compartidas con FotoNest."
+            "value": "Las fotos seleccionadas no están compartidas con SwissPhotoSafe."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les photos sélectionnées ne sont pas partagées avec FotoNest."
+            "value": "Les photos sélectionnées ne sont pas partagées avec SwissPhotoSafe."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le foto selezionate non sono condivise con FotoNest."
+            "value": "Le foto selezionate non sono condivise con SwissPhotoSafe."
           }
         }
       }
     },
-    "Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll teilen, damit der Fehler gefunden werden kann.": {
+    "Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll senden, damit der Fehler gefunden werden kann.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The last check ended unexpectedly. Please share the diagnostic log so the problem can be found."
+            "value": "The last check ended unexpectedly. Please send the diagnostic log so the error can be found."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La última comprobación terminó de forma inesperada. Comparte el registro de diagnóstico para encontrar el error."
+            "value": "La última comprobación terminó de forma inesperada. Envía el registro de diagnóstico para que se pueda encontrar el error."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La dernière vérification s’est arrêtée de façon inattendue. Veuillez partager le journal de diagnostic pour trouver le problème."
+            "value": "La dernière vérification s'est arrêtée de manière inattendue. Veuillez envoyer le journal de diagnostic pour que l'erreur puisse être trouvée."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’ultima verifica si è interrotta inaspettatamente. Condividi il registro di diagnostica per trovare il problema."
+            "value": "L'ultimo controllo si è interrotto in modo imprevisto. Invia il registro di diagnostica per trovare l'errore."
           }
         }
       }
@@ -3053,58 +3109,58 @@
         }
       }
     },
-    "Diese Installation hat eine geänderte App-Kennung (%@). Deshalb lässt iOS FotoNest nicht im Hintergrund oder nachts sichern. Für grosse Sicherungen die App offen lassen, der Bildschirm bleibt dabei an. Am besten am Ladegerät.": {
+    "Diese Installation hat eine geänderte App-Kennung (%@). Deshalb lässt iOS SwissPhotoSafe nicht im Hintergrund oder nachts sichern. Für grosse Sicherungen die App offen lassen, der Bildschirm bleibt dabei an. Am besten am Ladegerät.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This installation has a changed app ID (%@). That's why iOS won't let FotoNest back up in the background or at night. For large backups, keep the app open; the screen stays on. Ideally on the charger."
+            "value": "This installation has a changed app ID (%@). That's why iOS won't let SwissPhotoSafe back up in the background or at night. For large backups, keep the app open; the screen stays on. Ideally on the charger."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta instalación tiene un identificador de app cambiado (%@). Por eso iOS no deja que FotoNest guarde en segundo plano ni de noche. Para copias grandes, deja la app abierta; la pantalla se queda encendida. Mejor con el cargador."
+            "value": "Esta instalación tiene un identificador de app cambiado (%@). Por eso iOS no deja que SwissPhotoSafe guarde en segundo plano ni de noche. Para copias grandes, deja la app abierta; la pantalla se queda encendida. Mejor con el cargador."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette installation a un identifiant d'app modifié (%@). C'est pourquoi iOS ne laisse pas FotoNest sauvegarder en arrière-plan ni la nuit. Pour les grosses sauvegardes, laissez l'app ouverte ; l'écran reste allumé. Idéalement sur le chargeur."
+            "value": "Cette installation a un identifiant d'app modifié (%@). C'est pourquoi iOS ne laisse pas SwissPhotoSafe sauvegarder en arrière-plan ni la nuit. Pour les grosses sauvegardes, laissez l'app ouverte ; l'écran reste allumé. Idéalement sur le chargeur."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questa installazione ha un identificativo dell'app modificato (%@). Per questo iOS non permette a FotoNest di salvare in background o di notte. Per backup grandi lascia l'app aperta; lo schermo resta acceso. Meglio sotto carica."
+            "value": "Questa installazione ha un identificativo dell'app modificato (%@). Per questo iOS non permette a SwissPhotoSafe di salvare in background o di notte. Per backup grandi lascia l'app aperta; lo schermo resta acceso. Meglio sotto carica."
           }
         }
       }
     },
-    "Du darfst diese Bibliotheken verändern und FotoNest mit deiner veränderten Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien von FotoNest und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt drei Jahre ab der letzten Auslieferung der jeweiligen Version. Anfrage an: DavidAbend1@gmail.com": {
+    "Du darfst diese Bibliotheken verändern und SwissPhotoSafe mit deiner veränderten Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien von SwissPhotoSafe und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt drei Jahre ab der letzten Auslieferung der jeweiligen Version. Anfrage an: infoofficeswiss@gmail.com": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You may modify these libraries and relink FotoNest with your modified version. On request, we will provide the FotoNest object files and instructions free of charge. This offer is valid for three years from the last distribution of the respective version. Requests to: DavidAbend1@gmail.com"
+            "value": "You may modify these libraries and relink SwissPhotoSafe with your modified version. On request, we will provide the SwissPhotoSafe object files and instructions free of charge. This offer is valid for three years from the last distribution of the respective version. Requests to: infoofficeswiss@gmail.com"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puedes modificar estas bibliotecas y volver a enlazar FotoNest con tu versión modificada. Si lo solicitas, te facilitamos gratis los archivos objeto de FotoNest y unas instrucciones. Esta oferta es válida durante tres años desde la última distribución de la versión correspondiente. Solicitudes a: DavidAbend1@gmail.com"
+            "value": "Puedes modificar estas bibliotecas y volver a enlazar SwissPhotoSafe con tu versión modificada. Si lo solicitas, te facilitamos gratis los archivos objeto de SwissPhotoSafe y unas instrucciones. Esta oferta es válida durante tres años desde la última distribución de la versión correspondiente. Solicitudes a: infoofficeswiss@gmail.com"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous pouvez modifier ces bibliothèques et relier FotoNest à votre version modifiée. Sur demande, nous vous fournissons gratuitement les fichiers objets de FotoNest et des instructions. Cette offre est valable trois ans à compter de la dernière distribution de la version concernée. Demandes à : DavidAbend1@gmail.com"
+            "value": "Vous pouvez modifier ces bibliothèques et relier SwissPhotoSafe à votre version modifiée. Sur demande, nous vous fournissons gratuitement les fichiers objets de SwissPhotoSafe et des instructions. Cette offre est valable trois ans à compter de la dernière distribution de la version concernée. Demandes à : infoofficeswiss@gmail.com"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puoi modificare queste librerie e ricollegare FotoNest con la tua versione modificata. Su richiesta ti forniamo gratuitamente i file oggetto di FotoNest e le istruzioni. L'offerta vale tre anni dall'ultima distribuzione della rispettiva versione. Richieste a: DavidAbend1@gmail.com"
+            "value": "Puoi modificare queste librerie e ricollegare SwissPhotoSafe con la tua versione modificata. Su richiesta ti forniamo gratuitamente i file oggetto di SwissPhotoSafe e le istruzioni. L'offerta vale tre anni dall'ultima distribuzione della rispettiva versione. Richieste a: infoofficeswiss@gmail.com"
           }
         }
       }
@@ -3137,30 +3193,30 @@
         }
       }
     },
-    "Einen Namen (z. B. „fotos“) und ein langes Kennwort vergeben. Jedes Familienmitglied kann denselben Benutzer nehmen, die Ordner trennt FotoNest selbst.": {
+    "Einen Namen (z. B. „fotos“) und ein langes Kennwort vergeben. Jedes Familienmitglied kann denselben Benutzer nehmen, die Ordner trennt SwissPhotoSafe selbst.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a name (e.g. “photos”) and a long password. Every family member can use the same user; FotoNest keeps the folders apart itself."
+            "value": "Choose a name (e.g. “photos”) and a long password. Every family member can use the same user; SwissPhotoSafe keeps the folders apart itself."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige un nombre (p. ej. «fotos») y una contraseña larga. Todos los miembros de la familia pueden usar el mismo usuario; FotoNest separa las carpetas por sí mismo."
+            "value": "Elige un nombre (p. ej. «fotos») y una contraseña larga. Todos los miembros de la familia pueden usar el mismo usuario; SwissPhotoSafe separa las carpetas por sí mismo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez un nom (p. ex. « photos ») et un long mot de passe. Chaque membre de la famille peut utiliser le même utilisateur ; FotoNest sépare lui-même les dossiers."
+            "value": "Choisissez un nom (p. ex. « photos ») et un long mot de passe. Chaque membre de la famille peut utiliser le même utilisateur ; SwissPhotoSafe sépare lui-même les dossiers."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scegli un nome (ad es. «foto») e una password lunga. Ogni familiare può usare lo stesso utente; FotoNest separa da sé le cartelle."
+            "value": "Scegli un nome (ad es. «foto») e una password lunga. Ogni familiare può usare lo stesso utente; SwissPhotoSafe separa da sé le cartelle."
           }
         }
       }
@@ -3697,6 +3753,34 @@
         }
       }
     },
+    "Fehlerbericht senden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send error report"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar informe de error"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer un rapport d’erreur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia segnalazione di errore"
+          }
+        }
+      }
+    },
     "Fehlgeschlagen: %@": {
       "localizations": {
         "en": {
@@ -3833,174 +3917,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "La foto è stata eliminata nel frattempo."
-          }
-        }
-      }
-    },
-    "FotoNest": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest"
-          }
-        }
-      }
-    },
-    "FotoNest sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest backs up this iPhone's photos and videos to the NAS on your FRITZ!Box."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest guarda las fotos y vídeos de este iPhone en el NAS de tu FRITZ!Box."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest sauvegarde les photos et vidéos de cet iPhone sur le NAS de votre FRITZ!Box."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest salva le foto e i video di questo iPhone sul NAS della tua FRITZ!Box."
-          }
-        }
-      }
-    },
-    "FotoNest sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter FotoNest > Fotos „Voller Zugriff“ wählen.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest only backs up the photos you have shared. For a complete backup, choose “Full Access” in iOS Settings under FotoNest > Photos."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest solo guarda las fotos que has compartido. Para una copia completa, elige «Acceso total» en Ajustes de iOS, en FotoNest > Fotos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest ne sauvegarde que les photos que vous avez partagées. Pour une sauvegarde complète, choisissez « Accès complet » dans les Réglages iOS sous FotoNest > Photos."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest salva solo le foto che hai condiviso. Per un backup completo scegli «Accesso completo» nelle Impostazioni di iOS in FotoNest > Foto."
-          }
-        }
-      }
-    },
-    "FotoNest verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) für den Zugriff auf das NAS. Beide stehen unter der GNU Lesser General Public License, Version 2.1. Den Quelltext gibt es unter github.com/amosavian/AMSMB2 und github.com/sahlberg/libsmb2.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest uses AMSMB2 (Amir Abbas Mousavian) and libsmb2 (Ronnie Sahlberg) to access the NAS. Both are licensed under the GNU Lesser General Public License, version 2.1. The source code is available at github.com/amosavian/AMSMB2 and github.com/sahlberg/libsmb2."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest usa AMSMB2 (Amir Abbas Mousavian) y libsmb2 (Ronnie Sahlberg) para acceder al NAS. Ambas tienen la licencia GNU Lesser General Public License, versión 2.1. El código fuente está en github.com/amosavian/AMSMB2 y github.com/sahlberg/libsmb2."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest utilise AMSMB2 (Amir Abbas Mousavian) et libsmb2 (Ronnie Sahlberg) pour accéder au NAS. Les deux sont sous licence GNU Lesser General Public License, version 2.1. Le code source est disponible sur github.com/amosavian/AMSMB2 et github.com/sahlberg/libsmb2."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest usa AMSMB2 (Amir Abbas Mousavian) e libsmb2 (Ronnie Sahlberg) per accedere al NAS. Entrambe sono rilasciate con licenza GNU Lesser General Public License, versione 2.1. Il codice sorgente è su github.com/amosavian/AMSMB2 e github.com/sahlberg/libsmb2."
-          }
-        }
-      }
-    },
-    "FotoNest wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest is distributed through the App Store. Use of the app is governed by Apple’s standard licensed application end user licence agreement."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest se distribuye a través de la App Store. El uso de la app se rige por el contrato de licencia estándar de Apple para apps."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest est distribuée via l’App Store. Son utilisation est régie par le contrat de licence standard d’Apple pour les apps."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest è distribuita tramite l’App Store. L’uso dell’app è regolato dal contratto di licenza standard di Apple per le app."
-          }
-        }
-      }
-    },
-    "FotoNest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest only sends your photos to your own NAS. There are no accounts, no ads and no analytics."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest solo envía tus fotos a tu propio NAS. Sin cuentas, sin publicidad y sin análisis."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest n'envoie vos photos qu'à votre propre NAS. Pas de compte, pas de publicité, pas d'analyse."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FotoNest invia le tue foto solo al tuo NAS. Nessun account, nessuna pubblicità e nessuna analisi."
           }
         }
       }
@@ -4481,30 +4397,30 @@
         }
       }
     },
-    "Gelöscht wird, was FotoNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.": {
+    "Gelöscht wird, was SwissPhotoSafe laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deletes what FotoNest’s own records show as fully uploaded. It does not check whether the files are still on the NAS and intact. Photos that were not backed up stay on the iPhone."
+            "value": "Deletes what SwissPhotoSafe’s own records show as fully uploaded. It does not check whether the files are still on the NAS and intact. Photos that were not backed up stay on the iPhone."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elimina lo que FotoNest ha subido por completo según su propio registro. No se comprueba si los archivos siguen en el NAS ni si están intactos. Las fotos sin copia se quedan en el iPhone."
+            "value": "Elimina lo que SwissPhotoSafe ha subido por completo según su propio registro. No se comprueba si los archivos siguen en el NAS ni si están intactos. Las fotos sin copia se quedan en el iPhone."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprime ce que FotoNest a entièrement transféré selon ses propres registres. La présence et l’intégrité des fichiers sur le NAS ne sont pas vérifiées. Les photos non sauvegardées restent sur l’iPhone."
+            "value": "Supprime ce que SwissPhotoSafe a entièrement transféré selon ses propres registres. La présence et l’intégrité des fichiers sur le NAS ne sont pas vérifiées. Les photos non sauvegardées restent sur l’iPhone."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elimina ciò che FotoNest ha caricato completamente secondo il proprio registro. Non verifica se i file sono ancora sul NAS e integri. Le foto non salvate restano sull’iPhone."
+            "value": "Elimina ciò che SwissPhotoSafe ha caricato completamente secondo il proprio registro. Non verifica se i file sono ancora sul NAS e integri. Le foto non salvate restano sull’iPhone."
           }
         }
       }
@@ -4929,30 +4845,30 @@
         }
       }
     },
-    "In FotoNest eintragen": {
+    "In SwissPhotoSafe eintragen": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter in FotoNest"
+            "value": "Enter in SwissPhotoSafe"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Introducir en FotoNest"
+            "value": "Introducir en SwissPhotoSafe"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisir dans FotoNest"
+            "value": "Saisir dans SwissPhotoSafe"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inserire in FotoNest"
+            "value": "Inserire in SwissPhotoSafe"
           }
         }
       }
@@ -5041,30 +4957,30 @@
         }
       }
     },
-    "Ist das iPhone im WLAN der FRITZ!Box und nicht in einem Gastnetz? Statt fritz.nas die IP-Adresse probieren. In iOS unter Einstellungen > Datenschutz > Lokales Netzwerk muss FotoNest erlaubt sein.": {
+    "Ist das iPhone im WLAN der FRITZ!Box und nicht in einem Gastnetz? Statt fritz.nas die IP-Adresse probieren. In iOS unter Einstellungen > Datenschutz > Lokales Netzwerk muss SwissPhotoSafe erlaubt sein.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Is the iPhone on the FRITZ!Box Wi‑Fi and not on a guest network? Try the IP address instead of fritz.nas. In iOS under Settings > Privacy > Local Network, FotoNest must be allowed."
+            "value": "Is the iPhone on the FRITZ!Box Wi‑Fi and not on a guest network? Try the IP address instead of fritz.nas. In iOS under Settings > Privacy > Local Network, SwissPhotoSafe must be allowed."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Está el iPhone en la wifi de la FRITZ!Box y no en una red de invitados? Prueba la dirección IP en lugar de fritz.nas. En iOS, en Ajustes > Privacidad > Red local, FotoNest debe estar permitido."
+            "value": "¿Está el iPhone en la wifi de la FRITZ!Box y no en una red de invitados? Prueba la dirección IP en lugar de fritz.nas. En iOS, en Ajustes > Privacidad > Red local, SwissPhotoSafe debe estar permitido."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'iPhone est-il sur le Wi‑Fi de la FRITZ!Box et pas sur un réseau invité ? Essayez l'adresse IP au lieu de fritz.nas. Dans iOS, sous Réglages > Confidentialité > Réseau local, FotoNest doit être autorisé."
+            "value": "L'iPhone est-il sur le Wi‑Fi de la FRITZ!Box et pas sur un réseau invité ? Essayez l'adresse IP au lieu de fritz.nas. Dans iOS, sous Réglages > Confidentialité > Réseau local, SwissPhotoSafe doit être autorisé."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'iPhone è nella Wi‑Fi della FRITZ!Box e non in una rete ospiti? Prova l'indirizzo IP invece di fritz.nas. In iOS, in Impostazioni > Privacy > Rete locale, FotoNest deve essere consentito."
+            "value": "L'iPhone è nella Wi‑Fi della FRITZ!Box e non in una rete ospiti? Prova l'indirizzo IP invece di fritz.nas. In iOS, in Impostazioni > Privacy > Rete locale, SwissPhotoSafe deve essere consentito."
           }
         }
       }
@@ -5489,30 +5405,30 @@
         }
       }
     },
-    "Keines der ausgewählten Fotos wurde von FotoNest gesichert. Es wurde nichts gelöscht.": {
+    "Keines der ausgewählten Fotos wurde von SwissPhotoSafe gesichert. Es wurde nichts gelöscht.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "None of the selected photos was backed up by FotoNest. Nothing was deleted."
+            "value": "None of the selected photos was backed up by SwissPhotoSafe. Nothing was deleted."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "FotoNest no ha guardado ninguna de las fotos seleccionadas. No se ha eliminado nada."
+            "value": "SwissPhotoSafe no ha guardado ninguna de las fotos seleccionadas. No se ha eliminado nada."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune des photos sélectionnées n’a été sauvegardée par FotoNest. Rien n’a été supprimé."
+            "value": "Aucune des photos sélectionnées n’a été sauvegardée par SwissPhotoSafe. Rien n’a été supprimé."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessuna delle foto selezionate è stata salvata da FotoNest. Non è stato eliminato nulla."
+            "value": "Nessuna delle foto selezionate è stata salvata da SwissPhotoSafe. Non è stato eliminato nulla."
           }
         }
       }
@@ -6889,58 +6805,58 @@
         }
       }
     },
-    "Nächste Sicherung frühestens %@. Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist und lädt. Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.": {
+    "Nächste Sicherung frühestens %@. Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist und lädt. Klappt es in einer Nacht nicht, versucht SwissPhotoSafe es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next backup not before %@. iOS picks the exact time while the iPhone is on Wi‑Fi and charging. If it doesn't work one night, FotoNest tries again the next. Don't swipe the app away in the app switcher, or iOS skips the backup."
+            "value": "Next backup not before %@. iOS picks the exact time while the iPhone is on Wi‑Fi and charging. If it doesn't work one night, SwissPhotoSafe tries again the next. Don't swipe the app away in the app switcher, or iOS skips the backup."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Próxima copia no antes de %@. iOS elige el momento exacto cuando el iPhone está en wifi y cargando. Si una noche no funciona, FotoNest lo intenta la siguiente. No cierres la app desde el selector de apps o iOS se saltará la copia."
+            "value": "Próxima copia no antes de %@. iOS elige el momento exacto cuando el iPhone está en wifi y cargando. Si una noche no funciona, SwissPhotoSafe lo intenta la siguiente. No cierres la app desde el selector de apps o iOS se saltará la copia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prochaine sauvegarde pas avant %@. iOS choisit le moment exact quand l'iPhone est en Wi‑Fi et en charge. Si cela ne marche pas une nuit, FotoNest réessaie la suivante. Ne fermez pas l'app dans le sélecteur d'apps, sinon iOS saute la sauvegarde."
+            "value": "Prochaine sauvegarde pas avant %@. iOS choisit le moment exact quand l'iPhone est en Wi‑Fi et en charge. Si cela ne marche pas une nuit, SwissPhotoSafe réessaie la suivante. Ne fermez pas l'app dans le sélecteur d'apps, sinon iOS saute la sauvegarde."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prossimo backup non prima di %@. L'orario esatto lo sceglie iOS quando l'iPhone è in Wi‑Fi e in carica. Se una notte non riesce, FotoNest riprova la successiva. Non chiudere l'app dal selettore app, altrimenti iOS salta il backup."
+            "value": "Prossimo backup non prima di %@. L'orario esatto lo sceglie iOS quando l'iPhone è in Wi‑Fi e in carica. Se una notte non riesce, SwissPhotoSafe riprova la successiva. Non chiudere l'app dal selettore app, altrimenti iOS salta il backup."
           }
         }
       }
     },
-    "Nächste Sicherung frühestens %@. Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist. Klappt es in einer Nacht nicht, versucht FotoNest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.": {
+    "Nächste Sicherung frühestens %@. Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist. Klappt es in einer Nacht nicht, versucht SwissPhotoSafe es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next backup not before %@. iOS picks the exact time while the iPhone is on Wi‑Fi. If it doesn't work one night, FotoNest tries again the next. Don't swipe the app away in the app switcher, or iOS skips the backup."
+            "value": "Next backup not before %@. iOS picks the exact time while the iPhone is on Wi‑Fi. If it doesn't work one night, SwissPhotoSafe tries again the next. Don't swipe the app away in the app switcher, or iOS skips the backup."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Próxima copia no antes de %@. iOS elige el momento exacto cuando el iPhone está en wifi. Si una noche no funciona, FotoNest lo intenta la siguiente. No cierres la app desde el selector de apps o iOS se saltará la copia."
+            "value": "Próxima copia no antes de %@. iOS elige el momento exacto cuando el iPhone está en wifi. Si una noche no funciona, SwissPhotoSafe lo intenta la siguiente. No cierres la app desde el selector de apps o iOS se saltará la copia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prochaine sauvegarde pas avant %@. iOS choisit le moment exact quand l'iPhone est en Wi‑Fi. Si cela ne marche pas une nuit, FotoNest réessaie la suivante. Ne fermez pas l'app dans le sélecteur d'apps, sinon iOS saute la sauvegarde."
+            "value": "Prochaine sauvegarde pas avant %@. iOS choisit le moment exact quand l'iPhone est en Wi‑Fi. Si cela ne marche pas une nuit, SwissPhotoSafe réessaie la suivante. Ne fermez pas l'app dans le sélecteur d'apps, sinon iOS saute la sauvegarde."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prossimo backup non prima di %@. L'orario esatto lo sceglie iOS quando l'iPhone è in Wi‑Fi. Se una notte non riesce, FotoNest riprova la successiva. Non chiudere l'app dal selettore app, altrimenti iOS salta il backup."
+            "value": "Prossimo backup non prima di %@. L'orario esatto lo sceglie iOS quando l'iPhone è in Wi‑Fi. Se una notte non riesce, SwissPhotoSafe riprova la successiva. Non chiudere l'app dal selettore app, altrimenti iOS salta il backup."
           }
         }
       }
@@ -7085,114 +7001,114 @@
         }
       }
     },
-    "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern.": {
+    "Ohne Zugriff auf deine Fotos kann SwissPhotoSafe nichts sichern.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Without access to your photos, FotoNest can't back anything up."
+            "value": "Without access to your photos, SwissPhotoSafe can't back anything up."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin acceso a tus fotos, FotoNest no puede guardar nada."
+            "value": "Sin acceso a tus fotos, SwissPhotoSafe no puede guardar nada."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sans accès à vos photos, FotoNest ne peut rien sauvegarder."
+            "value": "Sans accès à vos photos, SwissPhotoSafe ne peut rien sauvegarder."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Senza accesso alle tue foto, FotoNest non può salvare nulla."
+            "value": "Senza accesso alle tue foto, SwissPhotoSafe non può salvare nulla."
           }
         }
       }
     },
-    "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.": {
+    "Ohne Zugriff auf deine Fotos kann SwissPhotoSafe nichts sichern. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Without access to your photos, FotoNest can't back anything up. Tap “Allow access” and choose “Full Access”."
+            "value": "Without access to your photos, SwissPhotoSafe can't back anything up. Tap “Allow access” and choose “Full Access”."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin acceso a tus fotos, FotoNest no puede guardar nada. Toca «Permitir acceso» y elige «Acceso total»."
+            "value": "Sin acceso a tus fotos, SwissPhotoSafe no puede guardar nada. Toca «Permitir acceso» y elige «Acceso total»."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sans accès à vos photos, FotoNest ne peut rien sauvegarder. Touchez « Autoriser l'accès » et choisissez « Accès complet »."
+            "value": "Sans accès à vos photos, SwissPhotoSafe ne peut rien sauvegarder. Touchez « Autoriser l'accès » et choisissez « Accès complet »."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Senza accesso alle tue foto, FotoNest non può salvare nulla. Tocca «Consenti accesso» e scegli «Accesso completo»."
+            "value": "Senza accesso alle tue foto, SwissPhotoSafe non può salvare nulla. Tocca «Consenti accesso» e scegli «Accesso completo»."
           }
         }
       }
     },
-    "Ohne Zugriff auf deine Fotos kann FotoNest nichts sichern. Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“.": {
+    "Ohne Zugriff auf deine Fotos kann SwissPhotoSafe nichts sichern. Tippe auf „iOS-Einstellungen öffnen“ und wähle bei Fotos „Voller Zugriff“.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Without access to your photos, FotoNest can't back anything up. Tap “Open iOS Settings” and choose “Full Access” under Photos."
+            "value": "Without access to your photos, SwissPhotoSafe can't back anything up. Tap “Open iOS Settings” and choose “Full Access” under Photos."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin acceso a tus fotos, FotoNest no puede guardar nada. Toca «Abrir Ajustes de iOS» y elige «Acceso total» en Fotos."
+            "value": "Sin acceso a tus fotos, SwissPhotoSafe no puede guardar nada. Toca «Abrir Ajustes de iOS» y elige «Acceso total» en Fotos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sans accès à vos photos, FotoNest ne peut rien sauvegarder. Touchez « Ouvrir les Réglages iOS » et choisissez « Accès complet » sous Photos."
+            "value": "Sans accès à vos photos, SwissPhotoSafe ne peut rien sauvegarder. Touchez « Ouvrir les Réglages iOS » et choisissez « Accès complet » sous Photos."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Senza accesso alle tue foto, FotoNest non può salvare nulla. Tocca «Apri Impostazioni di iOS» e scegli «Accesso completo» in Foto."
+            "value": "Senza accesso alle tue foto, SwissPhotoSafe non può salvare nulla. Tocca «Apri Impostazioni di iOS» e scegli «Accesso completo» in Foto."
           }
         }
       }
     },
-    "Ohne Zugriff auf die Kontakte geht das nicht. Erlauben in den iOS-Einstellungen unter FotoNest > Kontakte.": {
+    "Ohne Zugriff auf die Kontakte geht das nicht. Erlauben in den iOS-Einstellungen unter SwissPhotoSafe > Kontakte.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This doesn't work without access to contacts. Allow it in iOS Settings under FotoNest > Contacts."
+            "value": "This doesn't work without access to contacts. Allow it in iOS Settings under SwissPhotoSafe > Contacts."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No es posible sin acceso a los contactos. Permítelo en Ajustes de iOS, en FotoNest > Contactos."
+            "value": "No es posible sin acceso a los contactos. Permítelo en Ajustes de iOS, en SwissPhotoSafe > Contactos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible sans accès aux contacts. Autorisez-le dans les Réglages iOS sous FotoNest > Contacts."
+            "value": "Impossible sans accès aux contacts. Autorisez-le dans les Réglages iOS sous SwissPhotoSafe > Contacts."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non è possibile senza accesso ai contatti. Consentilo nelle Impostazioni di iOS in FotoNest > Contatti."
+            "value": "Non è possibile senza accesso ai contatti. Consentilo nelle Impostazioni di iOS in SwissPhotoSafe > Contatti."
           }
         }
       }
@@ -7225,30 +7141,30 @@
         }
       }
     },
-    "Ordner antippen zum Öffnen. „Hier sichern“ wählt den angezeigten Ordner. Darin legt FotoNest pro Person einen Unterordner an.": {
+    "Ordner antippen zum Öffnen. „Hier sichern“ wählt den angezeigten Ordner. Darin legt SwissPhotoSafe pro Person einen Unterordner an.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap a folder to open it. “Back up here” selects the folder shown. FotoNest creates a subfolder in it for each person."
+            "value": "Tap a folder to open it. “Back up here” selects the folder shown. SwissPhotoSafe creates a subfolder in it for each person."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca una carpeta para abrirla. «Guardar aquí» elige la carpeta mostrada. Dentro, FotoNest crea una subcarpeta por persona."
+            "value": "Toca una carpeta para abrirla. «Guardar aquí» elige la carpeta mostrada. Dentro, SwissPhotoSafe crea una subcarpeta por persona."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touchez un dossier pour l'ouvrir. « Sauvegarder ici » choisit le dossier affiché. FotoNest y crée un sous-dossier par personne."
+            "value": "Touchez un dossier pour l'ouvrir. « Sauvegarder ici » choisit le dossier affiché. SwissPhotoSafe y crée un sous-dossier par personne."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tocca una cartella per aprirla. «Salva qui» sceglie la cartella mostrata. Al suo interno FotoNest crea una sottocartella per persona."
+            "value": "Tocca una cartella per aprirla. «Salva qui» sceglie la cartella mostrata. Al suo interno SwissPhotoSafe crea una sottocartella per persona."
           }
         }
       }
@@ -7589,6 +7505,62 @@
         }
       }
     },
+    "Problem melden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report a problem"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informar de un problema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler un problème"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnala un problema"
+          }
+        }
+      }
+    },
+    "Problembericht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problem report"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe de problema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapport de problème"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnalazione di problema"
+          }
+        }
+      }
+    },
     "Prüfe %lld von %lld …": {
       "localizations": {
         "en": {
@@ -7869,30 +7841,30 @@
         }
       }
     },
-    "Seit %lld Tagen wurden keine Fotos auf das NAS gesichert. Öffne FotoNest zu Hause im WLAN.": {
+    "Seit %lld Tagen wurden keine Fotos auf das NAS gesichert. Öffne SwissPhotoSafe zu Hause im WLAN.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No photos have been backed up to the NAS for %lld days. Open FotoNest on your home Wi‑Fi."
+            "value": "No photos have been backed up to the NAS for %lld days. Open SwissPhotoSafe on your home Wi‑Fi."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hace %lld días que no se guardan fotos en el NAS. Abre FotoNest en la wifi de casa."
+            "value": "Hace %lld días que no se guardan fotos en el NAS. Abre SwissPhotoSafe en la wifi de casa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune photo n'a été sauvegardée sur le NAS depuis %lld jours. Ouvrez FotoNest sur le Wi‑Fi de la maison."
+            "value": "Aucune photo n'a été sauvegardée sur le NAS depuis %lld jours. Ouvrez SwissPhotoSafe sur le Wi‑Fi de la maison."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Da %lld giorni non vengono salvate foto sul NAS. Apri FotoNest nella Wi‑Fi di casa."
+            "value": "Da %lld giorni non vengono salvate foto sul NAS. Apri SwissPhotoSafe nella Wi‑Fi di casa."
           }
         }
       }
@@ -8121,30 +8093,30 @@
         }
       }
     },
-    "So wird deine FRITZ!Box zum Ziel für FotoNest. Dauert etwa 10 Minuten. Die Namen der Menüs können je nach FRITZ!OS-Version leicht abweichen.": {
+    "So wird deine FRITZ!Box zum Ziel für SwissPhotoSafe. Dauert etwa 10 Minuten. Die Namen der Menüs können je nach FRITZ!OS-Version leicht abweichen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "How to make your FRITZ!Box the destination for FotoNest. Takes about 10 minutes. Menu names may differ slightly depending on the FRITZ!OS version."
+            "value": "How to make your FRITZ!Box the destination for SwissPhotoSafe. Takes about 10 minutes. Menu names may differ slightly depending on the FRITZ!OS version."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Así conviertes tu FRITZ!Box en el destino de FotoNest. Tarda unos 10 minutos. Los nombres de los menús pueden variar algo según la versión de FRITZ!OS."
+            "value": "Así conviertes tu FRITZ!Box en el destino de SwissPhotoSafe. Tarda unos 10 minutos. Los nombres de los menús pueden variar algo según la versión de FRITZ!OS."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voici comment faire de votre FRITZ!Box la destination de FotoNest. Environ 10 minutes. Les noms des menus peuvent varier légèrement selon la version de FRITZ!OS."
+            "value": "Voici comment faire de votre FRITZ!Box la destination de SwissPhotoSafe. Environ 10 minutes. Les noms des menus peuvent varier légèrement selon la version de FRITZ!OS."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ecco come rendere la FRITZ!Box la destinazione di FotoNest. Richiede circa 10 minuti. I nomi dei menu possono variare leggermente a seconda della versione di FRITZ!OS."
+            "value": "Ecco come rendere la FRITZ!Box la destinazione di SwissPhotoSafe. Richiede circa 10 minuti. I nomi dei menu possono variare leggermente a seconda della versione di FRITZ!OS."
           }
         }
       }
@@ -8313,6 +8285,174 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lingua"
+          }
+        }
+      }
+    },
+    "SwissPhotoSafe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe"
+          }
+        }
+      }
+    },
+    "SwissPhotoSafe sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe backs up this iPhone's photos and videos to the NAS on your FRITZ!Box."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe guarda las fotos y vídeos de este iPhone en el NAS de tu FRITZ!Box."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe sauvegarde les photos et vidéos de cet iPhone sur le NAS de votre FRITZ!Box."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe salva le foto e i video di questo iPhone sul NAS della tua FRITZ!Box."
+          }
+        }
+      }
+    },
+    "SwissPhotoSafe sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter SwissPhotoSafe > Fotos „Voller Zugriff“ wählen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe only backs up the photos you have shared. For a complete backup, choose “Full Access” in iOS Settings under SwissPhotoSafe > Photos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe solo guarda las fotos que has compartido. Para una copia completa, elige «Acceso total» en Ajustes de iOS, en SwissPhotoSafe > Fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe ne sauvegarde que les photos que vous avez partagées. Pour une sauvegarde complète, choisissez « Accès complet » dans les Réglages iOS sous SwissPhotoSafe > Photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe salva solo le foto che hai condiviso. Per un backup completo scegli «Accesso completo» nelle Impostazioni di iOS in SwissPhotoSafe > Foto."
+          }
+        }
+      }
+    },
+    "SwissPhotoSafe verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) für den Zugriff auf das NAS. Beide stehen unter der GNU Lesser General Public License, Version 2.1. Den Quelltext gibt es unter github.com/amosavian/AMSMB2 und github.com/sahlberg/libsmb2.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe uses AMSMB2 (Amir Abbas Mousavian) and libsmb2 (Ronnie Sahlberg) to access the NAS. Both are licensed under the GNU Lesser General Public License, version 2.1. The source code is available at github.com/amosavian/AMSMB2 and github.com/sahlberg/libsmb2."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe usa AMSMB2 (Amir Abbas Mousavian) y libsmb2 (Ronnie Sahlberg) para acceder al NAS. Ambas tienen la licencia GNU Lesser General Public License, versión 2.1. El código fuente está en github.com/amosavian/AMSMB2 y github.com/sahlberg/libsmb2."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe utilise AMSMB2 (Amir Abbas Mousavian) et libsmb2 (Ronnie Sahlberg) pour accéder au NAS. Les deux sont sous licence GNU Lesser General Public License, version 2.1. Le code source est disponible sur github.com/amosavian/AMSMB2 et github.com/sahlberg/libsmb2."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe usa AMSMB2 (Amir Abbas Mousavian) e libsmb2 (Ronnie Sahlberg) per accedere al NAS. Entrambe sono rilasciate con licenza GNU Lesser General Public License, versione 2.1. Il codice sorgente è su github.com/amosavian/AMSMB2 e github.com/sahlberg/libsmb2."
+          }
+        }
+      }
+    },
+    "SwissPhotoSafe wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe is distributed through the App Store. Use of the app is governed by Apple’s standard licensed application end user licence agreement."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe se distribuye a través de la App Store. El uso de la app se rige por el contrato de licencia estándar de Apple para apps."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe est distribuée via l’App Store. Son utilisation est régie par le contrat de licence standard d’Apple pour les apps."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe è distribuita tramite l’App Store. L’uso dell’app è regolato dal contratto di licenza standard di Apple per le app."
+          }
+        }
+      }
+    },
+    "SwissPhotoSafe überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe only sends your photos to your own NAS. There are no accounts, no ads and no analytics."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe solo envía tus fotos a tu propio NAS. Sin cuentas, sin publicidad y sin análisis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe n'envoie vos photos qu'à votre propre NAS. Pas de compte, pas de publicité, pas d'analyse."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwissPhotoSafe invia le tue foto solo al tuo NAS. Nessun account, nessuna pubblicità e nessuna analisi."
           }
         }
       }
@@ -9549,58 +9689,58 @@
         }
       }
     },
-    "iOS hat die Frage nicht angezeigt. In den iOS-Einstellungen lässt sich das nicht ändern (dort steht nur „Privater Zugriff“), die Frage muss aus FotoNest kommen. So geht's: FotoNest in der App-Übersicht nach oben wegwischen, neu öffnen und nochmals „Zugriff erlauben“ tippen. Hilft das nicht: iPhone neu starten. Als letzte Möglichkeit FotoNest löschen und neu installieren (die NAS-Einstellungen musst du dann neu eintragen).": {
+    "iOS hat die Frage nicht angezeigt. In den iOS-Einstellungen lässt sich das nicht ändern (dort steht nur „Privater Zugriff“), die Frage muss aus SwissPhotoSafe kommen. So geht's: SwissPhotoSafe in der App-Übersicht nach oben wegwischen, neu öffnen und nochmals „Zugriff erlauben“ tippen. Hilft das nicht: iPhone neu starten. Als letzte Möglichkeit SwissPhotoSafe löschen und neu installieren (die NAS-Einstellungen musst du dann neu eintragen).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS did not show the prompt. This can't be changed in iOS Settings (it only shows “Private Access”); the prompt has to come from FotoNest. Here's how: swipe FotoNest up in the app switcher, open it again and tap “Allow access” once more. If that doesn't help: restart the iPhone. As a last resort, delete and reinstall FotoNest (you'll then need to enter the NAS settings again)."
+            "value": "iOS did not show the prompt. This can't be changed in iOS Settings (it only shows “Private Access”); the prompt has to come from SwissPhotoSafe. Here's how: swipe SwissPhotoSafe up in the app switcher, open it again and tap “Allow access” once more. If that doesn't help: restart the iPhone. As a last resort, delete and reinstall SwissPhotoSafe (you'll then need to enter the NAS settings again)."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS no mostró la pregunta. No se puede cambiar en Ajustes de iOS (allí solo aparece «Acceso privado»); la pregunta tiene que venir de FotoNest. Así se hace: cierra FotoNest deslizándola hacia arriba en el selector de apps, ábrela de nuevo y vuelve a tocar «Permitir acceso». Si no funciona: reinicia el iPhone. Como último recurso, elimina y reinstala FotoNest (tendrás que volver a introducir los ajustes del NAS)."
+            "value": "iOS no mostró la pregunta. No se puede cambiar en Ajustes de iOS (allí solo aparece «Acceso privado»); la pregunta tiene que venir de SwissPhotoSafe. Así se hace: cierra SwissPhotoSafe deslizándola hacia arriba en el selector de apps, ábrela de nuevo y vuelve a tocar «Permitir acceso». Si no funciona: reinicia el iPhone. Como último recurso, elimina y reinstala SwissPhotoSafe (tendrás que volver a introducir los ajustes del NAS)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS n'a pas affiché la demande. Cela ne peut pas être modifié dans les Réglages iOS (seul « Accès privé » y figure) ; la demande doit venir de FotoNest. Procédez ainsi : fermez FotoNest dans le sélecteur d'apps, rouvrez-la et touchez à nouveau « Autoriser l'accès ». Si cela ne suffit pas : redémarrez l'iPhone. En dernier recours, supprimez et réinstallez FotoNest (il faudra alors saisir à nouveau les réglages du NAS)."
+            "value": "iOS n'a pas affiché la demande. Cela ne peut pas être modifié dans les Réglages iOS (seul « Accès privé » y figure) ; la demande doit venir de SwissPhotoSafe. Procédez ainsi : fermez SwissPhotoSafe dans le sélecteur d'apps, rouvrez-la et touchez à nouveau « Autoriser l'accès ». Si cela ne suffit pas : redémarrez l'iPhone. En dernier recours, supprimez et réinstallez SwissPhotoSafe (il faudra alors saisir à nouveau les réglages du NAS)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS non ha mostrato la richiesta. Non si può cambiare nelle Impostazioni di iOS (lì compare solo «Accesso privato»); la richiesta deve arrivare da FotoNest. Ecco come: chiudi FotoNest scorrendo verso l'alto nel selettore app, riaprila e tocca di nuovo «Consenti accesso». Se non basta: riavvia l'iPhone. Come ultima possibilità elimina e reinstalla FotoNest (dovrai poi reinserire le impostazioni del NAS)."
+            "value": "iOS non ha mostrato la richiesta. Non si può cambiare nelle Impostazioni di iOS (lì compare solo «Accesso privato»); la richiesta deve arrivare da SwissPhotoSafe. Ecco come: chiudi SwissPhotoSafe scorrendo verso l'alto nel selettore app, riaprila e tocca di nuovo «Consenti accesso». Se non basta: riavvia l'iPhone. Come ultima possibilità elimina e reinstalla SwissPhotoSafe (dovrai poi reinserire le impostazioni del NAS)."
           }
         }
       }
     },
-    "iOS hat die Sicherung im Hintergrund angehalten. Sie geht automatisch weiter, sobald FotoNest wieder offen ist.": {
+    "iOS hat die Sicherung im Hintergrund angehalten. Sie geht automatisch weiter, sobald SwissPhotoSafe wieder offen ist.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS paused the backup in the background. It continues automatically as soon as FotoNest is open again."
+            "value": "iOS paused the backup in the background. It continues automatically as soon as SwissPhotoSafe is open again."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS ha pausado la copia en segundo plano. Continuará automáticamente en cuanto FotoNest vuelva a estar abierta."
+            "value": "iOS ha pausado la copia en segundo plano. Continuará automáticamente en cuanto SwissPhotoSafe vuelva a estar abierta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS a mis la sauvegarde en pause en arrière-plan. Elle reprend automatiquement dès que FotoNest est de nouveau ouvert."
+            "value": "iOS a mis la sauvegarde en pause en arrière-plan. Elle reprend automatiquement dès que SwissPhotoSafe est de nouveau ouvert."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS ha messo in pausa il backup in background. Riprende automaticamente appena FotoNest è di nuovo aperta."
+            "value": "iOS ha messo in pausa il backup in background. Riprende automaticamente appena SwissPhotoSafe è di nuovo aperta."
           }
         }
       }
@@ -9885,30 +10025,30 @@
         }
       }
     },
-    "„SMBv1 aktiv“ ausgeschaltet lassen (unsicher, FotoNest braucht es nicht).": {
+    "„SMBv1 aktiv“ ausgeschaltet lassen (unsicher, SwissPhotoSafe braucht es nicht).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leave “SMBv1 active” off (insecure, FotoNest doesn't need it)."
+            "value": "Leave “SMBv1 active” off (insecure, SwissPhotoSafe doesn't need it)."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deja desactivado «SMBv1 activo» (inseguro, FotoNest no lo necesita)."
+            "value": "Deja desactivado «SMBv1 activo» (inseguro, SwissPhotoSafe no lo necesita)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laissez « SMBv1 actif » désactivé (non sécurisé, FotoNest n'en a pas besoin)."
+            "value": "Laissez « SMBv1 actif » désactivé (non sécurisé, SwissPhotoSafe n'en a pas besoin)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lascia disattivato «SMBv1 attivo» (non sicuro, FotoNest non ne ha bisogno)."
+            "value": "Lascia disattivato «SMBv1 attivo» (non sicuro, SwissPhotoSafe non ne ha bisogno)."
           }
         }
       }
@@ -9941,30 +10081,30 @@
         }
       }
     },
-    "„Verbindung testen“ antippen. Der Test prüft auch, ob FotoNest schreiben darf, und misst die Geschwindigkeit.": {
+    "„Verbindung testen“ antippen. Der Test prüft auch, ob SwissPhotoSafe schreiben darf, und misst die Geschwindigkeit.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap “Test connection”. The test also checks whether FotoNest may write and measures the speed."
+            "value": "Tap “Test connection”. The test also checks whether SwissPhotoSafe may write and measures the speed."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca «Probar conexión». La prueba también comprueba si FotoNest puede escribir y mide la velocidad."
+            "value": "Toca «Probar conexión». La prueba también comprueba si SwissPhotoSafe puede escribir y mide la velocidad."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touchez « Tester la connexion ». Le test vérifie aussi que FotoNest peut écrire et mesure la vitesse."
+            "value": "Touchez « Tester la connexion ». Le test vérifie aussi que SwissPhotoSafe peut écrire et mesure la vitesse."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tocca «Prova connessione». Il test verifica anche se FotoNest può scrivere e misura la velocità."
+            "value": "Tocca «Prova connessione». Il test verifica anche se SwissPhotoSafe può scrivere e misura la velocità."
           }
         }
       }

@@ -35,6 +35,8 @@ final class SyncCoordinator {
     private(set) var lastSuccess: Date? = UserDefaults.standard.object(forKey: "lastSuccess") as? Date
     private(set) var lastMessage: String?
     private(set) var recentErrors: [QueueEntry] = []
+    /// Die letzte Sicherung ist ganz fehlgeschlagen (nicht nur einzelne Dateien).
+    private(set) var lastRunFailed = false
 
     var isRunning: Bool { phase != .idle }
 
@@ -201,7 +203,7 @@ final class SyncCoordinator {
             if scan.rangeChanged, let cutoff = range.cutoff() {
                 try await store.removeUnsentPhotos(createdBefore: cutoff)
             }
-            // Von FotoNest verkleinerte Kopien nicht sichern: das Original liegt schon auf dem NAS.
+            // Von SwissPhotoSafe verkleinerte Kopien nicht sichern: das Original liegt schon auf dem NAS.
             let copies = ShrunkCopies.load()
             let photoAssets = copies.isEmpty ? scan.assets : scan.assets.filter { !copies.contains($0.baseID) }
             try await engine.enqueue(photoAssets + extraAssets)
@@ -258,10 +260,14 @@ final class SyncCoordinator {
             parts.append(summary.failed == 1 ? String(localized: "1 Fehler") : String(localized: "\(summary.failed) Fehler"))
             if summary.stoppedEarly { parts.append(String(localized: "wird fortgesetzt")) }
             lastMessage = "\(trigger.title): " + parts.joined(separator: ", ")
+            lastRunFailed = false
+            Diagnostics.shared.note("Sicherung beendet: \(summary.uploaded) gesichert, \(summary.failed) Fehler")
             return true
         } catch SyncError.remoteUnavailable {
             await finish(remote)
             lastMessage = String(localized: "NAS nicht erreichbar. Bist du zu Hause im WLAN und ist die Fritzbox an? Es geht beim nächsten Mal dort weiter.")
+            lastRunFailed = true
+            Diagnostics.shared.note("Sicherung fehlgeschlagen: NAS nicht erreichbar")
             return false
         } catch is CancellationError {
             await finish(remote)
@@ -272,8 +278,28 @@ final class SyncCoordinator {
         } catch {
             await finish(remote)
             lastMessage = String(localized: "\(trigger.title) fehlgeschlagen: \(ErrorText.describe(error))")
+            lastRunFailed = true
+            Diagnostics.shared.note("Sicherung fehlgeschlagen: \(ErrorText.describe(error))")
             return false
         }
+    }
+
+    /// Zusammenfassung für einen Fehlerbericht. Ohne Dateinamen; wird beim Senden zusätzlich
+    /// von Adressen, Namen und Pfaden bereinigt.
+    var reportSummary: String {
+        let s = SyncSettings.load()
+        var lines = [
+            "Letzte Meldung: \(lastMessage ?? "-")",
+            "Warteschlange: \(stats.pending) offen, \(stats.done) gesichert, \(stats.failed) Fehler, \(stats.skipped) übersprungen",
+            "Einstellungen: Verschlüsselung \(s.encryptTransfer), nur beim Laden \(s.onlyWhileCharging), Live-Videos \(s.includeLiveVideos), Bearbeitungen \(s.includeEdits), Kontakte \(s.includeContacts)",
+            "Hintergrund möglich: \(BackgroundSync.backgroundTasksUsable), eingeschränkter Fotozugriff: \(PhotoLibrary.isLimited)",
+        ]
+        if let lastSuccess { lines.append("Letzte vollständige Sicherung: \(lastSuccess.formatted(.iso8601))") }
+        for entry in recentErrors.prefix(20) {
+            let ext = (entry.asset.originalFilename as NSString).pathExtension.lowercased()
+            lines.append("Fehler (\(ext.isEmpty ? "?" : ext), \(entry.attempts) Versuche): \(entry.lastError ?? "?")")
+        }
+        return lines.joined(separator: "\n")
     }
 
     // MARK: - Jetzt sichern
@@ -311,7 +337,7 @@ final class SyncCoordinator {
         let variants = settings.photoVariants
         let assets = await Task.detached { photos.descriptors(for: identifiers, variants: variants) }.value
         guard !assets.isEmpty else {
-            lastMessage = String(localized: "Die ausgewählten Fotos sind für FotoNest nicht freigegeben.")
+            lastMessage = String(localized: "Die ausgewählten Fotos sind für SwissPhotoSafe nicht freigegeben.")
             return
         }
         do {
@@ -436,7 +462,7 @@ final class SyncCoordinator {
         guard days > 0 else { return }
         let content = UNMutableNotificationContent()
         content.title = String(localized: "Fotos nicht gesichert")
-        content.body = String(localized: "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne FotoNest zu Hause im WLAN.")
+        content.body = String(localized: "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne SwissPhotoSafe zu Hause im WLAN.")
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(days * 24 * 60 * 60), repeats: false)
         center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }

@@ -21,7 +21,7 @@ final class Diagnostics: NSObject, MXMetricManagerSubscriber, @unchecked Sendabl
         let dir = (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                 appropriateFor: nil, create: true))
             ?? FileManager.default.temporaryDirectory
-        return dir.appendingPathComponent("FotoNest-Diagnose.txt")
+        return dir.appendingPathComponent("SwissPhotoSafe-Diagnose.txt")
     }()
 
     /// Name der Aufgabe, die beim letzten Mal nicht zu Ende kam (z. B. "Prüfung"), sonst nil.
@@ -156,12 +156,12 @@ struct LoggingRemoteStorage: RemoteStorage {
     }
     func setFileDate(_ date: Date, at path: String) async throws { try await base.setFileDate(date, at: path) }
     func sha256(at path: String) async throws -> String? {
-        Diagnostics.shared.note("NAS lesen: \(path)")
+        Diagnostics.shared.note("NAS lesen: Datei .\((path as NSString).pathExtension.lowercased())")
         let start = Date()
         let result = try await traced("Lesen \(path)") { try await base.sha256(at: path) }
         let seconds = Date().timeIntervalSince(start)
         if seconds >= 5 {
-            Diagnostics.shared.note("NAS gelesen in \(Int(seconds)) s: \(path)")
+            Diagnostics.shared.note("NAS gelesen in \(Int(seconds)) s")
         }
         return result
     }

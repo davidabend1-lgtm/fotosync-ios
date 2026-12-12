@@ -3,9 +3,33 @@
 # Für macOS (GitHub-Runner). AMSMB2 3.x baut unter Linux nicht, daher macOS.
 set -euo pipefail
 
-if ! brew list samba >/dev/null 2>&1; then
-  HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install samba >/dev/null
-fi
+# Homebrew baut auf Intel-Macs seit Ende 2026 aus dem Quelltext. Dabei scheitert das
+# Verlinken von Abhängigkeiten (z. B. Python) an Dateien des Runner-Images, und einzelne
+# Downloads brechen mit 429 ab. Darum: Abhängigkeiten einzeln mit --overwrite verlinken,
+# Downloads wiederholen und den ganzen Vorgang bis zu dreimal versuchen (fertig gebaute
+# Pakete bleiben dabei erhalten).
+export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_CURL_RETRIES=8 \
+       HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 HOMEBREW_NO_ENV_HINTS=1
+link_deps() {
+  local dep
+  for dep in $(brew deps --include-build samba 2>/dev/null); do
+    if brew list --versions "$dep" >/dev/null 2>&1; then
+      brew link --overwrite "$dep" >/dev/null 2>&1 || true
+    fi
+  done
+}
+attempt=1
+until brew list samba >/dev/null 2>&1; do
+  echo "Samba installieren, Versuch $attempt"
+  brew install --only-dependencies samba || true
+  link_deps
+  brew install --overwrite samba || true
+  if brew list samba >/dev/null 2>&1; then break; fi
+  if [ "$attempt" -ge 3 ]; then echo "::error::Samba liess sich nicht installieren"; exit 1; fi
+  attempt=$((attempt + 1))
+  sleep 60
+done
+brew link --overwrite samba >/dev/null 2>&1 || true
 SAMBA=$(brew --prefix samba)
 # Homebrew benennt smbd um (macOS hat ein eigenes /usr/sbin/smbd), daher suchen.
 find_tool() {

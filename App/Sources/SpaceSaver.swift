@@ -52,7 +52,7 @@ enum SpaceMedia: String, CaseIterable, Identifiable {
 
 }
 
-/// Kopien, die FotoNest selbst erstellt hat. Sie werden nicht noch einmal gesichert
+/// Kopien, die SwissPhotoSafe selbst erstellt hat. Sie werden nicht noch einmal gesichert
 /// (das Original liegt schon auf dem NAS) und nicht noch einmal verkleinert.
 enum ShrunkCopies {
     private static let key = "shrunkCopies"
@@ -197,7 +197,7 @@ final class SpaceSaverModel {
         }
     }
 
-    /// Löscht ohne Blick aufs NAS alles, was FotoNest laut eigener Liste fertig hochgeladen
+    /// Löscht ohne Blick aufs NAS alles, was SwissPhotoSafe laut eigener Liste fertig hochgeladen
     /// hat (alle Dateien des Fotos). Der Rest bleibt. iOS fragt vor dem Löschen nach.
     func startQuickDelete(onlyPicked: Bool = false) {
         guard !isBusy else { return }
@@ -231,7 +231,7 @@ final class SpaceSaverModel {
             }
             report = result
             guard !result.safeIDs.isEmpty else {
-                step = .failed(String(localized: "Keines der ausgewählten Fotos wurde von FotoNest gesichert. Es wurde nichts gelöscht."))
+                step = .failed(String(localized: "Keines der ausgewählten Fotos wurde von SwissPhotoSafe gesichert. Es wurde nichts gelöscht."))
                 return
             }
             step = .checked
@@ -315,18 +315,18 @@ final class SpaceSaverModel {
             // Prüfung derselben Fotos muss sie nicht noch einmal exportieren.
             let localChecksum: DeletionVerifier.LocalChecksum = { asset in
                 let log = Diagnostics.shared
-                log.note("Export: \(asset.originalFilename)")
+                log.note("Export: Datei .\((asset.originalFilename as NSString).pathExtension.lowercased())")
                 let url: URL
                 do {
                     url = try await library.exportOriginal(of: asset)
                 } catch {
-                    log.note("Export fehlgeschlagen: \(asset.originalFilename): \(error.localizedDescription)")
+                    log.note("Export fehlgeschlagen: Datei .\((asset.originalFilename as NSString).pathExtension.lowercased()): \(error.localizedDescription)")
                     throw error
                 }
                 defer { try? FileManager.default.removeItem(at: url) }
                 let size = (try FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.int64Value ?? 0
                 let print = Fingerprint(id: asset.id, size: size, sha256: try Checksum.sha256(of: url))
-                log.note("Prüfsumme lokal: \(asset.originalFilename), \(size / 1_048_576) MB")
+                log.note("Prüfsumme lokal: Datei .\((asset.originalFilename as NSString).pathExtension.lowercased()), \(size / 1_048_576) MB")
                 if asset.kind == .photo(variant: .original) { try? await store?.recordFingerprint(print) }
                 return print
             }
@@ -611,8 +611,8 @@ struct SpaceSaverView: View {
                      ? LocalizedStringKey("Gründlich: Jede Datei wird vom NAS zurückgelesen und Byte für Byte (SHA-256) mit dem iPhone verglichen. Das dauert etwa so lange wie das Sichern selbst.")
                      : LocalizedStringKey("Schnell: Verglichen werden nur Name und Grösse. Beschädigte Dateien auf dem NAS fallen so nicht auf."))
                 if Diagnostics.shared.hasLog {
-                    ShareLink(item: Diagnostics.shared.logURL) {
-                        Label("Diagnoseprotokoll teilen", systemImage: "square.and.arrow.up")
+                    ReportProblemButton {
+                        Label("Diagnoseprotokoll senden", systemImage: "envelope")
                             .font(.footnote)
                     }
                 }
@@ -641,11 +641,11 @@ struct SpaceSaverView: View {
 
             if interruptedRun != nil {
                 Section {
-                    Label("Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll teilen, damit der Fehler gefunden werden kann.",
+                    Label("Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll senden, damit der Fehler gefunden werden kann.",
                           systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(Theme.warning)
-                    ShareLink(item: Diagnostics.shared.logURL) {
-                        Label("Diagnoseprotokoll teilen", systemImage: "square.and.arrow.up")
+                    ReportProblemButton {
+                        Label("Diagnoseprotokoll senden", systemImage: "envelope")
                     }
                     Button("Ausblenden") {
                         Diagnostics.shared.clearInterrupted()
@@ -708,7 +708,7 @@ struct SpaceSaverView: View {
             Button("Löschen", role: .destructive) { model.startQuickDelete() }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Gelöscht wird, was FotoNest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
+            Text("Gelöscht wird, was SwissPhotoSafe laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
         }
         .alert("Kleinere Kopien erstellen?", isPresented: $confirmShrink) {
             Button("Ersetzen", role: .destructive) { Task { await model.perform(.shrink) } }

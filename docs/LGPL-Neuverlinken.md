@@ -1,8 +1,8 @@
-# FotoNest neu verlinken (LGPL 2.1)
+# SwissPhotoSafe neu verlinken (LGPL 2.1)
 
-FotoNest verwendet die Bibliotheken [AMSMB2](https://github.com/amosavian/AMSMB2) und [libsmb2](https://github.com/sahlberg/libsmb2). Beide stehen unter der GNU Lesser General Public License 2.1. Du darfst sie verändern und FotoNest mit deiner veränderten Fassung neu verlinken.
+SwissPhotoSafe verwendet die Bibliotheken [AMSMB2](https://github.com/amosavian/AMSMB2) und [libsmb2](https://github.com/sahlberg/libsmb2). Beide stehen unter der GNU Lesser General Public License 2.1. Du darfst sie verändern und SwissPhotoSafe mit deiner veränderten Fassung neu verlinken.
 
-Dieses Paket enthält dafür die Objektdateien (`objects/*.o`) von FotoNest ohne AMSMB2/libsmb2 sowie die Liste der gelinkten Dateien (`*.LinkFileList`).
+Dieses Paket enthält dafür die Objektdateien (`objects/*.o`) von SwissPhotoSafe ohne AMSMB2/libsmb2 sowie die Liste der gelinkten Dateien (`*.LinkFileList`).
 
 ## So geht's (macOS mit Xcode)
 
@@ -11,7 +11,7 @@ Dieses Paket enthält dafür die Objektdateien (`objects/*.o`) von FotoNest ohne
 3. Die Objektdateien aus `objects/` zusammen mit deiner Bibliothek und den iOS-Frameworks (`Photos`, `BackgroundTasks`, `Network`, `Security`, `UserNotifications`, `SwiftUI`) für `arm64-apple-ios26.0` linken.
 4. Das Ergebnis mit deinem eigenen Apple-Entwicklerzertifikat signieren und auf dein Gerät laden.
 
-Fragen: DavidAbend1@gmail.com
+Fragen: infoofficeswiss@gmail.com
 
 ## Für den Anbieter
 

@@ -113,7 +113,7 @@ final class SMBIntegrationTests: XCTestCase {
         await storage.disconnect()
     }
 
-    /// Grosse Videos prüfen darf den Speicher nicht füllen: Bei David belegten zwei
+    /// Grosse Videos prüfen darf den Speicher nicht füllen: In einem Test belegten zwei
     /// Videos 3 GB, bis iOS die App beendete. Hier: 300 MB dreimal lesen, der Speicher
     /// der App darf dabei kaum wachsen.
     func testRemoteChecksumOfLargeFileKeepsMemoryFlat() async throws {
@@ -179,11 +179,11 @@ final class SMBIntegrationTests: XCTestCase {
 
     func testFolderBrowsingAndCreation() async throws {
         let storage = SMBRemoteStorage(config: config)
-        try await storage.createDirectory(at: "\(root)/Fotos/David")
+        try await storage.createDirectory(at: "\(root)/Fotos/Anna")
         let top = try await storage.subfolders(of: root)
         XCTAssertEqual(top, ["Fotos"])
         let inner = try await storage.subfolders(of: "\(root)/Fotos")
-        XCTAssertEqual(inner, ["David"])
+        XCTAssertEqual(inner, ["Anna"])
         await storage.disconnect()
     }
 
@@ -195,7 +195,7 @@ final class SMBIntegrationTests: XCTestCase {
                                     originalFilename: "IMG_9088.MOV")
         let store = InMemoryQueueStore()
         let remote = SMBRemoteStorage(config: config)
-        let builder = RemotePathBuilder(root: root, owner: "David")
+        let builder = RemotePathBuilder(root: root, owner: "Anna")
         let engine = SyncEngine(store: store, remote: remote, exporter: CopyExporter(files: [asset.id: file]),
                                 pathBuilder: builder)
         try await engine.enqueue([asset])
@@ -226,7 +226,7 @@ final class SMBIntegrationTests: XCTestCase {
         let asset = AssetDescriptor(id: "VIDEO-2/L0/001", creationDate: Date(timeIntervalSince1970: 1_764_100_000),
                                     originalFilename: "IMG_0001.MOV")
         let store = InMemoryQueueStore()
-        let builder = RemotePathBuilder(root: root, owner: "David")
+        let builder = RemotePathBuilder(root: root, owner: "Anna")
         let exporter = CopyExporter(files: [asset.id: file])
 
         let remote1 = SMBRemoteStorage(config: config)
