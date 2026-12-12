@@ -455,6 +455,12 @@
   "fr": "Vérifier sur le NAS",
   "it": "Verifica sul NAS"
  },
+ "Auf dem anderen iPhone SwissPhotoSafe installieren, dann den QR-Code mit der Kamera scannen oder den Link antippen. Übernommen werden NAS-Adresse, Freigabe, Ordner und Ordnerart. Benutzer, Passwort und Name trägt jede Person selbst ein.": {
+  "en": "Install SwissPhotoSafe on the other iPhone, then scan the QR code with the Camera or tap the link. The NAS address, share, folder and folder style are taken over. Each person enters their own user, password and name.",
+  "es": "Instala SwissPhotoSafe en el otro iPhone y escanea el código QR con la cámara o toca el enlace. Se copian la dirección del NAS, el recurso compartido, la carpeta y el tipo de carpetas. Cada persona introduce su propio usuario, contraseña y nombre.",
+  "fr": "Installe SwissPhotoSafe sur l’autre iPhone, puis scanne le QR code avec l’appareil photo ou touche le lien. L’adresse du NAS, le partage, le dossier et le type de dossiers sont repris. Chaque personne saisit elle-même son utilisateur, son mot de passe et son nom.",
+  "it": "Installa SwissPhotoSafe sull’altro iPhone, poi scansiona il codice QR con la fotocamera o tocca il link. Vengono ripresi indirizzo del NAS, condivisione, cartella e tipo di cartelle. Ognuno inserisce da sé utente, password e nome."
+ },
  "Aus": {
   "en": "Off",
   "es": "Desactivado",
@@ -826,6 +832,30 @@
   "es": "Conecta una memoria USB o un disco duro USB a la FRITZ!Box, mejor en el puerto USB 3 azul.",
   "fr": "Branchez une clé USB ou un disque dur USB sur la FRITZ!Box, de préférence sur le port USB 3 bleu.",
   "it": "Collega una chiavetta USB o un disco rigido USB alla FRITZ!Box, meglio alla porta USB 3 blu."
+ },
+ "Einrichtung an Familie weitergeben": {
+  "en": "Share setup with family",
+  "es": "Compartir configuración con la familia",
+  "fr": "Partager la configuration avec la famille",
+  "it": "Condividi configurazione con la famiglia"
+ },
+ "Einrichtung weitergeben": {
+  "en": "Share setup",
+  "es": "Compartir configuración",
+  "fr": "Partager la configuration",
+  "it": "Condividi configurazione"
+ },
+ "Einrichtung übernehmen?": {
+  "en": "Apply setup?",
+  "es": "¿Aplicar configuración?",
+  "fr": "Reprendre la configuration ?",
+  "it": "Applicare la configurazione?"
+ },
+ "Einrichtung übernommen. Trag in den Einstellungen deinen FRITZ!Box-Benutzer, das Passwort und deinen Namen ein und tippe auf „Verbindung testen“.": {
+  "en": "Setup applied. In Settings, enter your FRITZ!Box user, password and name, then tap “Test connection”.",
+  "es": "Configuración aplicada. En Ajustes, introduce tu usuario de FRITZ!Box, la contraseña y tu nombre y toca «Probar conexión».",
+  "fr": "Configuration reprise. Dans les réglages, saisis ton utilisateur FRITZ!Box, le mot de passe et ton nom, puis touche « Tester la connexion ».",
+  "it": "Configurazione applicata. Nelle impostazioni inserisci il tuo utente FRITZ!Box, la password e il tuo nome, poi tocca «Prova connessione»."
  },
  "Einstellungen": {
   "en": "Settings",
@@ -1463,6 +1493,12 @@
   "fr": "Dernière année",
   "it": "Ultimo anno"
  },
+ "Link senden …": {
+  "en": "Send link …",
+  "es": "Enviar enlace …",
+  "fr": "Envoyer le lien …",
+  "it": "Invia link …"
+ },
  "Links unten „Ansicht: Erweitert“ einschalten, falls es angeboten wird.": {
   "en": "Turn on “View: Advanced” at the bottom left if it is offered.",
   "es": "Activa «Vista: avanzada» abajo a la izquierda si se ofrece.",
@@ -1763,6 +1799,12 @@
   "fr": "Licences open source",
   "it": "Licenze open source"
  },
+ "Ordner": {
+  "en": "Folder",
+  "es": "Carpeta",
+  "fr": "Dossier",
+  "it": "Cartella"
+ },
  "Ordner antippen zum Öffnen. „Hier sichern“ wählt den angezeigten Ordner. Darin legt SwissPhotoSafe pro Person einen Unterordner an.": {
   "en": "Tap a folder to open it. “Back up here” selects the folder shown. SwissPhotoSafe creates a subfolder in it for each person.",
   "es": "Toca una carpeta para abrirla. «Guardar aquí» elige la carpeta mostrada. Dentro, SwissPhotoSafe crea una subcarpeta por persona.",
@@ -1870,6 +1912,12 @@
   "es": "No se puede comprobar: %@",
   "fr": "Vérification impossible : %@",
   "it": "Verifica non possibile: %@"
+ },
+ "QR-Code mit der Einrichtung": {
+  "en": "QR code with the setup",
+  "es": "Código QR con la configuración",
+  "fr": "QR code avec la configuration",
+  "it": "Codice QR con la configurazione"
  },
  "Restzeit wird berechnet …": {
   "en": "Calculating time remaining …",
@@ -2303,6 +2351,12 @@
   "fr": "Préparation …",
   "it": "Preparazione …"
  },
+ "Wird weitergegeben": {
+  "en": "Shared",
+  "es": "Se comparte",
+  "fr": "Transmis",
+  "it": "Viene condiviso"
+ },
  "Wähle Fotos und Videos aus, die wieder in die Fotos-App sollen. Live Photos kommen als Live Photos zurück. Was noch auf dem iPhone ist, ist markiert.": {
   "en": "Choose the photos and videos that should go back into the Photos app. Live Photos come back as Live Photos. Items still on the iPhone are marked.",
   "es": "Elige las fotos y vídeos que deben volver a la app Fotos. Las Live Photos vuelven como Live Photos. Lo que sigue en el iPhone está marcado.",
@@ -2458,6 +2512,18 @@
   "es": "Abre la app y guarda las fotos y vídeos nuevos en tu NAS.",
   "fr": "Ouvre l’app et sauvegarde les nouvelles photos et vidéos sur ton NAS.",
   "it": "Apre l’app e salva le nuove foto e i nuovi video sul tuo NAS."
+ },
+ "Übernehmen": {
+  "en": "Apply",
+  "es": "Aplicar",
+  "fr": "Appliquer",
+  "it": "Applica"
+ },
+ "Übernimm die Einrichtung nur, wenn sie von jemandem aus deiner Familie kommt und die Adresse zu eurem NAS passt. Dein Passwort wird nicht übertragen.": {
+  "en": "Only apply the setup if it comes from someone in your family and the address matches your NAS. Your password is not transferred.",
+  "es": "Aplica la configuración solo si viene de alguien de tu familia y la dirección corresponde a vuestro NAS. Tu contraseña no se transmite.",
+  "fr": "N’accepte la configuration que si elle vient de quelqu’un de ta famille et que l’adresse correspond à votre NAS. Ton mot de passe n’est pas transmis.",
+  "it": "Applica la configurazione solo se viene da qualcuno della tua famiglia e l’indirizzo corrisponde al vostro NAS. La tua password non viene trasmessa."
  },
  "„Anmeldung fehlgeschlagen“": {
   "en": "“Login failed”",

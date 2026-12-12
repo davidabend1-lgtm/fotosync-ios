@@ -202,6 +202,14 @@ struct SettingsView: View {
                         Label("Anleitung: FRITZ!Box einrichten", systemImage: "book.pages")
                     }
                     NavigationLink {
+                        let s = settings.normalized()
+                        SetupShareView(link: SetupLink(host: s.host, share: s.share, rootFolder: s.rootFolder,
+                                                       monthStyle: s.monthFolderStyle, encrypt: s.encryptTransfer))
+                    } label: {
+                        Label("Einrichtung an Familie weitergeben", systemImage: "qrcode")
+                    }
+                    .disabled(settings.host.isEmpty || settings.share.isEmpty || settings.addressProblem != nil)
+                    NavigationLink {
                         ShortcutsGuideView()
                     } label: {
                         Label("Kurzbefehle, Siri und Kontrollzentrum", systemImage: "square.grid.2x2")
