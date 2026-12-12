@@ -35,6 +35,12 @@
   "fr": "%lld %%",
   "it": "%lld %%"
  },
+ "%lld Alben": {
+  "en": "%lld albums",
+  "es": "%lld álbumes",
+  "fr": "%lld albums",
+  "it": "%lld album"
+ },
  "%lld Dateien auf dem NAS sind gleich gross, haben aber einen anderen Inhalt. Diese Fotos bleiben auf dem iPhone.": {
   "en": "%lld files on the NAS have the same size but different content. These photos stay on the iPhone.",
   "es": "%lld archivos del NAS tienen el mismo tamaño pero otro contenido. Estas fotos se quedan en el iPhone.",
@@ -173,6 +179,12 @@
   "fr": "%lld. %@",
   "it": "%lld. %@"
  },
+ "1 Album": {
+  "en": "1 album",
+  "es": "1 álbum",
+  "fr": "1 album",
+  "it": "1 album"
+ },
  "1 Datei mit Fehler": {
   "en": "1 file with an error",
   "es": "1 archivo con error",
@@ -232,6 +244,24 @@
   "es": "Dirección: fritz.nas (si no funciona, usa la dirección IP de la FRITZ!Box, normalmente 192.168.178.1).",
   "fr": "Adresse : fritz.nas (si cela ne fonctionne pas, utilisez l'adresse IP de la FRITZ!Box, généralement 192.168.178.1).",
   "it": "Indirizzo: fritz.nas (se non funziona, usa l'indirizzo IP della FRITZ!Box, di solito 192.168.178.1)."
+ },
+ "Alben": {
+  "en": "Albums",
+  "es": "Álbumes",
+  "fr": "Albums",
+  "it": "Album"
+ },
+ "Alben und Filter": {
+  "en": "Albums and filters",
+  "es": "Álbumes y filtros",
+  "fr": "Albums et filtres",
+  "it": "Album e filtri"
+ },
+ "Alle": {
+  "en": "All",
+  "es": "Todo",
+  "fr": "Tout",
+  "it": "Tutto"
  },
  "Alle %lld Monate": {
   "en": "Every %lld months",
@@ -395,6 +425,12 @@
   "fr": "Masquer",
   "it": "Nascondi"
  },
+ "Ausgeblendete Fotos auslassen": {
+  "en": "Skip hidden photos",
+  "es": "Omitir fotos ocultas",
+  "fr": "Ignorer les photos masquées",
+  "it": "Escludi foto nascoste"
+ },
  "Auswahl aufheben": {
   "en": "Deselect",
   "es": "Deseleccionar",
@@ -514,6 +550,12 @@
   "es": "Capturas de pantalla",
   "fr": "Captures d’écran",
   "it": "Screenshot"
+ },
+ "Bildschirmfotos auslassen": {
+  "en": "Skip screenshots",
+  "es": "Omitir capturas de pantalla",
+  "fr": "Ignorer les captures d’écran",
+  "it": "Escludi screenshot"
  },
  "Bitte beschreibe kurz, was passiert ist:": {
   "en": "Please briefly describe what happened:",
@@ -983,6 +1025,12 @@
   "fr": "Pour beaucoup de photos et vidéos, prenez un disque dur ; une clé est vite pleine et lente.",
   "it": "Per molte foto e video usa un disco rigido; una chiavetta si riempie presto ed è lenta."
  },
+ "Ganze Mediathek": {
+  "en": "Entire library",
+  "es": "Toda la fototeca",
+  "fr": "Toute la photothèque",
+  "it": "Intera libreria"
+ },
  "Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.": {
   "en": "Only items that are completely on the NAS (file present, same size) are deleted. Everything else stays on the iPhone. Note: photos in a shared iCloud library also disappear for the other participants.",
   "es": "Solo se elimina lo que está completo en el NAS (archivo presente, mismo tamaño). Lo demás se queda en el iPhone. Atención: las fotos de una fototeca compartida de iCloud también desaparecen para los demás participantes.",
@@ -1156,6 +1204,12 @@
   "es": "Sin acceso a las fotos. Permítelo en Ajustes.",
   "fr": "Pas d'accès aux photos. Veuillez l'autoriser dans les Réglages.",
   "it": "Nessun accesso alle foto. Consentilo nelle Impostazioni."
+ },
+ "Keine Alben gefunden.": {
+  "en": "No albums found.",
+  "es": "No se han encontrado álbumes.",
+  "fr": "Aucun album trouvé.",
+  "it": "Nessun album trovato."
  },
  "Keine Cloud. Nichts wird auf dem NAS gelöscht.": {
   "en": "No cloud. Nothing is deleted on the NAS.",
@@ -1397,6 +1451,12 @@
   "fr": "Analyse de la photothèque …",
   "it": "Analisi della libreria …"
  },
+ "Mit gewählten Alben werden nur deren Fotos gesichert. Schon gesicherte Fotos bleiben auf dem NAS. Noch nicht gesicherte, die nicht mehr dazugehören, werden beim nächsten Lauf aus der Warteschlange genommen.": {
+  "en": "With albums selected, only their photos are backed up. Photos already backed up stay on the NAS. Photos not yet backed up that no longer match are removed from the queue on the next run.",
+  "es": "Con álbumes elegidos, solo se guardan sus fotos. Las fotos ya guardadas se quedan en el NAS. Las que aún no se han guardado y ya no coinciden salen de la cola en la próxima copia.",
+  "fr": "Avec des albums choisis, seules leurs photos sont sauvegardées. Les photos déjà sauvegardées restent sur le NAS. Celles pas encore sauvegardées qui ne correspondent plus sont retirées de la file au prochain passage.",
+  "it": "Con album scelti, vengono salvate solo le loro foto. Le foto già salvate restano sul NAS. Quelle non ancora salvate che non corrispondono più vengono tolte dalla coda al prossimo backup."
+ },
  "Mit „Ordner auf dem NAS wählen“ den Zielordner aussuchen, z. B. einen Ordner auf der Festplatte.": {
   "en": "Use “Choose folder on NAS” to pick the target folder, e.g. a folder on the hard drive.",
   "es": "Con «Elegir carpeta en el NAS» selecciona la carpeta de destino, p. ej. una carpeta en el disco duro.",
@@ -1558,6 +1618,12 @@
   "es": "Pendientes",
   "fr": "En attente",
   "it": "In attesa"
+ },
+ "Ohne Namen": {
+  "en": "Untitled",
+  "es": "Sin nombre",
+  "fr": "Sans nom",
+  "it": "Senza nome"
  },
  "Ohne Prüfung löschen": {
   "en": "Delete without checking",
@@ -2051,6 +2117,12 @@
   "fr": "Copier la version",
   "it": "Copia versione"
  },
+ "Von Hand mit „Fotos auswählen“ gewählte Fotos werden immer gesichert.": {
+  "en": "Photos you pick with “Choose photos” are always backed up.",
+  "es": "Las fotos elegidas con «Elegir fotos» se guardan siempre.",
+  "fr": "Les photos choisies avec « Choisir des photos » sont toujours sauvegardées.",
+  "it": "Le foto scelte con «Scegli foto» vengono sempre salvate."
+ },
  "Vorname": {
   "en": "First name",
   "es": "Nombre",
@@ -2068,6 +2140,12 @@
   "es": "Modo Despierto: la pantalla se oscurece, el iPhone no se bloquea y la copia sigue. Ideal por la noche con el cargador.",
   "fr": "Mode Éveil : l'écran s'assombrit, l'iPhone ne se verrouille pas et la sauvegarde continue. Idéal la nuit sur le chargeur.",
   "it": "Modalità Veglia: lo schermo si scurisce, l'iPhone non si blocca e il backup continua. Ideale di notte sotto carica."
+ },
+ "Was": {
+  "en": "What",
+  "es": "Qué",
+  "fr": "Quoi",
+  "it": "Cosa"
  },
  "Was soll passieren?": {
   "en": "What should happen?",
@@ -2212,6 +2290,12 @@
   "es": "Abrir Ajustes de iOS",
   "fr": "Ouvrir les Réglages iOS",
   "it": "Apri Impostazioni di iOS"
+ },
+ "mit Ausnahmen": {
+  "en": "with exceptions",
+  "es": "con excepciones",
+  "fr": "avec exceptions",
+  "it": "con eccezioni"
  },
  "noch ca. %lld Min.": {
   "en": "about %lld min left",

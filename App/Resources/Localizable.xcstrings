@@ -169,6 +169,34 @@
         }
       }
     },
+    "%lld Alben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld albums"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld álbumes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld albums"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld album"
+          }
+        }
+      }
+    },
     "%lld Dateien auf dem NAS sind gleich gross, haben aber einen anderen Inhalt. Diese Fotos bleiben auf dem iPhone.": {
       "localizations": {
         "en": {
@@ -813,6 +841,34 @@
         }
       }
     },
+    "1 Album": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 album"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 álbum"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 album"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 album"
+          }
+        }
+      }
+    },
     "1 Datei mit Fehler": {
       "localizations": {
         "en": {
@@ -1089,6 +1145,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indirizzo: fritz.nas (se non funziona, usa l'indirizzo IP della FRITZ!Box, di solito 192.168.178.1)."
+          }
+        }
+      }
+    },
+    "Alben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbumes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album"
+          }
+        }
+      }
+    },
+    "Alben und Filter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums and filters"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Álbumes y filtros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums et filtres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album e filtri"
+          }
+        }
+      }
+    },
+    "Alle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto"
           }
         }
       }
@@ -1849,6 +1989,34 @@
         }
       }
     },
+    "Ausgeblendete Fotos auslassen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip hidden photos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir fotos ocultas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les photos masquées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escludi foto nascoste"
+          }
+        }
+      }
+    },
     "Auswahl aufheben": {
       "localizations": {
         "en": {
@@ -2405,6 +2573,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Screenshot"
+          }
+        }
+      }
+    },
+    "Bildschirmfotos auslassen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip screenshots"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir capturas de pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les captures d’écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escludi screenshot"
           }
         }
       }
@@ -4593,6 +4789,34 @@
         }
       }
     },
+    "Ganze Mediathek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entire library"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda la fototeca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toute la photothèque"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intera libreria"
+          }
+        }
+      }
+    },
     "Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.": {
       "localizations": {
         "en": {
@@ -5401,6 +5625,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessun accesso alle foto. Consentilo nelle Impostazioni."
+          }
+        }
+      }
+    },
+    "Keine Alben gefunden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No albums found."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han encontrado álbumes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun album trouvé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun album trovato."
           }
         }
       }
@@ -6525,6 +6777,34 @@
         }
       }
     },
+    "Mit gewählten Alben werden nur deren Fotos gesichert. Schon gesicherte Fotos bleiben auf dem NAS. Noch nicht gesicherte, die nicht mehr dazugehören, werden beim nächsten Lauf aus der Warteschlange genommen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With albums selected, only their photos are backed up. Photos already backed up stay on the NAS. Photos not yet backed up that no longer match are removed from the queue on the next run."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con álbumes elegidos, solo se guardan sus fotos. Las fotos ya guardadas se quedan en el NAS. Las que aún no se han guardado y ya no coinciden salen de la cola en la próxima copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec des albums choisis, seules leurs photos sont sauvegardées. Les photos déjà sauvegardées restent sur le NAS. Celles pas encore sauvegardées qui ne correspondent plus sont retirées de la file au prochain passage."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con album scelti, vengono salvate solo le loro foto. Le foto già salvate restano sul NAS. Quelle non ancora salvate che non corrispondono più vengono tolte dalla coda al prossimo backup."
+          }
+        }
+      }
+    },
     "Mit „Ordner auf dem NAS wählen“ den Zielordner aussuchen, z. B. einen Ordner auf der Festplatte.": {
       "localizations": {
         "en": {
@@ -7277,6 +7557,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "In attesa"
+          }
+        }
+      }
+    },
+    "Ohne Namen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untitled"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin nombre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans nom"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza nome"
           }
         }
       }
@@ -9577,6 +9885,34 @@
         }
       }
     },
+    "Von Hand mit „Fotos auswählen“ gewählte Fotos werden immer gesichert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos you pick with “Choose photos” are always backed up."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos elegidas con «Elegir fotos» se guardan siempre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les photos choisies avec « Choisir des photos » sont toujours sauvegardées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le foto scelte con «Scegli foto» vengono sempre salvate."
+          }
+        }
+      }
+    },
     "Vorname": {
       "localizations": {
         "en": {
@@ -9657,6 +9993,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modalità Veglia: lo schermo si scurisce, l'iPhone non si blocca e il backup continua. Ideale di notte sotto carica."
+          }
+        }
+      }
+    },
+    "Was": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quoi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa"
           }
         }
       }
@@ -10329,6 +10693,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apri Impostazioni di iOS"
+          }
+        }
+      }
+    },
+    "mit Ausnahmen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "with exceptions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "con excepciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "avec exceptions"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "con eccezioni"
           }
         }
       }

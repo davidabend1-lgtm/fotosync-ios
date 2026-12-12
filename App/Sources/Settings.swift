@@ -31,6 +31,8 @@ struct SyncSettings: Equatable, Sendable {
     var includeContacts = false
     /// Nur Fotos eines Zeitraums sichern (nach Aufnahmedatum).
     var photoRange = PhotoRange.all
+    /// Nur bestimmte Alben, nur Fotos oder Videos, ohne Bildschirmfotos usw.
+    var photoFilter = PhotoFilter.everything
     /// Bildschirm bleibt an, solange „Jetzt sichern“ im Vordergrund läuft.
     var keepScreenOnDuringBackup = true
     /// SMB3-Verschlüsselung. Aus = schneller, weil die FRITZ!Box nicht entschlüsseln muss;
@@ -116,6 +118,7 @@ struct SyncSettings: Equatable, Sendable {
         static let keepScreenOn = "keepScreenOnDuringBackup"
         static let encrypt = "encryptTransfer"
         static let photoRange = "photoRange"
+        static let photoFilter = "photoFilter"
         static let monthStyle = "monthFolderStyle"
     }
 
@@ -160,6 +163,7 @@ struct SyncSettings: Equatable, Sendable {
         if let range = defaults.string(forKey: Key.photoRange).flatMap(PhotoRange.init(rawValue:)) {
             s.photoRange = range
         }
+        s.photoFilter = PhotoFilter.decode(defaults.data(forKey: Key.photoFilter))
         if let style = defaults.string(forKey: Key.monthStyle).flatMap(MonthFolderStyle.init(rawValue:)) {
             s.monthFolderStyle = style
         }
@@ -206,6 +210,7 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(keepScreenOnDuringBackup, forKey: Key.keepScreenOn)
         defaults.set(encryptTransfer, forKey: Key.encrypt)
         defaults.set(photoRange.rawValue, forKey: Key.photoRange)
+        defaults.set(photoFilter.encoded(), forKey: Key.photoFilter)
         defaults.set(monthFolderStyle.rawValue, forKey: Key.monthStyle)
     }
 

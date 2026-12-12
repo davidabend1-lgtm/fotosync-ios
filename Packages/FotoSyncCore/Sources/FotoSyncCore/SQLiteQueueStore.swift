@@ -137,6 +137,41 @@ public actor SQLiteQueueStore: QueueStore {
         return Int(sqlite3_changes(db))
     }
 
+    /// Entfernt noch nicht gesicherte Fotos (offen oder mit Fehler), deren Foto nicht in
+    /// `allowed` (PhotoKit-IDs ohne Zusatz) steht, z. B. wenn nur noch bestimmte Alben
+    /// gesichert werden. Dateien aus Ordnern und Kontakte bleiben.
+    @discardableResult
+    public func removeUnsentPhotos(notIn allowed: Set<String>) async throws -> Int {
+        let select = try prepare("""
+            SELECT id FROM entries WHERE state IN (0, 3)
+            AND id NOT LIKE 'file:%' AND id NOT LIKE 'contacts:%'
+            """)
+        var drop: [String] = []
+        while sqlite3_step(select) == SQLITE_ROW {
+            guard let c = sqlite3_column_text(select, 0) else { continue }
+            let id = String(cString: c)
+            let base = AssetDescriptor(id: id, creationDate: Date(), originalFilename: "").baseID
+            if !allowed.contains(base) { drop.append(id) }
+        }
+        sqlite3_finalize(select)
+        guard !drop.isEmpty else { return 0 }
+        let delete = try prepare("DELETE FROM entries WHERE id = ?")
+        defer { sqlite3_finalize(delete) }
+        try Self.exec(db, "BEGIN")
+        do {
+            for id in drop {
+                sqlite3_reset(delete)
+                sqlite3_bind_text(delete, 1, id, -1, Self.transient)
+                try step(delete)
+            }
+            try Self.exec(db, "COMMIT")
+        } catch {
+            try? Self.exec(db, "ROLLBACK")
+            throw error
+        }
+        return drop.count
+    }
+
     public func stats() async throws -> QueueStats {
         let stmt = try prepare("SELECT state, COUNT(*) FROM entries GROUP BY state")
         defer { sqlite3_finalize(stmt) }

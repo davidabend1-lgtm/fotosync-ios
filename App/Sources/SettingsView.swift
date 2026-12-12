@@ -108,6 +108,15 @@ struct SettingsView: View {
                     } label: {
                         Label("Fotos und Videos (Originale)", systemImage: "photo.on.rectangle")
                     }
+                    NavigationLink {
+                        PhotoFilterView(filter: $settings.photoFilter)
+                    } label: {
+                        LabeledContent {
+                            Text(PhotoFilterView.summary(settings.photoFilter))
+                        } label: {
+                            Label("Alben und Filter", systemImage: "line.3.horizontal.decrease.circle")
+                        }
+                    }
                     Toggle(isOn: $settings.includeLiveVideos) {
                         Label("Live-Photo-Videos", systemImage: "livephoto")
                     }

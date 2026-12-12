@@ -189,9 +189,10 @@ final class SyncCoordinator {
             let known = try await store.allIdentifiers()
             let variants = settings.photoVariants
             let range = settings.photoRange
+            let filter = settings.photoFilter
             let includeContacts = settings.includeContacts
             let (scan, extraAssets, problems) = try await Task.detached {
-                let scan = try photos.newAssets(known: known, variants: variants, range: range)
+                let scan = try photos.newAssets(known: known, variants: variants, range: range, filter: filter)
                 let files = FolderSources.newFiles(known: known)
                 var extras = files.assets
                 if includeContacts, let contacts = ContactsBackup.newEntry(known: known) {
@@ -202,6 +203,10 @@ final class SyncCoordinator {
             // Zeitraum verkleinert: ältere, noch nicht gesicherte Fotos fallen heraus.
             if scan.rangeChanged, let cutoff = range.cutoff() {
                 try await store.removeUnsentPhotos(createdBefore: cutoff)
+            }
+            // Filter geändert (z. B. nur noch ein Album): andere, noch nicht gesicherte fallen heraus.
+            if let matching = scan.matchingAfterFilterChange {
+                try await store.removeUnsentPhotos(notIn: matching)
             }
             // Von SwissPhotoSafe verkleinerte Kopien nicht sichern: das Original liegt schon auf dem NAS.
             let copies = ShrunkCopies.load()
