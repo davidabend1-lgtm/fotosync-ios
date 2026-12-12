@@ -253,6 +253,34 @@
         }
       }
     },
+    "%lld Dateien warten noch.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld files are still waiting."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan %lld archivos pendientes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers sont encore en attente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file sono ancora in attesa."
+          }
+        }
+      }
+    },
     "%lld Fehler": {
       "localizations": {
         "en": {
@@ -841,6 +869,34 @@
         }
       }
     },
+    "1 Datei wartet noch.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file is still waiting."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queda 1 archivo pendiente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fichier est encore en attente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file è ancora in attesa."
+          }
+        }
+      }
+    },
     "1 Fehler": {
       "localizations": {
         "en": {
@@ -1233,6 +1289,34 @@
         }
       }
     },
+    "Alles gesichert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is backed up."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo está guardado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est sauvegardé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto è salvato."
+          }
+        }
+      }
+    },
     "Allgemein": {
       "localizations": {
         "en": {
@@ -1257,6 +1341,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Generali"
+          }
+        }
+      }
+    },
+    "Als Aktion „Fotos jetzt sichern“ von SwissPhotoSafe hinzufügen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the SwissPhotoSafe action “Back up photos now”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade la acción de SwissPhotoSafe «Guardar fotos ahora»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute l’action SwissPhotoSafe « Sauvegarder les photos maintenant »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi l’azione di SwissPhotoSafe «Salva le foto ora»."
           }
         }
       }
@@ -1597,6 +1709,34 @@
         }
       }
     },
+    "Auf dem Homescreen lange drücken, „Bearbeiten“, „Widget hinzufügen“ und SwissPhotoSafe wählen. Das Widget gibt es auch für den Sperrbildschirm.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long-press the Home Screen, tap “Edit”, “Add Widget” and choose SwissPhotoSafe. The widget is also available for the Lock Screen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsada la pantalla de inicio, toca «Editar», «Añadir widget» y elige SwissPhotoSafe. El widget también está disponible para la pantalla bloqueada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuie longuement sur l’écran d’accueil, touche « Modifier », « Ajouter un widget » et choisis SwissPhotoSafe. Le widget existe aussi pour l’écran verrouillé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuto sulla schermata Home, tocca «Modifica», «Aggiungi widget» e scegli SwissPhotoSafe. Il widget è disponibile anche per la schermata di blocco."
+          }
+        }
+      }
+    },
     "Auf dem NAS ist kein Platz mehr frei.": {
       "localizations": {
         "en": {
@@ -1873,6 +2013,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seleziona"
+          }
+        }
+      }
+    },
+    "Automatisch beim Heimkommen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatically when you get home"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automáticamente al llegar a casa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatiquement en rentrant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automaticamente al rientro a casa"
           }
         }
       }
@@ -3193,6 +3361,34 @@
         }
       }
     },
+    "Ein Tippen öffnet die App und sichert neue Fotos und Videos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One tap opens the app and backs up new photos and videos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un toque abre la app y guarda las fotos y vídeos nuevos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un toucher ouvre l’app et sauvegarde les nouvelles photos et vidéos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un tocco apre l’app e salva le nuove foto e i nuovi video."
+          }
+        }
+      }
+    },
     "Einen Namen (z. B. „fotos“) und ein langes Kennwort vergeben. Jedes Familienmitglied kann denselben Benutzer nehmen, die Ordner trennt SwissPhotoSafe selbst.": {
       "localizations": {
         "en": {
@@ -3973,6 +4169,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scegli foto"
+          }
+        }
+      }
+    },
+    "Fotos jetzt sichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up photos now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar fotos ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarder les photos maintenant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva le foto ora"
           }
         }
       }
@@ -5573,6 +5797,62 @@
         }
       }
     },
+    "Kontrollzentrum und Widget": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control Center and widget"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro de control y widget"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centre de contrôle et widget"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro di Controllo e widget"
+          }
+        }
+      }
+    },
+    "Kontrollzentrum öffnen, oben links „+“ antippen, „Steuerelement hinzufügen“ und „Fotos sichern“ wählen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Control Center, tap “+” at the top left, then “Add a Control” and choose “Back up photos”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el centro de control, toca «+» arriba a la izquierda, luego «Añadir un control» y elige «Guardar fotos»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre le centre de contrôle, touche « + » en haut à gauche, puis « Ajouter une commande » et choisis « Sauvegarder les photos »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri il Centro di Controllo, tocca «+» in alto a sinistra, poi «Aggiungi un controllo» e scegli «Salva foto»."
+          }
+        }
+      }
+    },
     "Kopiert": {
       "localizations": {
         "en": {
@@ -5625,6 +5905,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tocca il cerchio per selezionare l’intero anno. Tocca l’anno per vedere le foto e sceglierne alcune."
+          }
+        }
+      }
+    },
+    "Kurzbefehle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comandi rapidi"
+          }
+        }
+      }
+    },
+    "Kurzbefehle, Siri und Kontrollzentrum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcuts, Siri and Control Center"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos, Siri y centro de control"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcis, Siri et centre de contrôle"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comandi rapidi, Siri e Centro di Controllo"
+          }
+        }
+      }
+    },
+    "Kurzbefehle-App öffnen, unten „Automation“ und dann „+“ antippen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the Shortcuts app, tap “Automation” at the bottom, then “+”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la app Atajos, toca «Automatización» abajo y luego «+»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre l’app Raccourcis, touche « Automatisation » en bas, puis « + »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri l’app Comandi Rapidi, tocca «Automazione» in basso e poi «+»."
           }
         }
       }
@@ -6665,6 +7029,34 @@
         }
       }
     },
+    "Noch keine vollständige Sicherung.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No complete backup yet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay ninguna copia completa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune sauvegarde complète pour l’instant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessun backup completo."
+          }
+        }
+      }
+    },
     "Noch keiner. iOS startet ihn meist erst nach ein paar Nächten.": {
       "localizations": {
         "en": {
@@ -7673,6 +8065,62 @@
         }
       }
     },
+    "Sag z. B. „Fotos sichern mit SwissPhotoSafe“ oder „Sicherungsstatus von SwissPhotoSafe“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For example, say “Back up photos with SwissPhotoSafe” or “SwissPhotoSafe backup status”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di por ejemplo «Guardar fotos con SwissPhotoSafe» o «Estado de la copia de SwissPhotoSafe»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dis par exemple « Sauvegarder les photos avec SwissPhotoSafe » ou « État de la sauvegarde SwissPhotoSafe »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di’ ad esempio «Salva le foto con SwissPhotoSafe» o «Stato del backup di SwissPhotoSafe»."
+          }
+        }
+      }
+    },
+    "Sagt, wann zuletzt vollständig gesichert wurde und wie viele Dateien noch warten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells you when the last complete backup was and how many files are still waiting."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indica cuándo se hizo la última copia completa y cuántos archivos quedan pendientes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indique la date de la dernière sauvegarde complète et le nombre de fichiers en attente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indica quando è stato fatto l’ultimo backup completo e quanti file sono ancora in attesa."
+          }
+        }
+      }
+    },
     "Schnell (ohne Verschlüsselung)": {
       "localizations": {
         "en": {
@@ -8089,6 +8537,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backup solo con l'app aperta"
+          }
+        }
+      }
+    },
+    "Sicherungsstatus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup status"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado de la copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État de la sauvegarde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato del backup"
+          }
+        }
+      }
+    },
+    "Siri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
           }
         }
       }
@@ -8537,6 +9041,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tocca per uscire dalla modalità Veglia"
+          }
+        }
+      }
+    },
+    "Tippen, um jetzt zu sichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to back up now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para guardar ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche pour sauvegarder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca per salvare ora"
           }
         }
       }
@@ -9605,6 +10137,34 @@
         }
       }
     },
+    "Zuletzt vollständig gesichert: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last complete backup: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última copia completa: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière sauvegarde complète : %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo backup completo: %@."
+          }
+        }
+      }
+    },
     "fritz.nas": {
       "localizations": {
         "en": {
@@ -9969,6 +10529,34 @@
         }
       }
     },
+    "Öffnet die App und sichert neue Fotos und Videos auf dein NAS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the app and backs up new photos and videos to your NAS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la app y guarda las fotos y vídeos nuevos en tu NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre l’app et sauvegarde les nouvelles photos et vidéos sur ton NAS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apre l’app e salva le nuove foto e i nuovi video sul tuo NAS."
+          }
+        }
+      }
+    },
     "„Anmeldung fehlgeschlagen“": {
       "localizations": {
         "en": {
@@ -9993,6 +10581,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "«Accesso non riuscito»"
+          }
+        }
+      }
+    },
+    "„Fotos jetzt sichern“ öffnet die App und startet die Sicherung. „Sicherungsstatus“ sagt, wann zuletzt vollständig gesichert wurde, ohne die App zu öffnen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Back up photos now” opens the app and starts the backup. “Backup status” tells you when the last complete backup was, without opening the app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Guardar fotos ahora» abre la app e inicia la copia. «Estado de la copia» indica cuándo se hizo la última copia completa sin abrir la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Sauvegarder les photos maintenant » ouvre l’app et lance la sauvegarde. « État de la sauvegarde » indique la dernière sauvegarde complète sans ouvrir l’app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Salva le foto ora» apre l’app e avvia il backup. «Stato del backup» indica quando è stato fatto l’ultimo backup completo, senza aprire l’app."
           }
         }
       }
@@ -10105,6 +10721,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tocca «Prova connessione». Il test verifica anche se SwissPhotoSafe può scrivere e misura la velocità."
+          }
+        }
+      }
+    },
+    "„WLAN“ wählen, dein WLAN zu Hause auswählen und „Sofort ausführen“ einstellen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose “Wi-Fi”, select your home Wi-Fi and set “Run Immediately”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige «Wi-Fi», selecciona la red Wi-Fi de casa y ajusta «Ejecutar inmediatamente»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis « Wi-Fi », sélectionne ton Wi-Fi de la maison et règle « Exécuter immédiatement »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli «Wi-Fi», seleziona il Wi-Fi di casa e imposta «Esegui subito»."
           }
         }
       }

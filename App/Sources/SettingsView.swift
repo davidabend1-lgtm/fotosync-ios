@@ -192,6 +192,11 @@ struct SettingsView: View {
                     } label: {
                         Label("Anleitung: FRITZ!Box einrichten", systemImage: "book.pages")
                     }
+                    NavigationLink {
+                        ShortcutsGuideView()
+                    } label: {
+                        Label("Kurzbefehle, Siri und Kontrollzentrum", systemImage: "square.grid.2x2")
+                    }
                 }
 
                 AboutSection()

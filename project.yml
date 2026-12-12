@@ -37,6 +37,8 @@ targets:
       # sonst stürzt die App auf dem iPhone sofort beim Start ab.
       - package: AMSMB2
         embed: true
+      # Knopf im Kontrollzentrum und Widget (öffnen die App über swissphotosafe://backup).
+      - target: SwissPhotoSafeWidgets
     settings:
       base:
         # Bundle-ID: vor dem ersten Hochladen ggf. anpassen, danach nie mehr ändern (siehe README).
@@ -64,7 +66,40 @@ targets:
         NSLocalNetworkUsageDescription: SwissPhotoSafe verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
         NSContactsUsageDescription: SwissPhotoSafe sichert deine Kontakte als vCard-Datei auf das NAS deiner Fritzbox, nur wenn du das in den Einstellungen einschaltest. Sie gehen nie an uns oder Dritte.
         UIBackgroundModes: [processing]
+        # Kontrollzentrum, Widget und Kurzbefehle öffnen die App mit swissphotosafe://backup
+        CFBundleURLTypes:
+          - CFBundleURLName: ch.davidabend.fotonest
+            CFBundleURLSchemes: [swissphotosafe]
         BGTaskSchedulerPermittedIdentifiers:
           - $(PRODUCT_BUNDLE_IDENTIFIER).nightly
           - $(PRODUCT_BUNDLE_IDENTIFIER).manual
           - $(PRODUCT_BUNDLE_IDENTIFIER).check
+
+  # Erweiterung für den Knopf im Kontrollzentrum und das Widget. Liest keine Daten der App.
+  SwissPhotoSafeWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - App/Widgets
+      # Dieselben Übersetzungen wie die App.
+      - path: App/Resources/Localizable.xcstrings
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.davidabend.fotonest.widgets
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        DEVELOPMENT_LANGUAGE: de
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        SKIP_INSTALL: YES
+    info:
+      path: App/Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: SwissPhotoSafe
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de, en, fr, es, it]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

@@ -17,6 +17,10 @@ struct FotoSyncApp: App {
                     guard !SyncCoordinator.Demo.isActive else { return }
                     await SyncCoordinator.shared.refreshStats()
                 }
+                // Knopf im Kontrollzentrum, Widget: swissphotosafe://backup
+                .onOpenURL { url in
+                    if BackupLink.isBackupRequest(url) { BackupLink.startBackup() }
+                }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {

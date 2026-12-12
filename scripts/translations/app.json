@@ -53,6 +53,12 @@
   "fr": "%lld fichiers en erreur",
   "it": "%lld file con errori"
  },
+ "%lld Dateien warten noch.": {
+  "en": "%lld files are still waiting.",
+  "es": "Quedan %lld archivos pendientes.",
+  "fr": "%lld fichiers sont encore en attente.",
+  "it": "%lld file sono ancora in attesa."
+ },
  "%lld Fehler": {
   "en": "%lld errors",
   "es": "%lld errores",
@@ -179,6 +185,12 @@
   "fr": "1 fichier en attente",
   "it": "1 file in attesa"
  },
+ "1 Datei wartet noch.": {
+  "en": "1 file is still waiting.",
+  "es": "Queda 1 archivo pendiente.",
+  "fr": "1 fichier est encore en attente.",
+  "it": "1 file è ancora in attesa."
+ },
  "1 Fehler": {
   "en": "1 error",
   "es": "1 error",
@@ -263,11 +275,23 @@
   "fr": "Tout est sauvegardé",
   "it": "Tutto salvato"
  },
+ "Alles gesichert.": {
+  "en": "Everything is backed up.",
+  "es": "Todo está guardado.",
+  "fr": "Tout est sauvegardé.",
+  "it": "Tutto è salvato."
+ },
  "Allgemein": {
   "en": "General",
   "es": "General",
   "fr": "Général",
   "it": "Generali"
+ },
+ "Als Aktion „Fotos jetzt sichern“ von SwissPhotoSafe hinzufügen.": {
+  "en": "Add the SwissPhotoSafe action “Back up photos now”.",
+  "es": "Añade la acción de SwissPhotoSafe «Guardar fotos ahora».",
+  "fr": "Ajoute l’action SwissPhotoSafe « Sauvegarder les photos maintenant ».",
+  "it": "Aggiungi l’azione di SwissPhotoSafe «Salva le foto ora»."
  },
  "Am Ladegerät, voll": {
   "en": "Charging, full",
@@ -341,6 +365,12 @@
   "fr": "Aussi sans chargeur",
   "it": "Anche senza caricatore"
  },
+ "Auf dem Homescreen lange drücken, „Bearbeiten“, „Widget hinzufügen“ und SwissPhotoSafe wählen. Das Widget gibt es auch für den Sperrbildschirm.": {
+  "en": "Long-press the Home Screen, tap “Edit”, “Add Widget” and choose SwissPhotoSafe. The widget is also available for the Lock Screen.",
+  "es": "Mantén pulsada la pantalla de inicio, toca «Editar», «Añadir widget» y elige SwissPhotoSafe. El widget también está disponible para la pantalla bloqueada.",
+  "fr": "Appuie longuement sur l’écran d’accueil, touche « Modifier », « Ajouter un widget » et choisis SwissPhotoSafe. Le widget existe aussi pour l’écran verrouillé.",
+  "it": "Tieni premuto sulla schermata Home, tocca «Modifica», «Aggiungi widget» e scegli SwissPhotoSafe. Il widget è disponibile anche per la schermata di blocco."
+ },
  "Auf dem NAS ist kein Platz mehr frei.": {
   "en": "The NAS is full.",
   "es": "El NAS está lleno.",
@@ -400,6 +430,12 @@
   "es": "Seleccionar",
   "fr": "Sélectionner",
   "it": "Seleziona"
+ },
+ "Automatisch beim Heimkommen": {
+  "en": "Automatically when you get home",
+  "es": "Automáticamente al llegar a casa",
+  "fr": "Automatiquement en rentrant",
+  "it": "Automaticamente al rientro a casa"
  },
  "Automatische Sicherung": {
   "en": "Automatic backup",
@@ -683,6 +719,12 @@
   "fr": "Créer un utilisateur dédié",
   "it": "Creare un utente dedicato"
  },
+ "Ein Tippen öffnet die App und sichert neue Fotos und Videos.": {
+  "en": "One tap opens the app and backs up new photos and videos.",
+  "es": "Un toque abre la app y guarda las fotos y vídeos nuevos.",
+  "fr": "Un toucher ouvre l’app et sauvegarde les nouvelles photos et vidéos.",
+  "it": "Un tocco apre l’app e salva le nuove foto e i nuovi video."
+ },
  "Einen Namen (z. B. „fotos“) und ein langes Kennwort vergeben. Jedes Familienmitglied kann denselben Benutzer nehmen, die Ordner trennt SwissPhotoSafe selbst.": {
   "en": "Choose a name (e.g. “photos”) and a long password. Every family member can use the same user; SwissPhotoSafe keeps the folders apart itself.",
   "es": "Elige un nombre (p. ej. «fotos») y una contraseña larga. Todos los miembros de la familia pueden usar el mismo usuario; SwissPhotoSafe separa las carpetas por sí mismo.",
@@ -850,6 +892,12 @@
   "es": "Elegir fotos",
   "fr": "Choisir des photos",
   "it": "Scegli foto"
+ },
+ "Fotos jetzt sichern": {
+  "en": "Back up photos now",
+  "es": "Guardar fotos ahora",
+  "fr": "Sauvegarder les photos maintenant",
+  "it": "Salva le foto ora"
  },
  "Fotos nicht gesichert": {
   "en": "Photos not backed up",
@@ -1193,6 +1241,18 @@
   "fr": "Contacts (vCard)",
   "it": "Contatti (vCard)"
  },
+ "Kontrollzentrum und Widget": {
+  "en": "Control Center and widget",
+  "es": "Centro de control y widget",
+  "fr": "Centre de contrôle et widget",
+  "it": "Centro di Controllo e widget"
+ },
+ "Kontrollzentrum öffnen, oben links „+“ antippen, „Steuerelement hinzufügen“ und „Fotos sichern“ wählen.": {
+  "en": "Open Control Center, tap “+” at the top left, then “Add a Control” and choose “Back up photos”.",
+  "es": "Abre el centro de control, toca «+» arriba a la izquierda, luego «Añadir un control» y elige «Guardar fotos».",
+  "fr": "Ouvre le centre de contrôle, touche « + » en haut à gauche, puis « Ajouter une commande » et choisis « Sauvegarder les photos ».",
+  "it": "Apri il Centro di Controllo, tocca «+» in alto a sinistra, poi «Aggiungi un controllo» e scegli «Salva foto»."
+ },
  "Kopiert": {
   "en": "Copied",
   "es": "Copiado",
@@ -1204,6 +1264,24 @@
   "es": "Toca el círculo para seleccionar todo el año. Toca el año para ver sus fotos y elegir algunas.",
   "fr": "Touchez le cercle pour sélectionner toute l’année. Touchez l’année pour voir ses photos et en choisir certaines.",
   "it": "Tocca il cerchio per selezionare l’intero anno. Tocca l’anno per vedere le foto e sceglierne alcune."
+ },
+ "Kurzbefehle": {
+  "en": "Shortcuts",
+  "es": "Atajos",
+  "fr": "Raccourcis",
+  "it": "Comandi rapidi"
+ },
+ "Kurzbefehle, Siri und Kontrollzentrum": {
+  "en": "Shortcuts, Siri and Control Center",
+  "es": "Atajos, Siri y centro de control",
+  "fr": "Raccourcis, Siri et centre de contrôle",
+  "it": "Comandi rapidi, Siri e Centro di Controllo"
+ },
+ "Kurzbefehle-App öffnen, unten „Automation“ und dann „+“ antippen.": {
+  "en": "Open the Shortcuts app, tap “Automation” at the bottom, then “+”.",
+  "es": "Abre la app Atajos, toca «Automatización» abajo y luego «+».",
+  "fr": "Ouvre l’app Raccourcis, touche « Automatisation » en bas, puis « + ».",
+  "it": "Apri l’app Comandi Rapidi, tocca «Automazione» in basso e poi «+»."
  },
  "Lange Videos (ab 1 Minute)": {
   "en": "Long videos (1 minute or more)",
@@ -1427,6 +1505,12 @@
   "fr": "Impossible, car iOS ne le permet à aucune app : discussions WhatsApp et Messages, données d'autres apps, calendriers, notes et réglages. WhatsApp sauvegarde lui-même ses discussions dans iCloud ; la sauvegarde iCloud de l'iPhone couvre le reste.",
   "it": "Non possibile perché iOS non lo consente a nessuna app: chat di WhatsApp e Messaggi, dati di altre app, calendari, note e impostazioni. WhatsApp salva da sé le chat in iCloud; il backup iCloud dell'iPhone copre il resto."
  },
+ "Noch keine vollständige Sicherung.": {
+  "en": "No complete backup yet.",
+  "es": "Todavía no hay ninguna copia completa.",
+  "fr": "Aucune sauvegarde complète pour l’instant.",
+  "it": "Ancora nessun backup completo."
+ },
  "Noch keiner. iOS startet ihn meist erst nach ein paar Nächten.": {
   "en": "None yet. iOS usually starts it only after a few nights.",
   "es": "Ninguna todavía. iOS suele iniciarla tras unas cuantas noches.",
@@ -1643,6 +1727,18 @@
   "fr": "Calcul du temps restant …",
   "it": "Calcolo del tempo rimanente …"
  },
+ "Sag z. B. „Fotos sichern mit SwissPhotoSafe“ oder „Sicherungsstatus von SwissPhotoSafe“.": {
+  "en": "For example, say “Back up photos with SwissPhotoSafe” or “SwissPhotoSafe backup status”.",
+  "es": "Di por ejemplo «Guardar fotos con SwissPhotoSafe» o «Estado de la copia de SwissPhotoSafe».",
+  "fr": "Dis par exemple « Sauvegarder les photos avec SwissPhotoSafe » ou « État de la sauvegarde SwissPhotoSafe ».",
+  "it": "Di’ ad esempio «Salva le foto con SwissPhotoSafe» o «Stato del backup di SwissPhotoSafe»."
+ },
+ "Sagt, wann zuletzt vollständig gesichert wurde und wie viele Dateien noch warten.": {
+  "en": "Tells you when the last complete backup was and how many files are still waiting.",
+  "es": "Indica cuándo se hizo la última copia completa y cuántos archivos quedan pendientes.",
+  "fr": "Indique la date de la dernière sauvegarde complète et le nombre de fichiers en attente.",
+  "it": "Indica quando è stato fatto l’ultimo backup completo e quanti file sono ancora in attesa."
+ },
  "Schnell (ohne Verschlüsselung)": {
   "en": "Fast (without encryption)",
   "es": "Rápido (sin cifrado)",
@@ -1732,6 +1828,18 @@
   "es": "Copia solo con la app abierta",
   "fr": "Sauvegarde uniquement avec l'app ouverte",
   "it": "Backup solo con l'app aperta"
+ },
+ "Sicherungsstatus": {
+  "en": "Backup status",
+  "es": "Estado de la copia",
+  "fr": "État de la sauvegarde",
+  "it": "Stato del backup"
+ },
+ "Siri": {
+  "en": "Siri",
+  "es": "Siri",
+  "fr": "Siri",
+  "it": "Siri"
  },
  "So wird deine FRITZ!Box zum Ziel für SwissPhotoSafe. Dauert etwa 10 Minuten. Die Namen der Menüs können je nach FRITZ!OS-Version leicht abweichen.": {
   "en": "How to make your FRITZ!Box the destination for SwissPhotoSafe. Takes about 10 minutes. Menu names may differ slightly depending on the FRITZ!OS version.",
@@ -1828,6 +1936,12 @@
   "es": "Toca para salir del modo Despierto",
   "fr": "Touchez pour quitter le mode Éveil",
   "it": "Tocca per uscire dalla modalità Veglia"
+ },
+ "Tippen, um jetzt zu sichern": {
+  "en": "Tap to back up now",
+  "es": "Toca para guardar ahora",
+  "fr": "Touche pour sauvegarder",
+  "it": "Tocca per salvare ora"
  },
  "USB-Fernanschluss aus": {
   "en": "USB remote connection off",
@@ -2057,6 +2171,12 @@
   "fr": "Dernière sauvegarde complète %@",
   "it": "Ultimo backup completo %@"
  },
+ "Zuletzt vollständig gesichert: %@.": {
+  "en": "Last complete backup: %@.",
+  "es": "Última copia completa: %@.",
+  "fr": "Dernière sauvegarde complète : %@.",
+  "it": "Ultimo backup completo: %@."
+ },
  "fritz.nas": {
   "en": "fritz.nas",
   "es": "fritz.nas",
@@ -2135,11 +2255,23 @@
   "fr": "·",
   "it": "·"
  },
+ "Öffnet die App und sichert neue Fotos und Videos auf dein NAS.": {
+  "en": "Opens the app and backs up new photos and videos to your NAS.",
+  "es": "Abre la app y guarda las fotos y vídeos nuevos en tu NAS.",
+  "fr": "Ouvre l’app et sauvegarde les nouvelles photos et vidéos sur ton NAS.",
+  "it": "Apre l’app e salva le nuove foto e i nuovi video sul tuo NAS."
+ },
  "„Anmeldung fehlgeschlagen“": {
   "en": "“Login failed”",
   "es": "«Error de inicio de sesión»",
   "fr": "« Échec de la connexion »",
   "it": "«Accesso non riuscito»"
+ },
+ "„Fotos jetzt sichern“ öffnet die App und startet die Sicherung. „Sicherungsstatus“ sagt, wann zuletzt vollständig gesichert wurde, ohne die App zu öffnen.": {
+  "en": "“Back up photos now” opens the app and starts the backup. “Backup status” tells you when the last complete backup was, without opening the app.",
+  "es": "«Guardar fotos ahora» abre la app e inicia la copia. «Estado de la copia» indica cuándo se hizo la última copia completa sin abrir la app.",
+  "fr": "« Sauvegarder les photos maintenant » ouvre l’app et lance la sauvegarde. « État de la sauvegarde » indique la dernière sauvegarde complète sans ouvrir l’app.",
+  "it": "«Salva le foto ora» apre l’app e avvia il backup. «Stato del backup» indica quando è stato fatto l’ultimo backup completo, senza aprire l’app."
  },
  "„Keine Schreibrechte“": {
   "en": "“No write permission”",
@@ -2164,6 +2296,12 @@
   "es": "Toca «Probar conexión». La prueba también comprueba si SwissPhotoSafe puede escribir y mide la velocidad.",
   "fr": "Touchez « Tester la connexion ». Le test vérifie aussi que SwissPhotoSafe peut écrire et mesure la vitesse.",
   "it": "Tocca «Prova connessione». Il test verifica anche se SwissPhotoSafe può scrivere e misura la velocità."
+ },
+ "„WLAN“ wählen, dein WLAN zu Hause auswählen und „Sofort ausführen“ einstellen.": {
+  "en": "Choose “Wi-Fi”, select your home Wi-Fi and set “Run Immediately”.",
+  "es": "Elige «Wi-Fi», selecciona la red Wi-Fi de casa y ajusta «Ejecutar inmediatamente».",
+  "fr": "Choisis « Wi-Fi », sélectionne ton Wi-Fi de la maison et règle « Exécuter immédiatement ».",
+  "it": "Scegli «Wi-Fi», seleziona il Wi-Fi di casa e imposta «Esegui subito»."
  },
  "„Zugriff über ein Netzlaufwerk (SMB) aktiv“ einschalten.": {
   "en": "Turn on “Access via network drive (SMB) active”.",

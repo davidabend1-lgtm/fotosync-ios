@@ -1,0 +1,26 @@
+{
+ "${applicationName} jetzt sichern": {
+  "en": "Back up with ${applicationName} now",
+  "es": "Guardar ahora con ${applicationName}",
+  "fr": "Sauvegarder maintenant avec ${applicationName}",
+  "it": "Salva ora con ${applicationName}"
+ },
+ "Fotos sichern mit ${applicationName}": {
+  "en": "Back up photos with ${applicationName}",
+  "es": "Guardar fotos con ${applicationName}",
+  "fr": "Sauvegarder les photos avec ${applicationName}",
+  "it": "Salva le foto con ${applicationName}"
+ },
+ "Sicherungsstatus von ${applicationName}": {
+  "en": "${applicationName} backup status",
+  "es": "Estado de la copia de ${applicationName}",
+  "fr": "État de la sauvegarde ${applicationName}",
+  "it": "Stato del backup di ${applicationName}"
+ },
+ "Wann hat ${applicationName} zuletzt gesichert": {
+  "en": "When did ${applicationName} last back up",
+  "es": "Cuándo guardó ${applicationName} por última vez",
+  "fr": "Quand ${applicationName} a-t-il sauvegardé pour la dernière fois",
+  "it": "Quando ha salvato ${applicationName} l’ultima volta"
+ }
+}
