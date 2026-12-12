@@ -11,7 +11,7 @@ Dieses Paket enthält dafür die Objektdateien (`objects/*.o`) von SwissPhotoSaf
 3. Die Objektdateien aus `objects/` zusammen mit deiner Bibliothek und den iOS-Frameworks (`Photos`, `BackgroundTasks`, `Network`, `Security`, `UserNotifications`, `SwiftUI`) für `arm64-apple-ios26.0` linken.
 4. Das Ergebnis mit deinem eigenen Apple-Entwicklerzertifikat signieren und auf dein Gerät laden.
 
-Fragen: DavidAbend1@gmail.com
+Fragen: infoofficeswiss@gmail.com
 
 ## Für den Anbieter
 

@@ -611,8 +611,8 @@ struct SpaceSaverView: View {
                      ? LocalizedStringKey("Gründlich: Jede Datei wird vom NAS zurückgelesen und Byte für Byte (SHA-256) mit dem iPhone verglichen. Das dauert etwa so lange wie das Sichern selbst.")
                      : LocalizedStringKey("Schnell: Verglichen werden nur Name und Grösse. Beschädigte Dateien auf dem NAS fallen so nicht auf."))
                 if Diagnostics.shared.hasLog {
-                    ShareLink(item: Diagnostics.shared.logURL) {
-                        Label("Diagnoseprotokoll teilen", systemImage: "square.and.arrow.up")
+                    ReportProblemButton {
+                        Label("Diagnoseprotokoll senden", systemImage: "envelope")
                             .font(.footnote)
                     }
                 }
@@ -641,11 +641,11 @@ struct SpaceSaverView: View {
 
             if interruptedRun != nil {
                 Section {
-                    Label("Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll teilen, damit der Fehler gefunden werden kann.",
+                    Label("Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll senden, damit der Fehler gefunden werden kann.",
                           systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(Theme.warning)
-                    ShareLink(item: Diagnostics.shared.logURL) {
-                        Label("Diagnoseprotokoll teilen", systemImage: "square.and.arrow.up")
+                    ReportProblemButton {
+                        Label("Diagnoseprotokoll senden", systemImage: "envelope")
                     }
                     Button("Ausblenden") {
                         Diagnostics.shared.clearInterrupted()

@@ -263,6 +263,12 @@
   "fr": "Tout est sauvegardé",
   "it": "Tutto salvato"
  },
+ "Allgemein": {
+  "en": "General",
+  "es": "General",
+  "fr": "Général",
+  "it": "Generali"
+ },
  "Am Ladegerät, voll": {
   "en": "Charging, full",
   "es": "Cargando, llena",
@@ -274,6 +280,12 @@
   "es": "Ciertos días",
   "fr": "Certains jours",
   "it": "In certi giorni"
+ },
+ "Anbieter": {
+  "en": "Provider",
+  "es": "Proveedor",
+  "fr": "Éditeur",
+  "it": "Fornitore"
  },
  "Angehalten. Beim nächsten Mal geht es dort weiter.": {
   "en": "Paused. It will continue from there next time.",
@@ -298,6 +310,12 @@
   "es": "Guía: configurar la FRITZ!Box",
   "fr": "Guide : configurer la FRITZ!Box",
   "it": "Guida: configurare la FRITZ!Box"
+ },
+ "App-Version: %@": {
+  "en": "App version: %@",
+  "es": "Versión de la app: %@",
+  "fr": "Version de l’app : %@",
+  "it": "Versione dell’app: %@"
  },
  "Arbeitsgruppe und Name (meist „fritz.nas“) nicht ändern und „Übernehmen“ antippen.": {
   "en": "Leave the workgroup and name (usually “fritz.nas”) unchanged and tap “Apply”.",
@@ -461,6 +479,12 @@
   "fr": "Captures d’écran",
   "it": "Screenshot"
  },
+ "Bitte beschreibe kurz, was passiert ist:": {
+  "en": "Please briefly describe what happened:",
+  "es": "Describe brevemente lo que ha pasado:",
+  "fr": "Décrivez brièvement ce qui s’est passé :",
+  "it": "Descrivi brevemente cosa è successo:"
+ },
  "Bitte die Adresse des NAS eintragen, z. B. fritz.nas.": {
   "en": "Please enter the NAS address, e.g. fritz.nas.",
   "es": "Introduce la dirección del NAS, p. ej. fritz.nas.",
@@ -569,6 +593,12 @@
   "fr": "L'accès a été refusé. Dans les Réglages iOS, sous Photos, choisissez « Accès complet », puis revenez ici.",
   "it": "L'accesso è stato negato. Nelle Impostazioni di iOS, in Foto, scegli «Accesso completo», poi torna qui."
  },
+ "Diagnoseprotokoll senden": {
+  "en": "Send diagnostic log",
+  "es": "Enviar registro de diagnóstico",
+  "fr": "Envoyer le journal de diagnostic",
+  "it": "Invia registro di diagnostica"
+ },
  "Diagnoseprotokoll teilen": {
   "en": "Share diagnostic log",
   "es": "Compartir registro de diagnóstico",
@@ -623,11 +653,11 @@
   "fr": "Les photos sélectionnées ne sont pas partagées avec SwissPhotoSafe.",
   "it": "Le foto selezionate non sono condivise con SwissPhotoSafe."
  },
- "Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll teilen, damit der Fehler gefunden werden kann.": {
-  "en": "The last check ended unexpectedly. Please share the diagnostic log so the problem can be found.",
-  "es": "La última comprobación terminó de forma inesperada. Comparte el registro de diagnóstico para encontrar el error.",
-  "fr": "La dernière vérification s’est arrêtée de façon inattendue. Veuillez partager le journal de diagnostic pour trouver le problème.",
-  "it": "L’ultima verifica si è interrotta inaspettatamente. Condividi il registro di diagnostica per trovare il problema."
+ "Die letzte Prüfung wurde unerwartet beendet. Bitte das Diagnoseprotokoll senden, damit der Fehler gefunden werden kann.": {
+  "en": "The last check ended unexpectedly. Please send the diagnostic log so the error can be found.",
+  "es": "La última comprobación terminó de forma inesperada. Envía el registro de diagnóstico para que se pueda encontrar el error.",
+  "fr": "La dernière vérification s'est arrêtée de manière inattendue. Veuillez envoyer le journal de diagnostic pour que l'erreur puisse être trouvée.",
+  "it": "L'ultimo controllo si è interrotto in modo imprevisto. Invia il registro di diagnostica per trovare l'errore."
  },
  "Diese Dateien werden automatisch erneut versucht.": {
   "en": "These files will be retried automatically.",
@@ -641,11 +671,11 @@
   "fr": "Cette installation a un identifiant d'app modifié (%@). C'est pourquoi iOS ne laisse pas SwissPhotoSafe sauvegarder en arrière-plan ni la nuit. Pour les grosses sauvegardes, laissez l'app ouverte ; l'écran reste allumé. Idéalement sur le chargeur.",
   "it": "Questa installazione ha un identificativo dell'app modificato (%@). Per questo iOS non permette a SwissPhotoSafe di salvare in background o di notte. Per backup grandi lascia l'app aperta; lo schermo resta acceso. Meglio sotto carica."
  },
- "Du darfst diese Bibliotheken verändern und SwissPhotoSafe mit deiner veränderten Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien von SwissPhotoSafe und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt drei Jahre ab der letzten Auslieferung der jeweiligen Version. Anfrage an: DavidAbend1@gmail.com": {
-  "en": "You may modify these libraries and relink SwissPhotoSafe with your modified version. On request, we will provide the SwissPhotoSafe object files and instructions free of charge. This offer is valid for three years from the last distribution of the respective version. Requests to: DavidAbend1@gmail.com",
-  "es": "Puedes modificar estas bibliotecas y volver a enlazar SwissPhotoSafe con tu versión modificada. Si lo solicitas, te facilitamos gratis los archivos objeto de SwissPhotoSafe y unas instrucciones. Esta oferta es válida durante tres años desde la última distribución de la versión correspondiente. Solicitudes a: DavidAbend1@gmail.com",
-  "fr": "Vous pouvez modifier ces bibliothèques et relier SwissPhotoSafe à votre version modifiée. Sur demande, nous vous fournissons gratuitement les fichiers objets de SwissPhotoSafe et des instructions. Cette offre est valable trois ans à compter de la dernière distribution de la version concernée. Demandes à : DavidAbend1@gmail.com",
-  "it": "Puoi modificare queste librerie e ricollegare SwissPhotoSafe con la tua versione modificata. Su richiesta ti forniamo gratuitamente i file oggetto di SwissPhotoSafe e le istruzioni. L'offerta vale tre anni dall'ultima distribuzione della rispettiva versione. Richieste a: DavidAbend1@gmail.com"
+ "Du darfst diese Bibliotheken verändern und SwissPhotoSafe mit deiner veränderten Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien von SwissPhotoSafe und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt drei Jahre ab der letzten Auslieferung der jeweiligen Version. Anfrage an: infoofficeswiss@gmail.com": {
+  "en": "You may modify these libraries and relink SwissPhotoSafe with your modified version. On request, we will provide the SwissPhotoSafe object files and instructions free of charge. This offer is valid for three years from the last distribution of the respective version. Requests to: infoofficeswiss@gmail.com",
+  "es": "Puedes modificar estas bibliotecas y volver a enlazar SwissPhotoSafe con tu versión modificada. Si lo solicitas, te facilitamos gratis los archivos objeto de SwissPhotoSafe y unas instrucciones. Esta oferta es válida durante tres años desde la última distribución de la versión correspondiente. Solicitudes a: infoofficeswiss@gmail.com",
+  "fr": "Vous pouvez modifier ces bibliothèques et relier SwissPhotoSafe à votre version modifiée. Sur demande, nous vous fournissons gratuitement les fichiers objets de SwissPhotoSafe et des instructions. Cette offre est valable trois ans à compter de la dernière distribution de la version concernée. Demandes à : infoofficeswiss@gmail.com",
+  "it": "Puoi modificare queste librerie e ricollegare SwissPhotoSafe con la tua versione modificata. Su richiesta ti forniamo gratuitamente i file oggetto di SwissPhotoSafe e le istruzioni. L'offerta vale tre anni dall'ultima distribuzione della rispettiva versione. Richieste a: infoofficeswiss@gmail.com"
  },
  "Eigenen Benutzer anlegen": {
   "en": "Create a user of its own",
@@ -802,36 +832,6 @@
   "es": "La foto se ha eliminado mientras tanto.",
   "fr": "La photo a été supprimée entre-temps.",
   "it": "La foto è stata eliminata nel frattempo."
- },
- "SwissPhotoSafe": {
-  "en": "SwissPhotoSafe",
-  "es": "SwissPhotoSafe",
-  "fr": "SwissPhotoSafe",
-  "it": "SwissPhotoSafe"
- },
- "SwissPhotoSafe sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.": {
-  "en": "SwissPhotoSafe backs up this iPhone's photos and videos to the NAS on your FRITZ!Box.",
-  "es": "SwissPhotoSafe guarda las fotos y vídeos de este iPhone en el NAS de tu FRITZ!Box.",
-  "fr": "SwissPhotoSafe sauvegarde les photos et vidéos de cet iPhone sur le NAS de votre FRITZ!Box.",
-  "it": "SwissPhotoSafe salva le foto e i video di questo iPhone sul NAS della tua FRITZ!Box."
- },
- "SwissPhotoSafe sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter SwissPhotoSafe > Fotos „Voller Zugriff“ wählen.": {
-  "en": "SwissPhotoSafe only backs up the photos you have shared. For a complete backup, choose “Full Access” in iOS Settings under SwissPhotoSafe > Photos.",
-  "es": "SwissPhotoSafe solo guarda las fotos que has compartido. Para una copia completa, elige «Acceso total» en Ajustes de iOS, en SwissPhotoSafe > Fotos.",
-  "fr": "SwissPhotoSafe ne sauvegarde que les photos que vous avez partagées. Pour une sauvegarde complète, choisissez « Accès complet » dans les Réglages iOS sous SwissPhotoSafe > Photos.",
-  "it": "SwissPhotoSafe salva solo le foto che hai condiviso. Per un backup completo scegli «Accesso completo» nelle Impostazioni di iOS in SwissPhotoSafe > Foto."
- },
- "SwissPhotoSafe verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) für den Zugriff auf das NAS. Beide stehen unter der GNU Lesser General Public License, Version 2.1. Den Quelltext gibt es unter github.com/amosavian/AMSMB2 und github.com/sahlberg/libsmb2.": {
-  "en": "SwissPhotoSafe uses AMSMB2 (Amir Abbas Mousavian) and libsmb2 (Ronnie Sahlberg) to access the NAS. Both are licensed under the GNU Lesser General Public License, version 2.1. The source code is available at github.com/amosavian/AMSMB2 and github.com/sahlberg/libsmb2.",
-  "es": "SwissPhotoSafe usa AMSMB2 (Amir Abbas Mousavian) y libsmb2 (Ronnie Sahlberg) para acceder al NAS. Ambas tienen la licencia GNU Lesser General Public License, versión 2.1. El código fuente está en github.com/amosavian/AMSMB2 y github.com/sahlberg/libsmb2.",
-  "fr": "SwissPhotoSafe utilise AMSMB2 (Amir Abbas Mousavian) et libsmb2 (Ronnie Sahlberg) pour accéder au NAS. Les deux sont sous licence GNU Lesser General Public License, version 2.1. Le code source est disponible sur github.com/amosavian/AMSMB2 et github.com/sahlberg/libsmb2.",
-  "it": "SwissPhotoSafe usa AMSMB2 (Amir Abbas Mousavian) e libsmb2 (Ronnie Sahlberg) per accedere al NAS. Entrambe sono rilasciate con licenza GNU Lesser General Public License, versione 2.1. Il codice sorgente è su github.com/amosavian/AMSMB2 e github.com/sahlberg/libsmb2."
- },
- "SwissPhotoSafe überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.": {
-  "en": "SwissPhotoSafe only sends your photos to your own NAS. There are no accounts, no ads and no analytics.",
-  "es": "SwissPhotoSafe solo envía tus fotos a tu propio NAS. Sin cuentas, sin publicidad y sin análisis.",
-  "fr": "SwissPhotoSafe n'envoie vos photos qu'à votre propre NAS. Pas de compte, pas de publicité, pas d'analyse.",
-  "it": "SwissPhotoSafe invia le tue foto solo al tuo NAS. Nessun account, nessuna pubblicità e nessuna analisi."
  },
  "Fotos": {
   "en": "Photos",
@@ -1025,6 +1025,12 @@
   "fr": "Sur le Wi‑Fi de la maison, ouvrez http://fritz.box dans le navigateur et connectez-vous avec le mot de passe de la FRITZ!Box.",
   "it": "Nella Wi‑Fi di casa apri http://fritz.box nel browser e accedi con la password della FRITZ!Box."
  },
+ "Impressum": {
+  "en": "Legal notice",
+  "es": "Aviso legal",
+  "fr": "Mentions légales",
+  "it": "Note legali"
+ },
  "In SwissPhotoSafe eintragen": {
   "en": "Enter in SwissPhotoSafe",
   "es": "Introducir en SwissPhotoSafe",
@@ -1169,11 +1175,23 @@
   "fr": "Copies réduites : %1$lld sur %2$lld",
   "it": "Copie ridotte: %1$lld su %2$lld"
  },
+ "Kontakt": {
+  "en": "Contact",
+  "es": "Contacto",
+  "fr": "Contact",
+  "it": "Contatto"
+ },
  "Kontakte (vCard)": {
   "en": "Contacts (vCard)",
   "es": "Contactos (vCard)",
   "fr": "Contacts (vCard)",
   "it": "Contatti (vCard)"
+ },
+ "Kopiert": {
+  "en": "Copied",
+  "es": "Copiado",
+  "fr": "Copié",
+  "it": "Copiato"
  },
  "Kreis antippen, um das ganze Jahr auszuwählen. Jahreszahl antippen, um die Fotos anzusehen und einzelne auszuwählen.": {
   "en": "Tap the circle to select the whole year. Tap the year to view its photos and select individual ones.",
@@ -1583,6 +1601,18 @@
   "fr": "Mot de passe",
   "it": "Password"
  },
+ "Problem melden": {
+  "en": "Report a problem",
+  "es": "Informar de un problema",
+  "fr": "Signaler un problème",
+  "it": "Segnala un problema"
+ },
+ "Problembericht": {
+  "en": "Problem report",
+  "es": "Informe de problema",
+  "fr": "Rapport de problème",
+  "it": "Segnalazione di problema"
+ },
  "Prüfe %lld von %lld …": {
   "en": "Checking %1$lld of %2$lld …",
   "es": "Comprobando %1$lld de %2$lld …",
@@ -1630,6 +1660,12 @@
   "es": "¿Guardar más rápido?",
   "fr": "Sauvegarder plus vite ?",
   "it": "Salvare più velocemente?"
+ },
+ "Schweiz": {
+  "en": "Switzerland",
+  "es": "Suiza",
+  "fr": "Suisse",
+  "it": "Svizzera"
  },
  "Sehr langsam": {
   "en": "Very slow",
@@ -1732,6 +1768,42 @@
   "es": "Idioma",
   "fr": "Langue",
   "it": "Lingua"
+ },
+ "SwissPhotoSafe": {
+  "en": "SwissPhotoSafe",
+  "es": "SwissPhotoSafe",
+  "fr": "SwissPhotoSafe",
+  "it": "SwissPhotoSafe"
+ },
+ "SwissPhotoSafe sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.": {
+  "en": "SwissPhotoSafe backs up this iPhone's photos and videos to the NAS on your FRITZ!Box.",
+  "es": "SwissPhotoSafe guarda las fotos y vídeos de este iPhone en el NAS de tu FRITZ!Box.",
+  "fr": "SwissPhotoSafe sauvegarde les photos et vidéos de cet iPhone sur le NAS de votre FRITZ!Box.",
+  "it": "SwissPhotoSafe salva le foto e i video di questo iPhone sul NAS della tua FRITZ!Box."
+ },
+ "SwissPhotoSafe sichert nur die Fotos, die du freigegeben hast. Für eine vollständige Sicherung in den iOS-Einstellungen unter SwissPhotoSafe > Fotos „Voller Zugriff“ wählen.": {
+  "en": "SwissPhotoSafe only backs up the photos you have shared. For a complete backup, choose “Full Access” in iOS Settings under SwissPhotoSafe > Photos.",
+  "es": "SwissPhotoSafe solo guarda las fotos que has compartido. Para una copia completa, elige «Acceso total» en Ajustes de iOS, en SwissPhotoSafe > Fotos.",
+  "fr": "SwissPhotoSafe ne sauvegarde que les photos que vous avez partagées. Pour une sauvegarde complète, choisissez « Accès complet » dans les Réglages iOS sous SwissPhotoSafe > Photos.",
+  "it": "SwissPhotoSafe salva solo le foto che hai condiviso. Per un backup completo scegli «Accesso completo» nelle Impostazioni di iOS in SwissPhotoSafe > Foto."
+ },
+ "SwissPhotoSafe verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) für den Zugriff auf das NAS. Beide stehen unter der GNU Lesser General Public License, Version 2.1. Den Quelltext gibt es unter github.com/amosavian/AMSMB2 und github.com/sahlberg/libsmb2.": {
+  "en": "SwissPhotoSafe uses AMSMB2 (Amir Abbas Mousavian) and libsmb2 (Ronnie Sahlberg) to access the NAS. Both are licensed under the GNU Lesser General Public License, version 2.1. The source code is available at github.com/amosavian/AMSMB2 and github.com/sahlberg/libsmb2.",
+  "es": "SwissPhotoSafe usa AMSMB2 (Amir Abbas Mousavian) y libsmb2 (Ronnie Sahlberg) para acceder al NAS. Ambas tienen la licencia GNU Lesser General Public License, versión 2.1. El código fuente está en github.com/amosavian/AMSMB2 y github.com/sahlberg/libsmb2.",
+  "fr": "SwissPhotoSafe utilise AMSMB2 (Amir Abbas Mousavian) et libsmb2 (Ronnie Sahlberg) pour accéder au NAS. Les deux sont sous licence GNU Lesser General Public License, version 2.1. Le code source est disponible sur github.com/amosavian/AMSMB2 et github.com/sahlberg/libsmb2.",
+  "it": "SwissPhotoSafe usa AMSMB2 (Amir Abbas Mousavian) e libsmb2 (Ronnie Sahlberg) per accedere al NAS. Entrambe sono rilasciate con licenza GNU Lesser General Public License, versione 2.1. Il codice sorgente è su github.com/amosavian/AMSMB2 e github.com/sahlberg/libsmb2."
+ },
+ "SwissPhotoSafe wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.": {
+  "en": "SwissPhotoSafe is distributed through the App Store. Use of the app is governed by Apple’s standard licensed application end user licence agreement.",
+  "es": "SwissPhotoSafe se distribuye a través de la App Store. El uso de la app se rige por el contrato de licencia estándar de Apple para apps.",
+  "fr": "SwissPhotoSafe est distribuée via l’App Store. Son utilisation est régie par le contrat de licence standard d’Apple pour les apps.",
+  "it": "SwissPhotoSafe è distribuita tramite l’App Store. L’uso dell’app è regolato dal contratto di licenza standard di Apple per le app."
+ },
+ "SwissPhotoSafe überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.": {
+  "en": "SwissPhotoSafe only sends your photos to your own NAS. There are no accounts, no ads and no analytics.",
+  "es": "SwissPhotoSafe solo envía tus fotos a tu propio NAS. Sin cuentas, sin publicidad y sin análisis.",
+  "fr": "SwissPhotoSafe n'envoie vos photos qu'à votre propre NAS. Pas de compte, pas de publicité, pas d'analyse.",
+  "it": "SwissPhotoSafe invia le tue foto solo al tuo NAS. Nessun account, nessuna pubblicità e nessuna analisi."
  },
  "System > FRITZ!Box-Benutzer > „Benutzer hinzufügen“.": {
   "en": "System > FRITZ!Box Users > “Add User”.",
@@ -1852,6 +1924,12 @@
   "es": "Error en la conexión cifrada con el NAS (%@). Por seguridad no se conecta sin cifrar. Si has cambiado de NAS: «Probar conexión» en los ajustes.",
   "fr": "La connexion chiffrée au NAS a échoué (%@). Pour des raisons de sécurité, aucune connexion non chiffrée n'est établie. Si vous avez changé de NAS : « Tester la connexion » dans les réglages.",
   "it": "Connessione crittografata al NAS non riuscita (%@). Per sicurezza non ci si collega senza crittografia. Se hai cambiato NAS: «Prova connessione» nelle impostazioni."
+ },
+ "Version kopieren": {
+  "en": "Copy version",
+  "es": "Copiar versión",
+  "fr": "Copier la version",
+  "it": "Copia versione"
  },
  "Vorname": {
   "en": "First name",
@@ -2050,12 +2128,6 @@
   "es": "·",
   "fr": "·",
   "it": "·"
- },
- "Über SwissPhotoSafe": {
-  "en": "About SwissPhotoSafe",
-  "es": "Acerca de SwissPhotoSafe",
-  "fr": "À propos de SwissPhotoSafe",
-  "it": "Informazioni su SwissPhotoSafe"
  },
  "„Anmeldung fehlgeschlagen“": {
   "en": "“Login failed”",
