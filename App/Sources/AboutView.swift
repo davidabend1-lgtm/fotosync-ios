@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Datenschutz- und Hilfeseite, veröffentlicht mit GitHub Pages aus dem Ordner `docs/`
 /// (Repository-Einstellungen > Pages > Branch `main`, Ordner `/docs`).
@@ -13,26 +14,143 @@ enum AppLinks {
     static var support: URL? { URL(string: base + (german ? "support.html" : "en/support.html")) }
 }
 
-/// Abschnitt „Über FotoNest“ in den Einstellungen.
+/// Abschnitt „Allgemein“ in den Einstellungen: Hilfe, Datenschutz, Impressum, Lizenzen,
+/// darunter zentriert Name, Version und Build (antippen kopiert die Version).
+/// Kein Konto löschen (FotoNest hat keine Konten) und keine AGB (im App Store gilt Apples Standard-EULA).
 struct AboutSection: View {
     var body: some View {
         Section {
-            if let url = AppLinks.privacyPolicy {
-                Link(destination: url) { Label("Datenschutzerklärung", systemImage: "hand.raised.fill") }
-            }
             if let url = AppLinks.support {
-                Link(destination: url) { Label("Hilfe und Kontakt", systemImage: "questionmark.circle") }
+                Link(destination: url) {
+                    GeneralRow(title: "Hilfe und Kontakt", systemImage: "envelope", external: true)
+                }
+            }
+            if let url = AppLinks.privacyPolicy {
+                Link(destination: url) {
+                    GeneralRow(title: "Datenschutzerklärung", systemImage: "checkmark.shield", external: true)
+                }
+            }
+            NavigationLink {
+                ImprintView()
+            } label: {
+                GeneralRow(title: "Impressum", systemImage: "building.columns")
             }
             NavigationLink {
                 LicensesView()
             } label: {
-                Label("Open-Source-Lizenzen", systemImage: "doc.text")
+                GeneralRow(title: "Open-Source-Lizenzen", systemImage: "doc.text")
             }
         } header: {
-            Label("Über FotoNest", systemImage: "info.circle")
+            Text("Allgemein")
         } footer: {
-            Text("FotoNest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
+            AppVersionFooter()
         }
+    }
+}
+
+/// Zeile mit kleinem, getöntem Symbolfeld wie in den iOS-Einstellungen.
+/// Weblinks zeigen rechts ein Pfeil-aus-dem-Kasten-Symbol, App-Seiten den üblichen Chevron.
+struct GeneralRow: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    var external = false
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: systemImage)
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(Theme.accent)
+                .frame(width: 32, height: 32)
+                .background(Theme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .accessibilityHidden(true)
+            Text(title)
+                .foregroundStyle(.primary)
+            Spacer(minLength: 8)
+            if external {
+                Image(systemName: "arrow.up.right.square")
+                    .font(.footnote)
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(.vertical, 2)
+        .contentShape(Rectangle())
+    }
+}
+
+/// „FotoNest 1.0.0 (72)“ zentriert unter dem Abschnitt. Antippen kopiert die Version
+/// (praktisch für Support-Anfragen).
+struct AppVersionFooter: View {
+    @State private var copied = false
+
+    static var versionText: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "\(version) (\(build))"
+    }
+
+    var body: some View {
+        Button {
+            UIPasteboard.general.string = "FotoNest " + Self.versionText
+            copied = true
+            Task {
+                try? await Task.sleep(for: .seconds(2))
+                copied = false
+            }
+        } label: {
+            Group {
+                if copied {
+                    Label("Kopiert", systemImage: "checkmark")
+                } else {
+                    Text(verbatim: "FotoNest \(Self.versionText)")
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 16)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("App-Version: \(Self.versionText)"))
+        .accessibilityHint(Text("Version kopieren"))
+    }
+}
+
+/// Anbieterkennzeichnung. Steht auch auf der Support-Seite, hier zusätzlich offline lesbar.
+struct ImprintView: View {
+    private static let email = "DavidAbend1@gmail.com"
+
+    var body: some View {
+        List {
+            Section("Anbieter") {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: "David-Christopher Abend")
+                    Text(verbatim: "Michelstrasse 13")
+                    Text(verbatim: "8049 Zürich")
+                    Text("Schweiz")
+                }
+                .textSelection(.enabled)
+            }
+            Section("Kontakt") {
+                if let url = URL(string: "mailto:\(Self.email)") {
+                    Link(destination: url) { Label(Self.email, systemImage: "envelope") }
+                }
+                if let url = AppLinks.support {
+                    Link(destination: url) { Label("Hilfe und Kontakt", systemImage: "questionmark.circle") }
+                }
+            }
+            Section {
+                Text("FotoNest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text("FotoNest wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("Impressum")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
