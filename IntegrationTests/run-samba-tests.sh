@@ -4,7 +4,8 @@
 set -euo pipefail
 
 if ! brew list samba >/dev/null 2>&1; then
-  HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install samba >/dev/null
+  # --overwrite: neuere Runner-Images bringen Dateien mit, an denen das Verlinken sonst scheitert.
+  HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install --overwrite samba >/dev/null
 fi
 SAMBA=$(brew --prefix samba)
 # Homebrew benennt smbd um (macOS hat ein eigenes /usr/sbin/smbd), daher suchen.
