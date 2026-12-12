@@ -1,4 +1,4 @@
-# PicNest: Texte für App Store Connect
+# SwissPhotoSafe: Texte für App Store Connect
 
 Zum Einfügen in App Store Connect unter *App-Informationen* und *Version* je Sprache
 (Deutsch ist die Hauptsprache; Englisch, Französisch, Spanisch und Italienisch als weitere
@@ -16,14 +16,14 @@ Bildschirmfotos: Zweig `screenshots`, Ordner `store/<sprache>/` (6,9 Zoll).
 
 ## Deutsch (de-DE, auch für de-CH)
 
-**Name:** PicNest
-**Untertitel:** Fotos aufs FRITZ!Box-NAS
+**Name:** SwissPhotoSafe
+**Untertitel:** Dein privates Foto-Backup
 
 **Werbetext:**
-Deine Fotos sicher zu Hause: PicNest kopiert Fotos und Videos nachts beim Laden auf dein eigenes NAS. Ohne Cloud, ohne Abo, ohne Konto.
+Deine Fotos sicher zu Hause: SwissPhotoSafe kopiert Fotos und Videos nachts beim Laden auf dein eigenes NAS. Ohne Cloud, ohne Abo, ohne Konto.
 
 **Beschreibung:**
-PicNest sichert die Fotos und Videos deines iPhones auf das NAS deiner FRITZ!Box oder ein anderes Netzlaufwerk (SMB) in deinem Heimnetz. Deine Bilder bleiben bei dir: keine Cloud, kein Konto, keine Werbung, kein Tracking.
+SwissPhotoSafe sichert die Fotos und Videos deines iPhones auf das NAS deiner FRITZ!Box oder ein anderes Netzlaufwerk (SMB) in deinem Heimnetz. Deine Bilder bleiben bei dir: keine Cloud, kein Konto, keine Werbung, kein Tracking.
 
 • Automatisch: nachts am Ladegerät, nach deinem Zeitplan, oder jederzeit mit „Jetzt sichern“
 • Originale: jedes Foto und Video unverändert, mit Aufnahmedatum, Ort und Kameradaten. Auf Wunsch auch die Videos von Live Photos und bearbeitete Fassungen
@@ -39,6 +39,8 @@ PicNest sichert die Fotos und Videos deines iPhones auf das NAS deiner FRITZ!Box
 
 Voraussetzung: ein NAS mit SMB2 oder SMB3 im eigenen WLAN, z. B. eine FRITZ!Box mit USB-Speicher.
 
+Entwickelt in der Schweiz. Deine Fotos werden nirgends hochgeladen, weder in die Schweiz noch in eine Cloud: Sie bleiben auf deinem eigenen NAS.
+
 **Schlüsselwörter:**
 Backup,NAS,FRITZ!Box,Fritzbox,SMB,Sicherung,Foto,Video,Netzlaufwerk,Mediathek,Heimnetz,offline
 
@@ -49,14 +51,14 @@ Erste Version im App Store.
 
 ## English (en-US, en-GB)
 
-**Name:** PicNest
-**Subtitle:** Back up photos to your NAS
+**Name:** SwissPhotoSafe
+**Subtitle:** Your private photo backup
 
 **Promotional text:**
-Keep your photos safe at home: PicNest copies photos and videos to your own NAS overnight while charging. No cloud, no subscription, no account.
+Keep your photos safe at home: SwissPhotoSafe copies photos and videos to your own NAS overnight while charging. No cloud, no subscription, no account.
 
 **Description:**
-PicNest backs up your iPhone's photos and videos to the NAS of your FRITZ!Box or any other SMB network drive on your home network. Your pictures stay with you: no cloud, no account, no ads, no tracking.
+SwissPhotoSafe backs up your iPhone's photos and videos to the NAS of your FRITZ!Box or any other SMB network drive on your home network. Your pictures stay with you: no cloud, no account, no ads, no tracking.
 
 • Automatic: overnight while charging, on your own schedule, or any time with “Back up now”
 • Originals: every photo and video unchanged, with capture date, location and camera data. Optionally also Live Photo videos and edited versions
@@ -72,6 +74,8 @@ PicNest backs up your iPhone's photos and videos to the NAS of your FRITZ!Box or
 
 Requires a NAS with SMB2 or SMB3 on your own Wi‑Fi, e.g. a FRITZ!Box with USB storage.
 
+Made in Switzerland. Your photos are not uploaded anywhere, neither to Switzerland nor to a cloud: they stay on your own NAS.
+
 **Keywords:**
 backup,NAS,FRITZ!Box,Fritzbox,SMB,photo,video,network drive,Synology,home,storage,library,offline
 
@@ -82,14 +86,14 @@ First release on the App Store.
 
 ## Français (fr-FR, fr-CA)
 
-**Nom :** PicNest
-**Sous-titre :** Sauvegarder vos photos sur NAS
+**Nom :** SwissPhotoSafe
+**Sous-titre :** Votre sauvegarde photo privée
 
 **Texte promotionnel :**
-Vos photos en sécurité chez vous : PicNest copie photos et vidéos sur votre propre NAS la nuit pendant la recharge. Sans cloud, sans abonnement, sans compte.
+Vos photos en sécurité chez vous : SwissPhotoSafe copie photos et vidéos sur votre propre NAS la nuit pendant la recharge. Sans cloud, sans abonnement, sans compte.
 
 **Description :**
-PicNest sauvegarde les photos et vidéos de votre iPhone sur le NAS de votre FRITZ!Box ou tout autre lecteur réseau SMB de votre réseau domestique. Vos images restent chez vous : pas de cloud, pas de compte, pas de publicité, pas de suivi.
+SwissPhotoSafe sauvegarde les photos et vidéos de votre iPhone sur le NAS de votre FRITZ!Box ou tout autre lecteur réseau SMB de votre réseau domestique. Vos images restent chez vous : pas de cloud, pas de compte, pas de publicité, pas de suivi.
 
 • Automatique : la nuit pendant la recharge, selon votre planning, ou à tout moment avec « Sauvegarder »
 • Originaux : chaque photo et vidéo intacte, avec date de prise de vue, lieu et données de l'appareil. En option, les vidéos des Live Photos et les versions modifiées
@@ -105,6 +109,8 @@ PicNest sauvegarde les photos et vidéos de votre iPhone sur le NAS de votre FRI
 
 Nécessite un NAS SMB2 ou SMB3 sur votre propre Wi‑Fi, p. ex. une FRITZ!Box avec stockage USB.
 
+Développée en Suisse. Vos photos ne sont envoyées nulle part, ni en Suisse ni dans un cloud : elles restent sur votre propre NAS.
+
 **Mots-clés :**
 sauvegarde,NAS,FRITZ!Box,SMB,photo,vidéo,lecteur réseau,Synology,maison,stockage,photothèque
 
@@ -115,14 +121,14 @@ Première version sur l'App Store.
 
 ## Español (es-ES, es-MX)
 
-**Nombre:** PicNest
-**Subtítulo:** Copia tus fotos en tu NAS
+**Nombre:** SwissPhotoSafe
+**Subtítulo:** Tu copia de fotos privada
 
 **Texto promocional:**
-Tus fotos seguras en casa: PicNest copia fotos y vídeos a tu propio NAS por la noche mientras se carga. Sin nube, sin suscripción, sin cuenta.
+Tus fotos seguras en casa: SwissPhotoSafe copia fotos y vídeos a tu propio NAS por la noche mientras se carga. Sin nube, sin suscripción, sin cuenta.
 
 **Descripción:**
-PicNest hace copias de seguridad de las fotos y vídeos de tu iPhone en el NAS de tu FRITZ!Box o en cualquier otra unidad de red SMB de tu red doméstica. Tus imágenes se quedan contigo: sin nube, sin cuenta, sin anuncios, sin rastreo.
+SwissPhotoSafe hace copias de seguridad de las fotos y vídeos de tu iPhone en el NAS de tu FRITZ!Box o en cualquier otra unidad de red SMB de tu red doméstica. Tus imágenes se quedan contigo: sin nube, sin cuenta, sin anuncios, sin rastreo.
 
 • Automático: por la noche mientras se carga, según tu horario o en cualquier momento con «Guardar ahora»
 • Originales: cada foto y vídeo sin cambios, con fecha de captura, ubicación y datos de la cámara. Opcionalmente también los vídeos de Live Photos y las versiones editadas
@@ -138,6 +144,8 @@ PicNest hace copias de seguridad de las fotos y vídeos de tu iPhone en el NAS d
 
 Requiere un NAS con SMB2 o SMB3 en tu propia red Wi‑Fi, p. ej. una FRITZ!Box con almacenamiento USB.
 
+Desarrollada en Suiza. Tus fotos no se suben a ningún sitio, ni a Suiza ni a una nube: se quedan en tu propio NAS.
+
 **Palabras clave:**
 copia,seguridad,NAS,FRITZ!Box,SMB,foto,vídeo,unidad de red,Synology,casa,almacenamiento,fototeca
 
@@ -148,14 +156,14 @@ Primera versión en el App Store.
 
 ## Italiano (it)
 
-**Nome:** PicNest
-**Sottotitolo:** Backup delle foto sul tuo NAS
+**Nome:** SwissPhotoSafe
+**Sottotitolo:** Il tuo backup foto privato
 
 **Testo promozionale:**
-Le tue foto al sicuro a casa: PicNest copia foto e video sul tuo NAS di notte mentre l'iPhone è in carica. Senza cloud, senza abbonamento, senza account.
+Le tue foto al sicuro a casa: SwissPhotoSafe copia foto e video sul tuo NAS di notte mentre l'iPhone è in carica. Senza cloud, senza abbonamento, senza account.
 
 **Descrizione:**
-PicNest esegue il backup di foto e video del tuo iPhone sul NAS della tua FRITZ!Box o su qualsiasi altra unità di rete SMB della tua rete domestica. Le tue immagini restano con te: niente cloud, niente account, niente pubblicità, nessun tracciamento.
+SwissPhotoSafe esegue il backup di foto e video del tuo iPhone sul NAS della tua FRITZ!Box o su qualsiasi altra unità di rete SMB della tua rete domestica. Le tue immagini restano con te: niente cloud, niente account, niente pubblicità, nessun tracciamento.
 
 • Automatico: di notte in carica, secondo la tua pianificazione o in qualsiasi momento con «Salva ora»
 • Originali: ogni foto e video invariati, con data di scatto, luogo e dati della fotocamera. A scelta anche i video delle Live Photo e le versioni modificate
@@ -170,6 +178,8 @@ PicNest esegue il backup di foto e video del tuo iPhone sul NAS della tua FRITZ!
 • Guida alla configurazione della FRITZ!Box nell'app
 
 Richiede un NAS con SMB2 o SMB3 sulla tua rete Wi‑Fi, ad es. una FRITZ!Box con memoria USB.
+
+Sviluppata in Svizzera. Le tue foto non vengono caricate da nessuna parte, né in Svizzera né in un cloud: restano sul tuo NAS.
 
 **Parole chiave:**
 backup,NAS,FRITZ!Box,SMB,foto,video,unità di rete,Synology,casa,archivio,libreria,offline

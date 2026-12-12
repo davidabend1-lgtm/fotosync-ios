@@ -4,7 +4,7 @@ name: Testversion (.ipa)
 # kostenlosen Apple-ID auf das iPhone bringt (Anleitung: docs/iphone-ohne-mac.md).
 #
 # - Bei jedem Stand auf main (und per "Run workflow") wird die Datei im Release
-#   "Testversion" ersetzt. Dort liegt immer die neueste PicNest.ipa zum Herunterladen.
+#   "Testversion" ersetzt. Dort liegt immer die neueste SwissPhotoSafe.ipa zum Herunterladen.
 # - Bei Pull Requests gibt es die .ipa nur als Artefakt des Laufs (gezippt).
 
 on:
@@ -68,18 +68,18 @@ jobs:
             if [ -e "$APP/Frameworks/$REL" ]; then echo "OK      $REL"; else echo "::error::Fehlt in der App: Frameworks/$REL"; MISSING=1; fi
           done
           test $MISSING -eq 0
-          (cd "$RUNNER_TEMP/ipa" && zip -qry PicNest.ipa Payload)
+          (cd "$RUNNER_TEMP/ipa" && zip -qry SwissPhotoSafe.ipa Payload)
           mkdir -p out
-          mv "$RUNNER_TEMP/ipa/PicNest.ipa" out/PicNest.ipa
-          ls -lh out/PicNest.ipa
+          mv "$RUNNER_TEMP/ipa/SwissPhotoSafe.ipa" out/SwissPhotoSafe.ipa
+          ls -lh out/SwissPhotoSafe.ipa
           echo "Bundle-ID: $(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")"
           echo "Version:   $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Info.plist") ($(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$APP/Info.plist"))"
 
       - name: Als Artefakt ablegen
         uses: actions/upload-artifact@v4
         with:
-          name: PicNest-ipa
-          path: out/PicNest.ipa
+          name: SwissPhotoSafe-ipa
+          path: out/SwissPhotoSafe.ipa
           retention-days: 14
 
       - name: Release "Testversion" aktualisieren
@@ -93,7 +93,7 @@ jobs:
           else
             gh release create testversion --title "Testversion (Build ${{ github.run_number }})" --notes "$NOTES" --prerelease --target "$GITHUB_SHA"
           fi
-          gh release upload testversion out/PicNest.ipa --clobber
+          gh release upload testversion out/SwissPhotoSafe.ipa --clobber
           # Alte Datei unter dem früheren Namen entfernen, damit nur eine .ipa angeboten wird.
           gh release delete-asset testversion FotoNest.ipa -y 2>/dev/null || true
           gh release delete-asset testversion FotoSync.ipa -y 2>/dev/null || true

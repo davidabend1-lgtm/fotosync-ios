@@ -1,7 +1,7 @@
-# PicNest: App-Prüfung bei Apple
+# SwissPhotoSafe: App-Prüfung bei Apple
 
 Apples Prüfer haben kein NAS im Heimnetz. Ohne Hinweise und Video lehnen sie Apps wie
-PicNest oft mit „App funktioniert nicht“ (Richtlinie 2.1) ab. Darum in App Store Connect
+SwissPhotoSafe oft mit „App funktioniert nicht“ (Richtlinie 2.1) ab. Darum in App Store Connect
 unter *App-Prüfung > Hinweise* den englischen Text unten einfügen und das Video verlinken
 oder anhängen. Ein Demo-Konto ist nicht nötig, die App hat keine Anmeldung: bei
 „Anmeldung erforderlich“ das Häkchen weglassen.
@@ -9,7 +9,7 @@ oder anhängen. Ein Demo-Konto ist nicht nötig, die App hat keine Anmeldung: be
 ## Hinweise für die Prüfer (Englisch, zum Einfügen)
 
 ```
-PicNest backs up the user's photos and videos to their own NAS (network storage) on
+SwissPhotoSafe backs up the user's photos and videos to their own NAS (network storage) on
 their home network over SMB2/SMB3, for example the USB storage of a FRITZ!Box router.
 There is no server, no account and no sign-in. Photos are never sent anywhere except
 to the NAS address the user enters.
@@ -19,7 +19,7 @@ A short screen recording of the full flow on a real iPhone with a FRITZ!Box is
 attached / available here: <LINK ZUM VIDEO>
 
 If you have an SMB share available (e.g. macOS: System Settings > General > Sharing >
-File Sharing, add a folder and a user), enter in PicNest:
+File Sharing, add a folder and a user), enter in SwissPhotoSafe:
   Address: the Mac's IP address, Share: the shared folder name,
   User and password: the macOS user, then tap "Test connection" and "Back up now".
 
@@ -42,16 +42,16 @@ Encryption: SMB3 encryption (AES via Apple's CommonCrypto) to the user's own NAS
 ## Drehbuch fürs Prüfvideo (1 bis 2 Minuten)
 
 Mit der Bildschirmaufnahme des iPhones (Kontrollzentrum) aufnehmen, ohne Ton.
-App-Sprache vorher auf Englisch stellen (iOS-Einstellungen > PicNest > Sprache),
+App-Sprache vorher auf Englisch stellen (iOS-Einstellungen > SwissPhotoSafe > Sprache),
 damit die Prüfer alles lesen können. Passwort nicht zeigen.
 
-1. PicNest frisch öffnen: Begrüssung, „Los geht's“, Fotozugriff erlauben.
+1. SwissPhotoSafe frisch öffnen: Begrüssung, „Los geht's“, Fotozugriff erlauben.
 2. Einstellungen: Vorname, Adresse `fritz.nas`, Freigabe `FRITZ.NAS`, Benutzer,
    Passwort eintragen, „Verbindung testen“ antippen, grünes Ergebnis zeigen.
 3. Zurück zur Startseite, „Jetzt sichern“ antippen, Fortschritt einige Sekunden zeigen.
 4. In die Dateien-App wechseln, Netzlaufwerk der FRITZ!Box öffnen und den Ordner
    `Fotos/<Vorname>/<Jahr>/<Monat>` mit den gerade gesicherten Fotos zeigen.
-5. Zurück in PicNest: „Alles gesichert“.
+5. Zurück in SwissPhotoSafe: „Alles gesichert“.
 
 Das Video z. B. als nicht gelistetes YouTube-Video hochladen und den Link oben einsetzen,
 oder in App Store Connect bei den Prüfhinweisen als Anhang hinzufügen.

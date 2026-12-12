@@ -30,7 +30,7 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 12)
 
-            Text("PicNest sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.")
+            Text("SwissPhotoSafe sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

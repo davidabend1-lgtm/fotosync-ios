@@ -113,7 +113,7 @@ jobs:
 
       - name: LGPL-Paket (Objektdateien zum Neuverlinken)
         # AMSMB2/libsmb2 stehen unter LGPL 2.1: Wer danach fragt, bekommt die Objektdateien
-        # von PicNest, um die App mit einer veränderten Bibliothek neu zu verlinken.
+        # von SwissPhotoSafe, um die App mit einer veränderten Bibliothek neu zu verlinken.
         # Das Paket bleibt 90 Tage als Artefakt dieses Laufs; zum Aufbewahren herunterladen.
         run: |
           KIT="$RUNNER_TEMP/lgpl-kit"

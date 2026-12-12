@@ -66,7 +66,7 @@ private struct FolderList: View {
                 Text(shareName + (folder.isEmpty ? "" : "/" + folder))
                     .textCase(nil)
             } footer: {
-                Text("Ordner antippen zum Öffnen. „Hier sichern“ wählt den angezeigten Ordner. Darin legt PicNest pro Person einen Unterordner an.")
+                Text("Ordner antippen zum Öffnen. „Hier sichern“ wählt den angezeigten Ordner. Darin legt SwissPhotoSafe pro Person einen Unterordner an.")
             }
         }
         .navigationTitle(folder.isEmpty ? shareName : String(folder.split(separator: "/").last ?? ""))

@@ -7,31 +7,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest"
+            "value": "SwissPhotoSafe"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest"
+            "value": "SwissPhotoSafe"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest"
+            "value": "SwissPhotoSafe"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest"
+            "value": "SwissPhotoSafe"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest"
+            "value": "SwissPhotoSafe"
           }
         }
       }
@@ -42,31 +42,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest sichert deine Kontakte als vCard-Datei auf das NAS deiner Fritzbox, nur wenn du das in den Einstellungen einschaltest. Sie gehen nie an uns oder Dritte."
+            "value": "SwissPhotoSafe sichert deine Kontakte als vCard-Datei auf das NAS deiner Fritzbox, nur wenn du das in den Einstellungen einschaltest. Sie gehen nie an uns oder Dritte."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest backs up your contacts as a vCard file to the NAS on your FRITZ!Box, only if you turn this on in Settings. They are never sent to us or anyone else."
+            "value": "SwissPhotoSafe backs up your contacts as a vCard file to the NAS on your FRITZ!Box, only if you turn this on in Settings. They are never sent to us or anyone else."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest guarda tus contactos como archivo vCard en el NAS de tu FRITZ!Box, solo si lo activas en los ajustes. Nunca se envían a nosotros ni a terceros."
+            "value": "SwissPhotoSafe guarda tus contactos como archivo vCard en el NAS de tu FRITZ!Box, solo si lo activas en los ajustes. Nunca se envían a nosotros ni a terceros."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest sauvegarde vos contacts sous forme de fichier vCard sur le NAS de votre FRITZ!Box, uniquement si vous l'activez dans les réglages. Ils ne sont jamais envoyés à nous ni à des tiers."
+            "value": "SwissPhotoSafe sauvegarde vos contacts sous forme de fichier vCard sur le NAS de votre FRITZ!Box, uniquement si vous l'activez dans les réglages. Ils ne sont jamais envoyés à nous ni à des tiers."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest salva i tuoi contatti come file vCard sul NAS della tua FRITZ!Box, solo se lo attivi nelle impostazioni. Non vengono mai inviati a noi o a terzi."
+            "value": "SwissPhotoSafe salva i tuoi contatti come file vCard sul NAS della tua FRITZ!Box, solo se lo attivi nelle impostazioni. Non vengono mai inviati a noi o a terzi."
           }
         }
       }
@@ -77,31 +77,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern."
+            "value": "SwissPhotoSafe verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest connects to the NAS on your FRITZ!Box in your home network to store your photos there."
+            "value": "SwissPhotoSafe connects to the NAS on your FRITZ!Box in your home network to store your photos there."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest se conecta al NAS de tu FRITZ!Box en tu red doméstica para guardar allí tus fotos."
+            "value": "SwissPhotoSafe se conecta al NAS de tu FRITZ!Box en tu red doméstica para guardar allí tus fotos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest se connecte au NAS de votre FRITZ!Box sur votre réseau domestique pour y enregistrer vos photos."
+            "value": "SwissPhotoSafe se connecte au NAS de votre FRITZ!Box sur votre réseau domestique pour y enregistrer vos photos."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest si collega al NAS della tua FRITZ!Box nella rete di casa per salvarvi le tue foto."
+            "value": "SwissPhotoSafe si collega al NAS della tua FRITZ!Box nella rete di casa per salvarvi le tue foto."
           }
         }
       }
@@ -112,31 +112,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte. Auf Wunsch löscht oder verkleinert PicNest gesicherte Fotos auf dem iPhone."
+            "value": "SwissPhotoSafe liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte. Auf Wunsch löscht oder verkleinert SwissPhotoSafe gesicherte Fotos auf dem iPhone."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest reads your photos and videos to back them up to the NAS on your FRITZ!Box. They are only sent to your own NAS, never to us or anyone else. If you ask it to, PicNest deletes or shrinks backed-up photos on your iPhone."
+            "value": "SwissPhotoSafe reads your photos and videos to back them up to the NAS on your FRITZ!Box. They are only sent to your own NAS, never to us or anyone else. If you ask it to, SwissPhotoSafe deletes or shrinks backed-up photos on your iPhone."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest lee tus fotos y vídeos para guardarlos en el NAS de tu FRITZ!Box. Solo se envían a tu propio NAS, nunca a nosotros ni a terceros. Si lo pides, PicNest elimina o reduce en el iPhone las fotos ya guardadas."
+            "value": "SwissPhotoSafe lee tus fotos y vídeos para guardarlos en el NAS de tu FRITZ!Box. Solo se envían a tu propio NAS, nunca a nosotros ni a terceros. Si lo pides, SwissPhotoSafe elimina o reduce en el iPhone las fotos ya guardadas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest lit vos photos et vidéos pour les sauvegarder sur le NAS de votre FRITZ!Box. Elles ne sont envoyées qu'à votre propre NAS, jamais à nous ni à des tiers. Sur demande, PicNest supprime ou réduit sur l’iPhone les photos déjà sauvegardées."
+            "value": "SwissPhotoSafe lit vos photos et vidéos pour les sauvegarder sur le NAS de votre FRITZ!Box. Elles ne sont envoyées qu'à votre propre NAS, jamais à nous ni à des tiers. Sur demande, SwissPhotoSafe supprime ou réduit sur l’iPhone les photos déjà sauvegardées."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicNest legge le tue foto e i tuoi video per salvarli sul NAS della tua FRITZ!Box. Vengono inviati solo al tuo NAS, mai a noi o a terzi. Su richiesta, PicNest elimina o riduce sull’iPhone le foto già salvate."
+            "value": "SwissPhotoSafe legge le tue foto e i tuoi video per salvarli sul NAS della tua FRITZ!Box. Vengono inviati solo al tuo NAS, mai a noi o a terzi. Su richiesta, SwissPhotoSafe elimina o riduce sull’iPhone le foto già salvate."
           }
         }
       }

@@ -54,15 +54,15 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: PicNest
+        CFBundleDisplayName: SwissPhotoSafe
         CFBundleDevelopmentRegion: de
         CFBundleLocalizations: [de, en, fr, es, it]
         UILaunchScreen: {}
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSPhotoLibraryUsageDescription: PicNest liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte. Auf Wunsch löscht oder verkleinert PicNest gesicherte Fotos auf dem iPhone.
-        NSLocalNetworkUsageDescription: PicNest verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
-        NSContactsUsageDescription: PicNest sichert deine Kontakte als vCard-Datei auf das NAS deiner Fritzbox, nur wenn du das in den Einstellungen einschaltest. Sie gehen nie an uns oder Dritte.
+        NSPhotoLibraryUsageDescription: SwissPhotoSafe liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte. Auf Wunsch löscht oder verkleinert SwissPhotoSafe gesicherte Fotos auf dem iPhone.
+        NSLocalNetworkUsageDescription: SwissPhotoSafe verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern.
+        NSContactsUsageDescription: SwissPhotoSafe sichert deine Kontakte als vCard-Datei auf das NAS deiner Fritzbox, nur wenn du das in den Einstellungen einschaltest. Sie gehen nie an uns oder Dritte.
         UIBackgroundModes: [processing]
         BGTaskSchedulerPermittedIdentifiers:
           - $(PRODUCT_BUNDLE_IDENTIFIER).nightly

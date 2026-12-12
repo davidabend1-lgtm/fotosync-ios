@@ -309,7 +309,7 @@ actor SMBRemoteStorage: RemoteStorage {
         }
         try data.write(to: local)
         defer { try? FileManager.default.removeItem(at: local) }
-        let remotePath = (folder.isEmpty ? "" : folder + "/") + ".picnest-speedtest.tmp"
+        let remotePath = (folder.isEmpty ? "" : folder + "/") + ".swissphotosafe-speedtest.tmp"
         _ = try await connected()
         let start = Date()
         try await write(from: local, to: remotePath, offset: 0)
