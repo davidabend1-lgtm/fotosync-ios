@@ -35,6 +35,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     private let fullScanKey = "photoLastFullScan"
     private let variantsKey = "photoVariantSignature"
     private let rangeKey = "photoRangeSignature"
+    private let filterKey = "photoFilterSignature"
     private let defaults: UserDefaults
     private let tempDirectory: URL
 
@@ -122,6 +123,10 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         let range: PhotoRange
         /// Der Zeitraum wurde seit dem letzten Lauf geändert.
         let rangeChanged: Bool
+        let filterSignature: String
+        /// Der Filter wurde geändert: alle Fotos (PhotoKit-IDs), die jetzt dazu passen.
+        /// Noch nicht gesicherte andere fallen aus der Warteschlange.
+        let matchingAfterFilterChange: Set<String>?
     }
 
     /// Spätestens nach so vielen Tagen wird die ganze Mediathek erneut abgeglichen,
@@ -143,7 +148,8 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     /// `range` beschränkt auf Fotos, die im Zeitraum vor `now` aufgenommen wurden. Wird er
     /// geändert, wird die ganze Mediathek durchsucht (ein grösserer Zeitraum holt ältere nach).
     func newAssets(known: Set<String>, variants: Set<PhotoVariant> = [.original],
-                   range: PhotoRange = .all, now: Date = Date()) throws -> Scan {
+                   range: PhotoRange = .all, filter: PhotoFilter = .everything,
+                   now: Date = Date()) throws -> Scan {
         guard Self.isAuthorized else { throw PhotoError.notAuthorized }
         let library = PHPhotoLibrary.shared()
         let currentToken = library.currentChangeToken
@@ -153,24 +159,64 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         let rangeChanged = (defaults.string(forKey: rangeKey) ?? PhotoRange.all.rawValue) != range.rawValue
         let cutoff = range.cutoff(now: now)
         let inRange: (AssetDescriptor) -> Bool = { cutoff == nil || $0.creationDate >= cutoff! }
+        let filterSignature = filter.signature
+        let filterChanged = (defaults.string(forKey: filterKey) ?? PhotoFilter.everything.signature) != filterSignature
+        let albumMembers = Self.albumMembers(filter.albumIDs)
 
         let lastFullScan = defaults.object(forKey: fullScanKey) as? Date
         let fullScanDue = lastFullScan.map { now.timeIntervalSince($0) > Self.fullScanInterval } ?? true
         let lastScanWasFullAccess = defaults.string(forKey: scopeKey) == "full"
 
-        if !limited, lastScanWasFullAccess, !fullScanDue, !variantsChanged, !rangeChanged,
+        if !limited, lastScanWasFullAccess, !fullScanDue, !variantsChanged, !rangeChanged, !filterChanged,
            let token = loadToken(), let changed = try? changedIdentifiers(since: token) {
             // Auch schon bekannte Fotos prüfen: eine neue Bearbeitung ist eine neue Datei.
-            let assets = descriptors(for: Array(changed), variants: variants)
+            let assets = descriptors(for: Array(changed), variants: variants, filter: filter, albumMembers: albumMembers)
                 .filter { !known.contains($0.id) && inRange($0) }
             return Scan(assets: assets, token: currentToken, wasFullScan: false,
-                        limited: limited, variantSignature: signature, range: range, rangeChanged: false)
+                        limited: limited, variantSignature: signature, range: range, rangeChanged: false,
+                        filterSignature: filterSignature, matchingAfterFilterChange: nil)
         }
         // Gründlich (ohne Abkürzung über `known`), wenn Zusatzdateien neu dazukommen.
-        let assets = allDescriptors(skipping: variantsChanged ? [] : known, variants: variants, since: cutoff)
+        var matching = Set<String>()
+        let assets = allDescriptors(skipping: variantsChanged ? [] : known, variants: variants, since: cutoff,
+                                    filter: filter, albumMembers: albumMembers, matching: &matching)
             .filter { !known.contains($0.id) && inRange($0) }
         return Scan(assets: assets, token: currentToken, wasFullScan: true,
-                    limited: limited, variantSignature: signature, range: range, rangeChanged: rangeChanged)
+                    limited: limited, variantSignature: signature, range: range, rangeChanged: rangeChanged,
+                    filterSignature: filterSignature, matchingAfterFilterChange: filterChanged ? matching : nil)
+    }
+
+    /// Alle Fotos (PhotoKit-IDs) in den gewählten Alben, `nil` wenn keine Alben gewählt sind.
+    private static func albumMembers(_ albumIDs: [String]) -> Set<String>? {
+        guard !albumIDs.isEmpty else { return nil }
+        var members = Set<String>()
+        let collections = PHAssetCollection.fetchAssetCollections(withLocalIdentifiers: albumIDs, options: nil)
+        let options = PHFetchOptions()
+        options.includeHiddenAssets = true
+        collections.enumerateObjects { collection, _, _ in
+            PHAsset.fetchAssets(in: collection, options: options).enumerateObjects { asset, _, _ in
+                members.insert(asset.localIdentifier)
+            }
+        }
+        return members
+    }
+
+    private static func passes(_ asset: PHAsset, _ filter: PhotoFilter, _ albumMembers: Set<String>?) -> Bool {
+        if filter.isEverything { return true }
+        return filter.allows(isVideo: asset.mediaType == .video,
+                             isScreenshot: asset.mediaSubtypes.contains(.photoScreenshot),
+                             isHidden: asset.isHidden,
+                             inSelectedAlbum: albumMembers?.contains(asset.localIdentifier) ?? true)
+    }
+
+    /// Alben für die Auswahl in den Einstellungen: eigene Alben und „Favoriten“.
+    static func selectableAlbums() -> [(id: String, title: String)] {
+        var result: [(id: String, title: String)] = []
+        PHAssetCollection.fetchAssetCollections(with: .smartAlbum, subtype: .smartAlbumFavorites, options: nil)
+            .enumerateObjects { c, _, _ in result.append((c.localIdentifier, c.localizedTitle ?? "")) }
+        PHAssetCollection.fetchAssetCollections(with: .album, subtype: .albumRegular, options: nil)
+            .enumerateObjects { c, _, _ in result.append((c.localIdentifier, c.localizedTitle ?? "")) }
+        return result
     }
 
     func commit(_ scan: Scan, now: Date = Date()) {
@@ -178,6 +224,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         defaults.set(scan.limited ? "limited" : "full", forKey: scopeKey)
         defaults.set(scan.variantSignature, forKey: variantsKey)
         defaults.set(scan.range.rawValue, forKey: rangeKey)
+        defaults.set(scan.filterSignature, forKey: filterKey)
         if scan.wasFullScan { defaults.set(now, forKey: fullScanKey) }
     }
 
@@ -198,9 +245,10 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     }
 
     private func allDescriptors(skipping known: Set<String>, variants: Set<PhotoVariant>,
-                                since cutoff: Date?) -> [AssetDescriptor] {
+                                since cutoff: Date?, filter: PhotoFilter, albumMembers: Set<String>?,
+                                matching: inout Set<String>) -> [AssetDescriptor] {
         let options = PHFetchOptions()
-        options.includeHiddenAssets = true
+        options.includeHiddenAssets = !filter.skipHidden
         let media = NSPredicate(format: "mediaType == %d || mediaType == %d",
                                 PHAssetMediaType.image.rawValue, PHAssetMediaType.video.rawValue)
         if let cutoff {
@@ -212,21 +260,29 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         }
         let assets = PHAsset.fetchAssets(with: options)
         var result: [AssetDescriptor] = []
+        var found = Set<String>()
         assets.enumerateObjects { asset, _, _ in
+            guard Self.passes(asset, filter, albumMembers) else { return }
+            found.insert(asset.localIdentifier)
             // Schon bekannt: Dateiname nicht erneut abfragen (spart bei grossen Mediatheken Minuten).
             guard !known.contains(asset.localIdentifier) else { return }
             result.append(contentsOf: Self.descriptors(for: asset, variants: variants))
         }
+        matching = found
         return result
     }
 
-    /// Einträge für bestimmte Fotos, z. B. von Hand ausgewählte. Unabhängig vom Zeitraum.
-    func descriptors(for ids: [String], variants: Set<PhotoVariant>) -> [AssetDescriptor] {
+    /// Einträge für bestimmte Fotos, z. B. von Hand ausgewählte (ohne Filter). Unabhängig vom Zeitraum.
+    func descriptors(for ids: [String], variants: Set<PhotoVariant>,
+                     filter: PhotoFilter = .everything, albumMembers: Set<String>? = nil) -> [AssetDescriptor] {
         guard !ids.isEmpty else { return [] }
-        let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
+        let options = PHFetchOptions()
+        options.includeHiddenAssets = true
+        let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: options)
         var result: [AssetDescriptor] = []
         assets.enumerateObjects { asset, _, _ in
             guard asset.mediaType == .image || asset.mediaType == .video else { return }
+            guard Self.passes(asset, filter, albumMembers) else { return }
             result.append(contentsOf: Self.descriptors(for: asset, variants: variants))
         }
         return result

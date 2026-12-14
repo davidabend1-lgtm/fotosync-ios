@@ -86,6 +86,20 @@ public actor InMemoryQueueStore: QueueStore {
         return ids.count
     }
 
+    /// Siehe `SQLiteQueueStore.removeUnsentPhotos(notIn:)`.
+    @discardableResult
+    public func removeUnsentPhotos(notIn allowed: Set<String>) async throws -> Int {
+        let ids = entries.values.filter { entry in
+            guard case .photo = entry.asset.kind, !allowed.contains(entry.asset.baseID) else { return false }
+            switch entry.state {
+            case .pending, .failed: return true
+            default: return false
+            }
+        }.map(\.asset.id)
+        for id in ids { entries[id] = nil }
+        return ids.count
+    }
+
     public func entry(for id: String) -> QueueEntry? {
         entries[id]
     }

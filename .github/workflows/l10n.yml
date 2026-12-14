@@ -45,4 +45,4 @@ jobs:
           find "$RUNNER_TEMP/l10n" -name '*.xliff'
 
       - name: Alle Sprachen vollständig?
-        run: python3 scripts/check-localizations.py "$RUNNER_TEMP/l10n" App/Resources/Localizable.xcstrings
+        run: python3 scripts/check-localizations.py "$RUNNER_TEMP/l10n" App/Resources/Localizable.xcstrings App/Resources/AppShortcuts.xcstrings

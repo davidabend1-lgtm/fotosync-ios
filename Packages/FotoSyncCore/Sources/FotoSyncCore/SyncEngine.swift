@@ -360,11 +360,14 @@ public actor SyncEngine {
         for alternative in pathBuilder.alternativePaths(for: asset) {
             let parts = alternative.split(separator: "/", omittingEmptySubsequences: false)
             // Erster Ordner, der sich vom eigentlichen Pfad unterscheidet, muss existieren.
-            guard let diff = parts.indices.first(where: { $0 >= primary.count || parts[$0].lowercased() != primary[$0].lowercased() }),
-                  diff < parts.count - 1 else { continue }
-            let base = parts[..<diff].joined(separator: "/")
-            guard let folders = await listing(of: base, with: remote),
-                  folders.contains(parts[diff].lowercased()) else { continue }
+            guard let diff = parts.indices.first(where: { $0 >= primary.count || parts[$0].lowercased() != primary[$0].lowercased() })
+            else { continue }
+            if diff < parts.count - 1 {
+                let base = parts[..<diff].joined(separator: "/")
+                guard let folders = await listing(of: base, with: remote),
+                      folders.contains(parts[diff].lowercased()) else { continue }
+            }
+            // Sonst nur der Dateiname anders (andere Art von Dateinamen): gleicher Ordner.
             let dir = Self.parent(of: alternative)
             guard let files = await listing(of: dir, with: remote),
                   files.contains(String(alternative.dropFirst(dir.count + 1)).lowercased()) else { continue }

@@ -477,6 +477,29 @@ final class SyncEngineTests: XCTestCase {
         }
     }
 
+    func testDoesNotReuploadPhotosAfterFileNameStyleChange() async throws {
+        // Andere Art von Dateinamen im selben Ordner: vorhandene Fotos nicht doppelt hochladen.
+        let remote = FakeRemoteStorage()
+        let assets = makeAssets(5)
+        for asset in assets.prefix(3) {
+            await remote.put(FakeExporter.content(for: asset), at: builder.path(for: asset))
+        }
+        let readable = RemotePathBuilder(root: "Fotos", owner: "Test", timeZone: TimeZone(identifier: "UTC")!,
+                                         nameStyle: .readableDate)
+        let engine = SyncEngine(store: InMemoryQueueStore(), remote: remote, exporter: FakeExporter(),
+                                pathBuilder: readable)
+        try await engine.enqueue(assets)
+        let summary = try await engine.run()
+
+        XCTAssertEqual(summary.skippedAlreadyOnNAS, 3)
+        XCTAssertEqual(summary.uploaded, 2)
+        let files = await remote.files
+        XCTAssertEqual(files.count, 5)
+        for asset in assets.suffix(2) {
+            XCTAssertNotNil(files[readable.path(for: asset)])
+        }
+    }
+
     func testDoesNotReuploadFilesAfterLanguageChange() async throws {
         // Früher "Dateien" und "Kontakte" (Deutsch), jetzt "Files"/"Contacts": nicht doppelt hochladen.
         let remote = FakeRemoteStorage()

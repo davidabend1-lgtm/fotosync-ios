@@ -368,6 +368,37 @@ actor SMBRemoteStorage: RemoteStorage {
         }
     }
 
+    /// Lädt eine Datei vom NAS in `local`, in 4-MiB-Stücken mit Zeitlimit (wie `sha256`).
+    /// Für „Wiederherstellen“ und Vorschaubilder.
+    func download(at path: String, to local: URL) async throws {
+        let chunk: UInt64 = 4 << 20
+        FileManager.default.createFile(atPath: local.path, contents: nil)
+        let handle = try FileHandle(forWritingTo: local)
+        defer { try? handle.close() }
+        var offset: UInt64 = 0
+        while true {
+            try Task.checkCancellation()
+            let data = try await readChunk(path, range: offset..<(offset + chunk))
+            try handle.write(contentsOf: data)
+            offset += UInt64(data.count)
+            if UInt64(data.count) < chunk { break }
+        }
+    }
+
+    /// Dateien (keine Ordner) in `path` mit Grösse in Bytes.
+    func files(in path: String) async throws -> [String: Int64] {
+        let items = try await reading { try await $0.contentsOfDirectory(atPath: path.isEmpty ? "/" : path) }
+        var result: [String: Int64] = [:]
+        for item in items {
+            let isDirectory = (item[.isDirectoryKey] as? Bool)
+                ?? ((item[.fileResourceTypeKey] as? URLFileResourceType) == .directory)
+            guard !isDirectory, let name = item[.nameKey] as? String else { continue }
+            let size = item[.fileSizeKey]
+            result[name] = (size as? Int64) ?? (size as? Int).map(Int64.init) ?? (size as? NSNumber)?.int64Value ?? 0
+        }
+        return result
+    }
+
     /// Liest eine ganze Datei vom NAS (für Prüfungen und Tests; nicht für grosse Dateien gedacht).
     func readAll(at path: String) async throws -> Data {
         try await withClient { try await $0.contents(atPath: path, range: Range<UInt64>?.none, progress: nil) }

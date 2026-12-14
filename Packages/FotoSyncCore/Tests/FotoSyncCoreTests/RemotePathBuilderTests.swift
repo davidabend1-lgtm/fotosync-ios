@@ -157,6 +157,9 @@ final class MonthFolderTests: XCTestCase {
         XCTAssertTrue(alternatives.contains("Fotos/Anna/2027/Mar2027/" + file))
         XCTAssertTrue(alternatives.contains("Fotos/Anna/2027/03_Mär2027/" + file))
         XCTAssertEqual(Set(alternatives.map { $0.lowercased() }).count, alternatives.count)
-        XCTAssertTrue(alternatives.allSatisfy { ($0 as NSString).lastPathComponent == file })
+        // Zuerst alle Ordner-Varianten mit demselben Dateinamen, dann andere Arten von Dateinamen.
+        let sameName = alternatives.prefix { ($0 as NSString).lastPathComponent == file }
+        XCTAssertGreaterThanOrEqual(sameName.count, 4)
+        XCTAssertTrue(alternatives.contains { ($0 as NSString).lastPathComponent.contains("-") && ($0 as NSString).lastPathComponent != file })
     }
 }
