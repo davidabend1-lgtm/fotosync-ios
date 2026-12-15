@@ -24,7 +24,7 @@ struct SetupShareView: View {
                     Label("Link senden …", systemImage: "square.and.arrow.up")
                 }
             } footer: {
-                Text("Auf dem anderen iPhone SwissPhotoSafe installieren, dann den QR-Code mit der Kamera scannen oder den Link antippen. Übernommen werden NAS-Adresse, Freigabe, Ordner und Ordnerart. Benutzer, Passwort und Name trägt jede Person selbst ein.")
+                Text("Auf dem anderen iPhone Picture Nest installieren, dann den QR-Code mit der Kamera scannen oder den Link antippen. Übernommen werden NAS-Adresse, Freigabe, Ordner und Ordnerart. Benutzer, Passwort und Name trägt jede Person selbst ein.")
             }
             Section("Wird weitergegeben") {
                 LabeledContent("Adresse", value: link.host)

@@ -214,7 +214,7 @@ final class SyncCoordinator {
             if let matching = scan.matchingAfterFilterChange {
                 try await store.removeUnsentPhotos(notIn: matching)
             }
-            // Von SwissPhotoSafe verkleinerte Kopien nicht sichern: das Original liegt schon auf dem NAS.
+            // Von Picture Nest verkleinerte Kopien nicht sichern: das Original liegt schon auf dem NAS.
             let copies = ShrunkCopies.load()
             let photoAssets = copies.isEmpty ? scan.assets : scan.assets.filter { !copies.contains($0.baseID) }
             try await engine.enqueue(photoAssets + extraAssets)
@@ -348,7 +348,7 @@ final class SyncCoordinator {
         let variants = settings.photoVariants
         let assets = await Task.detached { photos.descriptors(for: identifiers, variants: variants) }.value
         guard !assets.isEmpty else {
-            lastMessage = String(localized: "Die ausgewählten Fotos sind für SwissPhotoSafe nicht freigegeben.")
+            lastMessage = String(localized: "Die ausgewählten Fotos sind für Picture Nest nicht freigegeben.")
             return
         }
         do {
@@ -473,7 +473,7 @@ final class SyncCoordinator {
         guard days > 0 else { return }
         let content = UNMutableNotificationContent()
         content.title = String(localized: "Fotos nicht gesichert")
-        content.body = String(localized: "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne SwissPhotoSafe zu Hause im WLAN.")
+        content.body = String(localized: "Seit \(days) Tagen wurden keine Fotos auf das NAS gesichert. Öffne Picture Nest zu Hause im WLAN.")
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(days * 24 * 60 * 60), repeats: false)
         center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }

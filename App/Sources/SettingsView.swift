@@ -72,7 +72,7 @@ struct SettingsView: View {
                         }
                     }
                 } footer: {
-                    Text("Die Sprache stellst du in den iOS-Einstellungen von SwissPhotoSafe ein. Sie gilt auch für die Namen der Monatsordner.")
+                    Text("Die Sprache stellst du in den iOS-Einstellungen von Picture Nest ein. Sie gilt auch für die Namen der Monatsordner.")
                 }
 
                 Section {
@@ -197,9 +197,9 @@ struct SettingsView: View {
                 } footer: {
                     let next = settings.nextEarliestStart().formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute())
                     if settings.onlyWhileCharging {
-                        Text("Nächste Sicherung frühestens \(next). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist und lädt. Klappt es in einer Nacht nicht, versucht SwissPhotoSafe es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                        Text("Nächste Sicherung frühestens \(next). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist und lädt. Klappt es in einer Nacht nicht, versucht Picture Nest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
                     } else {
-                        Text("Nächste Sicherung frühestens \(next). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist. Klappt es in einer Nacht nicht, versucht SwissPhotoSafe es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
+                        Text("Nächste Sicherung frühestens \(next). Den genauen Zeitpunkt wählt iOS, wenn das iPhone im WLAN ist. Klappt es in einer Nacht nicht, versucht Picture Nest es in der nächsten wieder. Die App nicht aus der App-Übersicht wegwischen, sonst lässt iOS die Sicherung aus.")
                     }
                 }
 
@@ -313,7 +313,7 @@ struct SettingsView: View {
         Task {
             let granted = ContactsBackup.isAuthorized ? true : await ContactsBackup.requestAccess()
             settings.includeContacts = granted
-            folderError = granted ? nil : String(localized: "Ohne Zugriff auf die Kontakte geht das nicht. Erlauben in den iOS-Einstellungen unter SwissPhotoSafe > Kontakte.")
+            folderError = granted ? nil : String(localized: "Ohne Zugriff auf die Kontakte geht das nicht. Erlauben in den iOS-Einstellungen unter Picture Nest > Kontakte.")
         }
     }
 

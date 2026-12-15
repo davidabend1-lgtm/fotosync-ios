@@ -4,7 +4,7 @@ import WidgetKit
 
 /// Knopf im Kontrollzentrum (und auf dem Sperrbildschirm bzw. der Aktionstaste) sowie ein
 /// Widget für Home- und Sperrbildschirm. Beide öffnen die App über
-/// `swissphotosafe://backup`, die App startet dann „Jetzt sichern“.
+/// `picturenest://backup`, die App startet dann „Jetzt sichern“.
 /// Bewusst ohne gemeinsamen Speicher (App Group): die Erweiterung liest keine Daten.
 @main
 struct BackupWidgets: WidgetBundle {
@@ -14,7 +14,7 @@ struct BackupWidgets: WidgetBundle {
     }
 }
 
-private let backupURL = URL(string: "swissphotosafe://backup")!
+private let backupURL = URL(string: "picturenest://backup")!
 
 /// Öffnet die App und startet die Sicherung.
 struct OpenBackupIntent: AppIntent {

@@ -38,7 +38,7 @@ struct ReportProblemButton<Label: View>: View {
 
 enum ReportMail {
     static var subject: String {
-        "SwissPhotoSafe \(AppVersionFooter.versionText): " + String(localized: "Problembericht")
+        "Picture Nest \(AppVersionFooter.versionText): " + String(localized: "Problembericht")
     }
 
     /// Text der E-Mail. Enthält nur App-Version, Gerätetyp, iOS-Version und die bereinigte
@@ -47,7 +47,7 @@ enum ReportMail {
         let device = UIDevice.current
         var text = String(localized: "Bitte beschreibe kurz, was passiert ist:")
             + "\n\n\n\n---\n"
-            + "SwissPhotoSafe \(AppVersionFooter.versionText), \(device.model), \(device.systemName) \(device.systemVersion)\n"
+            + "Picture Nest \(AppVersionFooter.versionText), \(device.model), \(device.systemName) \(device.systemVersion)\n"
         if let context, !context.isEmpty {
             text += ReportPrivacy.scrub(context) + "\n"
         }

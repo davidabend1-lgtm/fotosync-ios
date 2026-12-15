@@ -80,7 +80,7 @@ public enum RestoreCatalog {
     /// Zerlegt die Dateinamen aller `FileNameStyle`:
     /// `JJJJMMTT_HHMMSS_<Name>`, `JJJJ-MM-TT_HH-MM-SS_<Name>`, `<Name>` oder `JJJJ-MM-TT_HH-MM-SS`,
     /// jeweils mit optionalem `_bearbeitet` und der Kurz-ID (8 Hex) am Ende.
-    /// `nil`, wenn der Name nicht von SwissPhotoSafe stammt.
+    /// `nil`, wenn der Name nicht von Picture Nest stammt.
     static func parse(stem: String, timeZone: TimeZone) -> (date: Date?, name: String, edited: Bool)? {
         var parts = stem.split(separator: "_", omittingEmptySubsequences: false).map(String.init)
         guard parts.count >= 2, let last = parts.last, last.count == 8, last.allSatisfy(\.isHexDigit) else { return nil }

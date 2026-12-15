@@ -1,6 +1,6 @@
-# SwissPhotoSafe
+# Local Picture Nest
 
-Im App Store heisst die App **SwissPhotoSafe** (bis Dezember 2026 FotoNest), Untertitel «Dein privates Foto-Backup». Intern (Repository, Xcode-Ziel, Code) heisst sie weiter FotoSync; die Bundle-ID bleibt `ch.davidabend.fotonest`.
+Im App Store heisst die App **Local Picture Nest**, Untertitel «Foto-Backup aufs eigene NAS». Unter dem Symbol auf dem iPhone steht **Picture Nest**. Frühere Namen: FotoNest (bis 12. Dezember 2026), SwissPhotoSafe (bis 15. Dezember 2026). Die Adresse `picturenest://` öffnet die App; alte Links mit `swissphotosafe://` funktionieren weiter. Intern (Repository, Xcode-Ziel, Code) heisst sie weiter FotoSync; die Bundle-ID bleibt `ch.davidabend.fotonest`.
 
 iOS-App, die die Fotos und Videos der Familien-iPhones automatisch auf das FRITZ!NAS sichert: nachts beim Laden und sofort per Knopf.
 

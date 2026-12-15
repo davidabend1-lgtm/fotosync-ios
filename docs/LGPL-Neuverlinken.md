@@ -1,8 +1,8 @@
-# SwissPhotoSafe neu verlinken (LGPL 2.1)
+# Local Picture Nest neu verlinken (LGPL 2.1)
 
-SwissPhotoSafe verwendet die Bibliotheken [AMSMB2](https://github.com/amosavian/AMSMB2) und [libsmb2](https://github.com/sahlberg/libsmb2). Beide stehen unter der GNU Lesser General Public License 2.1. Du darfst sie verändern und SwissPhotoSafe mit deiner veränderten Fassung neu verlinken.
+Local Picture Nest (auf dem iPhone «Picture Nest») verwendet die Bibliotheken [AMSMB2](https://github.com/amosavian/AMSMB2) und [libsmb2](https://github.com/sahlberg/libsmb2). Beide stehen unter der GNU Lesser General Public License 2.1. Du darfst sie verändern und Picture Nest mit deiner veränderten Fassung neu verlinken.
 
-Dieses Paket enthält dafür die Objektdateien (`objects/*.o`) von SwissPhotoSafe ohne AMSMB2/libsmb2 sowie die Liste der gelinkten Dateien (`*.LinkFileList`).
+Dieses Paket enthält dafür die Objektdateien (`objects/*.o`) von Picture Nest ohne AMSMB2/libsmb2 sowie die Liste der gelinkten Dateien (`*.LinkFileList`).
 
 ## So geht's (macOS mit Xcode)
 
