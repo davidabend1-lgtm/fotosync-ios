@@ -12,6 +12,21 @@ URLs (nach dem Einrichten von GitHub Pages anpassen):
 
 Bildschirmfotos: Zweig `screenshots`, Ordner `store/<sprache>/` (6,9 Zoll).
 
+## Angaben in App Store Connect (Stand 15. Dezember 2026)
+
+- **App-Datenschutz (Datenschutz-Etiketten):** „Nein, wir erfassen keine Daten von dieser App.“
+  Begründung: Fotos, Kontakte, Standort und Zugangsdaten verlassen das iPhone nur Richtung eigenes NAS
+  der Nutzerin bzw. des Nutzers. Fehlerberichte schickt die Person freiwillig per eigener Mail-App,
+  das fällt unter Apples Ausnahme für optionale, selbst ausgelöste Rückmeldungen. Kommt später
+  Analyse, ein Server oder ein Konto dazu, müssen die Etiketten und `PrivacyInfo.xcprivacy` angepasst werden.
+- **Datenschutz-URL / Support-URL:** siehe oben.
+- **Exportkontrolle:** siehe README, Abschnitt „Verkauf im App Store“ (nur Verschlüsselung von iOS).
+- **Altersfreigabe:** alle Fragen mit „Keine“ beantworten (kein Web-Zugang, keine Nutzerinhalte für andere) → 4+.
+- **EU-Digital Services Act (DSA):** Beim Verkauf in der EU muss der Händlerstatus angegeben werden.
+  Als Händler zeigt Apple Name, Adresse, Telefonnummer und E-Mail im EU-Storefront öffentlich an.
+- **Marken:** „FRITZ!Box“ nur beschreibend verwenden (kompatibel mit …), nie im App-Namen, Untertitel
+  oder Symbol. Keine fremden Marken wie „Synology“ in den Schlüsselwörtern (Richtlinie 2.3.7).
+
 ---
 
 ## Deutsch (de-DE, auch für de-CH)
@@ -40,6 +55,8 @@ SwissPhotoSafe sichert die Fotos und Videos deines iPhones auf das NAS deiner FR
 Voraussetzung: ein NAS mit SMB2 oder SMB3 im eigenen WLAN, z. B. eine FRITZ!Box mit USB-Speicher.
 
 Entwickelt in der Schweiz. Deine Fotos werden nirgends hochgeladen, weder in die Schweiz noch in eine Cloud: Sie bleiben auf deinem eigenen NAS.
+
+FRITZ!Box ist eine Marke der FRITZ! GmbH. SwissPhotoSafe ist ein unabhängiges Produkt und steht in keiner Verbindung zur FRITZ! GmbH.
 
 **Schlüsselwörter:**
 Backup,NAS,FRITZ!Box,Fritzbox,SMB,Sicherung,Foto,Video,Netzlaufwerk,Mediathek,Heimnetz,offline
@@ -74,10 +91,12 @@ SwissPhotoSafe backs up your iPhone's photos and videos to the NAS of your FRITZ
 
 Requires a NAS with SMB2 or SMB3 on your own Wi‑Fi, e.g. a FRITZ!Box with USB storage.
 
-Made in Switzerland. Your photos are not uploaded anywhere, neither to Switzerland nor to a cloud: they stay on your own NAS.
+Developed in Switzerland. Your photos are not uploaded anywhere, neither to Switzerland nor to a cloud: they stay on your own NAS.
+
+FRITZ!Box is a trademark of FRITZ! GmbH. SwissPhotoSafe is an independent product and is not affiliated with FRITZ! GmbH.
 
 **Keywords:**
-backup,NAS,FRITZ!Box,Fritzbox,SMB,photo,video,network drive,Synology,home,storage,library,offline
+backup,NAS,FRITZ!Box,Fritzbox,SMB,photo,video,network drive,family,home,storage,library,offline
 
 **What's new:**
 First release on the App Store.
@@ -111,8 +130,10 @@ Nécessite un NAS SMB2 ou SMB3 sur votre propre Wi‑Fi, p. ex. une FRITZ!Box av
 
 Développée en Suisse. Vos photos ne sont envoyées nulle part, ni en Suisse ni dans un cloud : elles restent sur votre propre NAS.
 
+FRITZ!Box est une marque de FRITZ! GmbH. SwissPhotoSafe est un produit indépendant, sans lien avec FRITZ! GmbH.
+
 **Mots-clés :**
-sauvegarde,NAS,FRITZ!Box,SMB,photo,vidéo,lecteur réseau,Synology,maison,stockage,photothèque
+sauvegarde,NAS,FRITZ!Box,SMB,photo,vidéo,lecteur réseau,famille,maison,stockage,photothèque
 
 **Nouveautés :**
 Première version sur l'App Store.
@@ -146,8 +167,10 @@ Requiere un NAS con SMB2 o SMB3 en tu propia red Wi‑Fi, p. ej. una FRITZ!Box c
 
 Desarrollada en Suiza. Tus fotos no se suben a ningún sitio, ni a Suiza ni a una nube: se quedan en tu propio NAS.
 
+FRITZ!Box es una marca de FRITZ! GmbH. SwissPhotoSafe es un producto independiente y no está vinculado a FRITZ! GmbH.
+
 **Palabras clave:**
-copia,seguridad,NAS,FRITZ!Box,SMB,foto,vídeo,unidad de red,Synology,casa,almacenamiento,fototeca
+copia,seguridad,NAS,FRITZ!Box,SMB,foto,vídeo,unidad de red,familia,casa,almacenamiento,fototeca
 
 **Novedades:**
 Primera versión en el App Store.
@@ -181,8 +204,10 @@ Richiede un NAS con SMB2 o SMB3 sulla tua rete Wi‑Fi, ad es. una FRITZ!Box con
 
 Sviluppata in Svizzera. Le tue foto non vengono caricate da nessuna parte, né in Svizzera né in un cloud: restano sul tuo NAS.
 
+FRITZ!Box è un marchio di FRITZ! GmbH. SwissPhotoSafe è un prodotto indipendente e non è collegato a FRITZ! GmbH.
+
 **Parole chiave:**
-backup,NAS,FRITZ!Box,SMB,foto,video,unità di rete,Synology,casa,archivio,libreria,offline
+backup,NAS,FRITZ!Box,SMB,foto,video,unità di rete,famiglia,casa,archivio,libreria,offline
 
 **Novità:**
 Prima versione sull'App Store.

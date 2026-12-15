@@ -50,6 +50,41 @@ public enum NASAddress {
         }
     }
 
+    /// `true`, wenn die Adresse nach einem Gerät im Heimnetz aussieht: private IPv4-/IPv6-Adressen,
+    /// Namen ohne Punkt und typische Heimnetz-Endungen wie `.local`, `.box`, `.lan` oder `fritz.nas`.
+    /// Nur ein Hinweis für die Oberfläche (z. B. beim Übernehmen eines Einrichtungs-Links), keine Sperre.
+    public static func isLikelyHomeNetwork(_ host: String) -> Bool {
+        var name = host.lowercased()
+        if name.hasPrefix("[") {
+            guard let close = name.firstIndex(of: "]") else { return false }
+            name = String(name[name.index(after: name.startIndex)..<close])
+            return isPrivateIPv6(name)
+        }
+        if let colon = name.lastIndex(of: ":") { name = String(name[..<colon]) }
+        if name.hasSuffix(".") { name.removeLast() }
+        guard !name.isEmpty else { return false }
+        let octets = name.split(separator: ".", omittingEmptySubsequences: false)
+        if octets.count == 4, octets.allSatisfy({ !$0.isEmpty && $0.allSatisfy(\.isNumber) }) {
+            let n = octets.compactMap { Int($0) }
+            guard n.count == 4, n.allSatisfy({ (0...255).contains($0) }) else { return false }
+            return n[0] == 10
+                || (n[0] == 172 && (16...31).contains(n[1]))
+                || (n[0] == 192 && n[1] == 168)
+                || (n[0] == 169 && n[1] == 254)
+                || n[0] == 127
+        }
+        if !name.contains(".") { return true }
+        let homeSuffixes = [".local", ".box", ".lan", ".home", ".internal", ".home.arpa", ".localdomain", ".nas"]
+        return homeSuffixes.contains { name.hasSuffix($0) }
+    }
+
+    private static func isPrivateIPv6(_ address: String) -> Bool {
+        let a = address.lowercased()
+        // fe80::/10 (Link-lokal), fc00::/7 (Unique Local)
+        return a.hasPrefix("fe8") || a.hasPrefix("fe9") || a.hasPrefix("fea") || a.hasPrefix("feb")
+            || a.hasPrefix("fc") || a.hasPrefix("fd")
+    }
+
     private static func isValidPort(_ s: Substring) -> Bool {
         guard !s.isEmpty, s.count <= 5, s.allSatisfy({ $0.isASCII && $0.isNumber }), let n = Int(s) else { return false }
         return (1...65535).contains(n)

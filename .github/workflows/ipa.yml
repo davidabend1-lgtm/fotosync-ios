@@ -13,8 +13,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Der Bau (auch von Pull Requests) bekommt nur Leserechte. Schreiben darf nur der
+# kleine Job, der auf main die fertige Datei im Release ablegt.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ipa-${{ github.ref }}
@@ -82,9 +84,22 @@ jobs:
           path: out/SwissPhotoSafe.ipa
           retention-days: 14
 
+  release:
+    needs: ipa
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: .ipa holen
+        uses: actions/download-artifact@v4
+        with:
+          name: SwissPhotoSafe-ipa
+          path: out
+
       - name: Release "Testversion" aktualisieren
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
+          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
           NOTES="Neueste Testversion vom Stand ${GITHUB_SHA::7} (Build ${{ github.run_number }}). Installation unter Windows: siehe docs/iphone-ohne-mac.md"
