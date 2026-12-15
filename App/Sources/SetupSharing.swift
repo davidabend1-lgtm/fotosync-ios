@@ -67,15 +67,21 @@ final class IncomingSetup {
 
     func apply(_ link: SetupLink) {
         var settings = SyncSettings.load()
-        if settings.host.lowercased() != link.host.lowercased() {
+        let otherNAS = settings.host.lowercased() != link.host.lowercased()
+            || settings.share.lowercased() != link.share.lowercased()
+        if otherNAS {
             // Anderes NAS: Verschlüsselung neu bestimmen (beim nächsten Verbindungstest).
             EncryptionSetting.save(EncryptionPolicy(requiresEncryption: false))
+            // Das gespeicherte Passwort gehört zum bisherigen NAS. Es darf nie ungefragt an eine
+            // Adresse aus einem fremden Link gehen, deshalb muss es neu eingegeben werden.
+            Keychain.deletePassword()
         }
         settings.host = link.host
         settings.share = link.share
         settings.rootFolder = link.rootFolder
         settings.monthFolderStyle = link.monthStyle
-        settings.encryptTransfer = link.encrypt
+        // Ein Link darf die Verschlüsselung nur einschalten, nie ausschalten.
+        if link.encrypt { settings.encryptTransfer = true }
         settings.save()
         SyncCoordinator.shared.show(message: String(localized: "Einrichtung übernommen. Trag in den Einstellungen deinen FRITZ!Box-Benutzer, das Passwort und deinen Namen ein und tippe auf „Verbindung testen“."))
     }
@@ -94,7 +100,14 @@ struct SetupImportView: View {
                     LabeledContent("Freigabe", value: link.share)
                     LabeledContent("Ordner", value: link.rootFolder.isEmpty ? "/" : link.rootFolder)
                 } footer: {
-                    Text("Übernimm die Einrichtung nur, wenn sie von jemandem aus deiner Familie kommt und die Adresse zu eurem NAS passt. Dein Passwort wird nicht übertragen.")
+                    Text("Übernimm die Einrichtung nur, wenn sie von jemandem aus deiner Familie kommt und die Adresse zu eurem NAS passt. Dein Passwort wird nicht übertragen. Zeigt der Link auf ein anderes NAS, gibst du dein Passwort danach neu ein.")
+                }
+                if !NASAddress.isLikelyHomeNetwork(link.host) {
+                    Section {
+                        Label("Diese Adresse liegt vermutlich nicht in deinem Heimnetz. Übernimm sie nur, wenn du sicher bist, dass es euer eigenes NAS ist.",
+                              systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
+                    }
                 }
                 Section {
                     Button("Übernehmen") {

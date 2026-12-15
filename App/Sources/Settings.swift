@@ -277,6 +277,16 @@ enum Keychain {
         return String(data: data, encoding: .utf8)
     }
 
+    /// Löscht das gespeicherte Passwort, z. B. wenn ein Einrichtungs-Link auf ein anderes NAS zeigt.
+    static func deletePassword() {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+        ]
+        SecItemDelete(query as CFDictionary)
+    }
+
     /// Speichert das Passwort. Gibt `false` zurück, wenn der Schlüsselbund es ablehnt.
     @discardableResult
     static func savePassword(_ password: String) -> Bool {

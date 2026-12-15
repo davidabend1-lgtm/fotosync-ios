@@ -11,8 +11,11 @@ Unter Apple-Systemen rechnen jetzt CBC-MAC und CTR (AES-CCM) sowie AES-CMAC übe
 CommonCrypto (Hardware-AES) in grossen Stücken. Ergebnis bitgleich, geprüft durch die
 SMB-Integrationstests gegen Samba mit Verschlüsselung.
 
-Geänderte Dateien: `Dependencies/libsmb2/lib/aes128ccm.c`, `Dependencies/libsmb2/lib/smb2-signing.c`
-(Abschnitte mit `FotoNest` markiert). Entfernt wurden nur Dateien für andere Plattformen.
+Geänderte Dateien: `Dependencies/libsmb2/lib/aes128ccm.c`, `Dependencies/libsmb2/lib/smb2-signing.c`,
+`Dependencies/libsmb2/lib/aes.c` (Abschnitte mit `FotoNest` markiert). Seit Dezember 2026 rechnet auf
+Apple-Systemen auch der einzelne AES-Block (`AES128_ECB_encrypt/decrypt`) über CommonCrypto; die
+eigene AES-Umsetzung von libsmb2 wird dort nicht mehr mitkompiliert. Die App verschlüsselt damit
+nur noch mit der Kryptografie von iOS (wichtig für die Exportkontrolle, siehe README der App). Entfernt wurden nur Dateien für andere Plattformen.
 - `AMSMB2/AMSMB2.swift`: kein `fsync` nach jedem Upload (FotoNest prüft die Grösse auf dem NAS).
 - `AMSMB2/AMSMB2.swift`: `uploadItem(at:toPath:fileDate:progress:)` setzt nach dem Schreiben über die
   noch offene Datei Erstell- und Änderungsdatum (Aufnahmedatum), eine Rückfrage statt drei.

@@ -262,11 +262,15 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         var result: [AssetDescriptor] = []
         var found = Set<String>()
         assets.enumerateObjects { asset, _, _ in
-            guard Self.passes(asset, filter, albumMembers) else { return }
-            found.insert(asset.localIdentifier)
-            // Schon bekannt: Dateiname nicht erneut abfragen (spart bei grossen Mediatheken Minuten).
-            guard !known.contains(asset.localIdentifier) else { return }
-            result.append(contentsOf: Self.descriptors(for: asset, variants: variants))
+            // Pro Foto aufräumen: Bei zehntausenden Fotos sammeln sich sonst die temporären
+            // PhotoKit-Objekte bis zum Ende der Suche an (im Hintergrund droht dann das Speicherlimit).
+            autoreleasepool {
+                guard Self.passes(asset, filter, albumMembers) else { return }
+                found.insert(asset.localIdentifier)
+                // Schon bekannt: Dateiname nicht erneut abfragen (spart bei grossen Mediatheken Minuten).
+                guard !known.contains(asset.localIdentifier) else { return }
+                result.append(contentsOf: Self.descriptors(for: asset, variants: variants))
+            }
         }
         matching = found
         return result
@@ -281,9 +285,11 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: options)
         var result: [AssetDescriptor] = []
         assets.enumerateObjects { asset, _, _ in
-            guard asset.mediaType == .image || asset.mediaType == .video else { return }
-            guard Self.passes(asset, filter, albumMembers) else { return }
-            result.append(contentsOf: Self.descriptors(for: asset, variants: variants))
+            autoreleasepool {
+                guard asset.mediaType == .image || asset.mediaType == .video else { return }
+                guard Self.passes(asset, filter, albumMembers) else { return }
+                result.append(contentsOf: Self.descriptors(for: asset, variants: variants))
+            }
         }
         return result
     }

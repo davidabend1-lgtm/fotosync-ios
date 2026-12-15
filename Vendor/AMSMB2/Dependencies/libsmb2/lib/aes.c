@@ -441,6 +441,39 @@ static void BlockCopy(uint8_t* output, uint8_t* input)
 #if defined(ECB) && ECB
 
 
+#ifdef __APPLE__
+/* FotoNest: Auf Apple-Geräten rechnet AES ausschliesslich CommonCrypto (Teil von iOS).
+ * Die eigene Umsetzung unten wird dort nicht mitkompiliert. So verwendet die App nur die
+ * Verschlüsselung des Betriebssystems (einfachere Exportkontrolle) und Hardware-AES.
+ * Eingabe und Ausgabe dürfen derselbe Puffer sein, daher erst kopieren. */
+#include <CommonCrypto/CommonCryptor.h>
+
+static void FotoNestAESBlock(CCOperation op, const uint8_t* input, const uint8_t* key, uint8_t* output)
+{
+  uint8_t in[KEYLEN];
+  size_t moved = 0;
+  memcpy(in, input, KEYLEN);
+  if (CCCrypt(op, kCCAlgorithmAES, kCCOptionECBMode, key, KEYLEN, NULL,
+              in, KEYLEN, output, KEYLEN, &moved) != kCCSuccess || moved != KEYLEN) {
+    /* Darf nicht vorkommen. Lieber unbrauchbare Ausgabe als Klartext: die Gegenstelle
+     * lehnt die Nachricht dann ab. */
+    memset(output, 0, KEYLEN);
+  }
+  memset(in, 0, sizeof(in));
+}
+
+void AES128_ECB_encrypt(uint8_t* input, const uint8_t* key, uint8_t* output)
+{
+  FotoNestAESBlock(kCCEncrypt, input, key, output);
+}
+
+void AES128_ECB_decrypt(uint8_t* input, const uint8_t* key, uint8_t *output)
+{
+  FotoNestAESBlock(kCCDecrypt, input, key, output);
+}
+
+#else
+
 void AES128_ECB_encrypt(uint8_t* input, const uint8_t* key, uint8_t* output)
 {
   // The array that stores the round keys.
@@ -468,6 +501,8 @@ void AES128_ECB_decrypt(uint8_t* input, const uint8_t* key, uint8_t *output)
 
   InvCipher(roundKey, (state_t*)output);
 }
+
+#endif /* __APPLE__ (FotoNest) */
 
 
 #endif // #if defined(ECB) && ECB

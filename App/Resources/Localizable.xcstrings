@@ -3837,6 +3837,34 @@
         }
       }
     },
+    "Diese Adresse liegt vermutlich nicht in deinem Heimnetz. Übernimm sie nur, wenn du sicher bist, dass es euer eigenes NAS ist.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This address is probably not on your home network. Only apply it if you are sure it is your own NAS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probablemente esta dirección no está en tu red doméstica. Aplícala solo si estás seguro de que es vuestro propio NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette adresse ne se trouve probablement pas dans votre réseau domestique. Ne l'acceptez que si vous êtes sûr qu'il s'agit de votre propre NAS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probabilmente questo indirizzo non è nella tua rete domestica. Applicalo solo se sei sicuro che sia il vostro NAS."
+          }
+        }
+      }
+    },
     "Diese Dateien werden automatisch erneut versucht.": {
       "localizations": {
         "en": {
@@ -12125,30 +12153,30 @@
         }
       }
     },
-    "Übernimm die Einrichtung nur, wenn sie von jemandem aus deiner Familie kommt und die Adresse zu eurem NAS passt. Dein Passwort wird nicht übertragen.": {
+    "Übernimm die Einrichtung nur, wenn sie von jemandem aus deiner Familie kommt und die Adresse zu eurem NAS passt. Dein Passwort wird nicht übertragen. Zeigt der Link auf ein anderes NAS, gibst du dein Passwort danach neu ein.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only apply the setup if it comes from someone in your family and the address matches your NAS. Your password is not transferred."
+            "value": "Only apply the setup if it comes from someone in your family and the address matches your NAS. Your password is not transferred. If the link points to a different NAS, you enter your password again afterwards."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplica la configuración solo si viene de alguien de tu familia y la dirección corresponde a vuestro NAS. Tu contraseña no se transmite."
+            "value": "Aplica la configuración solo si viene de alguien de tu familia y la dirección corresponde a vuestro NAS. Tu contraseña no se transmite. Si el enlace apunta a otro NAS, después vuelves a introducir tu contraseña."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "N'acceptez la configuration que si elle vient de quelqu'un de votre famille et que l'adresse correspond à votre NAS. Votre mot de passe n'est pas transmis."
+            "value": "N'acceptez la configuration que si elle vient de quelqu'un de votre famille et que l'adresse correspond à votre NAS. Votre mot de passe n'est pas transmis. Si le lien pointe vers un autre NAS, vous saisirez ensuite à nouveau votre mot de passe."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Applica la configurazione solo se viene da qualcuno della tua famiglia e l’indirizzo corrisponde al vostro NAS. La tua password non viene trasmessa."
+            "value": "Applica la configurazione solo se viene da qualcuno della tua famiglia e l’indirizzo corrisponde al vostro NAS. La tua password non viene trasmessa. Se il link punta a un altro NAS, dopo inserisci di nuovo la tua password."
           }
         }
       }
