@@ -24,6 +24,17 @@ Bildschirmfotos: Zweig `screenshots`, Ordner `store/<sprache>/` (6,9 Zoll).
 - **Altersfreigabe:** alle Fragen mit „Keine“ beantworten (kein Web-Zugang, keine Nutzerinhalte für andere) → 4+.
 - **EU-Digital Services Act (DSA):** Beim Verkauf in der EU muss der Händlerstatus angegeben werden.
   Als Händler zeigt Apple Name, Adresse, Telefonnummer und E-Mail im EU-Storefront öffentlich an.
+  **Achtung:** Wir geben bewusst nirgends eine Telefonnummer an (Kontakt nur per E-Mail). Apple verlangt
+  für den Händlerstatus aber eine verifizierte Telefonnummer; ohne sie lässt sich die DSA-Angabe ggf.
+  nicht abschliessen, und die App erscheint dann nicht in den EU-Storefronts (Schweiz und Rest der Welt
+  sind nicht betroffen). Ausweg später: eine separate Nummer nur für Apple/DSA.
+- **Anbieteradresse (Impressum, Datenschutz, App Store Connect):** David-Christopher Abend,
+  Tempelhofer Str. 36, 51375 Leverkusen, Deutschland; E-Mail infoofficeswiss@gmail.com, keine Telefonnummer.
+  Wegen der deutschen Adresse: Impressum nach § 5 DDG (Support-Seite und App unter „Impressum“),
+  Datenschutzerklärung nach DSGVO (zuständige Aufsicht: LDI NRW), für Schweizer Nutzer zusätzlich DSG.
+  Hinweis: Nach EuGH (C-298/07) braucht ein Impressum neben der E-Mail einen zweiten schnellen
+  Kontaktweg, der aber kein Telefon sein muss (z. B. ein Kontaktformular). Bei Abmahnrisiko später ein
+  Kontaktformular auf der Support-Seite ergänzen.
 - **Marken:** „FRITZ!Box“ nur beschreibend verwenden (kompatibel mit …), nie im App-Namen, Untertitel
   oder Symbol. Keine fremden Marken wie „Synology“ in den Schlüsselwörtern (Richtlinie 2.3.7).
 
