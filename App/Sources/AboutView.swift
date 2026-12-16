@@ -131,9 +131,9 @@ struct ImprintView: View {
             Section("Anbieter") {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: "David-Christopher Abend")
-                    Text(verbatim: "Michelstrasse 13")
-                    Text(verbatim: "8049 Zürich")
-                    Text("Schweiz")
+                    Text(verbatim: "Tempelhofer Str. 36")
+                    Text(verbatim: "51375 Leverkusen")
+                    Text("Deutschland")
                 }
                 .textSelection(.enabled)
             }

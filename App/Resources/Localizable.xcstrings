@@ -3501,6 +3501,34 @@
         }
       }
     },
+    "Deutschland": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Germany"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alemania"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allemagne"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Germania"
+          }
+        }
+      }
+    },
     "Diagnoseprotokoll senden": {
       "localizations": {
         "en": {
@@ -9601,34 +9629,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salvare più velocemente?"
-          }
-        }
-      }
-    },
-    "Schweiz": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Switzerland"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suiza"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suisse"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Svizzera"
           }
         }
       }

@@ -749,6 +749,12 @@
   "fr": "L'accès a été refusé. Dans les Réglages iOS, sous Photos, choisissez « Accès complet », puis revenez ici.",
   "it": "L'accesso è stato negato. Nelle Impostazioni di iOS, in Foto, scegli «Accesso completo», poi torna qui."
  },
+ "Deutschland": {
+  "en": "Germany",
+  "es": "Alemania",
+  "fr": "Allemagne",
+  "it": "Germania"
+ },
  "Diagnoseprotokoll senden": {
   "en": "Send diagnostic log",
   "es": "Enviar registro de diagnóstico",
@@ -2020,12 +2026,6 @@
   "es": "¿Guardar más rápido?",
   "fr": "Sauvegarder plus vite ?",
   "it": "Salvare più velocemente?"
- },
- "Schweiz": {
-  "en": "Switzerland",
-  "es": "Suiza",
-  "fr": "Suisse",
-  "it": "Svizzera"
  },
  "Sehr langsam": {
   "en": "Very slow",
