@@ -234,7 +234,7 @@ struct HomeArrivalSection: View {
                     Label("Zuhause = aktueller Standort", systemImage: "location")
                 }
                 if !always {
-                    Text("Damit es klappt, braucht SwissPhotoSafe den Standort „Immer“. Tippe unten auf „iOS-Einstellungen öffnen“ und wähle bei Standort „Immer“.")
+                    Text("Damit es klappt, braucht Picture Nest den Standort „Immer“. Tippe unten auf „iOS-Einstellungen öffnen“ und wähle bei Standort „Immer“.")
                         .font(.caption)
                         .foregroundStyle(Theme.warning)
                     Button("iOS-Einstellungen öffnen") {
@@ -246,7 +246,7 @@ struct HomeArrivalSection: View {
                 Text(problem).font(.caption).foregroundStyle(.red)
             }
         } footer: {
-            Text("Freiwillig. Steh dazu zu Hause und schalte es ein. Kommst du heim, sichert SwissPhotoSafe kurz im Hintergrund und erinnert dich an den Rest. Der Standort von Zuhause bleibt nur auf diesem iPhone, die App verfolgt dich nicht und sendet keinen Standort weg. Ausschalten löscht ihn.")
+            Text("Freiwillig. Steh dazu zu Hause und schalte es ein. Kommst du heim, sichert Picture Nest kurz im Hintergrund und erinnert dich an den Rest. Der Standort von Zuhause bleibt nur auf diesem iPhone, die App verfolgt dich nicht und sendet keinen Standort weg. Ausschalten löscht ihn.")
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { always = HomeArrival.shared.hasAlwaysPermission }

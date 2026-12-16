@@ -18,7 +18,7 @@ enum AppLinks {
 
 /// Abschnitt „Allgemein“ in den Einstellungen: Hilfe, Datenschutz, Impressum, Lizenzen,
 /// darunter zentriert Name, Version und Build (antippen kopiert die Version).
-/// Kein Konto löschen (SwissPhotoSafe hat keine Konten) und keine AGB (im App Store gilt Apples Standard-EULA).
+/// Kein Konto löschen (Picture Nest hat keine Konten) und keine AGB (im App Store gilt Apples Standard-EULA).
 struct AboutSection: View {
     var body: some View {
         Section {
@@ -83,7 +83,7 @@ struct GeneralRow: View {
     }
 }
 
-/// „SwissPhotoSafe 1.0.0 (72)“ zentriert unter dem Abschnitt. Antippen kopiert die Version
+/// „Picture Nest 1.0.0 (72)“ zentriert unter dem Abschnitt. Antippen kopiert die Version
 /// (praktisch für Support-Anfragen).
 struct AppVersionFooter: View {
     @State private var copied = false
@@ -97,7 +97,7 @@ struct AppVersionFooter: View {
 
     var body: some View {
         Button {
-            UIPasteboard.general.string = "SwissPhotoSafe " + Self.versionText
+            UIPasteboard.general.string = "Picture Nest " + Self.versionText
             copied = true
             Task {
                 try? await Task.sleep(for: .seconds(2))
@@ -108,7 +108,7 @@ struct AppVersionFooter: View {
                 if copied {
                     Label("Kopiert", systemImage: "checkmark")
                 } else {
-                    Text(verbatim: "SwissPhotoSafe \(Self.versionText)")
+                    Text(verbatim: "Picture Nest \(Self.versionText)")
                 }
             }
             .font(.footnote)
@@ -146,10 +146,10 @@ struct ImprintView: View {
                 }
             }
             Section {
-                Text("SwissPhotoSafe überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
+                Text("Picture Nest überträgt deine Fotos nur an dein eigenes NAS. Es gibt keine Konten, keine Werbung und keine Analyse.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text("SwissPhotoSafe wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.")
+                Text("Picture Nest wird über den App Store vertrieben. Für die Nutzung gilt der Standard-Lizenzvertrag für Apps von Apple.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -172,16 +172,16 @@ struct LicensesView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("AMSMB2 und libsmb2").font(.headline)
                 Text("""
-                    SwissPhotoSafe verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) \
+                    Picture Nest verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) \
                     für den Zugriff auf das NAS. Beide stehen unter der GNU Lesser General Public \
                     License, Version 2.1. Den Quelltext gibt es unter \
                     github.com/amosavian/AMSMB2 und github.com/sahlberg/libsmb2.
                     """)
                     .font(.subheadline)
                 Text("""
-                    Du darfst diese Bibliotheken verändern und SwissPhotoSafe mit deiner veränderten \
+                    Du darfst diese Bibliotheken verändern und Picture Nest mit deiner veränderten \
                     Fassung neu verlinken. Dafür stellen wir dir auf Anfrage die Objektdateien \
-                    von SwissPhotoSafe und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt \
+                    von Picture Nest und eine Anleitung kostenlos zur Verfügung. Dieses Angebot gilt \
                     drei Jahre ab der letzten Auslieferung der jeweiligen Version. \
                     Anfrage an: infoofficeswiss@gmail.com
                     """)

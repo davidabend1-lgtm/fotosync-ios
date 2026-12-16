@@ -1,7 +1,7 @@
 import Foundation
 
 /// Einrichtung an andere Familien-iPhones weitergeben: NAS-Adresse, Freigabe, Ordner
-/// und Ordnerart als Link `swissphotosafe://setup?…` (auch als QR-Code).
+/// und Ordnerart als Link `picturenest://setup?…` (auch als QR-Code).
 ///
 /// Bewusst ohne Benutzer, Passwort und Namen: jedes Familienmitglied hat einen eigenen
 /// FRITZ!Box-Benutzer und einen eigenen Ordner.
@@ -20,7 +20,17 @@ public struct SetupLink: Equatable, Sendable {
         self.encrypt = encrypt
     }
 
-    public static let scheme = "swissphotosafe"
+    public static let scheme = "picturenest"
+
+    /// Frühere Adressen (App hiess bis Dezember 2026 SwissPhotoSafe). Werden weiter gelesen,
+    /// damit bereits geteilte Links und QR-Codes funktionieren.
+    public static let legacySchemes: Set<String> = ["swissphotosafe"]
+
+    /// `true` für das aktuelle und alle früheren Adress-Schemata der App.
+    public static func isAppScheme(_ scheme: String?) -> Bool {
+        guard let s = scheme?.lowercased() else { return false }
+        return s == Self.scheme || legacySchemes.contains(s)
+    }
 
     public var url: URL {
         var c = URLComponents()
@@ -39,7 +49,7 @@ public struct SetupLink: Equatable, Sendable {
 
     /// Liest einen Einrichtungs-Link. `nil`, wenn es keiner ist oder die Adresse ungültig ist.
     public init?(url: URL) {
-        guard url.scheme?.lowercased() == Self.scheme, url.host?.lowercased() == "setup",
+        guard Self.isAppScheme(url.scheme), url.host?.lowercased() == "setup",
               let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else { return nil }
         func value(_ name: String) -> String? {
             items.first { $0.name == name }?.value?.trimmingCharacters(in: .whitespacesAndNewlines)
