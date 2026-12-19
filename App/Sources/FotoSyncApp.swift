@@ -18,8 +18,9 @@ struct FotoSyncApp: App {
                     guard !SyncCoordinator.Demo.isActive else { return }
                     await SyncCoordinator.shared.refreshStats()
                 }
-                // Knopf im Kontrollzentrum, Widget: swissphotosafe://backup
-                // Einrichtungs-Link oder QR-Code eines Familienmitglieds: swissphotosafe://setup?…
+                // Knopf im Kontrollzentrum, Widget: picturenest://backup
+                // Einrichtungs-Link oder QR-Code eines Familienmitglieds: picturenest://setup?…
+                // (alte Links mit swissphotosafe:// funktionieren weiter)
                 .onOpenURL { url in
                     if BackupLink.isBackupRequest(url) {
                         BackupLink.startBackup()

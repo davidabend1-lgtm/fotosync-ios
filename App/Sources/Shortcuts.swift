@@ -69,13 +69,13 @@ enum BackupStatusText {
     }
 }
 
-/// Öffnen über `swissphotosafe://backup`, z. B. vom Knopf im Kontrollzentrum oder vom Widget.
+/// Öffnen über `picturenest://backup` (früher `swissphotosafe://backup`), z. B. vom Knopf im Kontrollzentrum oder vom Widget.
 enum BackupLink {
-    static let scheme = "swissphotosafe"
+    static let scheme = SetupLink.scheme
 
     /// `true`, wenn die Adresse eine Sicherung anfordert.
     static func isBackupRequest(_ url: URL) -> Bool {
-        url.scheme?.lowercased() == scheme && url.host?.lowercased() == "backup"
+        SetupLink.isAppScheme(url.scheme) && url.host?.lowercased() == "backup"
     }
 
     @MainActor

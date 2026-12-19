@@ -7,31 +7,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe"
+            "value": "Picture Nest"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe"
+            "value": "Picture Nest"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe"
+            "value": "Picture Nest"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe"
+            "value": "Picture Nest"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe"
+            "value": "Picture Nest"
           }
         }
       }
@@ -42,31 +42,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe sichert deine Kontakte als vCard-Datei auf das NAS deiner Fritzbox, nur wenn du das in den Einstellungen einschaltest. Sie gehen nie an uns oder Dritte."
+            "value": "Picture Nest sichert deine Kontakte als vCard-Datei auf das NAS deiner Fritzbox, nur wenn du das in den Einstellungen einschaltest. Sie gehen nie an uns oder Dritte."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe backs up your contacts as a vCard file to the NAS on your FRITZ!Box, only if you turn this on in Settings. They are never sent to us or anyone else."
+            "value": "Picture Nest backs up your contacts as a vCard file to the NAS on your FRITZ!Box, only if you turn this on in Settings. They are never sent to us or anyone else."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe guarda tus contactos como archivo vCard en el NAS de tu FRITZ!Box, solo si lo activas en los ajustes. Nunca se envían a nosotros ni a terceros."
+            "value": "Picture Nest guarda tus contactos como archivo vCard en el NAS de tu FRITZ!Box, solo si lo activas en los ajustes. Nunca se envían a nosotros ni a terceros."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe sauvegarde vos contacts sous forme de fichier vCard sur le NAS de votre FRITZ!Box, uniquement si vous l'activez dans les réglages. Ils ne sont jamais envoyés à nous ni à des tiers."
+            "value": "Picture Nest sauvegarde vos contacts sous forme de fichier vCard sur le NAS de votre FRITZ!Box, uniquement si vous l'activez dans les réglages. Ils ne sont jamais envoyés à nous ni à des tiers."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe salva i tuoi contatti come file vCard sul NAS della tua FRITZ!Box, solo se lo attivi nelle impostazioni. Non vengono mai inviati a noi o a terzi."
+            "value": "Picture Nest salva i tuoi contatti come file vCard sul NAS della tua FRITZ!Box, solo se lo attivi nelle impostazioni. Non vengono mai inviati a noi o a terzi."
           }
         }
       }
@@ -77,31 +77,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern."
+            "value": "Picture Nest verbindet sich in deinem Heimnetz mit dem NAS deiner Fritzbox, um dort deine Fotos zu speichern."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe connects to the NAS on your FRITZ!Box in your home network to store your photos there."
+            "value": "Picture Nest connects to the NAS on your FRITZ!Box in your home network to store your photos there."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe se conecta al NAS de tu FRITZ!Box en tu red doméstica para guardar allí tus fotos."
+            "value": "Picture Nest se conecta al NAS de tu FRITZ!Box en tu red doméstica para guardar allí tus fotos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe se connecte au NAS de votre FRITZ!Box sur votre réseau domestique pour y enregistrer vos photos."
+            "value": "Picture Nest se connecte au NAS de votre FRITZ!Box sur votre réseau domestique pour y enregistrer vos photos."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe si collega al NAS della tua FRITZ!Box nella rete di casa per salvarvi le tue foto."
+            "value": "Picture Nest si collega al NAS della tua FRITZ!Box nella rete di casa per salvarvi le tue foto."
           }
         }
       }
@@ -112,31 +112,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Damit SwissPhotoSafe beim Heimkommen sichern kann, meldet iOS der App, wenn du dein Zuhause betrittst. Der Standort bleibt auf diesem iPhone und wird nie weitergegeben."
+            "value": "Damit Picture Nest beim Heimkommen sichern kann, meldet iOS der App, wenn du dein Zuhause betrittst. Der Standort bleibt auf diesem iPhone und wird nie weitergegeben."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "So SwissPhotoSafe can back up when you get home, iOS tells the app when you arrive home. The location stays on this iPhone and is never shared."
+            "value": "So Picture Nest can back up when you get home, iOS tells the app when you arrive home. The location stays on this iPhone and is never shared."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para que SwissPhotoSafe pueda guardar al llegar a casa, iOS avisa a la app cuando llegas. La ubicación se queda en este iPhone y nunca se comparte."
+            "value": "Para que Picture Nest pueda guardar al llegar a casa, iOS avisa a la app cuando llegas. La ubicación se queda en este iPhone y nunca se comparte."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour que SwissPhotoSafe puisse sauvegarder à votre retour, iOS signale à l'app quand vous arrivez chez vous. L'emplacement reste sur cet iPhone et n'est jamais transmis."
+            "value": "Pour que Picture Nest puisse sauvegarder à votre retour, iOS signale à l'app quand vous arrivez chez vous. L'emplacement reste sur cet iPhone et n'est jamais transmis."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per poter salvare al tuo rientro, iOS avvisa SwissPhotoSafe quando arrivi a casa. La posizione resta su questo iPhone e non viene mai condivisa."
+            "value": "Per poter salvare al tuo rientro, iOS avvisa Picture Nest quando arrivi a casa. La posizione resta su questo iPhone e non viene mai condivisa."
           }
         }
       }
@@ -147,31 +147,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe merkt sich den Standort von Zuhause, nur wenn du „Beim Heimkommen sichern“ einschaltest. Er bleibt auf diesem iPhone und wird nie weitergegeben."
+            "value": "Picture Nest merkt sich den Standort von Zuhause, nur wenn du „Beim Heimkommen sichern“ einschaltest. Er bleibt auf diesem iPhone und wird nie weitergegeben."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe remembers your home location only if you turn on “Back up when I get home”. It stays on this iPhone and is never shared."
+            "value": "Picture Nest remembers your home location only if you turn on “Back up when I get home”. It stays on this iPhone and is never shared."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe recuerda la ubicación de tu casa solo si activas «Guardar al llegar a casa». Se queda en este iPhone y nunca se comparte."
+            "value": "Picture Nest recuerda la ubicación de tu casa solo si activas «Guardar al llegar a casa». Se queda en este iPhone y nunca se comparte."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe mémorise l'emplacement de votre domicile uniquement si vous activez « Sauvegarder en rentrant ». Il reste sur cet iPhone et n'est jamais transmis."
+            "value": "Picture Nest mémorise l'emplacement de votre domicile uniquement si vous activez « Sauvegarder en rentrant ». Il reste sur cet iPhone et n'est jamais transmis."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe memorizza la posizione di casa solo se attivi «Salva al rientro a casa». Resta su questo iPhone e non viene mai condivisa."
+            "value": "Picture Nest memorizza la posizione di casa solo se attivi «Salva al rientro a casa». Resta su questo iPhone e non viene mai condivisa."
           }
         }
       }
@@ -182,31 +182,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte. Auf Wunsch löscht oder verkleinert SwissPhotoSafe gesicherte Fotos auf dem iPhone."
+            "value": "Picture Nest liest deine Fotos und Videos, um sie auf das NAS deiner Fritzbox zu sichern. Sie werden nur an dein eigenes NAS übertragen, nie an uns oder Dritte. Auf Wunsch löscht oder verkleinert Picture Nest gesicherte Fotos auf dem iPhone."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe reads your photos and videos to back them up to the NAS on your FRITZ!Box. They are only sent to your own NAS, never to us or anyone else. If you ask it to, SwissPhotoSafe deletes or shrinks backed-up photos on your iPhone."
+            "value": "Picture Nest reads your photos and videos to back them up to the NAS on your FRITZ!Box. They are only sent to your own NAS, never to us or anyone else. If you ask it to, Picture Nest deletes or shrinks backed-up photos on your iPhone."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe lee tus fotos y vídeos para guardarlos en el NAS de tu FRITZ!Box. Solo se envían a tu propio NAS, nunca a nosotros ni a terceros. Si lo pides, SwissPhotoSafe elimina o reduce en el iPhone las fotos ya guardadas."
+            "value": "Picture Nest lee tus fotos y vídeos para guardarlos en el NAS de tu FRITZ!Box. Solo se envían a tu propio NAS, nunca a nosotros ni a terceros. Si lo pides, Picture Nest elimina o reduce en el iPhone las fotos ya guardadas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe lit vos photos et vidéos pour les sauvegarder sur le NAS de votre FRITZ!Box. Elles ne sont envoyées qu'à votre propre NAS, jamais à nous ni à des tiers. Sur demande, SwissPhotoSafe supprime ou réduit sur l’iPhone les photos déjà sauvegardées."
+            "value": "Picture Nest lit vos photos et vidéos pour les sauvegarder sur le NAS de votre FRITZ!Box. Elles ne sont envoyées qu'à votre propre NAS, jamais à nous ni à des tiers. Sur demande, Picture Nest supprime ou réduit sur l’iPhone les photos déjà sauvegardées."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwissPhotoSafe legge le tue foto e i tuoi video per salvarli sul NAS della tua FRITZ!Box. Vengono inviati solo al tuo NAS, mai a noi o a terzi. Su richiesta, SwissPhotoSafe elimina o riduce sull’iPhone le foto già salvate."
+            "value": "Picture Nest legge le tue foto e i tuoi video per salvarli sul NAS della tua FRITZ!Box. Vengono inviati solo al tuo NAS, mai a noi o a terzi. Su richiesta, Picture Nest elimina o riduce sull’iPhone le foto già salvate."
           }
         }
       }
