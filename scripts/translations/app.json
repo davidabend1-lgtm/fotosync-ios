@@ -2656,5 +2656,17 @@
   "es": "Activa «Acceso mediante unidad de red (SMB) activo».",
   "fr": "Activez « Accès via un lecteur réseau (SMB) actif ».",
   "it": "Attiva «Accesso tramite unità di rete (SMB) attivo»."
+ },
+ "Sicher im Nest": {
+  "en": "Safe in the nest",
+  "es": "A salvo en el nido",
+  "fr": "En sécurité dans le nid",
+  "it": "Al sicuro nel nido"
+ },
+ "Deine neuesten Fotos, sicher auf dem NAS": {
+  "en": "Your latest photos, safe on your NAS",
+  "es": "Tus fotos más recientes, a salvo en el NAS",
+  "fr": "Vos photos les plus récentes, en sécurité sur le NAS",
+  "it": "Le tue foto più recenti, al sicuro sul NAS"
  }
 }

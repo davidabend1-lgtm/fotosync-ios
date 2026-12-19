@@ -12,7 +12,25 @@ struct ContentView: View {
     @State private var photoRange = SyncSettings.load().photoRange
     /// Neu zeichnen, wenn man aus den iOS-Einstellungen zurückkommt (Fotozugriff geändert).
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private var sync: SyncCoordinator { SyncCoordinator.shared }
+
+    /// Grundstimmung der Startseite (Farben von Hintergrund und Ring).
+    private var mood: NestMood {
+        if sync.isRunning { return .working }
+        if sync.stats.failed > 0 { return .attention }
+        if sync.stats.done + sync.stats.pending == 0 { return .fresh }
+        if sync.stats.pending > 0 { return .working }
+        return .safe
+    }
+
+    /// Neueste gesicherte Fotos; im Vorführmodus gezeichnete Platzhalter.
+    private var safeInNest: (ids: [String], demo: Bool) {
+        if SyncCoordinator.Demo.isActive {
+            return (sync.stats.done > 0 ? (0..<8).map { "demo-\($0)" } : [], true)
+        }
+        return (sync.recentlySaved, false)
+    }
 
     var body: some View {
         // Die Begrüssung ersetzt die Startseite, statt über ihr zu liegen: zwei Vollbild-
@@ -30,59 +48,21 @@ struct ContentView: View {
     private var home: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: 18) {
                     // Ohne Fotozugriff geht nichts: diese Karte ganz oben, bis der Zugriff da ist.
                     if !SyncCoordinator.Demo.isActive && !PhotoLibrary.isAuthorized && scenePhase == .active {
                         photoAccessCard
                     }
-                    StatusHero(sync: sync)
-                    statTiles
+                    StatusHero(sync: sync, mood: mood)
+                    statPanel
                     backupButton
+                    if !safeInNest.ids.isEmpty {
+                        SafeInNestStrip(identifiers: safeInNest.ids, demo: safeInNest.demo)
+                    }
                     TransferModeCard()
                         .id(transferRevision) // nach Einstellungen/Popup neu laden
                     NightlyCard(settings: SyncSettings.load())
-                    NavigationLink {
-                        SpaceSaverView()
-                    } label: {
-                        Card {
-                            HStack(spacing: 12) {
-                                Image(systemName: "externaldrive.badge.checkmark")
-                                    .font(.title2)
-                                    .foregroundStyle(Theme.accent)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text("Speicher freigeben").font(.headline)
-                                    Text("Gesicherte Fotos und Videos vom iPhone löschen oder verkleinern")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
-                            }
-                        }
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(sync.isRunning)
-                    NavigationLink {
-                        RestoreView()
-                    } label: {
-                        Card {
-                            HStack(spacing: 12) {
-                                Image(systemName: "arrow.down.to.line.circle")
-                                    .font(.title2)
-                                    .foregroundStyle(Theme.accent)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text("Wiederherstellen").font(.headline)
-                                    Text("Fotos und Videos vom NAS zurück aufs iPhone holen")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
-                            }
-                        }
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(sync.isRunning)
+                    quickActions
                     if !BackgroundSync.backgroundTasksUsable {
                         backgroundHintCard
                     }
@@ -104,7 +84,9 @@ struct ContentView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .background(Theme.background.ignoresSafeArea())
+            .background {
+                NestBackdrop(mood: mood, animated: sync.isRunning)
+            }
             .navigationTitle("Picture Nest")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -161,16 +143,50 @@ struct ContentView: View {
 
     // MARK: - Bausteine
 
-    private var statTiles: some View {
-        HStack(spacing: 12) {
+    /// Die drei Zahlen in einer Glasleiste.
+    private var statPanel: some View {
+        HStack(spacing: 0) {
             StatTile(value: sync.stats.done, label: String(localized: "Gesichert"),
                      symbol: "checkmark.circle.fill", tint: Theme.success)
+            Divider().frame(height: 40)
             StatTile(value: sync.stats.pending + sync.stats.uploading, label: String(localized: "Offen"),
                      symbol: "clock.fill", tint: Theme.accent)
+            Divider().frame(height: 40)
             StatTile(value: sync.stats.failed, label: String(localized: "Fehler"),
                      symbol: "exclamationmark.triangle.fill",
                      tint: sync.stats.failed > 0 ? Theme.warning : .secondary)
         }
+        .padding(.vertical, 14)
+        .padding(.horizontal, 4)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+    }
+
+    /// „Speicher freigeben“ und „Wiederherstellen“ als zwei grosse Kacheln
+    /// (bei sehr grosser Schrift untereinander).
+    private var quickActions: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            NavigationLink {
+                SpaceSaverView()
+            } label: {
+                ActionTile(symbol: "externaldrive.badge.checkmark", tint: .teal,
+                           title: String(localized: "Speicher freigeben"),
+                           detail: String(localized: "Gesicherte Fotos und Videos vom iPhone löschen oder verkleinern"))
+            }
+            NavigationLink {
+                RestoreView()
+            } label: {
+                ActionTile(symbol: "arrow.down.to.line", tint: .indigo,
+                           title: String(localized: "Wiederherstellen"),
+                           detail: String(localized: "Fotos und Videos vom NAS zurück aufs iPhone holen"))
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .buttonStyle(.plain)
+        .disabled(sync.isRunning)
+        .opacity(sync.isRunning ? 0.55 : 1)
     }
 
     @ViewBuilder
@@ -187,7 +203,7 @@ struct ContentView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.glassProminent)
                 .tint(.indigo)
 
                 Button(role: .destructive) {
@@ -198,7 +214,8 @@ struct ContentView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.glass)
+                .tint(.red)
                 .disabled(sync.isStopping)
             }
             .buttonBorderShape(.capsule)
@@ -215,13 +232,13 @@ struct ContentView: View {
                 startBackup()
             } label: {
                 Label("Jetzt sichern", systemImage: "arrow.up.circle.fill")
-                    .font(.headline)
+                    .font(.title3.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 4)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.glassProminent)
             .buttonBorderShape(.capsule)
-            .controlSize(.large)
+            .controlSize(.extraLarge)
             .sensoryFeedback(.success, trigger: sync.isRunning)
 
             selectionRow
@@ -257,8 +274,9 @@ struct ContentView: View {
                     .padding(.vertical, 4)
             }
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(.glass)
         .buttonBorderShape(.capsule)
+        .controlSize(.large)
         .onChange(of: pickedItems) { _, items in
             let ids = items.compactMap(\.itemIdentifier)
             guard !items.isEmpty else { return }
@@ -508,47 +526,48 @@ private final class BackgroundTaskHolder {
 
 private struct StatusHero: View {
     let sync: SyncCoordinator
+    let mood: NestMood
 
     var body: some View {
-        Card {
-            VStack(spacing: 18) {
-                ProgressRing(fraction: fraction, isActive: sync.isRunning) {
-                    center
-                }
-                .frame(width: 190, height: 190)
-                .padding(.top, 6)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Fortschritt")
-                .accessibilityValue(ringAccessibilityValue)
+        VStack(spacing: 16) {
+            NestRing(fraction: fraction, mood: mood, isActive: sync.isRunning) {
+                center
+            }
+            .padding(.top, 6)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Fortschritt")
+            .accessibilityValue(ringAccessibilityValue)
 
-                VStack(spacing: 6) {
-                    Text(headline)
-                        .font(.title2.weight(.bold))
-                        .multilineTextAlignment(.center)
-                    subline
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                }
-                if let message = sync.lastMessage, !sync.isRunning {
-                    Text(message)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(.quaternary.opacity(0.5), in: Capsule())
-                }
-                if sync.lastRunFailed, !sync.isRunning {
-                    ReportProblemButton(context: sync.reportSummary) {
-                        Label("Fehlerbericht senden", systemImage: "envelope")
-                            .font(.caption.weight(.semibold))
-                    }
+            VStack(spacing: 6) {
+                Text(headline)
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .multilineTextAlignment(.center)
+                    .contentTransition(.opacity)
+                subline
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            if let message = sync.lastMessage, !sync.isRunning {
+                Text(message)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .glassEffect(.regular, in: Capsule())
+            }
+            if sync.lastRunFailed, !sync.isRunning {
+                ReportProblemButton(context: sync.reportSummary) {
+                    Label("Fehlerbericht senden", systemImage: "envelope")
+                        .font(.caption.weight(.semibold))
                 }
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.bottom, 4)
         .animation(.smooth, value: fraction)
+        .animation(.smooth, value: headline)
     }
 
     private var fraction: Double {
@@ -582,25 +601,30 @@ private struct StatusHero: View {
         case let .uploading(done, total):
             VStack(spacing: 2) {
                 Text("\(Int((fraction * 100).rounded(.down))) %")
-                    .font(.system(size: 44, weight: .bold, design: .rounded))
-                    .contentTransition(.numericText())
+                    .font(.system(size: 46, weight: .bold, design: .rounded))
+                    .contentTransition(.numericText(value: fraction))
                 Text("\(done.formatted()) von \(total.formatted())")
                     .font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                    .contentTransition(.numericText(value: Double(done)))
             }
         case .idle:
             if allSaved {
                 Image(systemName: "checkmark")
-                    .font(.system(size: 64, weight: .bold))
-                    .foregroundStyle(Theme.success)
+                    .font(.system(size: 62, weight: .bold, design: .rounded))
+                    .foregroundStyle(LinearGradient(colors: mood.ringColors.prefix(2).map { $0 },
+                                                    startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .symbolEffect(.bounce, options: .nonRepeating, value: allSaved)
+                    .transition(.scale.combined(with: .opacity))
             } else if sync.stats.done + sync.stats.pending == 0 {
                 Image(systemName: "photo.on.rectangle.angled")
                     .font(.system(size: 52, weight: .semibold))
-                    .foregroundStyle(Theme.accent)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(mood.glow)
             } else {
                 VStack(spacing: 0) {
                     // Abrunden, damit nie "100 %" erscheint, solange noch etwas fehlt.
                     Text("\(Int((fraction * 100).rounded(.down))) %")
-                        .font(.system(size: 44, weight: .bold, design: .rounded))
+                        .font(.system(size: 46, weight: .bold, design: .rounded))
                     Text("gesichert").font(.subheadline).foregroundStyle(.secondary)
                 }
             }
@@ -660,26 +684,6 @@ private struct StatusHero: View {
     }
 }
 
-private struct ProgressRing<Center: View>: View {
-    let fraction: Double
-    let isActive: Bool
-    @ViewBuilder let center: Center
-
-    var body: some View {
-        ZStack {
-            Circle()
-                .stroke(Theme.ringTrack, lineWidth: 18)
-            Circle()
-                .trim(from: 0, to: min(fraction, 1))
-                .stroke(Theme.ringGradient, style: StrokeStyle(lineWidth: 18, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-                .shadow(color: Theme.accent.opacity(isActive ? 0.35 : 0.15), radius: 8)
-                .opacity(fraction > 0 ? 1 : 0)
-            center
-        }
-    }
-}
-
 // MARK: - Kacheln und Karten
 
 private struct StatTile: View {
@@ -689,25 +693,29 @@ private struct StatTile: View {
     let tint: Color
 
     var body: some View {
-        Card(padding: 14) {
-            VStack(alignment: .leading, spacing: 8) {
+        VStack(spacing: 4) {
+            HStack(spacing: 5) {
                 Image(systemName: symbol)
-                    .font(.title3)
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(tint)
                 Text(value.formatted())
-                    .font(.title3.weight(.bold).monospacedDigit())
+                    .font(.system(.title3, design: .rounded, weight: .bold).monospacedDigit())
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
-                    .contentTransition(.numericText())
-                Text(label)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .contentTransition(.numericText(value: Double(value)))
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 6)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityValue(value.formatted())
+        .animation(.smooth, value: value)
     }
 }
 
@@ -767,10 +775,13 @@ struct Card<Content: View>: View {
     var padding: CGFloat = 18
     @ViewBuilder let content: Content
 
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
         content
             .padding(padding)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .shadow(color: .black.opacity(colorScheme == .dark ? 0 : 0.05), radius: 14, y: 6)
             .accessibilityElement(children: .contain)
     }
 }

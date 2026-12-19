@@ -95,7 +95,7 @@ jobs:
             xcrun simctl ui "$UDID" appearance $MODE
             for SCREEN in done uploading errors empty onboarding onboarding-start settings; do
               xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen $SCREEN -AppleLanguages "(de)" -AppleLocale de_DE
-              sleep 5
+              sleep 7
               xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
             done
           done
@@ -106,7 +106,7 @@ jobs:
             mkdir -p "screenshots/$LANG_CODE"
             for SCREEN in done uploading onboarding settings errors; do
               xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen $SCREEN -AppleLanguages "($LANG_CODE)" -AppleLocale $LOCALE
-              sleep 5
+              sleep 7
               xcrun simctl io "$UDID" screenshot "screenshots/$LANG_CODE/${SCREEN}.png"
             done
           done

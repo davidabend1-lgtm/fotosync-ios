@@ -35,6 +35,8 @@ final class SyncCoordinator {
     private(set) var lastSuccess: Date? = UserDefaults.standard.object(forKey: "lastSuccess") as? Date
     private(set) var lastMessage: String?
     private(set) var recentErrors: [QueueEntry] = []
+    /// Die neuesten gesicherten Fotos (PHAsset-IDs) für „Sicher im Nest“ auf der Startseite.
+    private(set) var recentlySaved: [String] = []
     /// Die letzte Sicherung ist ganz fehlgeschlagen (nicht nur einzelne Dateien).
     private(set) var lastRunFailed = false
 
@@ -396,6 +398,7 @@ final class SyncCoordinator {
         guard let store = try? queueStore() else { return }
         stats = (try? await store.stats()) ?? stats
         recentErrors = (try? await store.failedEntries(limit: 50)) ?? []
+        recentlySaved = (try? await store.recentDonePhotoIDs(limit: 12)) ?? recentlySaved
     }
 
     /// Verbindung trennen, die gelernte Verschlüsselungs-Festlegung speichern, Zahlen auffrischen.
