@@ -153,3 +153,6 @@ jobs:
           git add -A
           git commit -qm "Bildschirmfotos ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots
+          # Zusätzlich je Pull Request ein eigener Zweig: laufen mehrere PRs gleichzeitig,
+          # überschreibt sonst der letzte die Bilder der anderen.
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "screenshots:screenshots-pr-${{ github.event.pull_request.number }}"
