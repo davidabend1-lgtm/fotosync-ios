@@ -42,8 +42,18 @@ struct SyncSettings: Equatable, Sendable {
     var monthFolderStyle = MonthFolderStyle.name
     /// Aufbau der Dateinamen auf dem NAS.
     var fileNameStyle = FileNameStyle.standard
+    /// Auch unterwegs sichern, über ein VPN zur FRITZ!Box (z. B. WireGuard).
+    var syncAway = false
+    /// Unterwegs auch über Mobilfunk (sonst nur in fremden WLANs).
+    var awayCellular = false
+    /// Höchstens so viele MB pro Sicherung über Mobilfunk (0 = unbegrenzt).
+    var awayCellularLimitMB = AwayRules.defaultLimitMB
     /// Gleichzeitige Uploads (Verbindungen zum NAS).
     static let parallelUploads = 3
+
+    var awayRules: AwayRules {
+        AwayRules(enabled: syncAway, allowCellular: awayCellular, cellularLimitMB: awayCellularLimitMB)
+    }
 
     var schedule: BackupSchedule {
         switch scheduleKind {
@@ -124,6 +134,7 @@ struct SyncSettings: Equatable, Sendable {
         static let photoFilter = "photoFilter"
         static let monthStyle = "monthFolderStyle"
         static let fileNames = "fileNameStyle"
+        static let away = "syncAway", awayCellular = "awayCellular", awayLimit = "awayCellularLimitMB"
     }
 
     static func load(from defaults: UserDefaults = .standard) -> SyncSettings {
@@ -174,6 +185,12 @@ struct SyncSettings: Equatable, Sendable {
         if let names = defaults.string(forKey: Key.fileNames).flatMap(FileNameStyle.init(rawValue:)) {
             s.fileNameStyle = names
         }
+        if defaults.object(forKey: Key.away) != nil { s.syncAway = defaults.bool(forKey: Key.away) }
+        if defaults.object(forKey: Key.awayCellular) != nil { s.awayCellular = defaults.bool(forKey: Key.awayCellular) }
+        if defaults.object(forKey: Key.awayLimit) != nil {
+            let limit = defaults.integer(forKey: Key.awayLimit)
+            if AwayRules.limitChoices.contains(limit) { s.awayCellularLimitMB = limit }
+        }
         return s
     }
 
@@ -220,6 +237,9 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(photoFilter.encoded(), forKey: Key.photoFilter)
         defaults.set(monthFolderStyle.rawValue, forKey: Key.monthStyle)
         defaults.set(fileNameStyle.rawValue, forKey: Key.fileNames)
+        defaults.set(syncAway, forKey: Key.away)
+        defaults.set(awayCellular, forKey: Key.awayCellular)
+        defaults.set(awayCellularLimitMB, forKey: Key.awayLimit)
     }
 
     /// Zeitpunkt der letzten vollständigen Sicherung (setzt `SyncCoordinator`).
