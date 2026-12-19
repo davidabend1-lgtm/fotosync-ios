@@ -2330,25 +2330,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Off: backups only run on Wi-Fi. On: also on other Wi-Fi networks and, if you like, over cellular, as soon as a VPN to the FRITZ!Box is connected. The NAS stays invisible from the internet."
+            "value": "Off: backups only run on Wi‑Fi. On: also on other Wi‑Fi networks and, if you like, over cellular, as soon as a VPN to the FRITZ!Box is connected. The NAS stays invisible from the internet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desactivado: solo se copia por Wi-Fi. Activado: también en otras redes Wi-Fi y, si quieres, con datos móviles, en cuanto haya una VPN al FRITZ!Box conectada. El NAS sigue siendo invisible desde Internet."
+            "value": "Desactivado: solo se copia por wifi. Activado: también en otras redes wifi y, si quieres, con datos móviles, en cuanto haya una VPN a la FRITZ!Box conectada. El NAS sigue siendo invisible desde Internet."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Désactivé : sauvegarde uniquement en Wi-Fi. Activé : aussi sur d’autres Wi-Fi et, si tu veux, via le réseau mobile, dès qu’un VPN vers la FRITZ!Box est connecté. Le NAS reste invisible depuis Internet."
+            "value": "Désactivé : sauvegarde uniquement en Wi‑Fi. Activé : aussi sur d'autres Wi‑Fi et, si vous le souhaitez, via le réseau mobile, dès qu'un VPN vers la FRITZ!Box est connecté. Le NAS reste invisible depuis Internet."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disattivato: backup solo in Wi-Fi. Attivato: anche in altre reti Wi-Fi e, se vuoi, tramite rete cellulare, appena è connessa una VPN verso il FRITZ!Box. Il NAS resta invisibile da Internet."
+            "value": "Disattivato: backup solo in Wi‑Fi. Attivato: anche in altre reti Wi‑Fi e, se vuoi, tramite rete cellulare, appena è connessa una VPN verso la FRITZ!Box. Il NAS resta invisibile da Internet."
           }
         }
       }
@@ -3770,13 +3770,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’adresse fritz.nas fonctionne aussi via VPN. Sinon, saisir 192.168.178.1."
+            "value": "L'adresse fritz.nas fonctionne aussi via VPN. Sinon, saisir 192.168.178.1."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’indirizzo fritz.nas funziona anche via VPN. Altrimenti inserisci 192.168.178.1."
+            "value": "L'indirizzo fritz.nas funziona anche via VPN. Altrimenti inserisci 192.168.178.1."
           }
         }
       }
@@ -3848,7 +3848,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El FRITZ!Box muestra después un código QR. Deja la página abierta."
+            "value": "La FRITZ!Box muestra después un código QR. Deja la página abierta."
           }
         },
         "fr": {
@@ -3860,7 +3860,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il FRITZ!Box mostra poi un codice QR. Lascia la pagina aperta."
+            "value": "La FRITZ!Box mostra poi un codice QR. Lascia la pagina aperta."
           }
         }
       }
@@ -4078,13 +4078,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Télécharger l’app gratuite « WireGuard » sur l’App Store."
+            "value": "Télécharger l'app gratuite « WireGuard » sur l'App Store."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scarica l’app gratuita «WireGuard» dall’App Store."
+            "value": "Scarica l'app gratuita «WireGuard» dall'App Store."
           }
         }
       }
@@ -4352,19 +4352,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Introduce un nombre, p. ej. «iPhone Anna», y termina con «Finalizar». El FRITZ!Box pide una confirmación en el aparato (pulsar un botón)."
+            "value": "Introduce un nombre, p. ej. «iPhone Anna», y termina con «Finalizar». La FRITZ!Box pide una confirmación en el aparato (pulsar un botón)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisir un nom, p. ex. « iPhone Anna », et terminer avec « Terminer ». La FRITZ!Box demande une confirmation sur l’appareil (appuyer sur une touche)."
+            "value": "Saisir un nom, p. ex. « iPhone Anna », et terminer avec « Terminer ». La FRITZ!Box demande une confirmation sur l'appareil (appuyer sur une touche)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inserisci un nome, ad es. «iPhone Anna», e concludi con «Fine». Il FRITZ!Box chiede una conferma sul dispositivo (premere un tasto)."
+            "value": "Inserisci un nome, ad es. «iPhone Anna», e concludi con «Fine». La FRITZ!Box chiede una conferma sul dispositivo (premere un tasto)."
           }
         }
       }
@@ -4386,7 +4386,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Donner un nom (p. ex. « Maison ») et autoriser l’ajout de la configuration VPN dans iOS."
+            "value": "Donner un nom (p. ex. « Maison ») et autoriser l'ajout de la configuration VPN dans iOS."
           }
         },
         "it": {
@@ -4582,7 +4582,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglages > En déplacement > activer « Sauvegarder aussi en déplacement par VPN » et, si tu veux, « Aussi via le réseau mobile »."
+            "value": "Réglages > En déplacement > activer « Sauvegarder aussi en déplacement par VPN » et, si vous le souhaitez, « Aussi via le réseau mobile »."
           }
         },
         "it": {
@@ -6334,25 +6334,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On your home Wi-Fi, open http://fritz.box and log in."
+            "value": "On your home Wi‑Fi, open http://fritz.box and log in."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En el Wi-Fi de casa, abre http://fritz.box e inicia sesión."
+            "value": "En el wifi de casa, abre http://fritz.box e inicia sesión."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sur le Wi-Fi de la maison, ouvrir http://fritz.box et se connecter."
+            "value": "Sur le Wi‑Fi de la maison, ouvrir http://fritz.box et se connecter."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nella Wi-Fi di casa apri http://fritz.box ed effettua l’accesso."
+            "value": "Nella Wi‑Fi di casa apri http://fritz.box ed effettua l'accesso."
           }
         }
       }
@@ -6480,7 +6480,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comprueba en el FRITZ!Box que la conexión está activa. Introduce 192.168.178.1 en lugar de fritz.nas."
+            "value": "Comprueba en la FRITZ!Box que la conexión está activa. Introduce 192.168.178.1 en lugar de fritz.nas."
           }
         },
         "fr": {
@@ -6492,7 +6492,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controlla nel FRITZ!Box che la connessione sia attiva. Inserisci 192.168.178.1 al posto di fritz.nas."
+            "value": "Controlla nella FRITZ!Box che la connessione sia attiva. Inserisci 192.168.178.1 al posto di fritz.nas."
           }
         }
       }
@@ -6514,13 +6514,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dans l’app WireGuard, toucher le tunnel > « Modifier » > « Activation à la demande »."
+            "value": "Dans l'app WireGuard, toucher le tunnel > « Modifier » > « Activation à la demande »."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nell’app WireGuard tocca il tunnel > «Modifica» > «Attivazione su richiesta»."
+            "value": "Nell'app WireGuard tocca il tunnel > «Modifica» > «Attivazione su richiesta»."
           }
         }
       }
@@ -6726,19 +6726,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yes. WireGuard encrypts everything between iPhone and FRITZ!Box. The NAS itself stays invisible from the internet. Leave “Access from the internet allowed” off for FRITZ!Box users; it isn’t needed for this."
+            "value": "Yes. WireGuard encrypts everything between iPhone and FRITZ!Box. The NAS itself stays invisible from the internet. Leave “Access from the internet allowed” off for FRITZ!Box users; it isn't needed for this."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sí. WireGuard cifra todo entre el iPhone y el FRITZ!Box. El propio NAS sigue siendo invisible desde Internet. Deja desactivado «Acceso también desde Internet» en los usuarios del FRITZ!Box; no hace falta."
+            "value": "Sí. WireGuard cifra todo entre el iPhone y la FRITZ!Box. El propio NAS sigue siendo invisible desde Internet. Deja desactivado «Acceso también desde Internet» en los usuarios de la FRITZ!Box; no hace falta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oui. WireGuard chiffre tout entre l’iPhone et la FRITZ!Box. Le NAS lui-même reste invisible depuis Internet. Laisser « Accès aussi depuis Internet autorisé » désactivé pour les utilisateurs FRITZ!Box, ce n’est pas nécessaire."
+            "value": "Oui. WireGuard chiffre tout entre l'iPhone et la FRITZ!Box. Le NAS lui-même reste invisible depuis Internet. Laisser « Accès aussi depuis Internet autorisé » désactivé pour les utilisateurs FRITZ!Box, ce n'est pas nécessaire."
           }
         },
         "it": {
@@ -8138,7 +8138,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certains raccordements (DS-Lite, fréquent avec le câble et la fibre) n’ont pas d’adresse IPv4 propre. Le VPN ne fonctionne alors qu’en IPv6, ou pas du tout. Demander une adresse IPv4 publique au fournisseur."
+            "value": "Certains raccordements (DS-Lite, fréquent avec le câble et la fibre) n'ont pas d'adresse IPv4 propre. Le VPN ne fonctionne alors qu'en IPv6, ou pas du tout. Demander une adresse IPv4 publique au fournisseur."
           }
         },
         "it": {
@@ -8350,25 +8350,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "cellular limit of %@ reached, continues on Wi-Fi"
+            "value": "cellular limit of %@ reached, continues on Wi‑Fi"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "límite de datos móviles de %@ alcanzado, continúa por Wi-Fi"
+            "value": "límite de datos móviles de %@ alcanzado, continúa por wifi"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "limite mobile de %@ atteinte, reprise en Wi-Fi"
+            "value": "limite mobile de %@ atteinte, reprise en Wi‑Fi"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "limite cellulare di %@ raggiunto, continua in Wi-Fi"
+            "value": "limite cellulare di %@ raggiunto, continua in Wi‑Fi"
           }
         }
       }
@@ -8406,7 +8406,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "NAS not reachable even though a VPN is connected. Is it the VPN to your own FRITZ!Box? If fritz.nas doesn’t work, enter 192.168.178.1 as the address."
+            "value": "NAS not reachable even though a VPN is connected. Is it the VPN to your own FRITZ!Box? If fritz.nas doesn't work, enter 192.168.178.1 as the address."
           }
         },
         "es": {
@@ -8418,7 +8418,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "NAS inaccessible alors qu’un VPN est connecté. Est-ce bien le VPN vers ta propre FRITZ!Box ? Si fritz.nas ne fonctionne pas, saisis 192.168.178.1 comme adresse."
+            "value": "NAS inaccessible alors qu'un VPN est connecté. Est-ce bien le VPN vers votre propre FRITZ!Box ? Si fritz.nas ne fonctionne pas, saisissez 192.168.178.1 comme adresse."
           }
         },
         "it": {
@@ -8496,7 +8496,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "NAS no accesible. En casa: ¿está encendido el FRITZ!Box? Fuera de casa: ¿está conectada la VPN (WireGuard)? La próxima vez continuará desde ahí."
+            "value": "NAS no accesible. En casa: ¿está encendido la FRITZ!Box? Fuera de casa: ¿está conectada la VPN (WireGuard)? La próxima vez continuará desde ahí."
           }
         },
         "fr": {
@@ -8508,7 +8508,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "NAS non raggiungibile. A casa: il FRITZ!Box è acceso? Fuori casa: la VPN (WireGuard) è connessa? La prossima volta si riprenderà da lì."
+            "value": "NAS non raggiungibile. A casa: la FRITZ!Box è acceso? Fuori casa: la VPN (WireGuard) è connessa? La prossima volta si riprenderà da lì."
           }
         }
       }
@@ -8524,19 +8524,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "NAS no accesible. Con datos móviles solo funciona con VPN: activa la conexión al FRITZ!Box en la app WireGuard, mejor con «Activación bajo demanda»."
+            "value": "NAS no accesible. Con datos móviles solo funciona con VPN: activa la conexión a la FRITZ!Box en la app WireGuard, mejor con «Activación bajo demanda»."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "NAS inaccessible. Via le réseau mobile, cela ne fonctionne qu’avec un VPN : active la connexion à la FRITZ!Box dans l’app WireGuard, idéalement avec « Activation à la demande »."
+            "value": "NAS inaccessible. Via le réseau mobile, cela ne fonctionne qu'avec un VPN : active la connexion à la FRITZ!Box dans l'app WireGuard, idéalement avec « Activation à la demande »."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "NAS non raggiungibile. Con la rete cellulare funziona solo con una VPN: attiva la connessione al FRITZ!Box nell’app WireGuard, meglio con «Attivazione su richiesta»."
+            "value": "NAS non raggiungibile. Con la rete cellulare funziona solo con una VPN: attiva la connessione alla FRITZ!Box nell'app WireGuard, meglio con «Attivazione su richiesta»."
           }
         }
       }
@@ -8910,25 +8910,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not on Wi-Fi. Backups only run on Wi-Fi. You can turn on backing up on the go via VPN in Settings."
+            "value": "Not on Wi‑Fi. Backups only run on Wi‑Fi. You can turn on backing up on the go via VPN in Settings."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin Wi-Fi. Solo se hace copia por Wi-Fi. Puedes activar la copia fuera de casa por VPN en Ajustes."
+            "value": "Sin wifi. Solo se hace copia por wifi. Puedes activar la copia fuera de casa por VPN en Ajustes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas de Wi-Fi. La sauvegarde se fait uniquement en Wi-Fi. Tu peux activer la sauvegarde en déplacement par VPN dans les réglages."
+            "value": "Pas de Wi‑Fi. La sauvegarde se fait uniquement en Wi‑Fi. Vous pouvez activer la sauvegarde en déplacement par VPN dans les réglages."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non sei in Wi-Fi. Il backup avviene solo in Wi-Fi. Puoi attivare il backup fuori casa via VPN nelle impostazioni."
+            "value": "Non sei in Wi‑Fi. Il backup avviene solo in Wi‑Fi. Puoi attivare il backup fuori casa via VPN nelle impostazioni."
           }
         }
       }
@@ -8994,25 +8994,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not on Wi-Fi. Backing up over cellular is turned off in Settings."
+            "value": "Not on Wi‑Fi. Backing up over cellular is turned off in Settings."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin Wi-Fi. La copia por datos móviles está desactivada en Ajustes."
+            "value": "Sin wifi. La copia por datos móviles está desactivada en Ajustes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas de Wi-Fi. La sauvegarde via le réseau mobile est désactivée dans les réglages."
+            "value": "Pas de Wi‑Fi. La sauvegarde via le réseau mobile est désactivée dans les réglages."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non sei in Wi-Fi. Il backup tramite rete cellulare è disattivato nelle impostazioni."
+            "value": "Non sei in Wi‑Fi. Il backup tramite rete cellulare è disattivato nelle impostazioni."
           }
         }
       }
@@ -10926,7 +10926,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This way the VPN is always on when you’re out and off at home. It barely affects the battery."
+            "value": "This way the VPN is always on when you're out and off at home. It barely affects the battery."
           }
         },
         "es": {
@@ -10938,7 +10938,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainsi le VPN est toujours actif en déplacement et désactivé à la maison. La batterie s’en ressent à peine."
+            "value": "Ainsi le VPN est toujours actif en déplacement et désactivé à la maison. La batterie s'en ressent à peine."
           }
         },
         "it": {
@@ -10966,7 +10966,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainsi tu sauvegardes sur ton NAS à la maison même en vacances ou en déplacement. À configurer une fois, environ 10 minutes. Les noms des menus peuvent varier légèrement selon la version de FRITZ!OS."
+            "value": "Ainsi, vous sauvegardez sur votre NAS à la maison même en vacances ou en déplacement. À configurer une fois, environ 10 minutes. Les noms des menus peuvent varier légèrement selon la version de FRITZ!OS."
           }
         },
         "it": {
@@ -11268,7 +11268,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sistema > Actualización: WireGuard está disponible desde FRITZ!OS 7.50. El FRITZ!Box 7590 recibe las versiones actuales."
+            "value": "Sistema > Actualización: WireGuard está disponible desde FRITZ!OS 7.50. La FRITZ!Box 7590 recibe las versiones actuales."
           }
         },
         "fr": {
@@ -11280,7 +11280,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sistema > Aggiornamento: WireGuard è disponibile da FRITZ!OS 7.50. Il FRITZ!Box 7590 riceve le versioni attuali."
+            "value": "Sistema > Aggiornamento: WireGuard è disponibile da FRITZ!OS 7.50. La FRITZ!Box 7590 riceve le versioni attuali."
           }
         }
       }
@@ -11598,25 +11598,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On the go, the upload speed of the cellular network or hotel Wi-Fi is the limit. Best to back up large videos at home or choose a cellular limit."
+            "value": "On the go, the upload speed of the cellular network or hotel Wi‑Fi is the limit. Best to back up large videos at home or choose a cellular limit."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fuera de casa, la subida de los datos móviles o del Wi-Fi del hotel es el límite. Mejor copia los vídeos grandes en casa o elige un límite de datos móviles."
+            "value": "Fuera de casa, la subida de los datos móviles o del wifi del hotel es el límite. Mejor copia los vídeos grandes en casa o elige un límite de datos móviles."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En déplacement, c’est le débit montant du réseau mobile ou du Wi-Fi de l’hôtel qui freine. Mieux vaut sauvegarder les grandes vidéos à la maison ou choisir une limite mobile."
+            "value": "En déplacement, c'est le débit montant du réseau mobile ou du Wi‑Fi de l'hôtel qui freine. Mieux vaut sauvegarder les grandes vidéos à la maison ou choisir une limite mobile."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fuori casa a frenare è l’upload della rete cellulare o della Wi-Fi dell’hotel. Meglio fare il backup dei video grandi a casa o scegliere un limite cellulare."
+            "value": "Fuori casa a frenare è l'upload della rete cellulare o della Wi‑Fi dell'hotel. Meglio fare il backup dei video grandi a casa o scegliere un limite cellulare."
           }
         }
       }
@@ -11632,19 +11632,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fuera de casa, Picture Nest solo llega a tu NAS mediante una VPN al FRITZ!Box, p. ej. con la app gratuita WireGuard. Todo entre el iPhone y el FRITZ!Box va cifrado. Con datos móviles, el límite por copia es aproximado: un archivo empezado se termina. En modo de datos reducidos no se copia por datos móviles."
+            "value": "Fuera de casa, Picture Nest solo llega a tu NAS mediante una VPN a la FRITZ!Box, p. ej. con la app gratuita WireGuard. Todo entre el iPhone y la FRITZ!Box va cifrado. Con datos móviles, el límite por copia es aproximado: un archivo empezado se termina. En modo de datos reducidos no se copia por datos móviles."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En déplacement, Picture Nest n’atteint ton NAS que via un VPN vers la FRITZ!Box, p. ex. avec l’app gratuite WireGuard. Tout ce qui passe entre l’iPhone et la FRITZ!Box est alors chiffré. Via le réseau mobile, la limite par sauvegarde est approximative : un fichier commencé est terminé. Pas de sauvegarde mobile en mode données réduites."
+            "value": "En déplacement, Picture Nest n'atteint votre NAS que via un VPN vers la FRITZ!Box, p. ex. avec l'app gratuite WireGuard. Tout ce qui passe entre l'iPhone et la FRITZ!Box est alors chiffré. Via le réseau mobile, la limite par sauvegarde est approximative : un fichier commencé est terminé. Pas de sauvegarde mobile en mode données réduites."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fuori casa, Picture Nest raggiunge il tuo NAS solo tramite una VPN verso il FRITZ!Box, ad es. con l’app gratuita WireGuard. Tutto tra iPhone e FRITZ!Box è quindi cifrato. Con la rete cellulare il limite per backup è approssimativo: un file iniziato viene completato. In modalità dati ridotti non si esegue il backup tramite rete cellulare."
+            "value": "Fuori casa, Picture Nest raggiunge il tuo NAS solo tramite una VPN verso la FRITZ!Box, ad es. con l'app gratuita WireGuard. Tutto tra iPhone e FRITZ!Box è quindi cifrato. Con la rete cellulare il limite per backup è approssimativo: un file iniziato viene completato. In modalità dati ridotti non si esegue il backup tramite rete cellulare."
           }
         }
       }
@@ -11766,7 +11766,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "VPN doesn’t connect"
+            "value": "VPN doesn't connect"
           }
         },
         "es": {
@@ -12270,25 +12270,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi"
+            "value": "Wi‑Fi"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi"
+            "value": "wifi"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi"
+            "value": "Wi‑Fi"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi"
+            "value": "Wi‑Fi"
           }
         }
       }
@@ -12298,25 +12298,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "left Wi-Fi, continues on Wi-Fi"
+            "value": "left Wi‑Fi, continues on Wi‑Fi"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "fuera del Wi-Fi, continúa por Wi-Fi"
+            "value": "fuera del wifi, continúa por wifi"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi quitté, reprise en Wi-Fi"
+            "value": "Wi‑Fi quitté, reprise en Wi‑Fi"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi abbandonato, continua in Wi-Fi"
+            "value": "Wi‑Fi abbandonato, continua in Wi‑Fi"
           }
         }
       }
@@ -12786,13 +12786,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configurer l’app WireGuard"
+            "value": "Configurer l'app WireGuard"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configurare l’app WireGuard"
+            "value": "Configurare l'app WireGuard"
           }
         }
       }
@@ -13110,25 +13110,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To try it, turn off Wi-Fi, connect in WireGuard and tap “Test connection”."
+            "value": "To try it, turn off Wi‑Fi, connect in WireGuard and tap “Test connection”."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para probarlo, desactiva el Wi-Fi, conecta en WireGuard y toca «Probar conexión»."
+            "value": "Para probarlo, desactiva el wifi, conecta en WireGuard y toca «Probar conexión»."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour essayer, désactiver le Wi-Fi, se connecter dans WireGuard et toucher « Tester la connexion »."
+            "value": "Pour essayer, désactiver le Wi‑Fi, se connecter dans WireGuard et toucher « Tester la connexion »."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per provare, disattiva la Wi-Fi, connettiti in WireGuard e tocca «Prova connessione»."
+            "value": "Per provare, disattiva la Wi‑Fi, connettiti in WireGuard e tocca «Prova connessione»."
           }
         }
       }
@@ -13726,25 +13726,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn on “Cellular” and for “Wi-Fi” choose “Except these SSIDs” with the name of your home Wi-Fi."
+            "value": "Turn on “Cellular” and for “Wi‑Fi” choose “Except these SSIDs” with the name of your home Wi‑Fi."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activa «Datos móviles» y en «Wi-Fi» elige «Excepto estos SSID» con el nombre de tu Wi-Fi de casa."
+            "value": "Activa «Datos móviles» y en «wifi» elige «Excepto estos SSID» con el nombre de tu wifi de casa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activer « Cellulaire » et, pour « Wi-Fi », choisir « Sauf ces SSID » avec le nom de ton Wi-Fi de la maison."
+            "value": "Activer « Cellulaire » et, pour « Wi‑Fi », choisir « Sauf ces SSID » avec le nom de votre Wi‑Fi de la maison."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attiva «Cellulare» e per «Wi-Fi» scegli «Tranne questi SSID» con il nome della tua Wi-Fi di casa."
+            "value": "Attiva «Cellulare» e per «Wi‑Fi» scegli «Tranne questi SSID» con il nome della tua Wi‑Fi di casa."
           }
         }
       }
@@ -13816,19 +13816,19 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "«Añadir un túnel» > «Crear desde código QR» y escanea el código QR del FRITZ!Box."
+            "value": "«Añadir un túnel» > «Crear desde código QR» y escanea el código QR de la FRITZ!Box."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« Ajouter un tunnel » > « Créer à partir d’un code QR » et scanner le code QR de la FRITZ!Box."
+            "value": "« Ajouter un tunnel » > « Créer à partir d'un code QR » et scanner le code QR de la FRITZ!Box."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "«Aggiungi un tunnel» > «Crea da codice QR» e scansiona il codice QR del FRITZ!Box."
+            "value": "«Aggiungi un tunnel» > «Crea da codice QR» e scansiona il codice QR della FRITZ!Box."
           }
         }
       }
