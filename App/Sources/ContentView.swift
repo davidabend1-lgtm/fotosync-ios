@@ -85,7 +85,9 @@ struct ContentView: View {
                 .padding(.bottom, 24)
             }
             .background {
-                NestBackdrop(mood: mood, animated: sync.isRunning)
+                // Im Vorführmodus still: der Simulator im CI zeichnet ohne Grafikkarte, eine
+                // Dauer-Animation verhindert dort die Bildschirmfotos.
+                NestBackdrop(mood: mood, animated: sync.isRunning && !SyncCoordinator.Demo.isActive)
             }
             .navigationTitle("Picture Nest")
             .toolbar {

@@ -193,7 +193,7 @@ struct NestRing<Center: View>: View {
             .fill(.white)
             .frame(width: lineWidth * 0.55, height: lineWidth * 0.55)
             .shadow(color: .white.opacity(0.9), radius: 6)
-            .phaseAnimator(reduceMotion ? [1.0] : [0.7, 1.15]) { dot, scale in
+            .phaseAnimator(reduceMotion || SyncCoordinator.Demo.isActive ? [1.0] : [0.7, 1.15]) { dot, scale in
                 dot.scaleEffect(scale)
             } animation: { _ in .easeInOut(duration: 0.9) }
             .offset(x: radius * cos(angle), y: radius * sin(angle))
