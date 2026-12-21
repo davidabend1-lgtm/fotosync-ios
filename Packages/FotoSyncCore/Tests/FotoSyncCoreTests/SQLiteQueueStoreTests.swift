@@ -118,6 +118,14 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertEqual(result, [ids[1]])
     }
 
+    func testAllAssetsLeavesOutSkipped() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        _ = try await store.insertIfMissing([entry(0), entry(1, state: .done), entry(2, state: .skipped)])
+        let assets = try await store.allAssets()
+        XCTAssertEqual(Set(assets.map(\.id)), [entry(0).asset.id, entry(1).asset.id])
+        XCTAssertEqual(assets.first { $0.id == entry(1).asset.id }?.originalFilename, entry(1).asset.originalFilename)
+    }
+
     func testAllIdentifiersListsEveryEntry() async throws {
         let store = try SQLiteQueueStore(url: url)
         _ = try await store.insertIfMissing((0..<5).map { entry($0) })

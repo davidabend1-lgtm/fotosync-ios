@@ -404,6 +404,30 @@ actor SMBRemoteStorage: RemoteStorage {
         try await withClient { try await $0.contents(atPath: path, range: Range<UInt64>?.none, progress: nil) }
     }
 
+    // MARK: - Speicherplatz und kleine Dateien
+
+    /// Freier und gesamter Speicher des Laufwerks, auf dem `path` liegt (bei der FRITZ!Box
+    /// kann jeder USB-Speicher anders voll sein). `nil`, wenn das NAS es nicht meldet.
+    func space(at path: String) async -> (free: Int64, total: Int64)? {
+        let candidates = path.isEmpty ? ["/"] : [path, "/"]
+        for candidate in candidates {
+            guard let attrs = try? await withClient({ try await $0.attributesOfFileSystem(forPath: candidate) }),
+                  let free = (attrs[.systemFreeSize] as? NSNumber)?.int64Value,
+                  let total = (attrs[.systemSize] as? NSNumber)?.int64Value, total > 0 else { continue }
+            return (free, total)
+        }
+        return nil
+    }
+
+    /// Schreibt eine kleine Datei in einem Zug (erst als .partial, dann umbenennen),
+    /// z. B. den Familienstatus. Der Ordner muss existieren.
+    func writeSmallFile(_ data: Data, to path: String) async throws {
+        let partial = path + ".partial"
+        try await withClient { try await $0.write(data: data, toPath: partial, progress: nil) }
+        try? await withClient { try await $0.removeFile(atPath: path) }
+        try await withClient { try await $0.moveItem(atPath: partial, toPath: path) }
+    }
+
     // MARK: - Ordner durchsuchen (Ordnerwahl in den Einstellungen)
 
     /// Namen der Unterordner von `path` (relativ zur Freigabe, "" = oberste Ebene),

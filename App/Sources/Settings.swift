@@ -48,8 +48,39 @@ struct SyncSettings: Equatable, Sendable {
     var awayCellular = false
     /// Höchstens so viele MB pro Sicherung über Mobilfunk (0 = unbegrenzt).
     var awayCellularLimitMB = AwayRules.defaultLimitMB
+    /// Nach dem Nachtlauf am Morgen eine Mitteilung zeigen (auch wenn er ausgefallen ist).
+    var morningReport = false
+    /// Zweites Sicherungsziel (z. B. zweite Festplatte oder NAS bei Verwandten, 3-2-1-Regel).
+    var secondEnabled = false
+    var secondHost = ""
+    var secondShare = ""
+    var secondUsername = ""
+    var secondRootFolder = "Fotos"
+    var secondEncrypt = true
     /// Gleichzeitige Uploads (Verbindungen zum NAS).
     static let parallelUploads = 3
+
+    /// Uhrzeit der Morgen-Meldung.
+    static let morningHour = 7
+
+    /// Ist das zweite Ziel eingeschaltet und vollständig ausgefüllt?
+    var secondIsComplete: Bool {
+        secondEnabled && !secondHost.isEmpty && !secondShare.isEmpty && !secondUsername.isEmpty
+            && NASAddress.hostProblem(secondHost) == nil && NASAddress.shareProblem(secondShare) == nil
+    }
+
+    /// Zielpfade auf dem zweiten Ziel: gleicher Name, gleiche Ordner- und Dateinamen.
+    var secondPathBuilder: RemotePathBuilder {
+        RemotePathBuilder(root: secondRootFolder, owner: ownerName, monthStyle: monthFolderStyle,
+                          language: AppLanguage.code, nameStyle: fileNameStyle)
+    }
+
+    /// Verbindungsdaten zum zweiten Ziel.
+    func secondStorageConfig(password: String, reevaluate: Bool = false) -> SMBRemoteStorage.Configuration {
+        .init(host: secondHost, share: secondShare, username: secondUsername, password: password,
+              encryption: EncryptionSetting.load(second: true), reevaluateEncryption: reevaluate,
+              useEncryption: secondEncrypt)
+    }
 
     var awayRules: AwayRules {
         AwayRules(enabled: syncAway, allowCellular: awayCellular, cellularLimitMB: awayCellularLimitMB)
@@ -134,6 +165,9 @@ struct SyncSettings: Equatable, Sendable {
         static let photoFilter = "photoFilter"
         static let monthStyle = "monthFolderStyle"
         static let fileNames = "fileNameStyle"
+        static let morning = "morningReport"
+        static let secondEnabled = "secondEnabled", secondHost = "secondHost", secondShare = "secondShare"
+        static let secondUser = "secondUsername", secondRoot = "secondRootFolder", secondEncrypt = "secondEncrypt"
         static let away = "syncAway", awayCellular = "awayCellular", awayLimit = "awayCellularLimitMB"
     }
 
@@ -185,6 +219,13 @@ struct SyncSettings: Equatable, Sendable {
         if let names = defaults.string(forKey: Key.fileNames).flatMap(FileNameStyle.init(rawValue:)) {
             s.fileNameStyle = names
         }
+        if defaults.object(forKey: Key.morning) != nil { s.morningReport = defaults.bool(forKey: Key.morning) }
+        if defaults.object(forKey: Key.secondEnabled) != nil { s.secondEnabled = defaults.bool(forKey: Key.secondEnabled) }
+        s.secondHost = defaults.string(forKey: Key.secondHost) ?? s.secondHost
+        s.secondShare = defaults.string(forKey: Key.secondShare) ?? s.secondShare
+        s.secondUsername = defaults.string(forKey: Key.secondUser) ?? s.secondUsername
+        s.secondRootFolder = defaults.string(forKey: Key.secondRoot) ?? s.secondRootFolder
+        if defaults.object(forKey: Key.secondEncrypt) != nil { s.secondEncrypt = defaults.bool(forKey: Key.secondEncrypt) }
         if defaults.object(forKey: Key.away) != nil { s.syncAway = defaults.bool(forKey: Key.away) }
         if defaults.object(forKey: Key.awayCellular) != nil { s.awayCellular = defaults.bool(forKey: Key.awayCellular) }
         if defaults.object(forKey: Key.awayLimit) != nil {
@@ -207,6 +248,14 @@ struct SyncSettings: Equatable, Sendable {
         s.username = trim(s.username)
         s.ownerName = trim(s.ownerName)
         s.rootFolder = trim(s.rootFolder).trimmingCharacters(in: CharacterSet(charactersIn: "/\\"))
+        var second = trim(s.secondHost)
+        for prefix in ["smb://", "SMB://", "\\\\"] where second.hasPrefix(prefix) {
+            second.removeFirst(prefix.count)
+        }
+        s.secondHost = second.trimmingCharacters(in: CharacterSet(charactersIn: "/\\"))
+        s.secondShare = trim(s.secondShare).trimmingCharacters(in: CharacterSet(charactersIn: "/\\"))
+        s.secondUsername = trim(s.secondUsername)
+        s.secondRootFolder = trim(s.secondRootFolder).trimmingCharacters(in: CharacterSet(charactersIn: "/\\"))
         return s
     }
 
@@ -237,6 +286,13 @@ struct SyncSettings: Equatable, Sendable {
         defaults.set(photoFilter.encoded(), forKey: Key.photoFilter)
         defaults.set(monthFolderStyle.rawValue, forKey: Key.monthStyle)
         defaults.set(fileNameStyle.rawValue, forKey: Key.fileNames)
+        defaults.set(morningReport, forKey: Key.morning)
+        defaults.set(secondEnabled, forKey: Key.secondEnabled)
+        defaults.set(secondHost, forKey: Key.secondHost)
+        defaults.set(secondShare, forKey: Key.secondShare)
+        defaults.set(secondUsername, forKey: Key.secondUser)
+        defaults.set(secondRootFolder, forKey: Key.secondRoot)
+        defaults.set(secondEncrypt, forKey: Key.secondEncrypt)
         defaults.set(syncAway, forKey: Key.away)
         defaults.set(awayCellular, forKey: Key.awayCellular)
         defaults.set(awayCellularLimitMB, forKey: Key.awayLimit)
@@ -266,14 +322,14 @@ struct SyncSettings: Equatable, Sendable {
 
 /// Merkt sich, ob das NAS nur noch verschlüsselt angesprochen wird (siehe `EncryptionPolicy`).
 enum EncryptionSetting {
-    private static let key = "smbRequiresEncryption"
+    private static func key(_ second: Bool) -> String { second ? "smbRequiresEncryption2" : "smbRequiresEncryption" }
 
-    static func load(from defaults: UserDefaults = .standard) -> EncryptionPolicy {
-        EncryptionPolicy(requiresEncryption: defaults.bool(forKey: key))
+    static func load(second: Bool = false, from defaults: UserDefaults = .standard) -> EncryptionPolicy {
+        EncryptionPolicy(requiresEncryption: defaults.bool(forKey: key(second)))
     }
 
-    static func save(_ policy: EncryptionPolicy, to defaults: UserDefaults = .standard) {
-        defaults.set(policy.requiresEncryption, forKey: key)
+    static func save(_ policy: EncryptionPolicy, second: Bool = false, to defaults: UserDefaults = .standard) {
+        defaults.set(policy.requiresEncryption, forKey: key(second))
     }
 }
 
@@ -281,9 +337,11 @@ enum EncryptionSetting {
 /// Das Passwort wird nie geloggt und nie in UserDefaults abgelegt.
 enum Keychain {
     private static let service = "FotoSync.NAS"
-    private static let account = "password"
+    private static let primaryAccount = "password"
+    private static func account(_ second: Bool) -> String { second ? "password-second" : primaryAccount }
 
-    static func loadPassword() -> String? {
+    static func loadPassword(second: Bool = false) -> String? {
+        let account = account(second)
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -298,7 +356,8 @@ enum Keychain {
     }
 
     /// Löscht das gespeicherte Passwort, z. B. wenn ein Einrichtungs-Link auf ein anderes NAS zeigt.
-    static func deletePassword() {
+    static func deletePassword(second: Bool = false) {
+        let account = account(second)
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -309,7 +368,8 @@ enum Keychain {
 
     /// Speichert das Passwort. Gibt `false` zurück, wenn der Schlüsselbund es ablehnt.
     @discardableResult
-    static func savePassword(_ password: String) -> Bool {
+    static func savePassword(_ password: String, second: Bool = false) -> Bool {
+        let account = account(second)
         let base: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,

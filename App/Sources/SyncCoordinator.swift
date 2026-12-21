@@ -264,11 +264,14 @@ final class SyncCoordinator {
                 networkGuard.shouldPause(bytesTransferred: bytes)
             })
             SpeedMemory.record(bytes: summary.bytesTransferred, seconds: Date().timeIntervalSince(started))
-            await finish(remote)
+            let after = try await store.stats()
+            // Freien Speicher messen und bei Bedarf warnen (vor dem Trennen der Verbindung).
+            let spaceNote = await NASSpaceMonitor.measure(remote, settings: settings, summary: summary,
+                                                          openFiles: after.pending + after.failed)
 
             // "Vollständig gesichert", wenn nichts mehr offen ist. Einzelne Fehler-Dateien
             // werden weiter versucht, halten die Erfolgsmeldung aber nicht auf.
-            if !summary.stoppedEarly && stats.pending == 0 && stats.uploading == 0 {
+            if !summary.stoppedEarly && after.pending == 0 && after.uploading == 0 {
                 lastSuccess = Date()
                 UserDefaults.standard.set(lastSuccess, forKey: "lastSuccess")
             }
@@ -286,7 +289,22 @@ final class SyncCoordinator {
                     parts.append(String(localized: "wird fortgesetzt"))
                 }
             }
-            lastMessage = "\(trigger.title): " + parts.joined(separator: ", ")
+            var message = "\(trigger.title): " + parts.joined(separator: ", ")
+            if let spaceNote { message += "\n" + spaceNote }
+            // Stand für die Familienübersicht auf dem NAS ablegen.
+            await FamilyStatusSync.publish(remote, settings: settings, stats: after,
+                                           lastSuccess: lastSuccess, message: message)
+            await finish(remote)
+
+            // Zweites Sicherungsziel: dieselben Dateien, sobald das erste fertig ist.
+            if settings.secondIsComplete, !summary.stoppedEarly, !Task.isCancelled {
+                lastMessage = message
+                if let second = await SecondTargetSync.run(settings: settings, primary: store, photos: photos,
+                                                           deadline: deadline, guard: networkGuard) {
+                    message += "\n" + second
+                }
+            }
+            lastMessage = message
             lastRunFailed = false
             Diagnostics.shared.note("Sicherung beendet: \(summary.uploaded) gesichert, \(summary.failed) Fehler")
             return true
@@ -310,6 +328,14 @@ final class SyncCoordinator {
             Diagnostics.shared.note("Sicherung fehlgeschlagen: \(ErrorText.describe(error))")
             return false
         }
+    }
+
+    /// Fortschritt beim zweiten Sicherungsziel (läuft nach dem ersten).
+    func showSecondTargetProgress(done: Int, total: Int, file: String? = nil) {
+        phase = .uploading(done: done, total: total)
+        progress = nil
+        lastFilename = file.map { String(localized: "Zweites Ziel: \($0)") }
+        progressUpdatedAt = Date()
     }
 
     // MARK: - Netz-Texte
