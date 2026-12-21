@@ -80,13 +80,15 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
       - name: Testphase und Einmalkauf prüfen (nachgebauter App Store)
+        # Lokal signiert („-“): Einer unsignierten App liefert der nachgebaute App Store
+        # keine Produkte (SKInternalErrorDomain 3).
         run: |
           xcodebuild test \
             -project FotoSync.xcodeproj \
             -scheme FotoSync \
             -destination "id=$UDID" \
             -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
       - name: Store-Build mit Kauf übersetzen
         run: |
           xcodebuild build \
