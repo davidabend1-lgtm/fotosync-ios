@@ -296,6 +296,26 @@ public actor SQLiteQueueStore: QueueStore {
         return result
     }
 
+    /// Alle gesicherten Fotos und Videos (nur Originale, wie `recentDonePhotoIDs`),
+    /// für die „Zeitreise“: welche Jahre vollständig gesichert sind.
+    public func doneOriginalPhotoIDs() throws -> Set<String> {
+        let stmt = try prepare("""
+            SELECT id FROM entries
+            WHERE state = \(StateCode.done.rawValue)
+              AND instr(id, '#') = 0
+              AND substr(id, 1, length(?1)) <> ?1
+              AND substr(id, 1, length(?2)) <> ?2
+            """)
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, AssetDescriptor.filePrefix, -1, Self.transient)
+        sqlite3_bind_text(stmt, 2, AssetDescriptor.contactsPrefix, -1, Self.transient)
+        var result = Set<String>()
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            if let c = sqlite3_column_text(stmt, 0) { result.insert(String(cString: c)) }
+        }
+        return result
+    }
+
     /// Die zuletzt fehlgeschlagenen Einträge, für die Fehlerliste in der App.
     public func failedEntries(limit: Int = 100) throws -> [QueueEntry] {
         let stmt = try prepare("""

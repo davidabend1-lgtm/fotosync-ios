@@ -7,6 +7,8 @@ struct ContentView: View {
     @State private var showOnboarding = !SyncSettings.load().isComplete
     @State private var showErrors = SyncCoordinator.Demo.screen == "errors"
     @State private var showAwakeScreen = false
+    /// Vorführmodus `-demoScreen timetravel`: gleich die Zeitreise zeigen (Bildschirmfotos).
+    @State private var showTimeTravel = SyncCoordinator.Demo.screen == "timetravel"
     @State private var pickedItems: [PhotosPickerItem] = []
     @State private var transferRevision = 0
     @State private var photoRange = SyncSettings.load().photoRange
@@ -14,6 +16,7 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private var sync: SyncCoordinator { SyncCoordinator.shared }
+    private var timeTravel: TimeTravelModel { TimeTravelModel.shared }
 
     /// Grundstimmung der Startseite (Farben von Hintergrund und Ring).
     private var mood: NestMood {
@@ -58,6 +61,14 @@ struct ContentView: View {
                     backupButton
                     if !safeInNest.ids.isEmpty {
                         SafeInNestStrip(identifiers: safeInNest.ids, demo: safeInNest.demo)
+                    }
+                    if !timeTravel.years.isEmpty {
+                        NavigationLink {
+                            TimeTravelView()
+                        } label: {
+                            TimeTravelCard(years: timeTravel.years, completeCount: timeTravel.completeCount)
+                        }
+                        .buttonStyle(.plain)
                     }
                     TransferModeCard()
                         .id(transferRevision) // nach Einstellungen/Popup neu laden
@@ -135,7 +146,14 @@ struct ContentView: View {
             }
             .onChange(of: sync.isRunning) { _, running in
                 ManualBackup.updateIdleTimer()
-                if !running { showAwakeScreen = false }
+                if !running {
+                    showAwakeScreen = false
+                    Task { await timeTravel.refresh(force: true) }
+                }
+            }
+            .task { await timeTravel.refresh() }
+            .navigationDestination(isPresented: $showTimeTravel) {
+                TimeTravelView()
             }
             .fullScreenCover(isPresented: $showAwakeScreen) {
                 AwakeScreen(sync: sync) { showAwakeScreen = false }
@@ -439,6 +457,7 @@ enum ManualBackup {
             sync.resumeWhenActive = false
             let work = sync.startManualRun()
             BackgroundSync.requestContinuedProcessing()
+            LiveBackupActivity.startIfNeeded()
 
             let app = UIApplication.shared
             let holder = BackgroundTaskHolder()
