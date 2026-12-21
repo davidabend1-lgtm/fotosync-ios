@@ -238,6 +238,35 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
                              inSelectedAlbum: albumMembers?.contains(asset.localIdentifier) ?? true)
     }
 
+    /// Für die „Zeitreise“: je Aufnahmejahr, wie viele der zu sichernden Fotos und Videos
+    /// schon auf dem NAS sind. Zählt nur, was nach Zeitraum und Filter gesichert werden soll.
+    static func yearCoverage(done: Set<String>, filter: PhotoFilter, range: PhotoRange,
+                             now: Date = Date()) -> [YearCoverage] {
+        guard isAuthorized else { return [] }
+        let options = PHFetchOptions()
+        options.includeHiddenAssets = !filter.skipHidden
+        options.predicate = NSPredicate(format: "mediaType == %d || mediaType == %d",
+                                        PHAssetMediaType.image.rawValue, PHAssetMediaType.video.rawValue)
+        let cutoff = range.cutoff(now: now)
+        let members = Self.albumMembers(filter.albumIDs)
+        let calendar = Calendar.current
+        var totals: [Int: (total: Int, saved: Int)] = [:]
+        PHAsset.fetchAssets(with: options).enumerateObjects { asset, _, _ in
+            autoreleasepool {
+                guard let date = asset.creationDate else { return }
+                if let cutoff, date < cutoff { return }
+                guard Self.passes(asset, filter, members) else { return }
+                let year = calendar.component(.year, from: date)
+                var entry = totals[year] ?? (0, 0)
+                entry.total += 1
+                if done.contains(asset.localIdentifier) { entry.saved += 1 }
+                totals[year] = entry
+            }
+        }
+        return totals.map { YearCoverage(year: $0.key, total: $0.value.total, saved: $0.value.saved) }
+            .sorted { $0.year < $1.year }
+    }
+
     /// Alben für die Auswahl in den Einstellungen: eigene Alben und „Favoriten“.
     static func selectableAlbums() -> [(id: String, title: String)] {
         var result: [(id: String, title: String)] = []
