@@ -1373,6 +1373,34 @@
         }
       }
     },
+    "192.168.178.1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.178.1"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.178.1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.178.1"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.178.1"
+          }
+        }
+      }
+    },
     "AMSMB2 und libsmb2": {
       "localizations": {
         "en": {
