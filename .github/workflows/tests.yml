@@ -28,6 +28,57 @@ jobs:
         working-directory: Packages/FotoSyncCore
         run: swift test
 
+  purchase-tests:
+    # Testphase und Einmalkauf gegen den nachgebauten App Store von Xcode, dazu der Store-Build.
+    if: github.event_name == 'pull_request'
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Neuestes Xcode wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+      - name: Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen
+      - name: Simulator mit iOS 26.2 anlegen
+        # Unter iOS 26.4 und 26.5 nimmt der Simulator den nachgebauten App Store nicht an
+        # (SKInternalErrorDomain 3, github.com/flutter/flutter/issues/184678). Mit 26.2 geht es.
+        run: |
+          xcrun simctl list runtimes
+          UDID=$(xcrun simctl create "Kauf-Test" \
+            com.apple.CoreSimulator.SimDeviceType.iPhone-17 com.apple.CoreSimulator.SimRuntime.iOS-26-2)
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+      - name: Testphase und Einmalkauf prüfen
+        # Lokal signiert („-“): Eine unsignierte App bekommt keine Produkte.
+        run: |
+          xcodebuild test \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -destination "id=$UDID" \
+            -derivedDataPath build \
+            -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+      - name: Store-Build mit Kauf übersetzen
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -destination "id=$UDID" \
+            -derivedDataPath build \
+            PICTURENEST_SALE=STORE_BUILD \
+            CODE_SIGNING_ALLOWED=NO | tail -5
+          APP=build/Build/Products/Debug-iphonesimulator/FotoSync.app
+          test "$(/usr/libexec/PlistBuddy -c 'Print PictureNestSale' "$APP/Info.plist")" = "STORE_BUILD"
+
   ios-build:
     # Prüft SQLite-Tests und dass die iOS-App baut (ohne Signatur).
     # Mac-Minuten zählen bei privaten Repositories zehnfach: nur bei Pull Requests,
@@ -79,32 +130,11 @@ jobs:
             -destination "id=$UDID" \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
-      - name: Testphase und Einmalkauf prüfen (nachgebauter App Store)
-        # Lokal signiert („-“): Einer unsignierten App liefert der nachgebaute App Store
-        # keine Produkte (SKInternalErrorDomain 3).
-        run: |
-          xcodebuild test \
-            -project FotoSync.xcodeproj \
-            -scheme FotoSync \
-            -destination "id=$UDID" \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
-      - name: Store-Build mit Kauf übersetzen
-        run: |
-          xcodebuild build \
-            -project FotoSync.xcodeproj \
-            -scheme FotoSync \
-            -destination "id=$UDID" \
-            -derivedDataPath build-store \
-            PICTURENEST_SALE=STORE_BUILD \
-            CODE_SIGNING_ALLOWED=NO | tail -5
-          APP=build-store/Build/Products/Debug-iphonesimulator/FotoSync.app
-          test "$(/usr/libexec/PlistBuddy -c 'Print PictureNestSale' "$APP/Info.plist")" = "STORE_BUILD"
       - name: Bildschirmfotos im Simulator
         run: |
           APP=build/Build/Products/Debug-iphonesimulator/FotoSync.app
           mkdir -p screenshots
-          xcrun simctl boot "$UDID" || true # läuft nach den Tests evtl. schon
+          xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           xcrun simctl install "$UDID" "$APP"
