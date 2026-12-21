@@ -33,7 +33,7 @@ jobs:
   samba:
     # Apple-Silicon-Runner (macos-26) werden hier nicht zugeteilt.
     runs-on: macos-26-intel
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,9 +55,16 @@ jobs:
         with:
           path: ~/fotonest-samba
           key: ${{ steps.samba.outputs.key }}
-      - name: Samba bauen (falls nicht im Cache)
+      # Die drei Bau-Schritte sind sofort fertig, wenn Samba aus dem Cache kam.
+      - name: Samba-Quelltext laden
+        timeout-minutes: 15
+        run: IntegrationTests/build-samba.sh "$HOME/fotonest-samba" fetch
+      - name: Samba konfigurieren
+        timeout-minutes: 20
+        run: IntegrationTests/build-samba.sh "$HOME/fotonest-samba" configure
+      - name: Samba bauen
         timeout-minutes: 45
-        run: IntegrationTests/build-samba.sh "$HOME/fotonest-samba"
+        run: IntegrationTests/build-samba.sh "$HOME/fotonest-samba" make
       # Sofort speichern, damit der Bau auch bei gescheiterten Tests erhalten bleibt.
       - name: Samba im Cache speichern
         if: steps.cache.outputs.cache-hit != 'true'

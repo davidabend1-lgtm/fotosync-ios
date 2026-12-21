@@ -5,9 +5,15 @@
 # und baut dann über 20 Abhängigkeiten mit (Python, CMake, OpenSSL ...). Das dauerte über eine
 # Stunde und hing am Server git.openldap.org (lmdb). Hier kommen talloc, tdb, tevent, ldb und popt
 # aus dem Samba-Archiv selbst, GnuTLS und Kerberos sind auf dem Runner schon installiert.
+#
+# Aufruf: build-samba.sh <Zielordner> [fetch|configure|make]
+# Ohne Schritt läuft alles. In der CI sind es einzelne Schritte mit eigenem Zeitlimit: Bricht die
+# Verbindung zum Runner ab, gibt es keine Logs, aber man sieht noch, welcher Schritt hing.
 set -euo pipefail
 
 PREFIX=${1:?Zielordner fehlt}
+STAGE=${2:-all}
+WORK=${SAMBA_WORK:-${TMPDIR:-/tmp}/fotonest-samba-build}
 
 # Aus dem Zwischenspeicher wiederhergestellt und lauffähig? Dann ist nichts zu tun.
 if [ -x "$PREFIX/bin/smbpasswd" ] && "$PREFIX/sbin/smbd" --version; then
@@ -16,8 +22,6 @@ if [ -x "$PREFIX/bin/smbpasswd" ] && "$PREFIX/sbin/smbd" --version; then
 fi
 
 VERSION=4.25.4
-WORK=$(mktemp -d)
-trap 'rm -rf "$WORK"' EXIT
 
 # Lädt $2 nach $1 und prüft die SHA-256-Summe $3.
 fetch() {
@@ -25,41 +29,59 @@ fetch() {
     && echo "$3  $1" | shasum -a 256 -c -
 }
 
-fetch "$WORK/samba.tar.gz" "https://download.samba.org/pub/samba/stable/samba-$VERSION.tar.gz" \
-    1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355 \
-  || fetch "$WORK/samba.tar.gz" "https://gitlab.com/samba-team/samba/-/archive/samba-$VERSION/samba-samba-$VERSION.tar.gz" \
-    f62a6742b9bd124db3e46fec3252a17b0b8ba2b922a1456bae679bfdc36a5164 \
-  || { echo "::error::Samba-Quelltext nicht ladbar"; exit 1; }
-# Damit die Bibliotheken unter macOS nach der Installation gefunden werden (Samba-MR 4729).
-fetch "$WORK/rpath.diff" "https://gitlab.com/samba-team/samba/-/commit/0da9389015101a855f4230a340165347f3f7b99c.diff" \
-    089018252c79648a6e8227b5e05c2c859a211a60f1b30b0333606256e1e7f68d \
-  || { echo "::error::Samba-Patch nicht ladbar"; exit 1; }
+fetch_sources() {
+  rm -rf "$WORK"
+  mkdir -p "$WORK/src"
+  fetch "$WORK/samba.tar.gz" "https://download.samba.org/pub/samba/stable/samba-$VERSION.tar.gz" \
+      1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355 \
+    || fetch "$WORK/samba.tar.gz" "https://gitlab.com/samba-team/samba/-/archive/samba-$VERSION/samba-samba-$VERSION.tar.gz" \
+      f62a6742b9bd124db3e46fec3252a17b0b8ba2b922a1456bae679bfdc36a5164 \
+    || { echo "::error::Samba-Quelltext nicht ladbar"; exit 1; }
+  # Damit die Bibliotheken unter macOS nach der Installation gefunden werden (Samba-MR 4729).
+  fetch "$WORK/rpath.diff" "https://gitlab.com/samba-team/samba/-/commit/0da9389015101a855f4230a340165347f3f7b99c.diff" \
+      089018252c79648a6e8227b5e05c2c859a211a60f1b30b0333606256e1e7f68d \
+    || { echo "::error::Samba-Patch nicht ladbar"; exit 1; }
+  tar xzf "$WORK/samba.tar.gz" -C "$WORK/src" --strip-components=1
+  cd "$WORK/src"
+  patch -p1 < "$WORK/rpath.diff"
+}
 
-export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1
-for formula in gnutls krb5 pkgconf; do
-  brew list --versions "$formula" || brew install "$formula"
-done
-KRB5=$(brew --prefix krb5)
-export PATH="$KRB5/bin:$PATH" PKG_CONFIG_PATH="$KRB5/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
-export PERL=/usr/bin/perl LDFLAGS="-Wl,-dead_strip_dylibs"
+configure_samba() {
+  export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1
+  for formula in gnutls krb5 pkgconf; do
+    brew list --versions "$formula" || brew install "$formula"
+  done
+  KRB5=$(brew --prefix krb5)
+  export PATH="$KRB5/bin:$PATH" PKG_CONFIG_PATH="$KRB5/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+  export PERL=/usr/bin/perl LDFLAGS="-Wl,-dead_strip_dylibs"
+  cd "$WORK/src"
+  ./configure --prefix="$PREFIX" \
+    --bundled-libraries=talloc,tdb,tevent,ldb,popt,cmocka \
+    --with-system-mitkrb5 --with-shared-modules='!vfs_snapper' \
+    --disable-python --without-ad-dc --without-ads --without-ldap --without-ldb-lmdb \
+    --without-winbind --without-acl-support --without-libarchive --without-json --without-pam \
+    --without-regedit --without-syslog --without-utmp --without-gettext --disable-cephfs \
+    --disable-cups --disable-iprint --disable-glusterfs --disable-avahi --disable-spotlight \
+    < /dev/null
+}
 
-mkdir "$WORK/src"
-tar xzf "$WORK/samba.tar.gz" -C "$WORK/src" --strip-components=1
-cd "$WORK/src"
-patch -p1 < "$WORK/rpath.diff"
+make_samba() {
+  cd "$WORK/src"
+  # Ein Kern bleibt frei und der Bau läuft mit niedriger Priorität, damit der Runner-Dienst
+  # die Verbindung zu GitHub halten kann.
+  local jobs=$(($(getconf _NPROCESSORS_ONLN) - 1))
+  if [ "$jobs" -lt 1 ]; then jobs=1; fi
+  rm -rf "$PREFIX"
+  nice -n 10 make -j"$jobs" < /dev/null
+  nice -n 10 make install < /dev/null
+  "$PREFIX/sbin/smbd" --version
+  rm -rf "$WORK"
+}
 
-rm -rf "$PREFIX"
-./configure --prefix="$PREFIX" \
-  --bundled-libraries=talloc,tdb,tevent,ldb,popt,cmocka \
-  --with-system-mitkrb5 --with-shared-modules='!vfs_snapper' \
-  --disable-python --without-ad-dc --without-ads --without-ldap --without-ldb-lmdb \
-  --without-winbind --without-acl-support --without-libarchive --without-json --without-pam \
-  --without-regedit --without-syslog --without-utmp --without-gettext --disable-cephfs \
-  --disable-cups --disable-iprint --disable-glusterfs --disable-avahi --disable-spotlight \
-  > "$WORK/configure.log" 2>&1 \
-  || { echo "::error::Samba: configure gescheitert"; tail -n 60 "$WORK/configure.log"; exit 1; }
-make -j"$(getconf _NPROCESSORS_ONLN)" > "$WORK/make.log" 2>&1 \
-  || { echo "::error::Samba: make gescheitert"; grep -n "error:" "$WORK/make.log" | head -40; tail -n 60 "$WORK/make.log"; exit 1; }
-make install > "$WORK/install.log" 2>&1 \
-  || { echo "::error::Samba: make install gescheitert"; tail -n 60 "$WORK/install.log"; exit 1; }
-"$PREFIX/sbin/smbd" --version
+case "$STAGE" in
+  fetch) fetch_sources ;;
+  configure) configure_samba ;;
+  make) make_samba ;;
+  all) fetch_sources; configure_samba; make_samba ;;
+  *) echo "Unbekannter Schritt: $STAGE"; exit 2 ;;
+esac
