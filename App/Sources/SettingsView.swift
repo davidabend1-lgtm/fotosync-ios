@@ -222,6 +222,11 @@ struct SettingsView: View {
                     }
                     .disabled(settings.host.isEmpty || settings.share.isEmpty || settings.addressProblem != nil)
                     NavigationLink {
+                        BackupControlView()
+                    } label: {
+                        Label("Prüfen und Verlauf", systemImage: "checkmark.shield")
+                    }
+                    NavigationLink {
                         ShortcutsGuideView()
                     } label: {
                         Label("Kurzbefehle, Siri und Kontrollzentrum", systemImage: "square.grid.2x2")

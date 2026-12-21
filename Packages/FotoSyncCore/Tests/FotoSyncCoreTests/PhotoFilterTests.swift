@@ -30,6 +30,23 @@ final class PhotoFilterTests: XCTestCase {
         XCTAssertEqual(PhotoFilter.decode(nil), .everything)
     }
 
+    func testExcludedAlbums() {
+        let f = PhotoFilter(albumIDs: ["A"], excludedAlbumIDs: ["X"])
+        XCTAssertFalse(f.isEverything)
+        XCTAssertTrue(f.allows(isVideo: false, isScreenshot: false, isHidden: false, inSelectedAlbum: true))
+        XCTAssertFalse(f.allows(isVideo: false, isScreenshot: false, isHidden: false, inSelectedAlbum: true, inExcludedAlbum: true))
+        XCTAssertEqual(PhotoFilter.decode(f.encoded()), f)
+        XCTAssertNotEqual(f.signature, PhotoFilter(albumIDs: ["A"]).signature)
+        // Ohne ausgelassene Alben bleibt die Kennung wie in Version 1.0 (kein neuer Volldurchlauf).
+        XCTAssertEqual(PhotoFilter(albumIDs: ["A"]).signature, "all;s0;h0;aA")
+    }
+
+    func testDecodesFilterFromOlderVersion() {
+        let old = #"{"media":"photos","skipScreenshots":true,"skipHidden":false,"albumIDs":["A"]}"#
+        XCTAssertEqual(PhotoFilter.decode(Data(old.utf8)),
+                       PhotoFilter(media: .photos, skipScreenshots: true, albumIDs: ["A"]))
+    }
+
     func testRemoveUnsentPhotosNotAllowed() async throws {
         let store = InMemoryQueueStore()
         let date = Date(timeIntervalSince1970: 1_600_000_000)

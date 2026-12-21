@@ -7,6 +7,7 @@ struct PhotoFilterView: View {
     @Binding var filter: PhotoFilter
     @State private var albums: [(id: String, title: String)] = []
     @State private var loaded = false
+    @State private var showExcluded = false
 
     /// Kurzfassung für die Einstellungen, z. B. „Alle“ oder „2 Alben, nur Fotos“.
     static func summary(_ filter: PhotoFilter) -> String {
@@ -18,7 +19,7 @@ struct PhotoFilterView: View {
         default: parts.append(String(localized: "\(filter.albumIDs.count) Alben"))
         }
         if filter.media != .all { parts.append(filter.media.title) }
-        if filter.skipScreenshots || filter.skipHidden { parts.append(String(localized: "mit Ausnahmen")) }
+        if filter.skipScreenshots || filter.skipHidden || !filter.excludedAlbumIDs.isEmpty { parts.append(String(localized: "mit Ausnahmen")) }
         return parts.joined(separator: ", ")
     }
 
@@ -42,7 +43,7 @@ struct PhotoFilterView: View {
                 }
                 ForEach(albums, id: \.id) { album in
                     Button {
-                        toggle(album.id)
+                        toggle(album.id, in: \.albumIDs)
                     } label: {
                         row(album.title.isEmpty ? String(localized: "Ohne Namen") : album.title,
                             selected: filter.albumIDs.contains(album.id))
@@ -56,6 +57,27 @@ struct PhotoFilterView: View {
             } footer: {
                 Text("Mit gewählten Alben werden nur deren Fotos gesichert. Schon gesicherte Fotos bleiben auf dem NAS. Noch nicht gesicherte, die nicht mehr dazugehören, werden beim nächsten Lauf aus der Warteschlange genommen.")
             }
+
+            if !albums.isEmpty {
+                Section {
+                    DisclosureGroup(isExpanded: $showExcluded) {
+                        ForEach(albums, id: \.id) { album in
+                            Button {
+                                toggle(album.id, in: \.excludedAlbumIDs)
+                            } label: {
+                                row(album.title.isEmpty ? String(localized: "Ohne Namen") : album.title,
+                                    selected: filter.excludedAlbumIDs.contains(album.id))
+                            }
+                        }
+                    } label: {
+                        LabeledContent("Alben auslassen") {
+                            Text(filter.excludedAlbumIDs.count.formatted())
+                        }
+                    }
+                } footer: {
+                    Text("Fotos in diesen Alben werden nicht gesichert, z. B. ein Album mit WhatsApp-Bildern. Ein Foto, das auch in einem gewählten Album liegt, wird trotzdem ausgelassen.")
+                }
+            }
         }
         .navigationTitle("Alben und Filter")
         .navigationBarTitleDisplayMode(.inline)
@@ -63,6 +85,7 @@ struct PhotoFilterView: View {
             guard !loaded else { return }
             let found = await Task.detached { PhotoLibrary.selectableAlbums() }.value
             albums = found
+            showExcluded = !filter.excludedAlbumIDs.isEmpty
             loaded = true
         }
     }
@@ -80,11 +103,11 @@ struct PhotoFilterView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    private func toggle(_ id: String) {
-        if let index = filter.albumIDs.firstIndex(of: id) {
-            filter.albumIDs.remove(at: index)
+    private func toggle(_ id: String, in list: WritableKeyPath<PhotoFilter, [String]>) {
+        if let index = filter[keyPath: list].firstIndex(of: id) {
+            filter[keyPath: list].remove(at: index)
         } else {
-            filter.albumIDs.append(id)
+            filter[keyPath: list].append(id)
         }
     }
 }

@@ -152,11 +152,18 @@ final class SyncCoordinator {
         let network = await HomeNetwork.snapshot()
         if let block = NetworkRules.block(for: network, rules: settings.awayRules) {
             lastMessage = Self.text(for: block, settings: settings)
+            // Im Verlauf zeigen, warum ein automatischer Lauf nichts gesichert hat.
+            if trigger != .manual {
+                BackupLog.shared.add(BackupRecord(trigger: trigger.rawValue, start: Date(), end: Date(),
+                                                  outcome: .failed, note: lastMessage))
+            }
             return false
         }
 
         phase = .scanning
         isStopping = false
+        let started = Date()
+        runSummary = RunSummary()
         defer {
             phase = .idle
             progress = nil
@@ -170,11 +177,29 @@ final class SyncCoordinator {
                                   network: network, deadline: deadline, onProgress: onProgress)
         }
         activeRun = inner
-        return await withTaskCancellationHandler {
+        let ok = await withTaskCancellationHandler {
             await inner.value
         } onCancel: {
             inner.cancel()
         }
+        recordHistory(trigger: trigger, started: started, ok: ok, cancelled: inner.isCancelled)
+        return ok
+    }
+
+    /// Zwischenstand des laufenden Laufs, für den Verlauf (auch wenn er abbricht).
+    private var runSummary = RunSummary()
+
+    private func recordHistory(trigger: Trigger, started: Date, ok: Bool, cancelled: Bool) {
+        let s = runSummary
+        let outcome: BackupRecord.Outcome
+        if ok {
+            outcome = s.stoppedEarly || s.failed > 0 ? .partial : .complete
+        } else {
+            outcome = cancelled || s.uploaded > 0 ? .partial : .failed
+        }
+        BackupLog.shared.add(BackupRecord(trigger: trigger.rawValue, start: started, end: Date(), outcome: outcome,
+                                          uploaded: s.uploaded, alreadyThere: s.skippedAlreadyOnNAS,
+                                          failed: s.failed, bytes: s.bytesTransferred, note: ok ? nil : lastMessage))
     }
 
     private func performRun(trigger: Trigger, settings: SyncSettings, password: String, network: NetworkSnapshot,
@@ -252,6 +277,7 @@ final class SyncCoordinator {
                 let elapsed = Date().timeIntervalSince(started)
                 Task { @MainActor in
                     let sync = SyncCoordinator.shared
+                    if summary.processed >= sync.runSummary.processed { sync.runSummary = summary }
                     if sync.offerFasterTransfer == nil, let speed = estimate.bytesPerSecond,
                        EncryptionChoice.shouldOffer(speed: speed, elapsed: elapsed) {
                         EncryptionChoice.markOffered()
@@ -265,6 +291,7 @@ final class SyncCoordinator {
             }, pauseWhen: { bytes in
                 networkGuard.shouldPause(bytesTransferred: bytes)
             })
+            runSummary = summary
             SpeedMemory.record(bytes: summary.bytesTransferred, seconds: Date().timeIntervalSince(started))
             await finish(remote)
 

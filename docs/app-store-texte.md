@@ -63,6 +63,7 @@ Local Picture Nest sichert die Fotos und Videos deines iPhones auf das NAS deine
 • Wach-Modus: dunkler Nachttisch-Bildschirm mit Uhr und Fortschritt für die erste grosse Sicherung
 • Zusätzlich: Ordner aus der Dateien-App und deine Kontakte (vCard) mitsichern
 • Speicher freigeben: Gesichertes vom iPhone löschen oder durch kleinere Kopien ersetzen, nach Jahren, einzeln, nur Fotos, Videos, Bildschirmfotos oder lange Videos. Gelöscht wird nur, was Byte für Byte geprüft auf dem NAS liegt
+• Sicherung prüfen: schaut nach, ob jedes gesicherte Foto wirklich noch auf dem NAS liegt, und sichert fehlende auf Wunsch neu. Dazu ein Verlauf der letzten Sicherungen
 • Wähle selbst: alle Fotos, nur die letzten Tage, Monate oder Jahre, oder einzelne Fotos
 • Anleitung für die FRITZ!Box direkt in der App
 
@@ -100,6 +101,7 @@ Local Picture Nest backs up your iPhone's photos and videos to the NAS of your F
 • Awake mode: a dark bedside screen with clock and progress for the first big backup
 • Also: back up folders from the Files app and your contacts (vCard)
 • Free up space: delete backed-up items from the iPhone or replace them with smaller copies, by year, one by one, photos, videos, screenshots or long videos. Only items verified byte for byte on the NAS are removed
+• Check backup: verifies that every backed-up photo is really still on the NAS and backs up missing ones again if you wish. Plus a history of recent backups
 • Your choice: all photos, only the last days, months or years, or selected photos
 • FRITZ!Box setup guide right in the app
 
@@ -137,6 +139,7 @@ Local Picture Nest sauvegarde les photos et vidéos de votre iPhone sur le NAS d
 • Mode veille : écran de chevet sombre avec horloge et progression pour la première grande sauvegarde
 • En plus : sauvegarde de dossiers de l'app Fichiers et de vos contacts (vCard)
 • Libérer de l'espace : supprimer de l'iPhone ce qui est sauvegardé ou le remplacer par des copies réduites, par année, une à une, photos, vidéos, captures d'écran ou longues vidéos. Seul ce qui est vérifié comme entièrement présent sur le NAS est retiré
+• Vérifier la sauvegarde : contrôle que chaque photo sauvegardée est vraiment encore sur le NAS et sauvegarde à nouveau les absentes si vous le souhaitez. Avec un historique des dernières sauvegardes
 • À vous de choisir : toutes les photos, seulement les derniers jours, mois ou années, ou une sélection
 • Guide de configuration FRITZ!Box intégré
 
@@ -174,6 +177,7 @@ Local Picture Nest hace copias de seguridad de las fotos y vídeos de tu iPhone 
 • Modo vigilia: pantalla oscura de mesita con reloj y progreso para la primera copia grande
 • Además: copia carpetas de la app Archivos y tus contactos (vCard)
 • Liberar espacio: elimina del iPhone lo ya guardado o sustitúyelo por copias reducidas, por años, una a una, fotos, vídeos, capturas o vídeos largos. Solo se quita lo que está comprobado como completo en el NAS
+• Comprobar la copia: verifica que cada foto guardada sigue realmente en el NAS y, si quieres, vuelve a guardar las que falten. Con un historial de las últimas copias
 • Tú eliges: todas las fotos, solo los últimos días, meses o años, o fotos seleccionadas
 • Guía de configuración de la FRITZ!Box en la app
 
@@ -211,6 +215,7 @@ Local Picture Nest esegue il backup di foto e video del tuo iPhone sul NAS della
 • Modalità veglia: schermo scuro da comodino con orologio e avanzamento per il primo grande backup
 • In più: backup di cartelle dell'app File e dei tuoi contatti (vCard)
 • Libera spazio: elimina dall'iPhone ciò che è già salvato o sostituiscilo con copie ridotte, per anno, singolarmente, foto, video, screenshot o video lunghi. Viene rimosso solo ciò che risulta completo sul NAS
+• Verifica del backup: controlla che ogni foto salvata sia davvero ancora sul NAS e, se vuoi, salva di nuovo quelle mancanti. Con una cronologia degli ultimi backup
 • Scegli tu: tutte le foto, solo gli ultimi giorni, mesi o anni, oppure foto selezionate
 • Guida alla configurazione della FRITZ!Box nell'app
 
