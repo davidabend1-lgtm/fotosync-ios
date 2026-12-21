@@ -22,7 +22,9 @@ Bildschirmfotos: Zweig `screenshots`, Ordner `store/<sprache>/` (6,9 Zoll).
   der Nutzerin bzw. des Nutzers. Fehlerberichte schickt die Person freiwillig per eigener Mail-App,
   das fällt unter Apples Ausnahme für optionale, selbst ausgelöste Rückmeldungen. Kommt später
   Analyse, ein Server oder ein Konto dazu, müssen die Etiketten und `PrivacyInfo.xcprivacy` angepasst werden.
-- **Preis:** 9,99 € als Einmalkauf, kein Abo und keine In-App-Käufe (von David am 21. Dezember 2026 bestätigt).
+- **Preis:** Die App ist im Store **gratis**. 7 Tage Testphase, danach einmalig 9,99 € als In-App-Kauf
+  (nicht verbrauchbar), kein Abo (Davids Vorgabe vom 21. Dezember 2026). Den Betrag nicht in die Beschreibung
+  schreiben, Apple zeigt ihn je Land selbst an.
   Voraussetzung ist der angenommene Vertrag für bezahlte Apps samt Bank- und Steuerangaben.
   Danach fürs App Store Small Business Program anmelden (15 % statt 30 % Anteil für Apple).
 - **Datenschutz-URL / Support-URL:** siehe oben.
@@ -69,7 +71,7 @@ Local Picture Nest sichert die Fotos und Videos deines iPhones auf das NAS deine
 • Speicher freigeben: Gesichertes vom iPhone löschen oder durch kleinere Kopien ersetzen, nach Jahren, einzeln, nur Fotos, Videos, Bildschirmfotos oder lange Videos. Vor dem Löschen vergleicht die App jede Datei mit der Kopie auf dem NAS (Prüfung abschaltbar)
 • Wiederherstellen: Fotos und Videos vom NAS zurück aufs iPhone holen
 • Auch unterwegs: auf Wunsch über dein eigenes VPN sichern
-• Einmal kaufen, kein Abo
+• 7 Tage kostenlos testen, danach einmal freischalten (In-App-Kauf). Kein Abo
 • Wähle selbst: alle Fotos, nur die letzten Tage, Monate oder Jahre, oder einzelne Fotos
 • Anleitung für die FRITZ!Box direkt in der App
 
@@ -109,7 +111,7 @@ Local Picture Nest backs up your iPhone's photos and videos to the NAS of your F
 • Free up space: delete backed-up items from the iPhone or replace them with smaller copies, by year, one by one, photos, videos, screenshots or long videos. Before deleting, the app compares every file with the copy on the NAS (check can be skipped)
 • Restore: bring photos and videos back from the NAS to your iPhone
 • Away from home: optionally back up through your own VPN
-• Buy once, no subscription
+• Try it free for 7 days, then unlock it once (in-app purchase). No subscription
 • Your choice: all photos, only the last days, months or years, or selected photos
 • FRITZ!Box setup guide right in the app
 
@@ -149,7 +151,7 @@ Local Picture Nest sauvegarde les photos et vidéos de votre iPhone sur le NAS d
 • Libérer de l'espace : supprimer de l'iPhone ce qui est sauvegardé ou le remplacer par des copies réduites, par année, une à une, photos, vidéos, captures d'écran ou longues vidéos. Avant de supprimer, l'app compare chaque fichier avec la copie sur le NAS (vérification désactivable)
 • Restaurer : récupérez photos et vidéos du NAS sur votre iPhone
 • En déplacement : sauvegarde possible via votre propre VPN
-• Un seul achat, sans abonnement
+• Essai gratuit de 7 jours, puis déblocage par un achat intégré unique. Sans abonnement
 • À vous de choisir : toutes les photos, seulement les derniers jours, mois ou années, ou une sélection
 • Guide de configuration FRITZ!Box intégré
 
@@ -189,7 +191,7 @@ Local Picture Nest hace copias de seguridad de las fotos y vídeos de tu iPhone 
 • Liberar espacio: elimina del iPhone lo ya guardado o sustitúyelo por copias reducidas, por años, una a una, fotos, vídeos, capturas o vídeos largos. Antes de eliminar, la app compara cada archivo con la copia del NAS (la comprobación se puede omitir)
 • Restaurar: recupera fotos y vídeos del NAS en tu iPhone
 • Fuera de casa: copia opcional a través de tu propia VPN
-• Un solo pago, sin suscripción
+• Pruébala gratis 7 días y desbloquéala con una única compra integrada. Sin suscripción
 • Tú eliges: todas las fotos, solo los últimos días, meses o años, o fotos seleccionadas
 • Guía de configuración de la FRITZ!Box en la app
 
@@ -229,7 +231,7 @@ Local Picture Nest esegue il backup di foto e video del tuo iPhone sul NAS della
 • Libera spazio: elimina dall'iPhone ciò che è già salvato o sostituiscilo con copie ridotte, per anno, singolarmente, foto, video, screenshot o video lunghi. Prima di eliminare, l'app confronta ogni file con la copia sul NAS (verifica disattivabile)
 • Ripristina: riporta foto e video dal NAS sul tuo iPhone
 • Fuori casa: backup facoltativo tramite la tua VPN
-• Un solo acquisto, senza abbonamento
+• 7 giorni di prova gratuita, poi sblocco con un unico acquisto in-app. Senza abbonamento
 • Scegli tu: tutte le foto, solo gli ultimi giorni, mesi o anni, oppure foto selezionate
 • Guida alla configurazione della FRITZ!Box nell'app
 
