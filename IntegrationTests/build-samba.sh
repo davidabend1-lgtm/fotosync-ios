@@ -49,15 +49,18 @@ fetch_sources() {
 configure_samba() {
   export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_INSTALL_CLEANUP=1 \
          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
-  # Das Bison von macOS (2.3) ist für Samba zu alt. Homebrew hat dafür ein fertiges Paket.
-  for formula in gnutls krb5 pkgconf bison; do
+  # Das Bison von macOS (2.3) ist für Samba zu alt (Homebrew hat ein fertiges Paket), und dem
+  # Readline von macOS (libedit) fehlen Funktionen.
+  for formula in gnutls krb5 pkgconf readline bison; do
     brew list --versions "$formula" || brew install "$formula" || { sleep 30; brew install "$formula"; }
   done
   KRB5=$(brew --prefix krb5)
   export PATH="$(brew --prefix bison)/bin:$KRB5/bin:$PATH"
   export PKG_CONFIG_PATH="$KRB5/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
   bison --version | head -1
-  export PERL=/usr/bin/perl LDFLAGS="-Wl,-dead_strip_dylibs"
+  READLINE=$(brew --prefix readline)
+  export PERL=/usr/bin/perl CPPFLAGS="-I$READLINE/include" \
+         LDFLAGS="-L$READLINE/lib -Wl,-dead_strip_dylibs"
   cd "$WORK/src"
   ./configure --prefix="$PREFIX" \
     --bundled-libraries=talloc,tdb,tevent,ldb,popt,cmocka \
@@ -76,7 +79,14 @@ make_samba() {
   local jobs=$(($(getconf _NPROCESSORS_ONLN) - 1))
   if [ "$jobs" -lt 1 ]; then jobs=1; fi
   rm -rf "$PREFIX"
-  nice -n 10 make -j"$jobs" < /dev/null
+  if ! nice -n 10 make -j"$jobs" < /dev/null; then
+    # Rest trotzdem bauen, damit das Log alle Fehler auf einmal zeigt.
+    echo "::group::Weitere Fehler"
+    PYTHONHASHSEED=1 WAF_MAKE=1 nice -n 10 python3 ./buildtools/bin/waf build -k -j"$jobs" < /dev/null || true
+    echo "::endgroup::"
+    echo "::error::Samba liess sich nicht bauen"
+    exit 1
+  fi
   nice -n 10 make install < /dev/null
   "$PREFIX/sbin/smbd" --version
   rm -rf "$WORK"
