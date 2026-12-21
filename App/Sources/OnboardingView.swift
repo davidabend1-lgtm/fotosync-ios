@@ -4,6 +4,8 @@ import SwiftUI
 struct OnboardingView: View {
     private let onFinish: () -> Void
     @State private var showSettings = false
+    @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(onFinish: @escaping () -> Void) {
         self.onFinish = onFinish
@@ -14,19 +16,30 @@ struct OnboardingView: View {
             Spacer(minLength: 24)
 
             ZStack {
-                RoundedRectangle(cornerRadius: 30, style: .continuous)
+                Circle()
+                    .fill(NestMood.fresh.glow.opacity(0.45))
+                    .frame(width: 150, height: 150)
+                    .blur(radius: 36)
+                RoundedRectangle(cornerRadius: 34, style: .continuous)
                     .fill(Theme.heroGradient)
-                    .frame(width: 112, height: 112)
+                    .frame(width: 120, height: 120)
                     .shadow(color: Theme.accentDeep.opacity(0.35), radius: 18, y: 10)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 34, style: .continuous)
+                            .strokeBorder(.white.opacity(0.35), lineWidth: 1)
+                    }
                 Image(systemName: "photo.stack.fill")
-                    .font(.system(size: 50, weight: .semibold))
+                    .font(.system(size: 52, weight: .semibold))
                     .foregroundStyle(.white)
+                    .symbolEffect(.bounce, options: .nonRepeating, value: appeared)
             }
+            .scaleEffect(appeared || reduceMotion ? 1 : 0.85)
+            .opacity(appeared || reduceMotion ? 1 : 0)
             .padding(.bottom, 28)
             .accessibilityHidden(true)
 
             Text("Deine Fotos,\nsicher zu Hause")
-                .font(.largeTitle.weight(.bold))
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 12)
 
@@ -36,7 +49,7 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
 
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: 20) {
                 Feature(symbol: "moon.stars.fill", tint: .indigo,
                         title: String(localized: "Nachts von selbst"),
                         text: String(localized: "Während das iPhone lädt und im WLAN ist."))
@@ -56,17 +69,22 @@ struct OnboardingView: View {
                 start()
             } label: {
                 Text("Los geht's")
-                    .font(.headline)
+                    .font(.title3.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 4)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.glassProminent)
             .buttonBorderShape(.capsule)
-            .controlSize(.large)
+            .controlSize(.extraLarge)
             .padding(.horizontal, 24)
             .padding(.bottom, 12)
         }
-        .background(Theme.background.ignoresSafeArea())
+        .background {
+            NestBackdrop(mood: .fresh, fadeStart: 0.15)
+        }
+        .onAppear {
+            withAnimation(.spring(duration: 0.7, bounce: 0.35).delay(0.1)) { appeared = true }
+        }
         #if DEBUG
         // Für die Bildschirmfotos im CI: „Los geht's“ automatisch antippen.
         .task {
@@ -115,11 +133,13 @@ private struct Feature: View {
     let text: String
 
     var body: some View {
-        HStack(alignment: .top, spacing: 16) {
+        HStack(alignment: .center, spacing: 16) {
             Image(systemName: symbol)
-                .font(.title2)
-                .foregroundStyle(tint)
-                .frame(width: 34)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(width: 42, height: 42)
+                .background(tint.gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline)
                 Text(text).font(.subheadline).foregroundStyle(.secondary)

@@ -198,5 +198,28 @@ final class SQLiteQueueStoreTests: XCTestCase {
         let files = await remote.files
         XCTAssertEqual(files.count, 500)
     }
+
+    func testRecentDonePhotoIDsNewestFirstOnlyOriginals() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        func make(_ id: String, minutes: Double, state: EntryState) -> QueueEntry {
+            QueueEntry(asset: AssetDescriptor(id: id, creationDate: date.addingTimeInterval(minutes * 60),
+                                              originalFilename: "x"),
+                       remotePath: "Fotos/" + id, state: state)
+        }
+        _ = try await store.insertIfMissing([
+            make("a/L0/001", minutes: 1, state: .done),
+            make("b/L0/001", minutes: 3, state: .done),
+            make("b/L0/001#live", minutes: 3, state: .done),
+            make("c/L0/001", minutes: 5, state: .pending),
+            make("file:k:1:2:x.pdf", minutes: 9, state: .done),
+            make("contacts:2026", minutes: 9, state: .done),
+            make("d/L0/001", minutes: 2, state: .done),
+        ])
+        let ids = try await store.recentDonePhotoIDs(limit: 2)
+        XCTAssertEqual(ids, ["b/L0/001", "d/L0/001"])
+        let all = try await store.recentDonePhotoIDs()
+        XCTAssertEqual(all, ["b/L0/001", "d/L0/001", "a/L0/001"])
+    }
 }
 #endif

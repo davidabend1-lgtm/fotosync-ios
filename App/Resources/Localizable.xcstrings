@@ -3529,6 +3529,34 @@
         }
       }
     },
+    "Deine neuesten Fotos, sicher auf dem NAS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your latest photos, safe on your NAS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus fotos más recientes, a salvo en el NAS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos photos les plus récentes, en sécurité sur le NAS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue foto più recenti, al sicuro sul NAS"
+          }
+        }
+      }
+    },
     "Den USB-Speicher in der Liste aktivieren, falls er ausgeschaltet ist.": {
       "localizations": {
         "en": {
@@ -10665,6 +10693,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sicuro (mantieni la crittografia)"
+          }
+        }
+      }
+    },
+    "Sicher im Nest": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safe in the nest"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A salvo en el nido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En sécurité dans le nid"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al sicuro nel nido"
           }
         }
       }
