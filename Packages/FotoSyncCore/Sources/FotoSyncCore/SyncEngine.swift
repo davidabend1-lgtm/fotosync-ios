@@ -67,8 +67,14 @@ public actor SyncEngine {
     /// oder die Task abgebrochen wird.
     /// `onProgress` wird nach jeder Datei mit dem bisherigen Ergebnis aufgerufen,
     /// z. B. für die Fortschrittsanzeige der Live-Aktivität.
+    /// `pauseWhen` wird vor jeder Datei mit den bisher übertragenen Bytes gefragt. Gibt es
+    /// `true` zurück (z. B. Mobilfunk-Limit erreicht, WLAN verlassen), endet der Lauf wie
+    /// bei `deadline`: laufende Dateien werden fertig, der Rest geht beim nächsten Mal weiter.
     public func run(until deadline: Date = .distantFuture,
-                    onProgress: (@Sendable (RunSummary) -> Void)? = nil) async throws -> RunSummary {
+                    onProgress: (@Sendable (RunSummary) -> Void)? = nil,
+                    pauseWhen: (@Sendable (Int64) -> Bool)? = nil) async throws -> RunSummary {
+        self.pauseWhen = pauseWhen
+        defer { self.pauseWhen = nil }
         summary = RunSummary()
         stopRequested = false
         pending = []
@@ -314,8 +320,10 @@ public actor SyncEngine {
         }
     }
 
+    private var pauseWhen: (@Sendable (Int64) -> Bool)?
+
     private func shouldStop(_ deadline: Date) -> Bool {
-        Task.isCancelled || now() >= deadline
+        Task.isCancelled || now() >= deadline || (pauseWhen?(summary.bytesTransferred) ?? false)
     }
 
     func retryDelay(attempts: Int) -> TimeInterval {

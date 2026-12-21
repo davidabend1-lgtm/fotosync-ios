@@ -205,6 +205,8 @@ struct SettingsView: View {
 
                 HomeArrivalSection()
 
+                AwaySyncSection(settings: $settings)
+
                 Section {
                     NavigationLink {
                         FritzBoxGuideView()

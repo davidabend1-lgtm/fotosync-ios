@@ -147,8 +147,9 @@ final class SyncCoordinator {
             lastMessage = PhotoLibrary.PhotoError.notAuthorized.errorDescription
             return false
         }
-        guard await HomeNetwork.isOnWiFi() else {
-            lastMessage = String(localized: "Nicht im WLAN. Gesichert wird nur zu Hause im WLAN.")
+        let network = await HomeNetwork.snapshot()
+        if let block = NetworkRules.block(for: network, rules: settings.awayRules) {
+            lastMessage = Self.text(for: block, settings: settings)
             return false
         }
 
@@ -164,7 +165,7 @@ final class SyncCoordinator {
         // Eigene Aufgabe, damit „Anhalten“ auch den Nachtlauf erreicht.
         let inner = Task { @MainActor () -> Bool in
             await self.performRun(trigger: trigger, settings: settings, password: password,
-                                  deadline: deadline, onProgress: onProgress)
+                                  network: network, deadline: deadline, onProgress: onProgress)
         }
         activeRun = inner
         return await withTaskCancellationHandler {
@@ -174,8 +175,15 @@ final class SyncCoordinator {
         }
     }
 
-    private func performRun(trigger: Trigger, settings: SyncSettings, password: String,
+    private func performRun(trigger: Trigger, settings: SyncSettings, password: String, network: NetworkSnapshot,
                             deadline: Date, onProgress: (@Sendable (Int, Int) -> Void)?) async -> Bool {
+        // Wacht über Netzwechsel (z. B. Haus verlassen) und das Mobilfunk-Limit.
+        let networkGuard = NetworkGuard(rules: settings.awayRules, snapshot: network)
+        let watcher = HomeNetwork.Watcher { networkGuard.update($0) }
+        defer { watcher.stop() }
+        if network.kind == .cellular {
+            Diagnostics.shared.note("Sicherung über Mobilfunk, VPN \(network.vpnActive)")
+        }
         let remote = SMBRemoteStorage(config: settings.storageConfig(password: password))
         // Weitere Verbindungen für gleichzeitige Uploads (bei vielen kleinen Dateien viel schneller).
         let extras = (1..<SyncSettings.parallelUploads).map { _ in
@@ -234,7 +242,7 @@ final class SyncCoordinator {
             progress = estimator.estimate(done: 0, bytesTransferred: 0, now: started)
             progressUpdatedAt = started
 
-            let summary = try await engine.run(until: deadline) { summary in
+            let summary = try await engine.run(until: deadline, onProgress: { summary in
                 let done = summary.processed
                 onProgress?(done, total)
                 let estimate = estimator.estimate(done: done, bytesTransferred: summary.bytesTransferred, now: Date())
@@ -252,7 +260,9 @@ final class SyncCoordinator {
                     SyncCoordinator.shared.progress = estimate
                     SyncCoordinator.shared.progressUpdatedAt = Date()
                 }
-            }
+            }, pauseWhen: { bytes in
+                networkGuard.shouldPause(bytesTransferred: bytes)
+            })
             SpeedMemory.record(bytes: summary.bytesTransferred, seconds: Date().timeIntervalSince(started))
             await finish(remote)
 
@@ -269,14 +279,21 @@ final class SyncCoordinator {
             if summary.skippedAlreadyOnNAS > 0 { parts.append(String(localized: "\(summary.skippedAlreadyOnNAS) schon vorhanden")) }
             if summary.skipped > 0 { parts.append(String(localized: "\(summary.skipped) gelöscht/übersprungen")) }
             parts.append(summary.failed == 1 ? String(localized: "1 Fehler") : String(localized: "\(summary.failed) Fehler"))
-            if summary.stoppedEarly { parts.append(String(localized: "wird fortgesetzt")) }
+            if summary.stoppedEarly {
+                if let block = networkGuard.pauseReason {
+                    parts.append(Self.pauseText(for: block, settings: settings))
+                } else {
+                    parts.append(String(localized: "wird fortgesetzt"))
+                }
+            }
             lastMessage = "\(trigger.title): " + parts.joined(separator: ", ")
             lastRunFailed = false
             Diagnostics.shared.note("Sicherung beendet: \(summary.uploaded) gesichert, \(summary.failed) Fehler")
             return true
         } catch SyncError.remoteUnavailable {
             await finish(remote)
-            lastMessage = String(localized: "NAS nicht erreichbar. Bist du zu Hause im WLAN und ist die Fritzbox an? Es geht beim nächsten Mal dort weiter.")
+            let now = await HomeNetwork.snapshot()
+            lastMessage = Self.unreachableText(NetworkRules.unreachableHint(for: now, rules: settings.awayRules))
             lastRunFailed = true
             Diagnostics.shared.note("Sicherung fehlgeschlagen: NAS nicht erreichbar")
             return false
@@ -295,6 +312,50 @@ final class SyncCoordinator {
         }
     }
 
+    // MARK: - Netz-Texte
+
+    /// Warum nicht gesichert wird (vor dem Start).
+    static func text(for block: NetworkBlock, settings: SyncSettings) -> String {
+        switch block {
+        case .offline:
+            return String(localized: "Keine Internetverbindung. Es geht beim nächsten Mal weiter.")
+        case .wifiOnly:
+            return String(localized: "Nicht im WLAN. Gesichert wird nur im WLAN. Unterwegs per VPN sichern kannst du in den Einstellungen einschalten.")
+        case .cellularNotAllowed:
+            return String(localized: "Nicht im WLAN. Über Mobilfunk sichern ist in den Einstellungen ausgeschaltet.")
+        case .lowDataMode:
+            return String(localized: "Datensparmodus ist an. Über Mobilfunk wird dann nicht gesichert.")
+        case .cellularLimitReached:
+            return pauseText(for: block, settings: settings)
+        }
+    }
+
+    /// Zusatz in der Meldung, wenn ein Lauf wegen des Netzes angehalten hat.
+    static func pauseText(for block: NetworkBlock, settings: SyncSettings) -> String {
+        switch block {
+        case .cellularLimitReached:
+            let limit = ByteCountFormatter.string(fromByteCount: settings.awayRules.cellularLimitBytes ?? 0, countStyle: .decimal)
+            return String(localized: "Mobilfunk-Limit von \(limit) erreicht, geht im WLAN weiter")
+        case .offline:
+            return String(localized: "Verbindung weg, wird fortgesetzt")
+        default:
+            return String(localized: "WLAN verlassen, geht im WLAN weiter")
+        }
+    }
+
+    static func unreachableText(_ hint: NetworkRules.UnreachableHint) -> String {
+        switch hint {
+        case .home:
+            return String(localized: "NAS nicht erreichbar. Bist du zu Hause im WLAN und ist die Fritzbox an? Es geht beim nächsten Mal dort weiter.")
+        case .homeOrVPN:
+            return String(localized: "NAS nicht erreichbar. Zu Hause: Ist die Fritzbox an? Unterwegs: Ist das VPN (WireGuard) verbunden? Es geht beim nächsten Mal dort weiter.")
+        case .needsVPN:
+            return String(localized: "NAS nicht erreichbar. Über Mobilfunk geht es nur mit VPN: In der WireGuard-App die Verbindung zur FRITZ!Box einschalten, am besten mit „Bei Bedarf aktivieren“.")
+        case .vpnNoAnswer:
+            return String(localized: "NAS nicht erreichbar, obwohl ein VPN verbunden ist. Ist es das VPN zur eigenen FRITZ!Box? Klappt fritz.nas nicht, als Adresse 192.168.178.1 eintragen.")
+        }
+    }
+
     /// Zusammenfassung für einen Fehlerbericht. Ohne Dateinamen; wird beim Senden zusätzlich
     /// von Adressen, Namen und Pfaden bereinigt.
     var reportSummary: String {
@@ -303,6 +364,7 @@ final class SyncCoordinator {
             "Letzte Meldung: \(lastMessage ?? "-")",
             "Warteschlange: \(stats.pending) offen, \(stats.done) gesichert, \(stats.failed) Fehler, \(stats.skipped) übersprungen",
             "Einstellungen: Verschlüsselung \(s.encryptTransfer), nur beim Laden \(s.onlyWhileCharging), Live-Videos \(s.includeLiveVideos), Bearbeitungen \(s.includeEdits), Kontakte \(s.includeContacts)",
+            "Unterwegs: \(s.syncAway), Mobilfunk \(s.awayCellular), Limit \(s.awayCellularLimitMB) MB",
             "Hintergrund möglich: \(BackgroundSync.backgroundTasksUsable), eingeschränkter Fotozugriff: \(PhotoLibrary.isLimited)",
         ]
         if let lastSuccess { lines.append("Letzte vollständige Sicherung: \(lastSuccess.formatted(.iso8601))") }
