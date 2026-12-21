@@ -65,12 +65,6 @@
   "es": "No todo está en orden",
   "it": "Non è tutto in ordine"
  },
- "%@ von %@ Dateien unversehrt auf dem NAS": {
-  "en": "%1$@ of %2$@ files intact on the NAS",
-  "fr": "%1$@ fichiers sur %2$@ intacts sur le NAS",
-  "es": "%1$@ de %2$@ archivos intactos en el NAS",
-  "it": "%1$@ file su %2$@ integri sul NAS"
- },
  "Davon Inhalt verglichen": {
   "en": "Of these, content compared",
   "fr": "Dont contenu comparé",
@@ -160,5 +154,11 @@
   "fr": "Les photos de ces albums ne sont pas sauvegardées, par exemple un album d'images WhatsApp. Une photo qui se trouve aussi dans un album choisi est quand même exclue.",
   "es": "Las fotos de estos álbumes no se guardan, p. ej. un álbum con imágenes de WhatsApp. Una foto que también está en un álbum elegido se excluye igualmente.",
   "it": "Le foto in questi album non vengono salvate, ad es. un album con immagini di WhatsApp. Una foto che si trova anche in un album scelto viene comunque esclusa."
+ },
+ "%@ von %@ Dateien in richtiger Grösse auf dem NAS": {
+  "en": "%1$@ of %2$@ files on the NAS with the correct size",
+  "fr": "%1$@ fichiers sur %2$@ présents sur le NAS avec la bonne taille",
+  "es": "%1$@ de %2$@ archivos en el NAS con el tamaño correcto",
+  "it": "%1$@ file su %2$@ sul NAS con la dimensione corretta"
  }
 }

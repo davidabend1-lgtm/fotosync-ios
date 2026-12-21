@@ -303,7 +303,7 @@ struct BackupControlView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(report.isHealthy ? String(localized: "Alles da") : String(localized: "Nicht alles ist in Ordnung"))
                     .font(.headline)
-                Text("\(report.intact.formatted()) von \(report.checked.formatted()) Dateien unversehrt auf dem NAS")
+                Text("\(report.intact.formatted()) von \(report.checked.formatted()) Dateien in richtiger Grösse auf dem NAS")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
         }

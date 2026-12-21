@@ -113,30 +113,30 @@
         }
       }
     },
-    "%@ von %@ Dateien unversehrt auf dem NAS": {
+    "%@ von %@ Dateien in richtiger Grösse auf dem NAS": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ of %2$@ files intact on the NAS"
+            "value": "%1$@ of %2$@ files on the NAS with the correct size"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ de %2$@ archivos intactos en el NAS"
+            "value": "%1$@ de %2$@ archivos en el NAS con el tamaño correcto"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ fichiers sur %2$@ intacts sur le NAS"
+            "value": "%1$@ fichiers sur %2$@ présents sur le NAS avec la bonne taille"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ file su %2$@ integri sul NAS"
+            "value": "%1$@ file su %2$@ sul NAS con la dimensione corretta"
           }
         }
       }
