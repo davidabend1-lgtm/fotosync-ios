@@ -47,12 +47,16 @@ fetch_sources() {
 }
 
 configure_samba() {
-  export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1
-  for formula in gnutls krb5 pkgconf; do
-    brew list --versions "$formula" || brew install "$formula"
+  export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_INSTALL_CLEANUP=1 \
+         HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
+  # Das Bison von macOS (2.3) ist für Samba zu alt. Homebrew hat dafür ein fertiges Paket.
+  for formula in gnutls krb5 pkgconf bison; do
+    brew list --versions "$formula" || brew install "$formula" || { sleep 30; brew install "$formula"; }
   done
   KRB5=$(brew --prefix krb5)
-  export PATH="$KRB5/bin:$PATH" PKG_CONFIG_PATH="$KRB5/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+  export PATH="$(brew --prefix bison)/bin:$KRB5/bin:$PATH"
+  export PKG_CONFIG_PATH="$KRB5/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+  bison --version | head -1
   export PERL=/usr/bin/perl LDFLAGS="-Wl,-dead_strip_dylibs"
   cd "$WORK/src"
   ./configure --prefix="$PREFIX" \
