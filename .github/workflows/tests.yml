@@ -79,11 +79,30 @@ jobs:
             -destination "id=$UDID" \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
+      - name: Testphase und Einmalkauf prüfen (nachgebauter App Store)
+        run: |
+          xcodebuild test \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -destination "id=$UDID" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Store-Build mit Kauf übersetzen
+        run: |
+          xcodebuild build \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -destination "id=$UDID" \
+            -derivedDataPath build-store \
+            PICTURENEST_SALE=STORE_BUILD \
+            CODE_SIGNING_ALLOWED=NO | tail -5
+          APP=build-store/Build/Products/Debug-iphonesimulator/FotoSync.app
+          test "$(/usr/libexec/PlistBuddy -c 'Print PictureNestSale' "$APP/Info.plist")" = "STORE_BUILD"
       - name: Bildschirmfotos im Simulator
         run: |
           APP=build/Build/Products/Debug-iphonesimulator/FotoSync.app
           mkdir -p screenshots
-          xcrun simctl boot "$UDID"
+          xcrun simctl boot "$UDID" || true # läuft nach den Tests evtl. schon
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           xcrun simctl install "$UDID" "$APP"
@@ -98,6 +117,13 @@ jobs:
               sleep 7
               xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
             done
+          done
+          # Testphase und Kauf: vor dem Start, laufend, abgelaufen.
+          xcrun simctl ui "$UDID" appearance light
+          for SCREEN in trial-start trial trial-over; do
+            xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen $SCREEN -AppleLanguages "(de)" -AppleLocale de_DE
+            sleep 7
+            xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-light.png"
           done
           # Store-Bildschirmfotos in den anderen Sprachen (nur hell).
           xcrun simctl ui "$UDID" appearance light

@@ -28,7 +28,9 @@ struct BackupStatusIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
         let sync = SyncCoordinator.shared
         await sync.refreshStats()
-        let text = BackupStatusText.make(lastSuccess: sync.lastSuccess, stats: sync.stats)
+        var text = BackupStatusText.make(lastSuccess: sync.lastSuccess, stats: sync.stats)
+        await License.shared.refresh()
+        if let blocked = License.shared.blockedMessage { text += " " + blocked }
         return .result(value: text, dialog: IntentDialog(stringLiteral: text))
     }
 }

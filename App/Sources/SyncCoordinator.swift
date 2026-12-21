@@ -149,6 +149,12 @@ final class SyncCoordinator {
             lastMessage = PhotoLibrary.PhotoError.notAuthorized.errorDescription
             return false
         }
+        // Testphase nicht gestartet oder abgelaufen: keine neuen Sicherungen.
+        guard await License.shared.allowsBackup() else {
+            lastMessage = License.shared.blockedMessage
+            Diagnostics.shared.note("Sicherung nicht gestartet: Testphase nicht aktiv")
+            return false
+        }
         let network = await HomeNetwork.snapshot()
         if let block = NetworkRules.block(for: network, rules: settings.awayRules) {
             lastMessage = Self.text(for: block, settings: settings)

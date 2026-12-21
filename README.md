@@ -56,6 +56,23 @@ Hinweis: Die SMB-Verbindung und die Hintergrund-Aufgaben funktionieren nur auf e
 - **Keine Datenerhebung**: kein Server, keine Analyse, keine Werbung. Datenschutz-Manifest: `App/Privacy/PrivacyInfo.xcprivacy`.
 - **Empfehlung für die Fritzbox**: pro Person ein eigener FRITZ!Box-Benutzer mit starkem Passwort und NAS-Zugriff nur auf den Fotoordner, SMB1 in der Fritzbox aus.
 
+## Testphase und Einmalkauf
+
+Die App ist im Store gratis, 7 Tage voll nutzbar und danach per Einmalkauf freizuschalten (kein Abo). Nach Ablauf sind nur **neue Sicherungen** gesperrt, Wiederherstellen und alles andere bleiben offen. Code: `App/Sources/Purchase.swift`, Regeln: `TrialPolicy.swift`.
+
+In App Store Connect unter **In-App-Käufe** zwei Produkte vom Typ **Nicht verbrauchbar** anlegen und zusammen mit der ersten Version einreichen (je mit Bildschirmfoto der Kaufansicht):
+
+| Referenzname | Produkt-ID | Preis | Anzeigename |
+|---|---|---|---|
+| 7-day Trial | `ch.davidabend.fotonest.trial7days` | 0,00 € | 7-Tage-Testphase (en: 7-day Trial) |
+| Full Version | `ch.davidabend.fotonest.fullversion` | 9,99 € | Vollversion (en: Full Version) |
+
+- Den Testphasen-Kauf mit Preis 0 und einem Namen nach dem Muster „XX-day Trial“ verlangt Apples Richtlinie 3.1.1. So beginnt die Testphase nach einer Neuinstallation nicht von vorn.
+- Voraussetzung ist der angenommene Vertrag für bezahlte Apps mit Bank- und Steuerangaben, sonst liefert Apple keine Preise und niemand kann die Testphase starten.
+- Familienfreigabe lässt sich beim Produkt „Full Version“ einschalten, danach aber nicht mehr ausschalten. Für „7-day Trial“ aus lassen.
+- Der Kauf gilt nur im Store-Build. `testflight.yml` setzt dafür `PICTURENEST_SALE=STORE_BUILD` und bricht ab, wenn es fehlt. Die Testversion (.ipa) und Builds aus Xcode sind unbegrenzt nutzbar. **Einen Store-Build deshalb nur über den Workflow hochladen**, oder in Xcode vorher diese Build-Einstellung setzen.
+- In TestFlight sind Käufe gratis (Sandbox).
+
 ## Verkauf im App Store: noch offen
 
 - Bundle-ID ist `ch.davidabend.fotonest` (in `project.yml`). Vor dem ersten Hochladen ggf. ändern, danach nie mehr.
@@ -78,7 +95,7 @@ Bildschirmfotos für den Store in voller Auflösung (6,9 Zoll) legt die CI bei j
 
 ## Vorführmodus
 
-Startargument `-demoScreen done|uploading|errors|empty|onboarding|settings` zeigt Beispieldaten (nur in Debug-Builds). Damit erzeugt GitHub Actions bei jedem Pull Request Bildschirmfotos (hell und dunkel) im Zweig `screenshots`.
+Startargument `-demoScreen done|uploading|errors|empty|onboarding|settings|trial-start|trial|trial-over` zeigt Beispieldaten (nur in Debug-Builds). Damit erzeugt GitHub Actions bei jedem Pull Request Bildschirmfotos (hell und dunkel) im Zweig `screenshots`.
 
 ## Tests
 

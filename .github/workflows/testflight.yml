@@ -80,7 +80,14 @@ jobs:
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             CODE_SIGN_STYLE=Automatic \
+            PICTURENEST_SALE=STORE_BUILD \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+
+      - name: Kauf eingeschaltet?
+        # Ohne STORE_BUILD wäre die App im Store ohne Kauf unbegrenzt nutzbar.
+        run: |
+          SALE=$(/usr/libexec/PlistBuddy -c 'Print PictureNestSale' "$RUNNER_TEMP/FotoSync.xcarchive/Products/Applications/FotoSync.app/Info.plist")
+          test "$SALE" = "STORE_BUILD" || { echo "::error::Testphase und Einmalkauf sind in diesem Build nicht aktiv"; exit 1; }
 
       - name: Zu App Store Connect hochladen
         env:

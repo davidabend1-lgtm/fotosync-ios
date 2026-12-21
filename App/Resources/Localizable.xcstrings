@@ -1233,6 +1233,62 @@
         }
       }
     },
+    "7 Tage kostenlos testen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try free for 7 days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar gratis 7 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayer gratuitement 7 jours"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova gratis per 7 giorni"
+          }
+        }
+      }
+    },
+    "7 Tage lang ist alles ohne Einschränkung nutzbar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For 7 days, everything works without restrictions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durante 7 días puedes usarlo todo sin restricciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendant 7 jours, tout est utilisable sans restriction."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per 7 giorni puoi usare tutto senza limitazioni."
+          }
+        }
+      }
+    },
     "AMSMB2 und libsmb2": {
       "localizations": {
         "en": {
@@ -3249,6 +3305,118 @@
         }
       }
     },
+    "Danach einmalig freischalten, kein Abo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Then unlock it once, no subscription."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después, desbloqueo único, sin suscripción."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensuite, déblocage unique, sans abonnement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poi sblocco unico, senza abbonamento."
+          }
+        }
+      }
+    },
+    "Danach sichert Picture Nest keine neuen Fotos mehr. Mit dem Einmalkauf geht es ohne Unterbrechung weiter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After that, Picture Nest stops backing up new photos. The one-time purchase keeps it going without interruption."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después, Picture Nest dejará de copiar fotos nuevas. Con la compra única sigue sin interrupción."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensuite, Picture Nest ne sauvegardera plus les nouvelles photos. L'achat unique permet de continuer sans interruption."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo, Picture Nest non salverà più le nuove foto. Con l'acquisto unico prosegue senza interruzioni."
+          }
+        }
+      }
+    },
+    "Danach werden neue Fotos, Videos, Ordner und Kontakte nicht mehr gesichert, auch nicht nachts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After that, new photos, videos, folders and contacts are no longer backed up, not even overnight."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después, las fotos, vídeos, carpetas y contactos nuevos ya no se copian, tampoco por la noche."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensuite, les nouvelles photos, vidéos, dossiers et contacts ne sont plus sauvegardés, même la nuit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo, nuove foto, video, cartelle e contatti non vengono più salvati, nemmeno di notte."
+          }
+        }
+      }
+    },
+    "Danke! Picture Nest sichert deine Fotos ohne zeitliche Grenze.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you! Picture Nest backs up your photos with no time limit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gracias! Picture Nest copia tus fotos sin límite de tiempo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci ! Picture Nest sauvegarde vos photos sans limite de durée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grazie! Picture Nest salva le tue foto senza limiti di tempo."
+          }
+        }
+      }
+    },
     "Das NAS hat %lld Sekunden lang nicht geantwortet.": {
       "localizations": {
         "en": {
@@ -3585,6 +3753,62 @@
         }
       }
     },
+    "Der App Store ist gerade nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The App Store can't be reached right now. Check your internet connection and try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede acceder al App Store en este momento. Comprueba la conexión a Internet e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'App Store est injoignable pour le moment. Vérifiez la connexion Internet et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'App Store non è raggiungibile al momento. Controlla la connessione a Internet e riprova."
+          }
+        }
+      }
+    },
+    "Der App Store meldet einen Fehler: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The App Store reported an error: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El App Store ha devuelto un error: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'App Store signale une erreur : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'App Store segnala un errore: %@"
+          }
+        }
+      }
+    },
     "Der Bildschirm bleibt während der Prüfung an. Bitte die App offen lassen.": {
       "localizations": {
         "en": {
@@ -3637,6 +3861,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "La connessione remota per la memoria deve essere disattivata, altrimenti la memoria è bloccata per il NAS."
+          }
+        }
+      }
+    },
+    "Der Kauf konnte nicht bestätigt werden. Bitte „Käufe wiederherstellen“ antippen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase could not be verified. Please tap “Restore purchases”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo verificar la compra. Toca «Restaurar compras»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'achat n'a pas pu être vérifié. Touchez « Restaurer les achats »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile verificare l'acquisto. Tocca «Ripristina acquisti»."
+          }
+        }
+      }
+    },
+    "Der Kauf wartet noch auf eine Zustimmung, z. B. in der Familie. Danach schaltet sich Picture Nest von selbst frei.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase is waiting for approval, e.g. from your family. Picture Nest will then unlock by itself."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compra está pendiente de aprobación, p. ej. de la familia. Después, Picture Nest se desbloqueará solo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'achat attend une autorisation, par exemple de la famille. Picture Nest se débloquera ensuite automatiquement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'acquisto è in attesa di approvazione, ad es. della famiglia. Poi Picture Nest si sbloccherà da solo."
           }
         }
       }
@@ -4001,6 +4281,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "La lingua si imposta nelle Impostazioni di iOS di Picture Nest. Vale anche per i nomi delle cartelle dei mesi."
+          }
+        }
+      }
+    },
+    "Die Testphase ist beendet. Neue Fotos werden erst wieder gesichert, wenn Picture Nest freigeschaltet ist.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The trial has ended. New photos will only be backed up again once Picture Nest is unlocked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prueba ha terminado. Las fotos nuevas solo se volverán a copiar cuando desbloquees Picture Nest."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'essai est terminé. Les nouvelles photos ne seront de nouveau sauvegardées qu'une fois Picture Nest débloqué."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prova è terminata. Le nuove foto verranno salvate di nuovo solo dopo aver sbloccato Picture Nest."
           }
         }
       }
@@ -4449,6 +4757,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collega una chiavetta USB o un disco rigido USB alla FRITZ!Box, meglio alla porta USB 3 blu."
+          }
+        }
+      }
+    },
+    "Einmalig freischalten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock once"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear con pago único"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquer une fois pour toutes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca una volta sola"
+          }
+        }
+      }
+    },
+    "Einmalig freischalten für %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock once for %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear con pago único de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquer une fois pour %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca una volta sola per %@"
           }
         }
       }
@@ -5713,6 +6077,118 @@
         }
       }
     },
+    "Freigeschaltet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocked"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloqueada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloqué"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sbloccata"
+          }
+        }
+      }
+    },
+    "Freischalten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca"
+          }
+        }
+      }
+    },
+    "Freischalten ist ein Einmalkauf. Kein Abo, es wird nichts automatisch abgebucht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocking is a one-time purchase. No subscription, nothing is charged automatically."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El desbloqueo es una compra única. Sin suscripción, no se cobra nada automáticamente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le déblocage est un achat unique. Sans abonnement, rien n'est débité automatiquement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo sblocco è un acquisto unico. Nessun abbonamento, nessun addebito automatico."
+          }
+        }
+      }
+    },
+    "Freischalten kostet einmalig %@. Kein Abo, es wird nichts automatisch abgebucht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocking costs %@ once. No subscription, nothing is charged automatically."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear cuesta %@ una sola vez. Sin suscripción, no se cobra nada automáticamente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le déblocage coûte %@, une seule fois. Sans abonnement, rien n'est débité automatiquement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo sblocco costa %@ una sola volta. Nessun abbonamento, nessun addebito automatico."
+          }
+        }
+      }
+    },
     "Freiwillig. Steh dazu zu Hause und schalte es ein. Kommst du heim, sichert Picture Nest kurz im Hintergrund und erinnert dich an den Rest. Der Standort von Zuhause bleibt nur auf diesem iPhone, die App verfolgt dich nicht und sendet keinen Standort weg. Ausschalten löscht ihn.": {
       "localizations": {
         "en": {
@@ -6073,6 +6549,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ora vengono salvate solo le foto di: %@."
+          }
+        }
+      }
+    },
+    "Gesicherte Fotos bleiben auf deinem NAS. Wiederherstellen geht immer, auch ohne Kauf.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backed-up photos stay on your NAS. You can always restore them, even without a purchase."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos copiadas siguen en tu NAS. Siempre puedes restaurarlas, incluso sin comprar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les photos sauvegardées restent sur votre NAS. La restauration est toujours possible, même sans achat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le foto salvate restano sul tuo NAS. Il ripristino è sempre possibile, anche senza acquisto."
           }
         }
       }
@@ -7645,6 +8149,34 @@
         }
       }
     },
+    "Käufe wiederherstellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchases"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar compras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer les achats"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina acquisti"
+          }
+        }
+      }
+    },
     "Lange Videos (ab 1 Minute)": {
       "localizations": {
         "en": {
@@ -8821,6 +9353,90 @@
         }
       }
     },
+    "Neue Fotos werden nicht mehr gesichert. Deine Fotos auf dem NAS bleiben, und du kannst sie weiter wiederherstellen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New photos are no longer backed up. Your photos on the NAS stay there and you can still restore them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos nuevas ya no se copian. Tus fotos siguen en el NAS y puedes seguir restaurándolas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouvelles photos ne sont plus sauvegardées. Vos photos restent sur le NAS et vous pouvez toujours les restaurer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nuove foto non vengono più salvate. Le tue foto restano sul NAS e puoi sempre ripristinarle."
+          }
+        }
+      }
+    },
+    "Neue Fotos werden nicht mehr gesichert. Zum Weitersichern Picture Nest öffnen und einmalig freischalten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New photos are no longer backed up. To continue, open Picture Nest and unlock it once."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos nuevas ya no se copian. Para continuar, abre Picture Nest y desbloquéalo con un pago único."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouvelles photos ne sont plus sauvegardées. Pour continuer, ouvrez Picture Nest et débloquez-le une fois pour toutes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nuove foto non vengono più salvate. Per continuare apri Picture Nest e sbloccalo una volta sola."
+          }
+        }
+      }
+    },
+    "Neue Fotos, Videos, Ordner und Kontakte werden nicht mehr gesichert, auch nicht nachts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New photos, videos, folders and contacts are no longer backed up, not even overnight."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos, vídeos, carpetas y contactos nuevos ya no se copian, tampoco por la noche."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouvelles photos, vidéos, dossiers et contacts ne sont plus sauvegardés, même la nuit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuove foto, video, cartelle e contatti non vengono più salvati, nemmeno di notte."
+          }
+        }
+      }
+    },
     "Neuer Ordner": {
       "localizations": {
         "en": {
@@ -8901,6 +9517,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non in carica · %@"
+          }
+        }
+      }
+    },
+    "Nicht gestartet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not started"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No iniciada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non commencé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non avviata"
           }
         }
       }
@@ -10109,6 +10753,34 @@
         }
       }
     },
+    "Picture Nest ist freigeschaltet. Danke!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest is unlocked. Thank you!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest está desbloqueado. ¡Gracias!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest est débloqué. Merci !"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest è sbloccato. Grazie!"
+          }
+        }
+      }
+    },
     "Picture Nest sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.": {
       "localizations": {
         "en": {
@@ -10497,6 +11169,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indica quando è stato fatto l’ultimo backup completo e quanti file sono ancora in attesa."
+          }
+        }
+      }
+    },
+    "Schliessen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi"
           }
         }
       }
@@ -11285,6 +11985,34 @@
         }
       }
     },
+    "Starte die Testphase, damit Picture Nest deine Fotos sichert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start the trial so Picture Nest can back up your photos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia la prueba para que Picture Nest copie tus fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencez l'essai pour que Picture Nest sauvegarde vos photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia la prova perché Picture Nest salvi le tue foto."
+          }
+        }
+      }
+    },
     "System > FRITZ!Box-Benutzer > „Benutzer hinzufügen“.": {
       "localizations": {
         "en": {
@@ -11337,6 +12065,174 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sistema > Aggiornamento: WireGuard è disponibile da FRITZ!OS 7.50. La FRITZ!Box 7590 riceve le versioni attuali."
+          }
+        }
+      }
+    },
+    "Testphase ansehen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View trial"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver la prueba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir l'essai"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedi la prova"
+          }
+        }
+      }
+    },
+    "Testphase beendet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trial ended"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba terminada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai terminé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova terminata"
+          }
+        }
+      }
+    },
+    "Testphase endet morgen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trial ends tomorrow"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prueba termina mañana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'essai se termine demain"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prova termina domani"
+          }
+        }
+      }
+    },
+    "Testphase gestartet: 7 Tage kostenlos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trial started: 7 days free."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba iniciada: 7 días gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai commencé : 7 jours gratuits."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova avviata: 7 giorni gratis."
+          }
+        }
+      }
+    },
+    "Testphase: noch %lld Tage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trial: %lld days left"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba: quedan %lld días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai : encore %lld jours"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova: ancora %lld giorni"
+          }
+        }
+      }
+    },
+    "Testphase: noch 1 Tag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trial: 1 day left"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba: queda 1 día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai : encore 1 jour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova: ancora 1 giorno"
           }
         }
       }
@@ -12265,6 +13161,34 @@
         }
       }
     },
+    "Vollversion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión completa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version complète"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versione completa"
+          }
+        }
+      }
+    },
     "Von Hand mit „Fotos auswählen“ gewählte Fotos werden immer gesichert.": {
       "localizations": {
         "en": {
@@ -13021,6 +13945,34 @@
         }
       }
     },
+    "Zu deinem Apple-Konto wurde kein Kauf gefunden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No purchase was found for your Apple Account."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha encontrado ninguna compra en tu cuenta de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun achat trouvé pour votre compte Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun acquisto trovato per il tuo account Apple."
+          }
+        }
+      }
+    },
     "Zu wenig freier Speicher auf dem iPhone für diese Datei.": {
       "localizations": {
         "en": {
@@ -13185,6 +14137,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per provare, disattiva la Wi‑Fi, connettiti in WireGuard e tocca «Prova connessione»."
+          }
+        }
+      }
+    },
+    "Zum Sichern zuerst die kostenlose Testphase starten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start the free trial first to back up."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para hacer copias, inicia primero la prueba gratuita."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencez d'abord l'essai gratuit pour sauvegarder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per eseguire il backup avvia prima la prova gratuita."
           }
         }
       }
