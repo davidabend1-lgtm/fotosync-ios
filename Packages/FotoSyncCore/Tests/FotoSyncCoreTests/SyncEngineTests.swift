@@ -268,7 +268,9 @@ final class SyncEngineTests: XCTestCase {
         func measure(connections: Int) async throws -> TimeInterval {
             let store = InMemoryQueueStore()
             let remote = FakeRemoteStorage()
-            await remote.setWriteDelay(milliseconds: 20)
+            // Wartezeit deutlich über dem Rechenaufwand pro Datei, sonst misst der Test auf
+            // ausgelasteten CI-Rechnern den Prozessor statt der Verbindungen.
+            await remote.setWriteDelay(milliseconds: 80)
             let engine = SyncEngine(store: store, remote: remote,
                                     extraRemotes: Array(repeating: remote, count: connections - 1),
                                     exporter: FakeExporter(), pathBuilder: builder, config: .init(batchSize: 30))
