@@ -22,8 +22,9 @@ Bildschirmfotos: Zweig `screenshots`, Ordner `store/<sprache>/` (6,9 Zoll).
   der Nutzerin bzw. des Nutzers. Fehlerberichte schickt die Person freiwillig per eigener Mail-App,
   das fällt unter Apples Ausnahme für optionale, selbst ausgelöste Rückmeldungen. Kommt später
   Analyse, ein Server oder ein Konto dazu, müssen die Etiketten und `PrivacyInfo.xcprivacy` angepasst werden.
-- **Preis:** Einmalkauf, kein Abo und keine In-App-Käufe. Davids Vorgabe: rund 9 €, Vorschlag 9,99 €.
+- **Preis:** 9,99 € als Einmalkauf, kein Abo und keine In-App-Käufe (von David am 21. Dezember 2026 bestätigt).
   Voraussetzung ist der angenommene Vertrag für bezahlte Apps samt Bank- und Steuerangaben.
+  Danach fürs App Store Small Business Program anmelden (15 % statt 30 % Anteil für Apple).
 - **Datenschutz-URL / Support-URL:** siehe oben.
 - **Exportkontrolle:** siehe README, Abschnitt „Verkauf im App Store“ (nur Verschlüsselung von iOS).
 - **Altersfreigabe:** alle Fragen mit „Keine“ beantworten (kein Web-Zugang, keine Nutzerinhalte für andere) → 4+.
