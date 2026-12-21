@@ -220,8 +220,11 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertEqual(ids, ["b/L0/001", "d/L0/001"])
         let all = try await store.recentDonePhotoIDs()
         XCTAssertEqual(all, ["b/L0/001", "d/L0/001", "a/L0/001"])
+<<<<<<< HEAD
         let done = try await store.doneOriginalPhotoIDs()
         XCTAssertEqual(done, ["a/L0/001", "b/L0/001", "d/L0/001"])
+=======
+>>>>>>> origin/main
     }
 }
 #endif

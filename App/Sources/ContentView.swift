@@ -35,6 +35,23 @@ struct ContentView: View {
         return (sync.recentlySaved, false)
     }
 
+    /// Grundstimmung der Startseite (Farben von Hintergrund und Ring).
+    private var mood: NestMood {
+        if sync.isRunning { return .working }
+        if sync.stats.failed > 0 { return .attention }
+        if sync.stats.done + sync.stats.pending == 0 { return .fresh }
+        if sync.stats.pending > 0 { return .working }
+        return .safe
+    }
+
+    /// Neueste gesicherte Fotos; im Vorführmodus gezeichnete Platzhalter.
+    private var safeInNest: (ids: [String], demo: Bool) {
+        if SyncCoordinator.Demo.isActive {
+            return (sync.stats.done > 0 ? (0..<8).map { "demo-\($0)" } : [], true)
+        }
+        return (sync.recentlySaved, false)
+    }
+
     var body: some View {
         // Die Begrüssung ersetzt die Startseite, statt über ihr zu liegen: zwei Vollbild-
         // Ansichten am selben Ort (Begrüssung und Wach-Modus) liessen „Los geht's“ hängen.
@@ -62,6 +79,7 @@ struct ContentView: View {
                     if !safeInNest.ids.isEmpty {
                         SafeInNestStrip(identifiers: safeInNest.ids, demo: safeInNest.demo)
                     }
+<<<<<<< HEAD
                     if !timeTravel.years.isEmpty {
                         NavigationLink {
                             TimeTravelView()
@@ -70,6 +88,8 @@ struct ContentView: View {
                         }
                         .buttonStyle(.plain)
                     }
+=======
+>>>>>>> origin/main
                     TransferModeCard()
                         .id(transferRevision) // nach Einstellungen/Popup neu laden
                     NightlyCard(settings: SyncSettings.load())

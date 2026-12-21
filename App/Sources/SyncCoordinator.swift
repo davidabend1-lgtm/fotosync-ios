@@ -465,7 +465,10 @@ final class SyncCoordinator {
         stats = (try? await store.stats()) ?? stats
         recentErrors = (try? await store.failedEntries(limit: 50)) ?? []
         recentlySaved = (try? await store.recentDonePhotoIDs(limit: 12)) ?? recentlySaved
+<<<<<<< HEAD
         WidgetStatus.publish()
+=======
+>>>>>>> origin/main
     }
 
     /// Verbindung trennen, die gelernte Verschlüsselungs-Festlegung speichern, Zahlen auffrischen.

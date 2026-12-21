@@ -296,6 +296,7 @@ public actor SQLiteQueueStore: QueueStore {
         return result
     }
 
+<<<<<<< HEAD
     /// Alle gesicherten Fotos und Videos (nur Originale, wie `recentDonePhotoIDs`),
     /// für die „Zeitreise“: welche Jahre vollständig gesichert sind.
     public func doneOriginalPhotoIDs() throws -> Set<String> {
@@ -316,6 +317,8 @@ public actor SQLiteQueueStore: QueueStore {
         return result
     }
 
+=======
+>>>>>>> origin/main
     /// Die zuletzt fehlgeschlagenen Einträge, für die Fehlerliste in der App.
     public func failedEntries(limit: Int = 100) throws -> [QueueEntry] {
         let stmt = try prepare("""

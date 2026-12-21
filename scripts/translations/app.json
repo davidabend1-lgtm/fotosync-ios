@@ -2668,6 +2668,7 @@
   "es": "Tus fotos más recientes, a salvo en el NAS",
   "fr": "Vos photos les plus récentes, en sécurité sur le NAS",
   "it": "Le tue foto più recenti, al sicuro sul NAS"
+<<<<<<< HEAD
  },
  "Zeitreise": {
   "en": "Time travel",
@@ -2704,5 +2705,7 @@
   "es": "Muestra si todo está guardado. Un toque abre la app y guarda las fotos y vídeos nuevos.",
   "fr": "Indique si tout est sauvegardé. Un toucher ouvre l'app et sauvegarde les nouvelles photos et vidéos.",
   "it": "Mostra se è tutto salvato. Un tocco apre l'app e salva le nuove foto e i nuovi video."
+=======
+>>>>>>> origin/main
  }
 }
