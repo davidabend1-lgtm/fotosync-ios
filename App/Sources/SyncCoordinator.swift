@@ -35,6 +35,8 @@ final class SyncCoordinator {
     private(set) var lastSuccess: Date? = UserDefaults.standard.object(forKey: "lastSuccess") as? Date
     private(set) var lastMessage: String?
     private(set) var recentErrors: [QueueEntry] = []
+    /// Die neuesten gesicherten Fotos (PHAsset-IDs) für „Sicher im Nest“ auf der Startseite.
+    private(set) var recentlySaved: [String] = []
     /// Die letzte Sicherung ist ganz fehlgeschlagen (nicht nur einzelne Dateien).
     private(set) var lastRunFailed = false
 
@@ -155,12 +157,15 @@ final class SyncCoordinator {
 
         phase = .scanning
         isStopping = false
+        WidgetStatus.publish()
         defer {
             phase = .idle
             progress = nil
             lastFilename = nil
             isStopping = false
             activeRun = nil
+            LiveBackupActivity.finish()
+            WidgetStatus.publish()
         }
         // Eigene Aufgabe, damit „Anhalten“ auch den Nachtlauf erreicht.
         let inner = Task { @MainActor () -> Bool in
@@ -259,6 +264,7 @@ final class SyncCoordinator {
                     SyncCoordinator.shared.phase = .uploading(done: done, total: total)
                     SyncCoordinator.shared.progress = estimate
                     SyncCoordinator.shared.progressUpdatedAt = Date()
+                    LiveBackupActivity.progressChanged()
                 }
             }, pauseWhen: { bytes in
                 networkGuard.shouldPause(bytesTransferred: bytes)
@@ -484,6 +490,8 @@ final class SyncCoordinator {
         guard let store = try? queueStore() else { return }
         stats = (try? await store.stats()) ?? stats
         recentErrors = (try? await store.failedEntries(limit: 50)) ?? []
+        recentlySaved = (try? await store.recentDonePhotoIDs(limit: 12)) ?? recentlySaved
+        WidgetStatus.publish()
     }
 
     /// Verbindung trennen, die gelernte Verschlüsselungs-Festlegung speichern, Zahlen auffrischen.
