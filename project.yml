@@ -28,6 +28,8 @@ targets:
     sources:
       - App/Sources
       - App/Resources
+      # Gemeinsam mit dem Widget: Stand der Sicherung, Live-Aktivität.
+      - App/Shared
       # Datenschutz-Manifest (Pflicht im App Store), muss als Ressource ins App-Bundle.
       - path: App/Privacy/PrivacyInfo.xcprivacy
         buildPhase: resources
@@ -57,6 +59,11 @@ targets:
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    # App Group: die App legt dort den Stand der Sicherung für das Widget ab.
+    entitlements:
+      path: App/FotoSync.entitlements
+      properties:
+        com.apple.security.application-groups: [group.ch.davidabend.fotonest]
     info:
       path: App/Info.plist
       properties:
@@ -74,6 +81,8 @@ targets:
         NSLocationWhenInUseUsageDescription: Picture Nest merkt sich den Standort von Zuhause, nur wenn du „Beim Heimkommen sichern“ einschaltest. Er bleibt auf diesem iPhone und wird nie weitergegeben.
         NSLocationAlwaysAndWhenInUseUsageDescription: Damit Picture Nest beim Heimkommen sichern kann, meldet iOS der App, wenn du dein Zuhause betrittst. Der Standort bleibt auf diesem iPhone und wird nie weitergegeben.
         UIBackgroundModes: [processing]
+        # Live-Aktivität „Fotos werden gesichert“ (Sperrbildschirm, Dynamic Island).
+        NSSupportsLiveActivities: true
         # Kontrollzentrum, Widget und Kurzbefehle öffnen die App mit picturenest://backup
         # swissphotosafe bleibt registriert, damit alte Einrichtungs-Links und QR-Codes funktionieren.
         CFBundleURLTypes:
@@ -108,6 +117,7 @@ targets:
     platform: iOS
     sources:
       - App/Widgets
+      - App/Shared
       # Dieselben Übersetzungen wie die App.
       - path: App/Resources/Localizable.xcstrings
         buildPhase: resources
@@ -122,6 +132,10 @@ targets:
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         SKIP_INSTALL: YES
+    entitlements:
+      path: App/Widgets/Widgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.ch.davidabend.fotonest]
     info:
       path: App/Widgets/Info.plist
       properties:
