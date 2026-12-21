@@ -15,13 +15,15 @@ Im App Store heisst die App **Local Picture Nest**. In der App und in Kurzbefehl
 
 Bildschirmfotos: Zweig `screenshots`, Ordner `store/<sprache>/` (6,9 Zoll).
 
-## Angaben in App Store Connect (Stand 15. Dezember 2026)
+## Angaben in App Store Connect (Stand 21. Dezember 2026)
 
 - **App-Datenschutz (Datenschutz-Etiketten):** „Nein, wir erfassen keine Daten von dieser App.“
   Begründung: Fotos, Kontakte, Standort und Zugangsdaten verlassen das iPhone nur Richtung eigenes NAS
   der Nutzerin bzw. des Nutzers. Fehlerberichte schickt die Person freiwillig per eigener Mail-App,
   das fällt unter Apples Ausnahme für optionale, selbst ausgelöste Rückmeldungen. Kommt später
   Analyse, ein Server oder ein Konto dazu, müssen die Etiketten und `PrivacyInfo.xcprivacy` angepasst werden.
+- **Preis:** Einmalkauf, kein Abo und keine In-App-Käufe. Davids Vorgabe: rund 9 €, Vorschlag 9,99 €.
+  Voraussetzung ist der angenommene Vertrag für bezahlte Apps samt Bank- und Steuerangaben.
 - **Datenschutz-URL / Support-URL:** siehe oben.
 - **Exportkontrolle:** siehe README, Abschnitt „Verkauf im App Store“ (nur Verschlüsselung von iOS).
 - **Altersfreigabe:** alle Fragen mit „Keine“ beantworten (kein Web-Zugang, keine Nutzerinhalte für andere) → 4+.
@@ -29,8 +31,8 @@ Bildschirmfotos: Zweig `screenshots`, Ordner `store/<sprache>/` (6,9 Zoll).
   Als Händler zeigt Apple Name, Adresse, Telefonnummer und E-Mail im EU-Storefront öffentlich an.
   **Achtung:** Wir geben bewusst nirgends eine Telefonnummer an (Kontakt nur per E-Mail). Apple verlangt
   für den Händlerstatus aber eine verifizierte Telefonnummer; ohne sie lässt sich die DSA-Angabe ggf.
-  nicht abschliessen, und die App erscheint dann nicht in den EU-Storefronts (Schweiz und Rest der Welt
-  sind nicht betroffen). Ausweg später: eine separate Nummer nur für Apple/DSA.
+  nicht abschliessen, und die App erscheint dann nicht in den EU-Storefronts, also auch nicht in
+  Deutschland (Schweiz und Rest der Welt sind nicht betroffen). Ausweg später: eine separate Nummer nur für Apple/DSA.
 - **Anbieteradresse (Impressum, Datenschutz, App Store Connect):** David-Christopher Abend,
   Tempelhofer Str. 36, 51375 Leverkusen, Deutschland; E-Mail infoofficeswiss@gmail.com, keine Telefonnummer.
   Wegen der deutschen Adresse: Impressum nach § 5 DDG (Support-Seite und App unter „Impressum“),
@@ -40,6 +42,7 @@ Bildschirmfotos: Zweig `screenshots`, Ordner `store/<sprache>/` (6,9 Zoll).
   Kontaktformular auf der Support-Seite ergänzen.
 - **Marken:** „FRITZ!Box“ nur beschreibend verwenden (kompatibel mit …), nie im App-Namen, Untertitel
   oder Symbol. Keine fremden Marken wie „Synology“ in den Schlüsselwörtern (Richtlinie 2.3.7).
+  „FRITZ!Box“ in den Schlüsselwörtern ist ein kleines Risiko: Beanstandet Apple es, dort ersatzlos streichen.
 
 ---
 
@@ -62,7 +65,10 @@ Local Picture Nest sichert die Fotos und Videos deines iPhones auf das NAS deine
 • Sicher: SMB3-Verschlüsselung, Passwort nur im iOS-Schlüsselbund
 • Wach-Modus: dunkler Nachttisch-Bildschirm mit Uhr und Fortschritt für die erste grosse Sicherung
 • Zusätzlich: Ordner aus der Dateien-App und deine Kontakte (vCard) mitsichern
-• Speicher freigeben: Gesichertes vom iPhone löschen oder durch kleinere Kopien ersetzen, nach Jahren, einzeln, nur Fotos, Videos, Bildschirmfotos oder lange Videos. Gelöscht wird nur, was Byte für Byte geprüft auf dem NAS liegt
+• Speicher freigeben: Gesichertes vom iPhone löschen oder durch kleinere Kopien ersetzen, nach Jahren, einzeln, nur Fotos, Videos, Bildschirmfotos oder lange Videos. Vor dem Löschen vergleicht die App jede Datei mit der Kopie auf dem NAS (Prüfung abschaltbar)
+• Wiederherstellen: Fotos und Videos vom NAS zurück aufs iPhone holen
+• Auch unterwegs: auf Wunsch über dein eigenes VPN sichern
+• Einmal kaufen, kein Abo
 • Wähle selbst: alle Fotos, nur die letzten Tage, Monate oder Jahre, oder einzelne Fotos
 • Anleitung für die FRITZ!Box direkt in der App
 
@@ -99,7 +105,10 @@ Local Picture Nest backs up your iPhone's photos and videos to the NAS of your F
 • Secure: SMB3 encryption, password kept only in the iOS Keychain
 • Awake mode: a dark bedside screen with clock and progress for the first big backup
 • Also: back up folders from the Files app and your contacts (vCard)
-• Free up space: delete backed-up items from the iPhone or replace them with smaller copies, by year, one by one, photos, videos, screenshots or long videos. Only items verified byte for byte on the NAS are removed
+• Free up space: delete backed-up items from the iPhone or replace them with smaller copies, by year, one by one, photos, videos, screenshots or long videos. Before deleting, the app compares every file with the copy on the NAS (check can be skipped)
+• Restore: bring photos and videos back from the NAS to your iPhone
+• Away from home: optionally back up through your own VPN
+• Buy once, no subscription
 • Your choice: all photos, only the last days, months or years, or selected photos
 • FRITZ!Box setup guide right in the app
 
@@ -136,7 +145,10 @@ Local Picture Nest sauvegarde les photos et vidéos de votre iPhone sur le NAS d
 • Sûr : chiffrement SMB3, mot de passe uniquement dans le trousseau iOS
 • Mode veille : écran de chevet sombre avec horloge et progression pour la première grande sauvegarde
 • En plus : sauvegarde de dossiers de l'app Fichiers et de vos contacts (vCard)
-• Libérer de l'espace : supprimer de l'iPhone ce qui est sauvegardé ou le remplacer par des copies réduites, par année, une à une, photos, vidéos, captures d'écran ou longues vidéos. Seul ce qui est vérifié comme entièrement présent sur le NAS est retiré
+• Libérer de l'espace : supprimer de l'iPhone ce qui est sauvegardé ou le remplacer par des copies réduites, par année, une à une, photos, vidéos, captures d'écran ou longues vidéos. Avant de supprimer, l'app compare chaque fichier avec la copie sur le NAS (vérification désactivable)
+• Restaurer : récupérez photos et vidéos du NAS sur votre iPhone
+• En déplacement : sauvegarde possible via votre propre VPN
+• Un seul achat, sans abonnement
 • À vous de choisir : toutes les photos, seulement les derniers jours, mois ou années, ou une sélection
 • Guide de configuration FRITZ!Box intégré
 
@@ -173,7 +185,10 @@ Local Picture Nest hace copias de seguridad de las fotos y vídeos de tu iPhone 
 • Seguro: cifrado SMB3, contraseña solo en el llavero de iOS
 • Modo vigilia: pantalla oscura de mesita con reloj y progreso para la primera copia grande
 • Además: copia carpetas de la app Archivos y tus contactos (vCard)
-• Liberar espacio: elimina del iPhone lo ya guardado o sustitúyelo por copias reducidas, por años, una a una, fotos, vídeos, capturas o vídeos largos. Solo se quita lo que está comprobado como completo en el NAS
+• Liberar espacio: elimina del iPhone lo ya guardado o sustitúyelo por copias reducidas, por años, una a una, fotos, vídeos, capturas o vídeos largos. Antes de eliminar, la app compara cada archivo con la copia del NAS (la comprobación se puede omitir)
+• Restaurar: recupera fotos y vídeos del NAS en tu iPhone
+• Fuera de casa: copia opcional a través de tu propia VPN
+• Un solo pago, sin suscripción
 • Tú eliges: todas las fotos, solo los últimos días, meses o años, o fotos seleccionadas
 • Guía de configuración de la FRITZ!Box en la app
 
@@ -210,7 +225,10 @@ Local Picture Nest esegue il backup di foto e video del tuo iPhone sul NAS della
 • Sicuro: crittografia SMB3, password solo nel portachiavi di iOS
 • Modalità veglia: schermo scuro da comodino con orologio e avanzamento per il primo grande backup
 • In più: backup di cartelle dell'app File e dei tuoi contatti (vCard)
-• Libera spazio: elimina dall'iPhone ciò che è già salvato o sostituiscilo con copie ridotte, per anno, singolarmente, foto, video, screenshot o video lunghi. Viene rimosso solo ciò che risulta completo sul NAS
+• Libera spazio: elimina dall'iPhone ciò che è già salvato o sostituiscilo con copie ridotte, per anno, singolarmente, foto, video, screenshot o video lunghi. Prima di eliminare, l'app confronta ogni file con la copia sul NAS (verifica disattivabile)
+• Ripristina: riporta foto e video dal NAS sul tuo iPhone
+• Fuori casa: backup facoltativo tramite la tua VPN
+• Un solo acquisto, senza abbonamento
 • Scegli tu: tutte le foto, solo gli ultimi giorni, mesi o anni, oppure foto selezionate
 • Guida alla configurazione della FRITZ!Box nell'app
 

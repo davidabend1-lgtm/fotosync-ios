@@ -260,6 +260,13 @@ public actor SyncEngine {
         } catch {
             removeTemp(tempFile)
             tempFile = nil
+            // NAS voll: jede weitere Datei würde ebenso scheitern. Eintrag offen lassen und den
+            // Lauf beenden, statt zehntausende Dateien zu exportieren und als Fehler zu markieren.
+            if Self.isStorageFull(error) {
+                entry.state = .pending
+                try await store.update(entry)
+                throw SyncError.remoteFull
+            }
             // Verbindung weg? Dann liegt es nicht an dieser Datei: Eintrag ohne
             // Fehlversuch zurücklegen und den Lauf beenden.
             if !(await isRemoteReachable(remote)) {
@@ -310,6 +317,13 @@ public actor SyncEngine {
     static let maxResumeRounds = 4
 
     // MARK: - Hilfsfunktionen
+
+    /// Meldung vom NAS (POSIX ENOSPC). Voller Speicher auf dem iPhone kommt als Cocoa-Fehler
+    /// aus dem Export und zählt hier bewusst nicht.
+    static func isStorageFull(_ error: Error) -> Bool {
+        let ns = error as NSError
+        return ns.domain == NSPOSIXErrorDomain && ns.code == Int(POSIXErrorCode.ENOSPC.rawValue)
+    }
 
     private func isRemoteReachable(_ remote: RemoteStorage) async -> Bool {
         do {
@@ -412,6 +426,8 @@ public enum SyncError: Error, Equatable, LocalizedError {
     case sizeMismatch(path: String)
     /// Das NAS ist nicht erreichbar; der Lauf wurde beendet, ohne Dateien als fehlerhaft zu markieren.
     case remoteUnavailable(String)
+    /// Auf dem NAS ist kein Platz mehr; der Lauf wurde beendet, der Rest bleibt offen.
+    case remoteFull
 
     public var errorDescription: String? {
         switch self {
@@ -419,6 +435,8 @@ public enum SyncError: Error, Equatable, LocalizedError {
             return CoreText.t("Die Datei kam nicht vollständig auf dem NAS an. Sie wird später erneut versucht.")
         case .remoteUnavailable:
             return CoreText.t("NAS nicht erreichbar.")
+        case .remoteFull:
+            return CoreText.t("Auf dem NAS ist kein Platz mehr frei.")
         }
     }
 }

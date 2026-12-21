@@ -102,6 +102,10 @@ actor FakeRemoteStorage: RemoteStorage {
         directories.insert(path)
     }
 
+    /// Kein Platz mehr auf dem NAS.
+    private var storageFull = false
+    func setStorageFull(_ value: Bool) { storageFull = value }
+
     /// Simulierte Netzwerk-Latenz pro Schreibvorgang (wie WLAN zur FRITZ!Box).
     var writeDelayNanos: UInt64 = 0
     func setWriteDelay(milliseconds: UInt64) { writeDelayNanos = milliseconds * 1_000_000 }
@@ -109,6 +113,7 @@ actor FakeRemoteStorage: RemoteStorage {
     func write(from localFile: URL, to path: String, offset: Int64) async throws {
         if writeDelayNanos > 0 { try await Task.sleep(nanoseconds: writeDelayNanos) }
         guard available else { throw NotReachable() }
+        if storageFull { throw POSIXError(.ENOSPC) }
         writeCalls += 1
         if let limit = disconnectAfterWrites, writeCalls > limit {
             available = false

@@ -28,7 +28,7 @@
 
 <h2>Frequently asked questions</h2>
 <details><summary>“NAS not reachable”</summary>
-<p>Backups only run on your home Wi‑Fi. Check that the iPhone is on the router's Wi‑Fi, that a USB drive is connected, and that “Local Network” is allowed for Picture Nest in the iOS Settings.</p></details>
+<p>Backups normally only run on your home Wi‑Fi. Away from home they work if you turn on backup over VPN in Settings and the VPN is connected. Check that the iPhone is on the router's Wi‑Fi, that a USB drive is connected, and that “Local Network” is allowed for Picture Nest in the iOS Settings.</p></details>
 <details><summary>The nightly backup does not start</summary>
 <p>iOS decides when the nightly backup runs, usually while the iPhone is charging and on Wi‑Fi. Don't swipe Picture Nest away in the app switcher, and leave “Background App Refresh” on. “Back up now” always starts a backup right away.</p></details>
 <details><summary>Not all photos are backed up</summary>
@@ -38,7 +38,9 @@
 <details><summary>Where are my photos on the NAS?</summary>
 <p>In the folder <code>&lt;root&gt;/&lt;first name&gt;/&lt;year&gt;/&lt;month&gt;</code>, for example <code>Fotos/Anna/2027/Jan2027</code> (adjustable in Settings). Every photo is saved as its original file. No duplicates are created, even if a backup was interrupted.</p></details>
 <details><summary>How do I free up space on my iPhone?</summary>
-<p>On the home screen tap “Free up space”, choose years or individual photos and tap “Check on the NAS”. Only items that are completely on the NAS are deleted or shrunk. Deleted items then stay in “Recently Deleted” in the Photos app for 30 days; the space is freed once you remove them there. Careful with a shared iCloud library: deleted photos also disappear for the others.</p></details>
+<p>On the home screen tap “Free up space”, choose years or individual photos and tap “Check on the NAS”. Only items that are completely on the NAS are then deleted or shrunk. “Delete without checking” skips this comparison; use it only if you are sure. Deleted items then stay in “Recently Deleted” in the Photos app for 30 days; the space is freed once you remove them there. Careful with a shared iCloud library: deleted photos also disappear for the others.</p></details>
+<details><summary>Why do some photos stay on the iPhone when I free up space?</summary>
+<p>Picture Nest only deletes what it knows to be safe on the NAS. Bursts with several shots and photos you edited since the last backup therefore stay on the iPhone. Edited photos are saved again with the next backup.</p></details>
 <details><summary>Are my photos sent anywhere else?</summary>
 <p>No. Photos go only to your own NAS. See the <a href="privacy.html">privacy policy</a>.</p></details>
 
