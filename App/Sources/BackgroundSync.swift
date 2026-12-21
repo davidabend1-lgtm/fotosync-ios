@@ -133,6 +133,7 @@ enum BackgroundSync {
         Task { @MainActor in
             let sync = SyncCoordinator.shared
             sync.hasContinuedTask = true
+            LiveBackupActivity.endBecauseSystemShowsProgress()
             sync.manualProgress.setHandler { done, total in
                 task.progress.totalUnitCount = Int64(max(total, 1))
                 task.progress.completedUnitCount = Int64(min(done, max(total, 1)))

@@ -93,10 +93,16 @@ jobs:
           sleep 20
           for MODE in light dark; do
             xcrun simctl ui "$UDID" appearance $MODE
-            for SCREEN in done uploading errors empty onboarding onboarding-start settings control; do
+            for SCREEN in done uploading errors empty onboarding onboarding-start settings timetravel control; do
               xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen $SCREEN -AppleLanguages "(de)" -AppleLocale de_DE
               sleep 7
               xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
+              # Manchmal ist das erste Bild noch leer (nur Statusleiste, ~17 KB): nochmals warten.
+              for RETRY in 1 2; do
+                [ "$(stat -f%z "screenshots/${SCREEN}-${MODE}.png")" -gt 60000 ] && break
+                sleep 6
+                xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
+              done
             done
           done
           # Store-Bildschirmfotos in den anderen Sprachen (nur hell).
@@ -108,6 +114,11 @@ jobs:
               xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen $SCREEN -AppleLanguages "($LANG_CODE)" -AppleLocale $LOCALE
               sleep 7
               xcrun simctl io "$UDID" screenshot "screenshots/$LANG_CODE/${SCREEN}.png"
+              for RETRY in 1 2; do
+                [ "$(stat -f%z "screenshots/$LANG_CODE/${SCREEN}.png")" -gt 60000 ] && break
+                sleep 6
+                xcrun simctl io "$UDID" screenshot "screenshots/$LANG_CODE/${SCREEN}.png"
+              done
             done
           done
           # Hängt die App nach „Los geht's“? Hauptthread-Stack ausgeben.

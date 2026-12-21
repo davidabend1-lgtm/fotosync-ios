@@ -169,6 +169,34 @@
         }
       }
     },
+    "%@ von %@ gesichert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ backed up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ de %2$@ guardados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sur %2$@ sauvegardées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ di %2$@ salvati"
+          }
+        }
+      }
+    },
     "%@, ab %@": {
       "localizations": {
         "en": {
@@ -949,6 +977,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld di %2$lld"
+          }
+        }
+      }
+    },
+    "%lld von %lld Jahren vollständig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld years complete"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld años completos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld années complètes sur %2$lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld anni su %2$lld completi"
           }
         }
       }
@@ -6493,6 +6549,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elimina o riduci sull’iPhone foto e video già salvati"
+          }
+        }
+      }
+    },
+    "Gezählt werden die Fotos und Videos auf diesem iPhone, die laut Zeitraum und Filter gesichert werden sollen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts the photos and videos on this iPhone that should be backed up according to the time range and filters."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se cuentan las fotos y vídeos de este iPhone que deben guardarse según el periodo y los filtros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sont comptées les photos et vidéos de cet iPhone à sauvegarder selon la période et les filtres."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vengono contati le foto e i video di questo iPhone da salvare in base al periodo e ai filtri."
           }
         }
       }
@@ -13665,6 +13749,34 @@
         }
       }
     },
+    "Zeigt, ob alles gesichert ist. Ein Tippen öffnet die App und sichert neue Fotos und Videos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows whether everything is backed up. A tap opens the app and backs up new photos and videos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra si todo está guardado. Un toque abre la app y guarda las fotos y vídeos nuevos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indique si tout est sauvegardé. Un toucher ouvre l'app et sauvegarde les nouvelles photos et vidéos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra se è tutto salvato. Un tocco apre l'app e salva le nuove foto e i nuovi video."
+          }
+        }
+      }
+    },
     "Zeitraum": {
       "localizations": {
         "en": {
@@ -13717,6 +13829,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periodo: %@"
+          }
+        }
+      }
+    },
+    "Zeitreise": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time travel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viaje en el tiempo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voyage dans le temps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viaggio nel tempo"
           }
         }
       }
