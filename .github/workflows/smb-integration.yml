@@ -18,6 +18,8 @@ on:
       - "Packages/**"
       - "IntegrationTests/**"
       - "Vendor/**"
+      # Auch nach Änderungen hier auf main laufen: nur dort gespeicherte Caches sehen alle Branches.
+      - ".github/workflows/smb-integration.yml"
   workflow_dispatch:
 
 permissions:
@@ -29,11 +31,9 @@ concurrency:
 
 jobs:
   samba:
-    # Apple-Silicon-Runner (macos-26) werden hier nicht zugeteilt. Homebrew liefert für
-    # Intel-Macs keine fertigen Pakete mehr, Samba wird dann aus dem Quelltext gebaut:
-    # darum das lange Zeitlimit.
+    # Apple-Silicon-Runner (macos-26) werden hier nicht zugeteilt.
     runs-on: macos-26-intel
-    timeout-minutes: 180
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,5 +43,27 @@ jobs:
         run: |
           XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
           sudo xcode-select -s "$XCODE"
+      - name: Cache-Schlüssel bestimmen
+        id: samba
+        # Samba nutzt GnuTLS und Kerberos des Runner-Images: neue Version dort, neuer Bau.
+        run: |
+          LIBS=$(brew list --versions gnutls krb5 | tr -s ' \n' '--')
+          echo "key=samba-${{ runner.os }}-${{ runner.arch }}-$LIBS${{ hashFiles('IntegrationTests/build-samba.sh') }}" >> "$GITHUB_OUTPUT"
+      - name: Gebautes Samba aus dem Cache holen
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/fotonest-samba
+          key: ${{ steps.samba.outputs.key }}
+      - name: Samba bauen (falls nicht im Cache)
+        timeout-minutes: 45
+        run: IntegrationTests/build-samba.sh "$HOME/fotonest-samba"
+      # Sofort speichern, damit der Bau auch bei gescheiterten Tests erhalten bleibt.
+      - name: Samba im Cache speichern
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/fotonest-samba
+          key: ${{ steps.samba.outputs.key }}
       - name: Samba starten und Tests ausführen
         run: IntegrationTests/run-samba-tests.sh
