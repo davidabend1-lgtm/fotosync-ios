@@ -44,8 +44,7 @@ jobs:
           xcodebuild -version
       - name: Projekt erzeugen
         run: |
-          brew install xcodegen
-          xcodegen
+          bash scripts/xcodegen.sh
       - name: Simulator mit iOS 26.2 anlegen
         # Unter iOS 26.4 und 26.5 nimmt der Simulator den nachgebauten App Store nicht an
         # (SKInternalErrorDomain 3, github.com/flutter/flutter/issues/184678). Mit 26.2 geht es.
@@ -106,8 +105,7 @@ jobs:
         run: swift test
       - name: Projekt erzeugen
         run: |
-          brew install xcodegen
-          xcodegen
+          bash scripts/xcodegen.sh
       - name: Simulator auswählen
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c '
