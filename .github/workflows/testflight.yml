@@ -88,6 +88,16 @@ jobs:
           SALE=$(/usr/libexec/PlistBuddy -c 'Print PictureNestSale' "$RUNNER_TEMP/FotoSync.xcarchive/Products/Applications/FotoSync.app/Info.plist")
           test "$SALE" = "STORE_BUILD" || { echo "::error::Testphase und Einmalkauf sind in diesem Build nicht aktiv"; exit 1; }
 
+      - name: Versionsnummern richtig?
+        # Apple lehnt eine Build-Nummer ab, die es schon gibt.
+        run: |
+          APP="$RUNNER_TEMP/FotoSync.xcarchive/Products/Applications/FotoSync.app"
+          WANT="$(sed -n 's/^ *MARKETING_VERSION: *"\(.*\)".*/\1/p' project.yml | head -1) (${{ github.run_number }})"
+          for PLIST in "$APP/Info.plist" "$APP"/PlugIns/*.appex/Info.plist; do
+            GOT="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$PLIST") ($(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$PLIST"))"
+            test "$GOT" = "$WANT" || { echo "::error::$PLIST hat Version $GOT statt $WANT"; exit 1; }
+          done
+
       - name: Zu App Store Connect hochladen
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
