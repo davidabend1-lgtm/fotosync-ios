@@ -67,6 +67,9 @@ targets:
     info:
       path: App/Info.plist
       properties:
+        # Ohne diese Zeilen setzt XcodeGen fest 1.0 (1) ein, egal was oben steht.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Picture Nest
         # Zur Kontrolle in den Workflows: „STORE_BUILD“ oder leer.
         PictureNestSale: $(PICTURENEST_SALE)
@@ -159,6 +162,9 @@ targets:
     info:
       path: App/Widgets/Info.plist
       properties:
+        # Ohne diese Zeilen setzt XcodeGen fest 1.0 (1) ein, egal was oben steht.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Picture Nest
         CFBundleDevelopmentRegion: de
         CFBundleLocalizations: [de, en, fr, es, it]

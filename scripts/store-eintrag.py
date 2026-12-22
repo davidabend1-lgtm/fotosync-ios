@@ -41,9 +41,10 @@ LANGUAGES = {
 }
 FIELDS = ["name", "subtitle", "promotionalText", "description", "keywords", "whatsNew"]
 LIMITS = {"name": 30, "subtitle": 30, "promotionalText": 170, "description": 4000, "keywords": 100}
-SCREENS = ["done", "uploading", "onboarding", "settings"]
+# Ohne „settings“: dort ist im Simulator oft noch die Startseite zu sehen, also doppelt.
+SCREENS = ["done", "uploading", "onboarding"]
 # Kleinere Dateien sind leere Aufnahmen aus dem Simulator.
-MIN_SCREENSHOT_BYTES = 200_000
+MIN_SCREENSHOT_BYTES = 1_000_000
 
 PURCHASES = [
     {
@@ -251,9 +252,9 @@ def fill_version(store, app_id, texts):
 def fill_screenshots(store, localizations, images, renew):
     for locales, folder in LANGUAGES.values():
         files = [images / "store" / folder / f"{screen}.png" for screen in SCREENS]
-        files = [f for f in files if f.exists() and f.stat().st_size >= MIN_SCREENSHOT_BYTES]
-        if not files:
-            sys.exit(f"Keine Bilder für {folder} in {images}")
+        unusable = [f.name for f in files if not f.exists() or f.stat().st_size < MIN_SCREENSHOT_BYTES]
+        if unusable:
+            sys.exit(f"Leere oder fehlende Bilder für {folder}: {', '.join(unusable)}")
         for locale in locales:
             parent = localizations[locale]
             sets = store.list(f"/v1/appStoreVersionLocalizations/{parent}/appScreenshotSets")
@@ -289,13 +290,14 @@ def fill_price_and_countries(store, app_id, territories):
                        "relationships": {"appPricePoint": one("appPricePoints", point)}}])
         print("App-Preis: gratis")
     if store.call("GET", f"/v1/apps/{app_id}/appAvailabilityV2", missing_ok=True) is None:
+        # Apple verlangt alle Länder, die ausgenommenen mit available = false.
         names = {t: "${" + t + "}" for t in territories}
         store.create("appAvailabilities", {"availableInNewTerritories": True}, {
             "app": one("apps", app_id),
             "territoryAvailabilities": many("territoryAvailabilities", names.values())}, version="v2",
-            included=[{"type": "territoryAvailabilities", "id": name, "attributes": {"available": True},
+            included=[{"type": "territoryAvailabilities", "id": name, "attributes": {"available": t not in EXCLUDED_TERRITORIES},
                        "relationships": {"territory": one("territories", t)}} for t, name in names.items()])
-        print(f"Verfügbar in {len(territories)} Ländern")
+        print(f"Verfügbar in {len(set(territories) - EXCLUDED_TERRITORIES)} Ländern")
 
 
 def fill_purchases(store, app_id, territories, images):
@@ -354,11 +356,12 @@ def main():
     store = Store()
     apps = store.list(f"/v1/apps?filter[bundleId]={BUNDLE_ID}")
     app_id = next(a["id"] for a in apps if a["attributes"]["bundleId"] == BUNDLE_ID)
-    territories = sorted({t["id"] for t in store.list("/v1/territories?limit=200")} - EXCLUDED_TERRITORIES)
+    all_territories = sorted(t["id"] for t in store.list("/v1/territories?limit=200"))
+    territories = [t for t in all_territories if t not in EXCLUDED_TERRITORIES]
     steps = [
         lambda: fill_app(store, app_id, texts),
         lambda: fill_screenshots(store, fill_version(store, app_id, texts), options.bilder, options.bilder_neu),
-        lambda: fill_price_and_countries(store, app_id, territories),
+        lambda: fill_price_and_countries(store, app_id, all_territories),
         lambda: fill_purchases(store, app_id, territories, options.bilder),
     ]
     failed = False

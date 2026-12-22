@@ -31,6 +31,22 @@ jobs:
           ref: screenshots
           path: bilder
           persist-credentials: false
+      - name: Leere Bilder ersetzen
+        # Der Simulator liefert im hellen Modus manchmal leere Aufnahmen (unter 1 MB).
+        # Dann das neueste brauchbare Bild aus den Zweigen screenshots-pr-* nehmen.
+        run: |
+          BRANCHES=$(git ls-remote --heads origin 'screenshots-pr-*' | sed 's#.*refs/heads/##' | sort -t- -k3 -rn)
+          for LANG_CODE in de en fr es it; do
+            for SCREEN in done uploading onboarding; do
+              FILE="store/$LANG_CODE/$SCREEN.png"
+              for BRANCH in $BRANCHES; do
+                [ "$(stat -c %s "bilder/$FILE" 2>/dev/null || echo 0)" -ge 1000000 ] && break
+                echo "$FILE aus $BRANCH versuchen"
+                git fetch -q --depth 1 origin "$BRANCH"
+                git show "FETCH_HEAD:$FILE" > "bilder/$FILE" || true
+              done
+            done
+          done
       - name: Eintragen
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

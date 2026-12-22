@@ -39,8 +39,7 @@ jobs:
 
       - name: Projekt erzeugen
         run: |
-          brew install xcodegen
-          xcodegen
+          bash scripts/xcodegen.sh
 
       - name: App für iPhone bauen (ohne Signatur)
         run: |

@@ -31,8 +31,7 @@ jobs:
 
       - name: Projekt erzeugen
         run: |
-          brew install xcodegen
-          xcodegen
+          bash scripts/xcodegen.sh
 
       - name: Texte aus dem Code sammeln
         run: |
