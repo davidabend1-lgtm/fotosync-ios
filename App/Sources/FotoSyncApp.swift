@@ -7,6 +7,7 @@ struct FotoSyncApp: App {
 
     init() {
         BackgroundSync.register()
+        License.shared.start()
         HomeArrival.shared.start()
         Diagnostics.shared.start()
     }
@@ -42,6 +43,7 @@ struct FotoSyncApp: App {
                 // Nach einem Nachtlauf oder geänderter Fotofreigabe gleich die aktuellen Zahlen zeigen.
                 guard !SyncCoordinator.Demo.isActive else { return }
                 Task { await SyncCoordinator.shared.refreshStats() }
+                Task { await License.shared.refresh() }
                 ManualBackup.resumeIfNeeded()
                 ManualBackup.updateIdleTimer()
             default:

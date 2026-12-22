@@ -1,0 +1,212 @@
+{
+  "Zum Sichern zuerst die kostenlose Testphase starten.": {
+    "en": "Start the free trial first to back up.",
+    "fr": "Commencez d'abord l'essai gratuit pour sauvegarder.",
+    "es": "Para hacer copias, inicia primero la prueba gratuita.",
+    "it": "Per eseguire il backup avvia prima la prova gratuita."
+  },
+  "Die Testphase ist beendet. Neue Fotos werden erst wieder gesichert, wenn Picture Nest freigeschaltet ist.": {
+    "en": "The trial has ended. New photos will only be backed up again once Picture Nest is unlocked.",
+    "fr": "L'essai est terminé. Les nouvelles photos ne seront de nouveau sauvegardées qu'une fois Picture Nest débloqué.",
+    "es": "La prueba ha terminado. Las fotos nuevas solo se volverán a copiar cuando desbloquees Picture Nest.",
+    "it": "La prova è terminata. Le nuove foto verranno salvate di nuovo solo dopo aver sbloccato Picture Nest."
+  },
+  "Der Kauf konnte nicht bestätigt werden. Bitte „Käufe wiederherstellen“ antippen.": {
+    "en": "The purchase could not be verified. Please tap “Restore purchases”.",
+    "fr": "L'achat n'a pas pu être vérifié. Touchez « Restaurer les achats ».",
+    "es": "No se pudo verificar la compra. Toca «Restaurar compras».",
+    "it": "Impossibile verificare l'acquisto. Tocca «Ripristina acquisti»."
+  },
+  "Der App Store meldet einen Fehler: %@": {
+    "en": "The App Store reported an error: %@",
+    "fr": "L'App Store signale une erreur : %@",
+    "es": "El App Store ha devuelto un error: %@",
+    "it": "L'App Store segnala un errore: %@"
+  },
+  "Zu deinem Apple-Konto wurde kein Kauf gefunden.": {
+    "en": "No purchase was found for your Apple Account.",
+    "fr": "Aucun achat trouvé pour votre compte Apple.",
+    "es": "No se ha encontrado ninguna compra en tu cuenta de Apple.",
+    "it": "Nessun acquisto trovato per il tuo account Apple."
+  },
+  "Der App Store ist gerade nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.": {
+    "en": "The App Store can't be reached right now. Check your internet connection and try again.",
+    "fr": "L'App Store est injoignable pour le moment. Vérifiez la connexion Internet et réessayez.",
+    "es": "No se puede acceder al App Store en este momento. Comprueba la conexión a Internet e inténtalo de nuevo.",
+    "it": "L'App Store non è raggiungibile al momento. Controlla la connessione a Internet e riprova."
+  },
+  "Testphase endet morgen": {
+    "en": "Trial ends tomorrow",
+    "fr": "L'essai se termine demain",
+    "es": "La prueba termina mañana",
+    "it": "La prova termina domani"
+  },
+  "Danach sichert Picture Nest keine neuen Fotos mehr. Mit dem Einmalkauf geht es ohne Unterbrechung weiter.": {
+    "en": "After that, Picture Nest stops backing up new photos. The one-time purchase keeps it going without interruption.",
+    "fr": "Ensuite, Picture Nest ne sauvegardera plus les nouvelles photos. L'achat unique permet de continuer sans interruption.",
+    "es": "Después, Picture Nest dejará de copiar fotos nuevas. Con la compra única sigue sin interrupción.",
+    "it": "Dopo, Picture Nest non salverà più le nuove foto. Con l'acquisto unico prosegue senza interruzioni."
+  },
+  "Testphase beendet": {
+    "en": "Trial ended",
+    "fr": "Essai terminé",
+    "es": "Prueba terminada",
+    "it": "Prova terminata"
+  },
+  "Neue Fotos werden nicht mehr gesichert. Zum Weitersichern Picture Nest öffnen und einmalig freischalten.": {
+    "en": "New photos are no longer backed up. To continue, open Picture Nest and unlock it once.",
+    "fr": "Les nouvelles photos ne sont plus sauvegardées. Pour continuer, ouvrez Picture Nest et débloquez-le une fois pour toutes.",
+    "es": "Las fotos nuevas ya no se copian. Para continuar, abre Picture Nest y desbloquéalo con un pago único.",
+    "it": "Le nuove foto non vengono più salvate. Per continuare apri Picture Nest e sbloccalo una volta sola."
+  },
+  "7 Tage kostenlos testen": {
+    "en": "Try free for 7 days",
+    "fr": "Essayer gratuitement 7 jours",
+    "es": "Probar gratis 7 días",
+    "it": "Prova gratis per 7 giorni"
+  },
+  "Starte die Testphase, damit Picture Nest deine Fotos sichert.": {
+    "en": "Start the trial so Picture Nest can back up your photos.",
+    "fr": "Commencez l'essai pour que Picture Nest sauvegarde vos photos.",
+    "es": "Inicia la prueba para que Picture Nest copie tus fotos.",
+    "it": "Avvia la prova perché Picture Nest salvi le tue foto."
+  },
+  "Testphase ansehen": {
+    "en": "View trial",
+    "fr": "Voir l'essai",
+    "es": "Ver la prueba",
+    "it": "Vedi la prova"
+  },
+  "Danach einmalig freischalten, kein Abo.": {
+    "en": "Then unlock it once, no subscription.",
+    "fr": "Ensuite, déblocage unique, sans abonnement.",
+    "es": "Después, desbloqueo único, sin suscripción.",
+    "it": "Poi sblocco unico, senza abbonamento."
+  },
+  "Freischalten": {
+    "en": "Unlock",
+    "fr": "Débloquer",
+    "es": "Desbloquear",
+    "it": "Sblocca"
+  },
+  "Neue Fotos werden nicht mehr gesichert. Deine Fotos auf dem NAS bleiben, und du kannst sie weiter wiederherstellen.": {
+    "en": "New photos are no longer backed up. Your photos on the NAS stay there and you can still restore them.",
+    "fr": "Les nouvelles photos ne sont plus sauvegardées. Vos photos restent sur le NAS et vous pouvez toujours les restaurer.",
+    "es": "Las fotos nuevas ya no se copian. Tus fotos siguen en el NAS y puedes seguir restaurándolas.",
+    "it": "Le nuove foto non vengono più salvate. Le tue foto restano sul NAS e puoi sempre ripristinarle."
+  },
+  "Einmalig freischalten": {
+    "en": "Unlock once",
+    "fr": "Débloquer une fois pour toutes",
+    "es": "Desbloquear con pago único",
+    "it": "Sblocca una volta sola"
+  },
+  "Testphase: noch 1 Tag": {
+    "en": "Trial: 1 day left",
+    "fr": "Essai : encore 1 jour",
+    "es": "Prueba: queda 1 día",
+    "it": "Prova: ancora 1 giorno"
+  },
+  "Testphase: noch %lld Tage": {
+    "en": "Trial: %lld days left",
+    "fr": "Essai : encore %lld jours",
+    "es": "Prueba: quedan %lld días",
+    "it": "Prova: ancora %lld giorni"
+  },
+  "Vollversion": {
+    "en": "Full version",
+    "fr": "Version complète",
+    "es": "Versión completa",
+    "it": "Versione completa"
+  },
+  "Nicht gestartet": {
+    "en": "Not started",
+    "fr": "Non commencé",
+    "es": "No iniciada",
+    "it": "Non avviata"
+  },
+  "Freigeschaltet": {
+    "en": "Unlocked",
+    "fr": "Débloqué",
+    "es": "Desbloqueada",
+    "it": "Sbloccata"
+  },
+  "Danke! Picture Nest sichert deine Fotos ohne zeitliche Grenze.": {
+    "en": "Thank you! Picture Nest backs up your photos with no time limit.",
+    "fr": "Merci ! Picture Nest sauvegarde vos photos sans limite de durée.",
+    "es": "¡Gracias! Picture Nest copia tus fotos sin límite de tiempo.",
+    "it": "Grazie! Picture Nest salva le tue foto senza limiti di tempo."
+  },
+  "7 Tage lang ist alles ohne Einschränkung nutzbar.": {
+    "en": "For 7 days, everything works without restrictions.",
+    "fr": "Pendant 7 jours, tout est utilisable sans restriction.",
+    "es": "Durante 7 días puedes usarlo todo sin restricciones.",
+    "it": "Per 7 giorni puoi usare tutto senza limitazioni."
+  },
+  "Neue Fotos, Videos, Ordner und Kontakte werden nicht mehr gesichert, auch nicht nachts.": {
+    "en": "New photos, videos, folders and contacts are no longer backed up, not even overnight.",
+    "fr": "Les nouvelles photos, vidéos, dossiers et contacts ne sont plus sauvegardés, même la nuit.",
+    "es": "Las fotos, vídeos, carpetas y contactos nuevos ya no se copian, tampoco por la noche.",
+    "it": "Nuove foto, video, cartelle e contatti non vengono più salvati, nemmeno di notte."
+  },
+  "Danach werden neue Fotos, Videos, Ordner und Kontakte nicht mehr gesichert, auch nicht nachts.": {
+    "en": "After that, new photos, videos, folders and contacts are no longer backed up, not even overnight.",
+    "fr": "Ensuite, les nouvelles photos, vidéos, dossiers et contacts ne sont plus sauvegardés, même la nuit.",
+    "es": "Después, las fotos, vídeos, carpetas y contactos nuevos ya no se copian, tampoco por la noche.",
+    "it": "Dopo, nuove foto, video, cartelle e contatti non vengono più salvati, nemmeno di notte."
+  },
+  "Gesicherte Fotos bleiben auf deinem NAS. Wiederherstellen geht immer, auch ohne Kauf.": {
+    "en": "Backed-up photos stay on your NAS. You can always restore them, even without a purchase.",
+    "fr": "Les photos sauvegardées restent sur votre NAS. La restauration est toujours possible, même sans achat.",
+    "es": "Las fotos copiadas siguen en tu NAS. Siempre puedes restaurarlas, incluso sin comprar.",
+    "it": "Le foto salvate restano sul tuo NAS. Il ripristino è sempre possibile, anche senza acquisto."
+  },
+  "Freischalten kostet einmalig %@. Kein Abo, es wird nichts automatisch abgebucht.": {
+    "en": "Unlocking costs %@ once. No subscription, nothing is charged automatically.",
+    "fr": "Le déblocage coûte %@, une seule fois. Sans abonnement, rien n'est débité automatiquement.",
+    "es": "Desbloquear cuesta %@ una sola vez. Sin suscripción, no se cobra nada automáticamente.",
+    "it": "Lo sblocco costa %@ una sola volta. Nessun abbonamento, nessun addebito automatico."
+  },
+  "Freischalten ist ein Einmalkauf. Kein Abo, es wird nichts automatisch abgebucht.": {
+    "en": "Unlocking is a one-time purchase. No subscription, nothing is charged automatically.",
+    "fr": "Le déblocage est un achat unique. Sans abonnement, rien n'est débité automatiquement.",
+    "es": "El desbloqueo es una compra única. Sin suscripción, no se cobra nada automáticamente.",
+    "it": "Lo sblocco è un acquisto unico. Nessun abbonamento, nessun addebito automatico."
+  },
+  "Einmalig freischalten für %@": {
+    "en": "Unlock once for %@",
+    "fr": "Débloquer une fois pour %@",
+    "es": "Desbloquear con pago único de %@",
+    "it": "Sblocca una volta sola per %@"
+  },
+  "Käufe wiederherstellen": {
+    "en": "Restore purchases",
+    "fr": "Restaurer les achats",
+    "es": "Restaurar compras",
+    "it": "Ripristina acquisti"
+  },
+  "Der Kauf wartet noch auf eine Zustimmung, z. B. in der Familie. Danach schaltet sich Picture Nest von selbst frei.": {
+    "en": "The purchase is waiting for approval, e.g. from your family. Picture Nest will then unlock by itself.",
+    "fr": "L'achat attend une autorisation, par exemple de la famille. Picture Nest se débloquera ensuite automatiquement.",
+    "es": "La compra está pendiente de aprobación, p. ej. de la familia. Después, Picture Nest se desbloqueará solo.",
+    "it": "L'acquisto è in attesa di approvazione, ad es. della famiglia. Poi Picture Nest si sbloccherà da solo."
+  },
+  "Picture Nest ist freigeschaltet. Danke!": {
+    "en": "Picture Nest is unlocked. Thank you!",
+    "fr": "Picture Nest est débloqué. Merci !",
+    "es": "Picture Nest está desbloqueado. ¡Gracias!",
+    "it": "Picture Nest è sbloccato. Grazie!"
+  },
+  "Testphase gestartet: 7 Tage kostenlos.": {
+    "en": "Trial started: 7 days free.",
+    "fr": "Essai commencé : 7 jours gratuits.",
+    "es": "Prueba iniciada: 7 días gratis.",
+    "it": "Prova avviata: 7 giorni gratis."
+  },
+  "Schliessen": {
+    "en": "Close",
+    "fr": "Fermer",
+    "es": "Cerrar",
+    "it": "Chiudi"
+  }
+}
