@@ -14,8 +14,10 @@ today = datetime.datetime.now().replace(hour=15, minute=12, second=0, microsecon
 # Fortschritt der Sicherung ist einige Sekunden lang zu sehen.
 noise = Image.effect_noise((3024, 4032), 14).convert("L")
 number = 4200
-for round_ in range(3):
+for round_ in range(2):
     for i, name in enumerate(motifs):
+        if number == 4220:
+            break  # reicht für eine Sicherung von gut einer halben Minute
         source = Image.open(os.path.join(here, "Photos", name)).convert("RGB")
         zoom = 1 - 0.14 * round_
         w, h = source.size

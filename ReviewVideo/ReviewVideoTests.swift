@@ -73,7 +73,7 @@ final class ReviewVideoTests: XCTestCase {
         pause(4)
         dump("purchase-sheet", springboard)
         confirmPurchase()
-        XCTAssertTrue(trial.waitForNonExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["Back up now"].waitForExistence(timeout: 30))
         mark("home")
         pause(3)
         let backUp = app.buttons["Back up now"]
@@ -81,29 +81,31 @@ final class ReviewVideoTests: XCTestCase {
         tap(backUp, "back-up-now")
         mark("backup-running")
         XCTAssertTrue(backUp.waitForNonExistence(timeout: 15))
-        XCTAssertTrue(backUp.waitForExistence(timeout: 240))
+        waitForBackup(backUp)
         mark("backup-done")
-        pause(3)
+        pause(2)
+        scrollToTop()
+        mark("backup-done-top")
+        pause(4)
         dump("backup-done")
 
-        // 4. Die Fotos auf dem NAS, gesehen mit der Dateien-App von iOS
+        // 4. Dateien-App: der Weg zum NAS. Weiter geht es im Simulator nicht, er bleibt bei
+        // „Connecting…“ stehen, ohne den Server je anzusprechen. Darum danach dieselben Ordner
+        // in Picture Nest unter „Wiederherstellen“, gelesen vom NAS.
         showInFiles()
-
-        // 5. Zurück in Picture Nest
         app.activate()
         mark("back-in-app")
-        pause(5)
+        pause(2)
+        showInRestore()
 
-        // Dieselben Fotos in „Wiederherstellen“, gelesen vom NAS
-        let restore = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Restore'")).firstMatch
-        if restore.exists {
-            scrollTo(restore)
-            tap(restore, "restore")
-            pause(8)
-            mark("restore-open")
-            dump("restore")
-            pause(2)
+        // 5. Zurück auf der Startseite
+        for _ in 0..<3 {
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            pause(1.5)
         }
+        scrollToTop()
+        mark("home-again")
+        pause(5)
         mark("end")
     }
 
@@ -116,22 +118,26 @@ final class ReviewVideoTests: XCTestCase {
         tap(allow, "allow-photos")
     }
 
-    /// Bestätigt das Kaufblatt des nachgebauten App Stores.
+    /// Bestätigt das Kaufblatt des nachgebauten App Stores („Purchase“) und die Meldung danach („OK“).
     private func confirmPurchase() {
-        for _ in 0..<4 {
-            for host in [springboard, app] {
-                for title in ["Get", "Purchase", "Buy", "Confirm", "OK"] {
-                    let button = host.buttons[title]
-                    if button.exists && button.isHittable {
-                        tap(button, "purchase-\(title.lowercased())")
-                        pause(3)
-                        break
-                    }
-                }
-            }
-            if app.buttons["Back up now"].exists && !app.buttons["Try free for 7 days"].exists { return }
+        for title in ["Purchase", "OK"] {
+            let button = springboard.buttons[title]
+            XCTAssertTrue(button.waitForExistence(timeout: 40), title)
+            pause(2)
+            tap(button, "purchase-\(title.lowercased())")
             pause(1)
         }
+    }
+
+    private func waitForBackup(_ backUp: XCUIElement) {
+        let keepEncryption = app.buttons["Secure (keep encryption)"]
+        let end = Date().addingTimeInterval(300)
+        while Date() < end {
+            if keepEncryption.exists { tap(keepEncryption, "keep-encryption-running") }
+            if backUp.exists { return }
+            pause(1)
+        }
+        XCTFail("Sicherung nicht fertig")
     }
 
     private func dismissSavePassword() {
@@ -150,65 +156,48 @@ final class ReviewVideoTests: XCTestCase {
         dump("no-password-sheet", springboard)
     }
 
-    /// Verbindet die Dateien-App mit dem NAS und öffnet den Ordner mit den gesicherten Fotos.
-    /// Klappt etwas nicht, läuft die Aufnahme weiter: die Abzüge zeigen, wo es hing.
     private func showInFiles() {
-        continueAfterFailure = true
-        defer { continueAfterFailure = false }
         let files = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
         files.launchArguments = ["-AppleLanguages", "(en)"]
         files.launch()
         mark("files")
-        pause(4)
-        dump("files", files)
+        pause(2)
         // Zweimal: Aus einem geöffneten Ordner zurück zur Übersicht mit den Speicherorten.
         for _ in 0..<2 { tapIfThere(files.tabBars.buttons["Browse"], "files-browse"); pause(1.5) }
-        dump("files-browse", files)
-        for name in ["More", "OverflowBarButtonItem", "Menu", "More options"] {
-            if tapIfThere(files.buttons[name].firstMatch, "files-more") { break }
-        }
-        pause(2)
-        dump("files-more", files)
-        guard tapIfThere(files.buttons["Connect to Server"], "files-connect") else { return }
-        pause(2)
-        dump("files-connect", files)
-        let server = files.textFields.firstMatch
-        guard tapIfThere(server, "files-server") else { return }
-        server.typeText("smb://fritz.nas")
-        pause(1)
-        tapIfThere(files.buttons["Connect"].firstMatch, "files-connect-now")
-        pause(4)
-        dump("files-login", files)
-        for label in ["Registered User"] {
-            for element in [files.buttons[label], files.cells[label], files.staticTexts[label]] {
-                if tapIfThere(element.firstMatch, "files-registered") { break }
-            }
-        }
-        pause(1)
-        if tapIfThere(files.textFields.firstMatch, "files-user") {
-            files.textFields.firstMatch.typeText("anna")
-        }
-        if tapIfThere(files.secureTextFields.firstMatch, "files-password") {
-            files.secureTextFields.firstMatch.typeText(ProcessInfo.processInfo.environment["REVIEW_PASSWORD"] ?? "")
-        }
-        dump("files-credentials", files)
-        for name in ["Next", "Connect"] where tapIfThere(files.buttons[name].firstMatch, "files-next") { break }
-        pause(5)
-        mark("files-connected")
-        dump("files-connected", files)
-        tapIfThere(files.buttons["Done"].firstMatch, "files-done")
-        pause(2)
-        for folder in ["FRITZ.NAS", "Fotos", "Anna", "2026", "Dec2026"] {
-            for element in [files.cells.matching(NSPredicate(format: "label BEGINSWITH %@ OR identifier BEGINSWITH %@", folder, folder)).firstMatch,
-                            files.staticTexts[folder].firstMatch] {
-                if tapIfThere(element, "files-folder-\(folder)") { break }
-            }
+        tapIfThere(files.buttons["More"].firstMatch, "files-more")
+        pause(1.5)
+        tapIfThere(files.buttons["Connect to Server"], "files-connect")
+        let server = files.textFields["ServerAddressTextField"]
+        if server.waitForExistence(timeout: 20) {
+            pause(1)
+            files.typeText("smb://fritz.nas")
+            mark("files-typed")
             pause(3)
-            dump("files-\(folder)", files)
         }
-        pause(6)
-        mark("files-photos")
-        dump("files-photos", files)
+        mark("files-end")
+    }
+
+    private func showInRestore() {
+        let restore = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Restore'")).firstMatch
+        scrollTo(restore)
+        tap(restore, "restore")
+        let year = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '2026'")).firstMatch
+        XCTAssertTrue(year.waitForExistence(timeout: 40))
+        pause(2)
+        tap(year, "restore-year")
+        let month = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Dec2026'")).firstMatch
+        XCTAssertTrue(month.waitForExistence(timeout: 40))
+        pause(2)
+        tap(month, "restore-month")
+        pause(20)
+        mark("restore-open")
+        dump("restore")
+        pause(3)
+    }
+
+    private func scrollToTop() {
+        for _ in 0..<3 { app.swipeDown() }
+        pause(1)
     }
 
     @discardableResult

@@ -55,7 +55,7 @@ sleep 3
 nc -z fritz.nas 445 || { echo "::error::Samba läuft nicht"; sudo sh -c "cat '$BASE'/log/*"; exit 1; }
 
 # Tempo wie im WLAN an einer FRITZ!Box, sonst wäre die Sicherung in einer Sekunde fertig.
-sudo dnctl pipe 1 config bw 20Mbit/s delay 2 queue 100
+sudo dnctl pipe 1 config bw 60Mbit/s delay 2 queue 100
 (cat /etc/pf.conf; echo 'dummynet-anchor "review"'; echo 'anchor "review"') | sudo pfctl -q -f -
 echo 'dummynet out quick on lo0 proto tcp from any to any port 445 pipe 1' | sudo pfctl -q -a review -f -
 sudo pfctl -q -E || true
