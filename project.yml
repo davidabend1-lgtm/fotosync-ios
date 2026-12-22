@@ -111,6 +111,23 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: ch.davidabend.fotonest.tests
         GENERATE_INFOPLIST_FILE: YES
 
+  # Spielt das Drehbuch fürs Prüfvideo im Simulator durch (nur review-video.yml).
+  ReviewVideo:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ReviewVideo
+        includes: ["*.swift"]
+      - path: App/Tests/PictureNest.storekit
+        buildPhase: resources
+    dependencies:
+      - target: FotoSync
+      - sdk: StoreKitTest.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.davidabend.fotonest.reviewvideo
+        GENERATE_INFOPLIST_FILE: YES
+
   # Erweiterung für den Knopf im Kontrollzentrum und das Widget. Liest nur den Stand der
   # Sicherung (Zahlen, keine Fotos oder Namen) aus der gemeinsamen App Group.
   PictureNestWidgets:
@@ -161,3 +178,11 @@ schemes:
       targets: [FotoSyncTests]
     archive:
       config: Release
+  ReviewVideo:
+    build:
+      targets:
+        FotoSync: all
+        ReviewVideo: [test]
+    test:
+      config: Debug
+      targets: [ReviewVideo]

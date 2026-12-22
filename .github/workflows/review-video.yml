@@ -1,0 +1,69 @@
+name: Prüfvideo (Simulation)
+
+# Spielt das Drehbuch aus docs/app-pruefung.md in der echten App im iPhone-Simulator durch und
+# nimmt es auf. Ergebnis: Zweig „review-video“ und Artefakt „review-video“.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "ReviewVideo/**"
+      - ".github/workflows/review-video.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-video-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  record:
+    runs-on: macos-26-intel
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Kein GitHub-Schlüssel im Arbeitsordner, während fremder Code gebaut wird.
+          persist-credentials: false
+      - name: Neuestes Xcode wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+      - name: Cache-Schlüssel bestimmen
+        id: samba
+        # Derselbe Cache wie in smb-integration.yml.
+        run: |
+          LIBS=$(brew list --versions gnutls krb5 | tr -s ' \n' '--')
+          echo "key=samba-${{ runner.os }}-${{ runner.arch }}-$LIBS${{ hashFiles('IntegrationTests/build-samba.sh') }}" >> "$GITHUB_OUTPUT"
+      - name: Gebautes Samba aus dem Cache holen
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/fotonest-samba
+          key: ${{ steps.samba.outputs.key }}
+      - name: Samba bauen, falls nicht im Cache
+        timeout-minutes: 60
+        run: IntegrationTests/build-samba.sh "$HOME/fotonest-samba"
+      - name: Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen
+      - name: Drehbuch aufnehmen
+        run: ReviewVideo/record.sh review-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-video
+          path: review-output
+      - name: Aufnahme im Zweig "review-video" ablegen
+        if: always() && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+        run: |
+          cd review-output
+          git init -q -b review-video
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Prüfvideo ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review-video

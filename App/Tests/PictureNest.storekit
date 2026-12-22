@@ -13,6 +13,11 @@
           "description" : "7 Tage alles kostenlos testen",
           "displayName" : "7-Tage-Testphase",
           "locale" : "de"
+        },
+        {
+          "description" : "Try everything free for 7 days",
+          "displayName" : "7-day Trial",
+          "locale" : "en_US"
         }
       ],
       "productID" : "ch.davidabend.fotonest.trial7days",
@@ -28,6 +33,11 @@
           "description" : "Einmalig freischalten, kein Abo",
           "displayName" : "Vollversion",
           "locale" : "de"
+        },
+        {
+          "description" : "One-time unlock, no subscription",
+          "displayName" : "Full Version",
+          "locale" : "en_US"
         }
       ],
       "productID" : "ch.davidabend.fotonest.fullversion",
