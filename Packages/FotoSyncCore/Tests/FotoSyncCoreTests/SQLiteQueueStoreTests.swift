@@ -223,5 +223,24 @@ final class SQLiteQueueStoreTests: XCTestCase {
         let done = try await store.doneOriginalPhotoIDs()
         XCTAssertEqual(done, ["a/L0/001", "b/L0/001", "d/L0/001"])
     }
+
+    func testRequeueOnlyTouchesDoneAndSkipped() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        _ = try await store.insertIfMissing([entry(0, state: .done), entry(1, state: .skipped),
+                                             entry(2, state: .failed(retryAfter: .distantFuture)), entry(3, state: .done)])
+        let skipped = try await store.skippedIdentifiers()
+        XCTAssertEqual(skipped, [entry(1).asset.id])
+        let changed = try await store.requeue([entry(0), entry(1), entry(2)].map(\.asset.id) + ["fehlt"])
+        XCTAssertEqual(changed, 2)
+        var stats = try await store.stats()
+        XCTAssertEqual(stats.pending, 2)
+        XCTAssertEqual(stats.failed, 1)
+        XCTAssertEqual(stats.done, 1)
+        let all = try await store.requeueAllDone()
+        XCTAssertEqual(all, 1)
+        stats = try await store.stats()
+        XCTAssertEqual(stats.done, 0)
+        XCTAssertEqual(stats.pending, 3)
+    }
 }
 #endif

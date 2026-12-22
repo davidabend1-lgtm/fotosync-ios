@@ -166,7 +166,7 @@ public actor DeletionVerifier {
                        fingerprint: Fingerprint?) async throws -> (Outcome, Int64) {
         var size = file.size
         var expected: String?
-        let isOriginal = file.asset.kind == .photo(variant: .original)
+        let isOriginal = file.asset.kind == .photo(variant: .original) || file.asset.kind == .photo(variant: .raw)
         // Gespeicherte Prüfsumme nur für Originale: sie ändern sich nie. Bearbeitungen
         // können neuer sein als die gesicherte Fassung, darum dort frisch berechnen.
         if isOriginal, let fingerprint, size == nil || size == fingerprint.size {

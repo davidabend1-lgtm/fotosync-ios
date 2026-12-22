@@ -212,6 +212,11 @@ final class SpaceSaverModel {
 
     private func quickDelete() async {
         let sync = SyncCoordinator.shared
+        // Nach einem NAS-Wechsel sagt die eigene Liste nichts über das neue NAS aus.
+        guard !BackupTarget.isUnresolved(SyncSettings.load()) else {
+            step = .failed(String(localized: "Die NAS-Adresse wurde geändert. Bitte zuerst auf der Startseite angeben, ob es ein anderes NAS ist."))
+            return
+        }
         guard !sync.isRunning else {
             step = .failed(String(localized: "Es läuft gerade eine Sicherung. Bitte warten, bis sie fertig ist."))
             return
@@ -229,6 +234,13 @@ final class SpaceSaverModel {
                     result.notBackedUp.append(candidate.id)
                 }
             }
+            // Bearbeitete Fotos, die seit der letzten Sicherung geändert wurden: die neue Fassung
+            // liegt noch nicht auf dem NAS, also behalten.
+            let edited = Set(candidates.filter { $0.files.contains { $0.asset.kind == .photo(variant: .edit) } }.map(\.id))
+            let backedUpAt = PhotoLibrary.lastScan() ?? sync.lastSuccess ?? .distantPast
+            let current = Set(Self.unchanged(result.safeIDs.filter(edited.contains), since: backedUpAt))
+            result.notBackedUp += result.safeIDs.filter { edited.contains($0) && !current.contains($0) }
+            result.safeIDs.removeAll { edited.contains($0) && !current.contains($0) }
             report = result
             guard !result.safeIDs.isEmpty else {
                 step = .failed(String(localized: "Keines der ausgewählten Fotos wurde von Picture Nest gesichert. Es wurde nichts gelöscht."))
@@ -603,6 +615,11 @@ struct SpaceSaverView: View {
                         .font(.footnote)
                 }
                 .buttonStyle(.borderless)
+                if !SyncSettings.load().includeLiveVideos || !SyncSettings.load().includeEdits {
+                    Label("Live-Photo-Videos oder bearbeitete Fassungen werden laut deinen Einstellungen nicht gesichert. Sie gehen beim Löschen verloren.",
+                          systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(Theme.warning)
+                }
                 if showInfo {
                 Text(model.action == .delete
                      ? LocalizedStringKey("Gelöscht wird nur, was vollständig auf dem NAS liegt (Datei vorhanden, gleiche Grösse). Alles andere bleibt auf dem iPhone. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.")
