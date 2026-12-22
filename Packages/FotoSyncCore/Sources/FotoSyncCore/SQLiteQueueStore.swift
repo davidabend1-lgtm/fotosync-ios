@@ -204,6 +204,58 @@ public actor SQLiteQueueStore: QueueStore {
         return ids
     }
 
+    /// Dauerhaft übersprungene Einträge (Foto war gelöscht, nicht freigegeben oder ausgeblendet).
+    /// Ist das Foto wieder da, nimmt der nächste Lauf es mit `requeue` erneut auf.
+    public func skippedIdentifiers() throws -> Set<String> {
+        let stmt = try prepare("SELECT id FROM entries WHERE state = 4")
+        defer { sqlite3_finalize(stmt) }
+        var ids = Set<String>()
+        while true {
+            let rc = sqlite3_step(stmt)
+            if rc == SQLITE_DONE { break }
+            guard rc == SQLITE_ROW else { throw error(rc) }
+            if let c = sqlite3_column_text(stmt, 0) { ids.insert(String(cString: c)) }
+        }
+        return ids
+    }
+
+    /// Setzt gesicherte oder übersprungene Einträge wieder auf offen, z. B. wenn ein Foto
+    /// erneut bearbeitet wurde. Liegt die Datei unverändert auf dem NAS, wird sie nicht noch
+    /// einmal übertragen. Gibt die Zahl der geänderten Einträge zurück.
+    @discardableResult
+    public func requeue(_ ids: [String]) async throws -> Int {
+        guard !ids.isEmpty else { return 0 }
+        let stmt = try prepare("""
+            UPDATE entries SET state = 0, attempts = 0, retry_after = NULL, last_error = NULL
+            WHERE id = ? AND state IN (2, 4)
+            """)
+        defer { sqlite3_finalize(stmt) }
+        var changed = 0
+        try Self.exec(db, "BEGIN IMMEDIATE")
+        do {
+            for id in ids {
+                sqlite3_reset(stmt)
+                sqlite3_bind_text(stmt, 1, id, -1, Self.transient)
+                try step(stmt)
+                changed += Int(sqlite3_changes(db))
+            }
+            try Self.exec(db, "COMMIT")
+        } catch {
+            try? Self.exec(db, "ROLLBACK")
+            throw error
+        }
+        return changed
+    }
+
+    /// Setzt alles Gesicherte wieder auf offen, z. B. nach dem Wechsel auf ein anderes NAS.
+    @discardableResult
+    public func requeueAllDone() async throws -> Int {
+        try Self.exec(db, """
+            UPDATE entries SET state = 0, attempts = 0, retry_after = NULL, last_error = NULL WHERE state = 2
+            """)
+        return Int(sqlite3_changes(db))
+    }
+
     public func recordFingerprint(_ fingerprint: Fingerprint) async throws {
         let stmt = try prepare("INSERT OR REPLACE INTO fingerprints (id, size, sha256) VALUES (?, ?, ?)")
         defer { sqlite3_finalize(stmt) }
@@ -287,32 +339,6 @@ public actor SQLiteQueueStore: QueueStore {
                 remotePath: String(cString: p), fingerprint: print))
         }
         return result
-    }
-
-    /// Stellt gesicherte Einträge, deren Datei auf dem NAS fehlt, wieder in die Warteschlange.
-    /// Andere Zustände bleiben unverändert. Gibt die Zahl der geänderten Einträge zurück.
-    public func requeueDone(_ ids: [String]) throws -> Int {
-        guard !ids.isEmpty else { return 0 }
-        try Self.exec(db, "BEGIN IMMEDIATE")
-        do {
-            let stmt = try prepare("""
-                UPDATE entries SET state = \(StateCode.pending.rawValue), retry_after = NULL, attempts = 0, last_error = NULL
-                WHERE id = ? AND state = \(StateCode.done.rawValue)
-                """)
-            defer { sqlite3_finalize(stmt) }
-            var changed = 0
-            for id in ids {
-                sqlite3_reset(stmt)
-                sqlite3_bind_text(stmt, 1, id, -1, Self.transient)
-                try step(stmt)
-                changed += Int(sqlite3_changes(db))
-            }
-            try Self.exec(db, "COMMIT")
-            return changed
-        } catch {
-            try? Self.exec(db, "ROLLBACK")
-            throw error
-        }
     }
 
     /// Gesicherte Einträge in einem NAS-Ordner: Dateiname → ID (für „Wiederherstellen“,

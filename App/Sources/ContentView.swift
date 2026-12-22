@@ -104,6 +104,7 @@ struct ContentView: View {
             }
             .navigationTitle("Picture Nest")
             .navigationDestination(isPresented: $showControl) { BackupControlView() }
+            .modifier(NASChangePrompt(revision: transferRevision))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
@@ -765,7 +766,9 @@ private struct NightlyCard: View {
                 InfoRow(symbol: settings.onlyWhileCharging ? "bolt.fill" : "bolt.slash.fill",
                         tint: .green,
                         title: settings.onlyWhileCharging ? String(localized: "Nur beim Laden") : String(localized: "Auch ohne Ladegerät"),
-                        detail: String(localized: "Und nur im WLAN zu Hause."))
+                        detail: settings.syncAway
+                            ? String(localized: "Im WLAN zu Hause und unterwegs per VPN.")
+                            : String(localized: "Und nur im WLAN zu Hause."))
                 InfoRow(symbol: "externaldrive.fill.badge.wifi", tint: Theme.accent,
                         title: settings.host,
                         detail: ([settings.share, settings.rootFolder, settings.ownerName]

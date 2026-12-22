@@ -43,13 +43,24 @@ public enum RestoreCatalog {
     public static func items(from files: [String: Int64], timeZone: TimeZone = .current) -> [RestoreItem] {
         var images: [String: String] = [:]   // Stamm → Datei
         var videos: [String: String] = [:]
-        for name in files.keys where !name.hasPrefix(".") && !name.hasSuffix(".partial") {
+        var raws: [(stem: String, file: String)] = []
+        for name in files.keys.sorted() where !name.hasPrefix(".") && !name.hasSuffix(".partial") {
             let (stem, ext) = RemotePathBuilder.splitExtension(name)
             let e = ext.lowercased()
-            if imageExtensions.contains(e) { images[stem] = name }
+            if e == "dng" { raws.append((stem, name)) }
+            else if imageExtensions.contains(e) { images[stem] = name }
             else if videoExtensions.contains(e) { videos[stem] = name }
         }
         var result: [RestoreItem] = []
+        for raw in raws {
+            if images[raw.stem] == nil {
+                images[raw.stem] = raw.file
+            } else {
+                // RAW+JPEG: beide liegen unter demselben Namen, die RAW-Datei ist ein eigener Eintrag.
+                result.append(make(stem: raw.stem, main: raw.file, paired: nil, kind: .photo,
+                                   files: files, timeZone: timeZone))
+            }
+        }
         for (stem, image) in images {
             let video = videos.removeValue(forKey: stem)
             result.append(make(stem: stem, main: image, paired: video, kind: video == nil ? .photo : .livePhoto,

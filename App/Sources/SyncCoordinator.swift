@@ -230,7 +230,13 @@ final class SyncCoordinator {
 
             // Durchsuchen der Mediathek kann bei großen Beständen dauern: nicht auf dem Haupt-Thread.
             let photos = self.photos
-            let known = try await store.allIdentifiers()
+            BackupTarget.adoptIfUnknown(settings)
+            // Übersprungene Fotos (waren gelöscht oder nicht freigegeben) gelten nicht als bekannt:
+            // sind sie wieder da, findet die Durchsuchung sie und sie werden erneut versucht.
+            let skipped = try await store.skippedIdentifiers().filter {
+                !$0.hasPrefix(AssetDescriptor.filePrefix) && !$0.hasPrefix(AssetDescriptor.contactsPrefix)
+            }
+            let known = try await store.allIdentifiers().subtracting(skipped)
             let variants = settings.photoVariants
             let range = settings.photoRange
             let filter = settings.photoFilter
@@ -256,6 +262,7 @@ final class SyncCoordinator {
             let copies = ShrunkCopies.load()
             let photoAssets = copies.isEmpty ? scan.assets : scan.assets.filter { !copies.contains($0.baseID) }
             try await engine.enqueue(photoAssets + extraAssets)
+            try await store.requeue(scan.reedited + photoAssets.map(\.id).filter(skipped.contains))
             photos.commit(scan)
             folderProblems = problems
 
@@ -301,12 +308,13 @@ final class SyncCoordinator {
 
             // "Vollständig gesichert", wenn nichts mehr offen ist. Einzelne Fehler-Dateien
             // werden weiter versucht, halten die Erfolgsmeldung aber nicht auf.
-            if !summary.stoppedEarly && stats.pending == 0 && stats.uploading == 0 {
+            // Schlägt fast alles fehl (z. B. keine Schreibrechte), ist das kein Erfolg.
+            if !summary.stoppedEarly && !summary.mostlyFailed && stats.pending == 0 && stats.uploading == 0 {
                 lastSuccess = Date()
                 UserDefaults.standard.set(lastSuccess, forKey: "lastSuccess")
             }
             // Das NAS war erreichbar und es wurde gearbeitet: Erinnerung nach hinten schieben.
-            scheduleReminder(days: settings.effectiveReminderDays)
+            if !summary.mostlyFailed { scheduleReminder(days: settings.effectiveReminderDays) }
 
             var parts = [String(localized: "\(summary.uploaded) gesichert")]
             if summary.skippedAlreadyOnNAS > 0 { parts.append(String(localized: "\(summary.skippedAlreadyOnNAS) schon vorhanden")) }
@@ -320,7 +328,7 @@ final class SyncCoordinator {
                 }
             }
             lastMessage = "\(trigger.title): " + parts.joined(separator: ", ")
-            lastRunFailed = false
+            lastRunFailed = summary.mostlyFailed
             Diagnostics.shared.note("Sicherung beendet: \(summary.uploaded) gesichert, \(summary.failed) Fehler")
             return true
         } catch SyncError.remoteUnavailable {

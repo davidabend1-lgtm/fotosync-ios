@@ -558,4 +558,60 @@ final class SyncEngineTests: XCTestCase {
             XCTAssertEqual(dates[builder.path(for: asset)], asset.creationDate)
         }
     }
+
+    func testFullNASStopsWithoutMarkingFilesFailed() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        await remote.setStorageFull(true)
+        let exporter = FakeExporter()
+        let engine = makeEngine(store: store, remote: remote, exporter: exporter)
+        try await engine.enqueue(makeAssets(30))
+        do {
+            _ = try await engine.run()
+            XCTFail("Der Lauf muss bei vollem NAS enden")
+        } catch SyncError.remoteFull {}
+        var stats = try await store.stats()
+        XCTAssertEqual(stats.failed, 0)
+        XCTAssertEqual(stats.pending, 30)
+        XCTAssertEqual(exporter.leftoverFiles(), 0)
+        let exports = await exporter.exportCount
+        XCTAssertLessThan(exports, 5)
+
+        // Platz geschaffen: alles geht weiter.
+        await remote.setStorageFull(false)
+        let summary = try await engine.run()
+        XCTAssertEqual(summary.uploaded, 30)
+        stats = try await store.stats()
+        XCTAssertEqual(stats.done, 30)
+    }
+
+    func testChangedEditReplacesOldFileOnNAS() async throws {
+        let store = InMemoryQueueStore()
+        let remote = FakeRemoteStorage()
+        let exporter = FakeExporter()
+        let edit = AssetDescriptor(id: "a#edit", creationDate: Date(timeIntervalSince1970: 1_600_000_000),
+                                   originalFilename: "IMG_1.JPG")
+        await exporter.setSize(100, for: edit.id)
+        let engine = makeEngine(store: store, remote: remote, exporter: exporter)
+        try await engine.enqueue([edit])
+        _ = try await engine.run()
+
+        await exporter.setSize(250, for: edit.id)
+        try await store.update(QueueEntry(asset: edit, remotePath: builder.path(for: edit), state: .pending))
+        let summary = try await engine.run()
+        XCTAssertEqual(summary.uploaded, 1)
+        let files = await remote.files
+        XCTAssertEqual(files.count, 1)
+        XCTAssertEqual(files[builder.path(for: edit)]?.count, 250)
+    }
+
+    func testMostlyFailedIgnoresSingleErrors() {
+        var summary = RunSummary()
+        summary.failed = 3
+        XCTAssertFalse(summary.mostlyFailed)
+        summary.failed = 40
+        XCTAssertTrue(summary.mostlyFailed)
+        summary.uploaded = 500
+        XCTAssertFalse(summary.mostlyFailed)
+    }
 }

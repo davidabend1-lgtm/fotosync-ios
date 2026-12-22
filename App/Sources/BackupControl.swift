@@ -162,7 +162,7 @@ final class BackupCheckModel {
         Task {
             let sync = SyncCoordinator.shared
             do {
-                let count = try await sync.queueStore().requeueDone(result.recoverable)
+                let count = try await sync.queueStore().requeue(result.recoverable)
                 Diagnostics.shared.note("Neu in die Warteschlange: \(count)")
                 await sync.refreshStats()
                 ManualBackup.start()
