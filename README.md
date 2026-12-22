@@ -93,6 +93,15 @@ In App Store Connect unter **In-App-Käufe** zwei Produkte vom Typ **Nicht verbr
 
 Bildschirmfotos für den Store in voller Auflösung (6,9 Zoll) legt die CI bei jedem Pull Request im Zweig `screenshots` unter `store/<sprache>/` ab (de, en, fr, es, it).
 
+## Webseite und Suchmaschinen
+
+`docs/` ist die öffentliche Webseite (GitHub Pages): Produktseite `index.html`, Anleitung `iphone-fotos-auf-fritzbox-sichern.html`, Hilfe und Datenschutz, je mit englischer Fassung unter `docs/en/`.
+
+- Neue Seite: in `docs/sitemap.xml` eintragen, bei Änderungen dort `lastmod` anpassen. Der Workflow `indexnow.yml` meldet die Adressen danach automatisch an Bing und weitere Suchmaschinen. Google liest die Sitemap über die Search Console.
+- Eine `robots.txt` wirkt nur im Wurzelverzeichnis der Domain, unter `/fotosync-ios/` wäre sie wirkungslos.
+- **Sobald Apple die App freigibt:** in den vier Seiten (Produktseite und Anleitung, de und en) «Bald im App Store» durch den Link `https://apps.apple.com/app/id6850576997` ersetzen und `<meta name="apple-itunes-app" content="app-id=6850576997">` in den Kopf setzen.
+- Keine Bewertungen in die strukturierten Daten schreiben, die es nicht wirklich gibt.
+
 ## Vorführmodus
 
 Startargument `-demoScreen done|uploading|errors|empty|onboarding|settings|trial-start|trial|trial-over` zeigt Beispieldaten (nur in Debug-Builds). Damit erzeugt GitHub Actions bei jedem Pull Request Bildschirmfotos (hell und dunkel) im Zweig `screenshots`.

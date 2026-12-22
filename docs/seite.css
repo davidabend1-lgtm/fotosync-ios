@@ -1,0 +1,63 @@
+/* Gemeinsame Gestaltung der Produktseite und der Anleitung. Bewusst ohne fremde
+   Schriften, Skripte oder Bilder: Die Datenschutzerklärung sagt zu, dass die Seite nichts nachlädt. */
+:root {
+  --nacht: #0c1030; --nacht2: #1a1b4b; --text: #171a35; --leise: #565b78;
+  --grund: #f6f7fc; --karte: #fff; --linie: #dfe2f0; --blau: #1763b8; --glut: #ffb26b;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --text: #eceefb; --leise: #a9aecb; --grund: #0f1230; --karte: #191d44; --linie: #2c3166; --blau: #8fc4ff; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--grund); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--blau); }
+.breit { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.breit.schmal > * { max-width: 680px; }
+.artikelkopf .schmal { max-width: 680px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.65rem; margin: 0 0 .6em; }
+h3 { font-size: 1.08rem; margin: 0 0 .3em; }
+section { padding: 52px 0 0; }
+
+.kopf { background: radial-gradient(90% 120% at 85% 10%, #3b2f86 0, transparent 60%), linear-gradient(160deg, var(--nacht), var(--nacht2)); color: #fff; }
+.kopf a { color: #fff; }
+.leiste { display: flex; align-items: center; gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+.leiste .marke { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; }
+.leiste img { width: 36px; height: 36px; border-radius: 9px; display: block; }
+.leiste nav { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; font-size: .95rem; }
+.held { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: end; padding-top: 34px; }
+.held > div { padding-bottom: 60px; align-self: center; }
+.held h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 .45em; letter-spacing: -.02em; }
+.held p { font-size: 1.12rem; color: #d5d8f3; margin: 0 0 1em; }
+.held .bild { height: 430px; overflow: hidden; padding: 0; align-self: end; justify-self: center; }
+.held .bild img { width: 290px; height: auto; display: block; border-radius: 38px; border: 6px solid #05071c; }
+.status { display: inline-block; background: var(--glut); color: #2a1600; font-weight: 650; border-radius: 999px; padding: 9px 20px; }
+.held .preis { font-size: .98rem; margin: .9em 0 0; }
+.artikelkopf { padding-top: 26px; padding-bottom: 44px; }
+.artikelkopf h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin: 0 0 .4em; }
+.artikelkopf p { color: #d5d8f3; margin: 0; }
+
+.punkte { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px 36px; margin: 0; padding: 0; list-style: none; }
+.punkte p { margin: 0; color: var(--leise); }
+.ablauf { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.ablauf img { width: 230px; height: auto; border-radius: 30px; border: 1px solid var(--linie); }
+ol li, .liste li { margin-bottom: .7em; }
+code { font-size: .92em; background: var(--karte); border: 1px solid var(--linie); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+.tabelle { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--karte); }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border: 1px solid var(--linie); }
+.fragen > div { border-top: 1px solid var(--linie); padding: 18px 0; }
+.fragen p { margin: 0; color: var(--leise); }
+.hinweis { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 18px 20px; }
+.hinweis p { margin: 0; }
+footer { margin-top: 60px; border-top: 1px solid var(--linie); padding: 28px 0 44px; font-size: .92rem; color: var(--leise); }
+@media (max-width: 720px) {
+  .held, .ablauf { grid-template-columns: 1fr; gap: 10px; }
+  .held > div { padding-bottom: 24px; }
+  .held .bild { height: 340px; }
+  .ablauf img { justify-self: center; margin-top: 16px; }
+  th, td { padding: 8px 9px; font-size: .92rem; }
+  .leiste { flex-wrap: wrap; }
+  .leiste nav { margin-left: 0; justify-content: flex-start; }
+}
