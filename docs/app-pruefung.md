@@ -15,8 +15,8 @@ There is no server, no account and no sign-in. Photos are never sent anywhere ex
 to the NAS address the user enters.
 
 Testing without a NAS: the app needs an SMB share on the local network to back up.
-A short screen recording of the full flow on a real iPhone with a FRITZ!Box is
-attached / available here: <LINK ZUM VIDEO>
+A short video of the full flow, filmed on a physical iPhone together with a FRITZ!Box
+router, is attached / available here: <LINK ZUM VIDEO>
 
 If you have an SMB share available (e.g. macOS: System Settings > General > Sharing >
 File Sharing, add a folder and a user), enter in Picture Nest:
@@ -62,18 +62,44 @@ Encryption: SMB3 encryption (AES via Apple's CommonCrypto) to the user's own NAS
 
 ## Drehbuch fürs Prüfvideo (1 bis 2 Minuten)
 
-Mit der Bildschirmaufnahme des iPhones (Kontrollzentrum) aufnehmen, ohne Ton.
-App-Sprache vorher auf Englisch stellen (iOS-Einstellungen > Picture Nest > Sprache),
-damit die Prüfer alles lesen können. Passwort nicht zeigen.
+Apple verlangt bei Apps, die ein Gerät voraussetzen, ein gefilmtes Video, ausdrücklich **keine
+Bildschirmaufnahme**: Es muss die App auf einem echten Apple-Gerät zeigen, während sie sich mit
+dem Gerät verbindet und damit arbeitet ([App Review Help, „Required hardware“](https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review),
+Stand Dezember 2026). Ob Apple die FRITZ!Box dazu zählt, steht dort nicht; wir gehen davon aus.
 
-1. Picture Nest frisch öffnen: Begrüssung, „Los geht's“, Fotozugriff erlauben.
-2. Einstellungen: Vorname, Adresse `fritz.nas`, Freigabe `FRITZ.NAS`, Benutzer,
-   Passwort eintragen, „Verbindung testen“ antippen, grünes Ergebnis zeigen.
-3. Zurück zur Startseite: In der Kaufansicht „7 Tage kostenlos testen“ antippen und bestätigen.
-   Dann „Jetzt sichern“ antippen, Fortschritt einige Sekunden zeigen.
-4. In die Dateien-App wechseln, Netzlaufwerk der FRITZ!Box öffnen und den Ordner
+Darum mit einem zweiten Handy filmen, quer oder hoch, ohne Ton. Das iPhone liegt neben der
+FRITZ!Box, beide sind im Bild. Bildschirm hell stellen, Spiegelungen vermeiden.
+
+Vorher:
+
+- Den Build aus TestFlight nehmen, nicht die Testversion: nur er zeigt die Kaufansicht.
+- App-Sprache auf Englisch stellen (iOS-Einstellungen > Picture Nest > Sprache).
+- App löschen und neu installieren, damit die Begrüssung kommt.
+- Mitteilungen stumm schalten. Nur unverfängliche Fotos zeigen (notfalls beim Fotozugriff
+  „Limited Access“ wählen und einige aussuchen).
+
+Ablauf:
+
+1. FRITZ!Box mit eingestecktem USB-Speicher zeigen, dann auf das iPhone schwenken.
+2. Picture Nest frisch öffnen: Begrüssung, „Let's go“, Fotozugriff erlauben.
+3. Einstellungen: Vorname, Adresse `fritz.nas`, Freigabe `FRITZ.NAS`, Benutzer und Passwort
+   eintragen (beim Tippen des Passworts die Tastatur verdecken), „Test connection“ antippen,
+   grünes Ergebnis zeigen, „Save“. Mitteilungen erlauben; fragt iOS, ob es das Passwort
+   speichern soll, „Not Now“ antippen.
+4. In der Kaufansicht „Try free for 7 days“ antippen und bestätigen. Dann „Back up now“
+   antippen und den Fortschritt einige Sekunden zeigen, die FRITZ!Box mit im Bild.
+5. In die Dateien-App wechseln, Netzlaufwerk der FRITZ!Box öffnen und den Ordner
    `Fotos/<Vorname>/<Jahr>/<Monat>` mit den gerade gesicherten Fotos zeigen.
-5. Zurück in Picture Nest: „Alles gesichert“.
+6. Zurück in Picture Nest: „Everything backed up“.
 
 Das Video z. B. als nicht gelistetes YouTube-Video hochladen und den Link oben einsetzen,
 oder in App Store Connect bei den Prüfhinweisen als Anhang hinzufügen.
+
+### Simulierte Vorlage
+
+`ReviewVideo/record.sh` spielt den Ablauf mit der echten App im iPhone-Simulator durch und nimmt
+ihn auf (GitHub: *Actions > Prüfvideo (Simulation)*, Ergebnis im Zweig `review-video`). iPhone,
+App Store und FRITZ!Box sind dabei nachgestellt. Auf langsamen Rechnern bricht der nachgebaute
+Kauf manchmal ab („Unable to Complete Request“), dann neu starten. Der letzte Teil (Ordner in
+„Wiederherstellen“) ist noch nie ganz durchgelaufen. Das Video ist nur eine Vorlage zum Nachfilmen und
+darf nicht als Aufnahme mit echtem Gerät bei Apple eingereicht werden.

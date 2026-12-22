@@ -5,3 +5,5 @@
 DerivedData/
 .DS_Store
 FotoSync.xcodeproj/
+review-output/
+build/
