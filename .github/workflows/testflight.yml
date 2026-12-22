@@ -60,10 +60,11 @@ jobs:
           printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
 
       - name: Archiv bauen
-        env:
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        # Ohne Apple-Zertifikat: Beim automatischen Signieren legt Xcode auf jedem neuen
+        # Runner ein Entwicklungszertifikat an, dessen Schlüssel danach verloren ist. Der
+        # nächste Lauf scheitert daran ("Revoke certificate"). Deshalb hier nur ad hoc
+        # signieren, damit die Berechtigungen (App Group) im Archiv stehen. Die echte
+        # Signatur für den Store entsteht beim Export.
         run: |
           # Build-Nummer muss bei jedem Hochladen steigen: Laufnummer des Workflows.
           xcodebuild archive \
@@ -73,14 +74,15 @@ jobs:
             -destination "generic/platform=iOS" \
             -archivePath "$RUNNER_TEMP/FotoSync.xcarchive" \
             -derivedDataPath "$RUNNER_TEMP/dd" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             PICTURENEST_SALE=STORE_BUILD \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+          APP="$RUNNER_TEMP/FotoSync.xcarchive/Products/Applications/FotoSync.app"
+          find "$APP" -name "*.framework" -type d -prune -exec codesign -f -s - {} \;
+          codesign -f -s - --entitlements App/Widgets/Widgets.entitlements "$APP"/PlugIns/*.appex
+          codesign -f -s - --entitlements App/FotoSync.entitlements "$APP"
 
       - name: Kauf eingeschaltet?
         # Ohne STORE_BUILD wäre die App im Store ohne Kauf unbegrenzt nutzbar.
@@ -98,33 +100,43 @@ jobs:
             test "$GOT" = "$WANT" || { echo "::error::$PLIST hat Version $GOT statt $WANT"; exit 1; }
           done
 
-      - name: Zu App Store Connect hochladen
+      - name: Signieren und hochladen
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          # Zuerst nur exportieren und die Berechtigungen prüfen, dann hochladen.
+          ausgeben() {
+            cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
             <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>$1</string>
             <key>teamID</key><string>${APPLE_TEAM_ID}</string>
             <key>signingStyle</key><string>automatic</string>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict>
           </plist>
           EOF
-          xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/FotoSync.xcarchive" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
-            -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+            xcodebuild -exportArchive \
+              -archivePath "$RUNNER_TEMP/FotoSync.xcarchive" \
+              -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+              -exportPath "$RUNNER_TEMP/$1" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
+              -authenticationKeyID "$ASC_KEY_ID" \
+              -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          }
+          ausgeben export
+          unzip -q "$RUNNER_TEMP"/export/*.ipa -d "$RUNNER_TEMP/ipa"
+          for TEIL in "$RUNNER_TEMP"/ipa/Payload/*.app "$RUNNER_TEMP"/ipa/Payload/*.app/PlugIns/*.appex; do
+            codesign -d --entitlements - --xml "$TEIL" > "$RUNNER_TEMP/rechte.plist"
+            grep -q "group.ch.davidabend.fotonest" "$RUNNER_TEMP/rechte.plist" || { echo "::error::App Group fehlt in $(basename "$TEIL")"; exit 1; }
+          done
+          ausgeben upload
           echo "Hochgeladen: Build ${{ github.run_number }}. In App Store Connect > TestFlight erscheint er nach der Verarbeitung (ca. 10-30 Minuten)."
 
       - name: LGPL-Paket (Objektdateien zum Neuverlinken)
