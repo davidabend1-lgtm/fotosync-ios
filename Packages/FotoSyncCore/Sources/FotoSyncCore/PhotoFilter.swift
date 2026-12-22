@@ -22,13 +22,27 @@ public struct PhotoFilter: Equatable, Sendable, Codable {
     public var skipHidden: Bool
     /// Nur Fotos aus diesen Alben (PhotoKit-IDs). Leer = alle Fotos der Mediathek.
     public var albumIDs: [String]
+    /// Fotos aus diesen Alben nie sichern (PhotoKit-IDs). Geht den gewählten Alben vor.
+    public var excludedAlbumIDs: [String]
 
     public init(media: Media = .all, skipScreenshots: Bool = false, skipHidden: Bool = false,
-                albumIDs: [String] = []) {
+                albumIDs: [String] = [], excludedAlbumIDs: [String] = []) {
         self.media = media
         self.skipScreenshots = skipScreenshots
         self.skipHidden = skipHidden
         self.albumIDs = albumIDs
+        self.excludedAlbumIDs = excludedAlbumIDs
+    }
+
+    /// `excludedAlbumIDs` fehlt in Einstellungen aus älteren Versionen: die übrige Auswahl
+    /// muss trotzdem erhalten bleiben.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        media = try c.decode(Media.self, forKey: .media)
+        skipScreenshots = try c.decode(Bool.self, forKey: .skipScreenshots)
+        skipHidden = try c.decode(Bool.self, forKey: .skipHidden)
+        albumIDs = try c.decode([String].self, forKey: .albumIDs)
+        excludedAlbumIDs = try c.decodeIfPresent([String].self, forKey: .excludedAlbumIDs) ?? []
     }
 
     public static let everything = PhotoFilter()
@@ -38,11 +52,17 @@ public struct PhotoFilter: Equatable, Sendable, Codable {
     /// Ändert sich die Kennung, wird die Mediathek einmal ganz durchsucht.
     public var signature: String {
         let albums = albumIDs.sorted().joined(separator: "|")
-        return "\(media.rawValue);s\(skipScreenshots ? 1 : 0);h\(skipHidden ? 1 : 0);a\(albums)"
+        let base = "\(media.rawValue);s\(skipScreenshots ? 1 : 0);h\(skipHidden ? 1 : 0);a\(albums)"
+        // Nur anhängen, wenn benutzt: sonst bliebe die Kennung nach dem Update nicht gleich
+        // und jede Mediathek würde unnötig ganz durchsucht.
+        guard !excludedAlbumIDs.isEmpty else { return base }
+        return base + ";x" + excludedAlbumIDs.sorted().joined(separator: "|")
     }
 
     /// Passt ein Foto bzw. Video zum Filter? `inSelectedAlbum` nur relevant, wenn Alben gewählt sind.
-    public func allows(isVideo: Bool, isScreenshot: Bool, isHidden: Bool, inSelectedAlbum: Bool) -> Bool {
+    public func allows(isVideo: Bool, isScreenshot: Bool, isHidden: Bool, inSelectedAlbum: Bool,
+                       inExcludedAlbum: Bool = false) -> Bool {
+        if !excludedAlbumIDs.isEmpty && inExcludedAlbum { return false }
         switch media {
         case .photos where isVideo: return false
         case .videos where !isVideo: return false

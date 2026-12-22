@@ -1,0 +1,164 @@
+{
+ "Der Hauptordner ist auf dem NAS nicht zu finden. Ist der USB-Speicher angesteckt und stimmt der Ordner in den Einstellungen?": {
+  "en": "The main folder can't be found on the NAS. Is the USB storage plugged in, and is the folder in Settings correct?",
+  "fr": "Le dossier principal est introuvable sur le NAS. Le stockage USB est-il branché et le dossier est-il correct dans les réglages ?",
+  "es": "No se encuentra la carpeta principal en el NAS. ¿Está conectado el almacenamiento USB y es correcta la carpeta en los ajustes?",
+  "it": "La cartella principale non si trova sul NAS. La memoria USB è collegata e la cartella nelle impostazioni è corretta?"
+ },
+ "Es wurde noch nichts gesichert, das sich prüfen liesse.": {
+  "en": "Nothing has been backed up yet that could be checked.",
+  "fr": "Rien n'a encore été sauvegardé, il n'y a donc rien à vérifier.",
+  "es": "Todavía no hay nada guardado que se pueda comprobar.",
+  "it": "Non è ancora stato salvato nulla da verificare."
+ },
+ "%@ von %@ geprüft": {
+  "en": "%1$@ of %2$@ checked",
+  "fr": "%1$@ sur %2$@ vérifiés",
+  "es": "%1$@ de %2$@ comprobados",
+  "it": "%1$@ di %2$@ verificati"
+ },
+ "Sicherung jetzt prüfen": {
+  "en": "Check backup now",
+  "fr": "Vérifier la sauvegarde maintenant",
+  "es": "Comprobar la copia ahora",
+  "it": "Verifica il backup ora"
+ },
+ "Sicherung prüfen": {
+  "en": "Check backup",
+  "fr": "Vérifier la sauvegarde",
+  "es": "Comprobar la copia",
+  "it": "Verifica del backup"
+ },
+ "Prüfen und Verlauf": {
+  "en": "Check and history",
+  "fr": "Vérification et historique",
+  "es": "Comprobación e historial",
+  "it": "Verifica e cronologia"
+ },
+ "Verlauf": {
+  "en": "History",
+  "fr": "Historique",
+  "es": "Historial",
+  "it": "Cronologia"
+ },
+ "Zuletzt geprüft: %@": {
+  "en": "Last checked: %@",
+  "fr": "Dernière vérification : %@",
+  "es": "Última comprobación: %@",
+  "it": "Ultima verifica: %@"
+ },
+ "Picture Nest schaut nach, ob jedes gesicherte Foto und Video wirklich auf dem NAS liegt und gleich gross ist. Einige Dateien werden als Stichprobe ganz zurückgelesen und verglichen. Dabei wird nichts verändert.": {
+  "en": "Picture Nest checks that every backed-up photo and video is really on the NAS and has the same size. A few files are read back completely and compared as a sample. Nothing is changed.",
+  "fr": "Picture Nest vérifie que chaque photo et vidéo sauvegardée se trouve vraiment sur le NAS et a la même taille. Quelques fichiers sont relus entièrement et comparés à titre d'échantillon. Rien n'est modifié.",
+  "es": "Picture Nest comprueba que cada foto y vídeo guardado está realmente en el NAS y tiene el mismo tamaño. Algunos archivos se vuelven a leer por completo y se comparan como muestra. No se modifica nada.",
+  "it": "Picture Nest verifica che ogni foto e video salvato sia davvero sul NAS e abbia la stessa dimensione. Alcuni file vengono riletti per intero e confrontati a campione. Non viene modificato nulla."
+ },
+ "Alles da": {
+  "en": "Everything is there",
+  "fr": "Tout est là",
+  "es": "Está todo",
+  "it": "C'è tutto"
+ },
+ "Nicht alles ist in Ordnung": {
+  "en": "Not everything is in order",
+  "fr": "Tout n'est pas en ordre",
+  "es": "No todo está en orden",
+  "it": "Non è tutto in ordine"
+ },
+ "Davon Inhalt verglichen": {
+  "en": "Of these, content compared",
+  "fr": "Dont contenu comparé",
+  "es": "De ellos, contenido comparado",
+  "it": "Di cui contenuto confrontato"
+ },
+ "Fehlen auf dem NAS": {
+  "en": "Missing on the NAS",
+  "fr": "Absents du NAS",
+  "es": "Faltan en el NAS",
+  "it": "Mancano sul NAS"
+ },
+ "Werden jetzt neu gesichert.": {
+  "en": "Being backed up again now.",
+  "fr": "Nouvelle sauvegarde en cours.",
+  "es": "Se están guardando de nuevo.",
+  "it": "Nuovo backup in corso."
+ },
+ "Fehlende neu sichern": {
+  "en": "Back up missing files again",
+  "fr": "Sauvegarder à nouveau les fichiers absents",
+  "es": "Guardar de nuevo los que faltan",
+  "it": "Salva di nuovo i file mancanti"
+ },
+ "Fehlen auf dem NAS und auf dem iPhone": {
+  "en": "Missing on the NAS and on the iPhone",
+  "fr": "Absents du NAS et de l'iPhone",
+  "es": "Faltan en el NAS y en el iPhone",
+  "it": "Mancano sul NAS e sull'iPhone"
+ },
+ "Diese Fotos wurden gesichert, sind aber an beiden Orten nicht mehr zu finden. Hast du sie nicht selbst gelöscht, schau im Papierkorb des NAS und in der Fotos-App unter „Zuletzt gelöscht“ nach.": {
+  "en": "These photos were backed up but can no longer be found in either place. If you didn't delete them yourself, look in the NAS recycle bin and in the Photos app under “Recently Deleted”.",
+  "fr": "Ces photos ont été sauvegardées, mais elles sont introuvables aux deux endroits. Si vous ne les avez pas supprimées vous-même, regardez dans la corbeille du NAS et dans l'app Photos sous « Supprimés récemment ».",
+  "es": "Estas fotos se guardaron, pero ya no están en ninguno de los dos sitios. Si no las has borrado tú, mira en la papelera del NAS y en la app Fotos, en «Eliminado».",
+  "it": "Queste foto erano state salvate, ma non si trovano più in nessuno dei due posti. Se non le hai eliminate tu, guarda nel cestino del NAS e nell'app Foto in «Eliminati di recente»."
+ },
+ "Auf dem NAS verändert": {
+  "en": "Changed on the NAS",
+  "fr": "Modifiés sur le NAS",
+  "es": "Modificados en el NAS",
+  "it": "Modificati sul NAS"
+ },
+ "Noch keine Sicherung aufgezeichnet.": {
+  "en": "No backup recorded yet.",
+  "fr": "Aucune sauvegarde enregistrée pour l'instant.",
+  "es": "Todavía no hay ninguna copia registrada.",
+  "it": "Ancora nessun backup registrato."
+ },
+ "In den letzten 30 Tagen gesichert: %@ (%@). Der Verlauf bleibt auf diesem iPhone.": {
+  "en": "Backed up in the last 30 days: %1$@ (%2$@). The history stays on this iPhone.",
+  "fr": "Sauvegardés ces 30 derniers jours : %1$@ (%2$@). L'historique reste sur cet iPhone.",
+  "es": "Guardados en los últimos 30 días: %1$@ (%2$@). El historial se queda en este iPhone.",
+  "it": "Salvati negli ultimi 30 giorni: %1$@ (%2$@). La cronologia resta su questo iPhone."
+ },
+ "nichts Neues": {
+  "en": "nothing new",
+  "fr": "rien de nouveau",
+  "es": "nada nuevo",
+  "it": "niente di nuovo"
+ },
+ "Teilweise": {
+  "en": "Partial",
+  "fr": "Partielle",
+  "es": "Parcial",
+  "it": "Parziale"
+ },
+ "Nicht gesichert": {
+  "en": "Not backed up",
+  "fr": "Non sauvegardé",
+  "es": "No guardado",
+  "it": "Non salvato"
+ },
+ "Diese Dateien haben auf dem NAS eine andere Grösse oder einen anderen Inhalt als beim Sichern. Hast du sie dort bearbeitet, ist alles gut: Picture Nest überschreibt sie nicht. Sonst lösche die Datei auf dem NAS und prüfe nochmals, dann lässt sie sich neu sichern, solange das Foto noch auf dem iPhone ist.": {
+  "en": "On the NAS, these files have a different size or different content than when they were backed up. If you edited them there, all is well: Picture Nest won't overwrite them. Otherwise, delete the file on the NAS and check again; you can then back it up again as long as the photo is still on the iPhone.",
+  "fr": "Sur le NAS, ces fichiers ont une taille ou un contenu différent de celui de la sauvegarde. Si vous les y avez modifiés, tout va bien : Picture Nest ne les écrase pas. Sinon, supprimez le fichier sur le NAS et relancez la vérification ; vous pourrez alors le sauvegarder à nouveau, tant que la photo est encore sur l'iPhone.",
+  "es": "En el NAS, estos archivos tienen un tamaño o un contenido distinto al de cuando se guardaron. Si los has editado allí, todo está bien: Picture Nest no los sobrescribe. Si no, borra el archivo en el NAS y comprueba otra vez; así podrás guardarlo de nuevo mientras la foto siga en el iPhone.",
+  "it": "Sul NAS questi file hanno una dimensione o un contenuto diverso rispetto al backup. Se li hai modificati lì, va tutto bene: Picture Nest non li sovrascrive. Altrimenti elimina il file sul NAS e verifica di nuovo; potrai salvarlo ancora finché la foto è sull'iPhone."
+ },
+ "Alben auslassen": {
+  "en": "Exclude albums",
+  "fr": "Exclure des albums",
+  "es": "Excluir álbumes",
+  "it": "Escludi album"
+ },
+ "Fotos in diesen Alben werden nicht gesichert, z. B. ein Album mit WhatsApp-Bildern. Ein Foto, das auch in einem gewählten Album liegt, wird trotzdem ausgelassen.": {
+  "en": "Photos in these albums are not backed up, e.g. an album with WhatsApp pictures. A photo that is also in a selected album is still left out.",
+  "fr": "Les photos de ces albums ne sont pas sauvegardées, par exemple un album d'images WhatsApp. Une photo qui se trouve aussi dans un album choisi est quand même exclue.",
+  "es": "Las fotos de estos álbumes no se guardan, p. ej. un álbum con imágenes de WhatsApp. Una foto que también está en un álbum elegido se excluye igualmente.",
+  "it": "Le foto in questi album non vengono salvate, ad es. un album con immagini di WhatsApp. Una foto che si trova anche in un album scelto viene comunque esclusa."
+ },
+ "%@ von %@ Dateien in richtiger Grösse auf dem NAS": {
+  "en": "%1$@ of %2$@ files on the NAS with the correct size",
+  "fr": "%1$@ fichiers sur %2$@ présents sur le NAS avec la bonne taille",
+  "es": "%1$@ de %2$@ archivos en el NAS con el tamaño correcto",
+  "it": "%1$@ file su %2$@ sul NAS con la dimensione corretta"
+ }
+}

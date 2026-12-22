@@ -169,6 +169,34 @@
         }
       }
     },
+    "%@ von %@ Dateien in richtiger Grösse auf dem NAS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ files on the NAS with the correct size"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ de %2$@ archivos en el NAS con el tamaño correcto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ fichiers sur %2$@ présents sur le NAS avec la bonne taille"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ file su %2$@ sul NAS con la dimensione corretta"
+          }
+        }
+      }
+    },
     "%@ von %@ frei": {
       "localizations": {
         "en": {
@@ -193,6 +221,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ liberi su %2$@"
+          }
+        }
+      }
+    },
+    "%@ von %@ geprüft": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ checked"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ de %2$@ comprobados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sur %2$@ vérifiés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ di %2$@ verificati"
           }
         }
       }
@@ -1625,6 +1681,34 @@
         }
       }
     },
+    "Alben auslassen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exclude albums"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir álbumes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exclure des albums"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escludi album"
+          }
+        }
+      }
+    },
     "Alben und Filter": {
       "localizations": {
         "en": {
@@ -1845,6 +1929,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ogni … giorni"
+          }
+        }
+      }
+    },
+    "Alles da": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is there"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está todo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est là"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'è tutto"
           }
         }
       }
@@ -2517,6 +2629,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verifica sul NAS"
+          }
+        }
+      }
+    },
+    "Auf dem NAS verändert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed on the NAS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modificados en el NAS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifiés sur le NAS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modificati sul NAS"
           }
         }
       }
@@ -3893,6 +4033,34 @@
         }
       }
     },
+    "Davon Inhalt verglichen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Of these, content compared"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De ellos, contenido comparado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dont contenu comparé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di cui contenuto confrontato"
+          }
+        }
+      }
+    },
     "Deine Fotos landen im Ordner %@/%@/%@. Jede Person braucht einen eigenen Namen. Name, Hauptordner, Monatsordner oder Dateinamen später ändern gilt nur für neu hinzukommende Fotos; bereits gesicherte bleiben, wo sie sind, und werden nicht doppelt hochgeladen.": {
       "localizations": {
         "en": {
@@ -4057,6 +4225,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "La connessione remota per la memoria deve essere disattivata, altrimenti la memoria è bloccata per il NAS."
+          }
+        }
+      }
+    },
+    "Der Hauptordner ist auf dem NAS nicht zu finden. Ist der USB-Speicher angesteckt und stimmt der Ordner in den Einstellungen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The main folder can't be found on the NAS. Is the USB storage plugged in, and is the folder in Settings correct?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encuentra la carpeta principal en el NAS. ¿Está conectado el almacenamiento USB y es correcta la carpeta en los ajustes?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dossier principal est introuvable sur le NAS. Le stockage USB est-il branché et le dossier est-il correct dans les réglages ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cartella principale non si trova sul NAS. La memoria USB è collegata e la cartella nelle impostazioni è corretta?"
           }
         }
       }
@@ -4649,6 +4845,34 @@
         }
       }
     },
+    "Diese Dateien haben auf dem NAS eine andere Grösse oder einen anderen Inhalt als beim Sichern. Hast du sie dort bearbeitet, ist alles gut: Picture Nest überschreibt sie nicht. Sonst lösche die Datei auf dem NAS und prüfe nochmals, dann lässt sie sich neu sichern, solange das Foto noch auf dem iPhone ist.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the NAS, these files have a different size or different content than when they were backed up. If you edited them there, all is well: Picture Nest won't overwrite them. Otherwise, delete the file on the NAS and check again; you can then back it up again as long as the photo is still on the iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el NAS, estos archivos tienen un tamaño o un contenido distinto al de cuando se guardaron. Si los has editado allí, todo está bien: Picture Nest no los sobrescribe. Si no, borra el archivo en el NAS y comprueba otra vez; así podrás guardarlo de nuevo mientras la foto siga en el iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur le NAS, ces fichiers ont une taille ou un contenu différent de celui de la sauvegarde. Si vous les y avez modifiés, tout va bien : Picture Nest ne les écrase pas. Sinon, supprimez le fichier sur le NAS et relancez la vérification ; vous pourrez alors le sauvegarder à nouveau, tant que la photo est encore sur l'iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sul NAS questi file hanno una dimensione o un contenuto diverso rispetto al backup. Se li hai modificati lì, va tutto bene: Picture Nest non li sovrascrive. Altrimenti elimina il file sul NAS e verifica di nuovo; potrai salvarlo ancora finché la foto è sull'iPhone."
+          }
+        }
+      }
+    },
     "Diese Dateien werden automatisch erneut versucht.": {
       "localizations": {
         "en": {
@@ -4673,6 +4897,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Questi file verranno ritentati automaticamente."
+          }
+        }
+      }
+    },
+    "Diese Fotos wurden gesichert, sind aber an beiden Orten nicht mehr zu finden. Hast du sie nicht selbst gelöscht, schau im Papierkorb des NAS und in der Fotos-App unter „Zuletzt gelöscht“ nach.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These photos were backed up but can no longer be found in either place. If you didn't delete them yourself, look in the NAS recycle bin and in the Photos app under “Recently Deleted”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estas fotos se guardaron, pero ya no están en ninguno de los dos sitios. Si no las has borrado tú, mira en la papelera del NAS y en la app Fotos, en «Eliminado»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces photos ont été sauvegardées, mais elles sont introuvables aux deux endroits. Si vous ne les avez pas supprimées vous-même, regardez dans la corbeille du NAS et dans l'app Photos sous « Supprimés récemment »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queste foto erano state salvate, ma non si trovano più in nessuno dei due posti. Se non le hai eliminate tu, guarda nel cestino del NAS e nell'app Foto in «Eliminati di recente»."
           }
         }
       }
@@ -5517,6 +5769,34 @@
         }
       }
     },
+    "Es wurde noch nichts gesichert, das sich prüfen liesse.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing has been backed up yet that could be checked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay nada guardado que se pueda comprobar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien n'a encore été sauvegardé, il n'y a donc rien à vérifier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è ancora stato salvato nulla da verificare."
+          }
+        }
+      }
+    },
     "FRITZ!Box einrichten": {
       "localizations": {
         "en": {
@@ -5713,6 +5993,62 @@
         }
       }
     },
+    "Fehlen auf dem NAS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing on the NAS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltan en el NAS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Absents du NAS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mancano sul NAS"
+          }
+        }
+      }
+    },
+    "Fehlen auf dem NAS und auf dem iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing on the NAS and on the iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltan en el NAS y en el iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Absents du NAS et de l'iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mancano sul NAS e sull'iPhone"
+          }
+        }
+      }
+    },
     "Fehlende": {
       "localizations": {
         "en": {
@@ -5737,6 +6073,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mancanti"
+          }
+        }
+      }
+    },
+    "Fehlende neu sichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up missing files again"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar de nuevo los que faltan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarder à nouveau les fichiers absents"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva di nuovo i file mancanti"
           }
         }
       }
@@ -6017,6 +6381,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto salvate"
+          }
+        }
+      }
+    },
+    "Fotos in diesen Alben werden nicht gesichert, z. B. ein Album mit WhatsApp-Bildern. Ein Foto, das auch in einem gewählten Album liegt, wird trotzdem ausgelassen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos in these albums are not backed up, e.g. an album with WhatsApp pictures. A photo that is also in a selected album is still left out."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos de estos álbumes no se guardan, p. ej. un álbum con imágenes de WhatsApp. Una foto que también está en un álbum elegido se excluye igualmente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les photos de ces albums ne sont pas sauvegardées, par exemple un album d'images WhatsApp. Une photo qui se trouve aussi dans un album choisi est quand même exclue."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le foto in questi album non vengono salvate, ad es. un album con immagini di WhatsApp. Una foto che si trova anche in un album scelto viene comunque esclusa."
           }
         }
       }
@@ -7221,6 +7613,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inserire in Picture Nest"
+          }
+        }
+      }
+    },
+    "In den letzten 30 Tagen gesichert: %@ (%@). Der Verlauf bleibt auf diesem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backed up in the last 30 days: %1$@ (%2$@). The history stays on this iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardados en los últimos 30 días: %1$@ (%2$@). El historial se queda en este iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegardés ces 30 derniers jours : %1$@ (%2$@). L'historique reste sur cet iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvati negli ultimi 30 giorni: %1$@ (%2$@). La cronologia resta su questo iPhone."
           }
         }
       }
@@ -9801,6 +10221,34 @@
         }
       }
     },
+    "Nicht alles ist in Ordnung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not everything is in order"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No todo está en orden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout n'est pas en ordre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è tutto in ordine"
+          }
+        }
+      }
+    },
     "Nicht am Ladegerät": {
       "localizations": {
         "en": {
@@ -9853,6 +10301,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non in carica · %@"
+          }
+        }
+      }
+    },
+    "Nicht gesichert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not backed up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No guardado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sauvegardé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non salvato"
           }
         }
       }
@@ -10105,6 +10581,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ancora nessuna voce. Ogni iPhone con Picture Nest compare qui dopo il prossimo backup."
+          }
+        }
+      }
+    },
+    "Noch keine Sicherung aufgezeichnet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No backup recorded yet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay ninguna copia registrada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune sauvegarde enregistrée pour l'instant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessun backup registrato."
           }
         }
       }
@@ -11173,6 +11677,34 @@
         }
       }
     },
+    "Picture Nest schaut nach, ob jedes gesicherte Foto und Video wirklich auf dem NAS liegt und gleich gross ist. Einige Dateien werden als Stichprobe ganz zurückgelesen und verglichen. Dabei wird nichts verändert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest checks that every backed-up photo and video is really on the NAS and has the same size. A few files are read back completely and compared as a sample. Nothing is changed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest comprueba que cada foto y vídeo guardado está realmente en el NAS y tiene el mismo tamaño. Algunos archivos se vuelven a leer por completo y se comparan como muestra. No se modifica nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest vérifie que chaque photo et vidéo sauvegardée se trouve vraiment sur le NAS et a la même taille. Quelques fichiers sont relus entièrement et comparés à titre d'échantillon. Rien n'est modifié."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest verifica che ogni foto e video salvato sia davvero sul NAS e abbia la stessa dimensione. Alcuni file vengono riletti per intero e confrontati a campione. Non viene modificato nulla."
+          }
+        }
+      }
+    },
     "Picture Nest sichert die Fotos und Videos dieses iPhones auf das NAS deiner Fritzbox.": {
       "localizations": {
         "en": {
@@ -11393,6 +11925,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verifica di %1$lld su %2$lld …"
+          }
+        }
+      }
+    },
+    "Prüfen und Verlauf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check and history"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobación e historial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification et historique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica e cronologia"
           }
         }
       }
@@ -11929,6 +12489,34 @@
         }
       }
     },
+    "Sicherung jetzt prüfen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check backup now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar la copia ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier la sauvegarde maintenant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica il backup ora"
+          }
+        }
+      }
+    },
     "Sicherung läuft": {
       "localizations": {
         "en": {
@@ -12009,6 +12597,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backup solo con l'app aperta"
+          }
+        }
+      }
+    },
+    "Sicherung prüfen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check backup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar la copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier la sauvegarde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica del backup"
           }
         }
       }
@@ -12485,6 +13101,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sistema > Aggiornamento: WireGuard è disponibile da FRITZ!OS 7.50. La FRITZ!Box 7590 riceve le versioni attuali."
+          }
+        }
+      }
+    },
+    "Teilweise": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parcial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partielle"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parziale"
           }
         }
       }
@@ -13329,6 +13973,34 @@
         }
       }
     },
+    "Verlauf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cronologia"
+          }
+        }
+      }
+    },
     "Verschlüsselt sind es gerade %@.": {
       "localizations": {
         "en": {
@@ -13829,6 +14501,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chi sei?"
+          }
+        }
+      }
+    },
+    "Werden jetzt neu gesichert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Being backed up again now."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se están guardando de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle sauvegarde en cours."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuovo backup in corso."
           }
         }
       }
@@ -14421,6 +15121,34 @@
         }
       }
     },
+    "Zuletzt geprüft: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last checked: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última comprobación: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière vérification : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultima verifica: %@"
+          }
+        }
+      }
+    },
     "Zuletzt vollständig %@": {
       "localizations": {
         "en": {
@@ -14921,6 +15649,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "con eccezioni"
+          }
+        }
+      }
+    },
+    "nichts Neues": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nothing new"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nada nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rien de nouveau"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "niente di nuovo"
           }
         }
       }

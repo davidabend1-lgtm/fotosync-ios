@@ -69,6 +69,7 @@ Local Picture Nest sichert die Fotos und Videos deines iPhones auf das NAS deine
 • Wach-Modus: dunkler Nachttisch-Bildschirm mit Uhr und Fortschritt für die erste grosse Sicherung
 • Zusätzlich: Ordner aus der Dateien-App und deine Kontakte (vCard) mitsichern
 • Speicher freigeben: Gesichertes vom iPhone löschen oder durch kleinere Kopien ersetzen, nach Jahren, einzeln, nur Fotos, Videos, Bildschirmfotos oder lange Videos. Vor dem Löschen vergleicht die App jede Datei mit der Kopie auf dem NAS (Prüfung abschaltbar)
+• Sicherung prüfen: schaut nach, ob jedes gesicherte Foto wirklich noch auf dem NAS liegt, und sichert fehlende auf Wunsch neu. Dazu ein Verlauf der letzten Sicherungen
 • Wiederherstellen: Fotos und Videos vom NAS zurück aufs iPhone holen
 • Auch unterwegs: auf Wunsch über dein eigenes VPN sichern
 • 7 Tage kostenlos testen, danach einmal freischalten (In-App-Kauf). Kein Abo
@@ -109,6 +110,7 @@ Local Picture Nest backs up your iPhone's photos and videos to the NAS of your F
 • Awake mode: a dark bedside screen with clock and progress for the first big backup
 • Also: back up folders from the Files app and your contacts (vCard)
 • Free up space: delete backed-up items from the iPhone or replace them with smaller copies, by year, one by one, photos, videos, screenshots or long videos. Before deleting, the app compares every file with the copy on the NAS (check can be skipped)
+• Check backup: verifies that every backed-up photo is really still on the NAS and backs up missing ones again if you wish. Plus a history of recent backups
 • Restore: bring photos and videos back from the NAS to your iPhone
 • Away from home: optionally back up through your own VPN
 • Try it free for 7 days, then unlock it once (in-app purchase). No subscription
@@ -149,6 +151,7 @@ Local Picture Nest sauvegarde les photos et vidéos de votre iPhone sur le NAS d
 • Mode veille : écran de chevet sombre avec horloge et progression pour la première grande sauvegarde
 • En plus : sauvegarde de dossiers de l'app Fichiers et de vos contacts (vCard)
 • Libérer de l'espace : supprimer de l'iPhone ce qui est sauvegardé ou le remplacer par des copies réduites, par année, une à une, photos, vidéos, captures d'écran ou longues vidéos. Avant de supprimer, l'app compare chaque fichier avec la copie sur le NAS (vérification désactivable)
+• Vérifier la sauvegarde : contrôle que chaque photo sauvegardée est vraiment encore sur le NAS et sauvegarde à nouveau les absentes si vous le souhaitez. Avec un historique des dernières sauvegardes
 • Restaurer : récupérez photos et vidéos du NAS sur votre iPhone
 • En déplacement : sauvegarde possible via votre propre VPN
 • Essai gratuit de 7 jours, puis déblocage par un achat intégré unique. Sans abonnement
@@ -189,6 +192,7 @@ Local Picture Nest hace copias de seguridad de las fotos y vídeos de tu iPhone 
 • Modo vigilia: pantalla oscura de mesita con reloj y progreso para la primera copia grande
 • Además: copia carpetas de la app Archivos y tus contactos (vCard)
 • Liberar espacio: elimina del iPhone lo ya guardado o sustitúyelo por copias reducidas, por años, una a una, fotos, vídeos, capturas o vídeos largos. Antes de eliminar, la app compara cada archivo con la copia del NAS (la comprobación se puede omitir)
+• Comprobar la copia: verifica que cada foto guardada sigue realmente en el NAS y, si quieres, vuelve a guardar las que falten. Con un historial de las últimas copias
 • Restaurar: recupera fotos y vídeos del NAS en tu iPhone
 • Fuera de casa: copia opcional a través de tu propia VPN
 • Pruébala gratis 7 días y desbloquéala con una única compra integrada. Sin suscripción
@@ -229,6 +233,7 @@ Local Picture Nest esegue il backup di foto e video del tuo iPhone sul NAS della
 • Modalità veglia: schermo scuro da comodino con orologio e avanzamento per il primo grande backup
 • In più: backup di cartelle dell'app File e dei tuoi contatti (vCard)
 • Libera spazio: elimina dall'iPhone ciò che è già salvato o sostituiscilo con copie ridotte, per anno, singolarmente, foto, video, screenshot o video lunghi. Prima di eliminare, l'app confronta ogni file con la copia sul NAS (verifica disattivabile)
+• Verifica del backup: controlla che ogni foto salvata sia davvero ancora sul NAS e, se vuoi, salva di nuovo quelle mancanti. Con una cronologia degli ultimi backup
 • Ripristina: riporta foto e video dal NAS sul tuo iPhone
 • Fuori casa: backup facoltativo tramite la tua VPN
 • 7 giorni di prova gratuita, poi sblocco con un unico acquisto in-app. Senza abbonamento

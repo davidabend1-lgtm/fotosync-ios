@@ -7,6 +7,8 @@ struct ContentView: View {
     @State private var showOnboarding = !SyncSettings.load().isComplete
     @State private var showErrors = SyncCoordinator.Demo.screen == "errors"
     @State private var showAwakeScreen = false
+    /// Vorführmodus `-demoScreen control`: gleich „Prüfen und Verlauf“ zeigen (Bildschirmfotos).
+    @State private var showControl = SyncCoordinator.Demo.screen == "control"
     /// Vorführmodus `-demoScreen timetravel`: gleich die Zeitreise zeigen (Bildschirmfotos).
     @State private var showTimeTravel = SyncCoordinator.Demo.screen == "timetravel"
     @State private var pickedItems: [PhotosPickerItem] = []
@@ -107,8 +109,17 @@ struct ContentView: View {
                 NestBackdrop(mood: mood, animated: sync.isRunning && !SyncCoordinator.Demo.isActive)
             }
             .navigationTitle("Picture Nest")
+            .navigationDestination(isPresented: $showControl) { BackupControlView() }
             .modifier(NASChangePrompt(revision: transferRevision))
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showControl = true
+                    } label: {
+                        Image(systemName: "checkmark.shield")
+                    }
+                    .accessibilityLabel("Prüfen und Verlauf")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showSettings = true
