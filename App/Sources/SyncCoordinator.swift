@@ -149,14 +149,17 @@ final class SyncCoordinator {
             lastMessage = PhotoLibrary.PhotoError.notAuthorized.errorDescription
             return false
         }
+        // Testphase nicht gestartet oder abgelaufen: keine neuen Sicherungen.
+        guard await License.shared.allowsBackup() else {
+            lastMessage = License.shared.blockedMessage
+            Diagnostics.shared.note("Sicherung nicht gestartet: Testphase nicht aktiv")
+            recordBlocked(trigger: trigger)
+            return false
+        }
         let network = await HomeNetwork.snapshot()
         if let block = NetworkRules.block(for: network, rules: settings.awayRules) {
             lastMessage = Self.text(for: block, settings: settings)
-            // Im Verlauf zeigen, warum ein automatischer Lauf nichts gesichert hat.
-            if trigger != .manual {
-                BackupLog.shared.add(BackupRecord(trigger: trigger.rawValue, start: Date(), end: Date(),
-                                                  outcome: .failed, note: lastMessage))
-            }
+            recordBlocked(trigger: trigger)
             return false
         }
 
@@ -187,6 +190,13 @@ final class SyncCoordinator {
         }
         recordHistory(trigger: trigger, started: started, ok: ok, cancelled: inner.isCancelled)
         return ok
+    }
+
+    /// Im Verlauf zeigen, warum ein automatischer Lauf nichts gesichert hat.
+    private func recordBlocked(trigger: Trigger) {
+        guard trigger != .manual else { return }
+        BackupLog.shared.add(BackupRecord(trigger: trigger.rawValue, start: Date(), end: Date(),
+                                          outcome: .failed, note: lastMessage))
     }
 
     /// Zwischenstand des laufenden Laufs, für den Verlauf (auch wenn er abbricht).

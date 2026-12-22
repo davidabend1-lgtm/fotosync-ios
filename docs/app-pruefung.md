@@ -23,6 +23,12 @@ File Sharing, add a folder and a user), enter in Picture Nest:
   Address: the Mac's IP address, Share: the shared folder name,
   User and password: the macOS user, then tap "Test connection" and "Back up now".
 
+Trial and purchase: the app is free to download. "7-day Trial" is a free non-consumable
+in-app purchase; "Full Version" is a one-time non-consumable purchase. The screen shown
+right after setup states the duration, the price and what stops after the trial (new backups).
+Restoring photos from the NAS always stays available. No subscription. "Restore purchases" is
+on the same screen, also reachable via Settings > Full version.
+
 Permissions:
 - Photos: to read and back up photos and videos (limited access is supported).
 - Local Network: to reach the NAS on the home network.
@@ -56,7 +62,8 @@ damit die Prüfer alles lesen können. Passwort nicht zeigen.
 1. Picture Nest frisch öffnen: Begrüssung, „Los geht's“, Fotozugriff erlauben.
 2. Einstellungen: Vorname, Adresse `fritz.nas`, Freigabe `FRITZ.NAS`, Benutzer,
    Passwort eintragen, „Verbindung testen“ antippen, grünes Ergebnis zeigen.
-3. Zurück zur Startseite, „Jetzt sichern“ antippen, Fortschritt einige Sekunden zeigen.
+3. Zurück zur Startseite: In der Kaufansicht „7 Tage kostenlos testen“ antippen und bestätigen.
+   Dann „Jetzt sichern“ antippen, Fortschritt einige Sekunden zeigen.
 4. In die Dateien-App wechseln, Netzlaufwerk der FRITZ!Box öffnen und den Ordner
    `Fotos/<Vorname>/<Jahr>/<Monat>` mit den gerade gesicherten Fotos zeigen.
 5. Zurück in Picture Nest: „Alles gesichert“.

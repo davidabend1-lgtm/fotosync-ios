@@ -58,6 +58,7 @@ struct ContentView: View {
                     if !SyncCoordinator.Demo.isActive && !PhotoLibrary.isAuthorized && scenePhase == .active {
                         photoAccessCard
                     }
+                    LicenseCard()
                     StatusHero(sync: sync, mood: mood)
                     statPanel
                     if !SyncCoordinator.Demo.isActive, let space = NASSpaceMonitor.load() {
@@ -150,6 +151,27 @@ struct ContentView: View {
                 guard SyncCoordinator.Demo.screen == "settings" else { return }
                 try? await Task.sleep(for: .seconds(1))
                 showSettings = true
+            }
+            .sheet(isPresented: Binding(get: { License.shared.showPaywall },
+                                        set: { License.shared.showPaywall = $0 }),
+                   onDismiss: { License.shared.backupRequested = false }) {
+                NavigationStack {
+                    PaywallView()
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("Schliessen", systemImage: "xmark") { License.shared.showPaywall = false }
+                            }
+                        }
+                }
+            }
+            .task {
+                // Eingerichtet, aber Testphase noch nicht gestartet: gleich anbieten, sonst
+                // würde nachts nichts gesichert.
+                try? await Task.sleep(for: .seconds(1.2))
+                await License.shared.refresh()
+                guard License.shared.state == .notStarted, !showSettings,
+                      SyncCoordinator.Demo.isActive || !PhotoLibrary.isUndetermined else { return }
+                License.shared.showPaywall = true
             }
             .alert("Schneller sichern?", isPresented: Binding(
                 get: { sync.offerFasterTransfer != nil },
@@ -464,6 +486,12 @@ enum ManualBackup {
     static func start() {
         Task {
             let sync = SyncCoordinator.shared
+            guard await License.shared.allowsBackup() else {
+                if let message = License.shared.blockedMessage { sync.show(message: message) }
+                License.shared.backupRequested = true
+                License.shared.showPaywall = true
+                return
+            }
             if !PhotoLibrary.isAuthorized {
                 guard await PhotoAccess.requestOrOpenSettings() else {
                     sync.show(message: PhotoLibrary.isUndetermined

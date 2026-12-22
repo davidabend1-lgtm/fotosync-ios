@@ -251,6 +251,8 @@ struct SettingsView: View {
                     }
                 }
 
+                LicenseSection()
+
                 AboutSection()
             }
             .alert("Sicher oder schnell?", isPresented: $showSpeedChoice) {

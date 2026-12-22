@@ -48,6 +48,10 @@ targets:
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: "1"
+        # Testphase und Einmalkauf gelten nur im Store-Build: testflight.yml setzt
+        # PICTURENEST_SALE=STORE_BUILD. Sonst (Testversion, Xcode) ist alles frei.
+        PICTURENEST_SALE: ""
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) $(PICTURENEST_SALE)
         GENERATE_INFOPLIST_FILE: NO
         DEVELOPMENT_LANGUAGE: de
         # Texte im Code für die Übersetzung sammeln (String Catalog).
@@ -64,6 +68,8 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Picture Nest
+        # Zur Kontrolle in den Workflows: „STORE_BUILD“ oder leer.
+        PictureNestSale: $(PICTURENEST_SALE)
         CFBundleDevelopmentRegion: de
         CFBundleLocalizations: [de, en, fr, es, it]
         UILaunchScreen: {}
@@ -86,6 +92,24 @@ targets:
           - $(PRODUCT_BUNDLE_IDENTIFIER).nightly
           - $(PRODUCT_BUNDLE_IDENTIFIER).manual
           - $(PRODUCT_BUNDLE_IDENTIFIER).check
+
+  # Testphase und Einmalkauf gegen den nachgebauten App Store von Xcode.
+  FotoSyncTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: App/Tests
+        excludes: ["*.storekit"]
+      - path: App/Tests/PictureNest.storekit
+        buildPhase: resources
+    dependencies:
+      - target: FotoSync
+      - package: FotoSyncCore
+      - sdk: StoreKitTest.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.davidabend.fotonest.tests
+        GENERATE_INFOPLIST_FILE: YES
 
   # Erweiterung für den Knopf im Kontrollzentrum und das Widget. Liest nur den Stand der
   # Sicherung (Zahlen, keine Fotos oder Namen) aus der gemeinsamen App Group.
@@ -123,3 +147,17 @@ targets:
         CFBundleLocalizations: [de, en, fr, es, it]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+schemes:
+  FotoSync:
+    build:
+      targets:
+        FotoSync: all
+        FotoSyncTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [FotoSyncTests]
+    archive:
+      config: Release
