@@ -1,0 +1,51 @@
+name: Store-Eintrag
+
+# Trägt Texte (docs/app-store-texte.md), Bilder (Zweig screenshots), Preise und die zwei
+# In-App-Käufe in App Store Connect ein. Reicht nichts zur Prüfung ein.
+# Start: GitHub > Actions > Store-Eintrag > "Run workflow".
+# Braucht dieselben Secrets wie testflight.yml.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bilder_neu:
+        description: Vorhandene Bilder ersetzen
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: store-eintrag
+
+jobs:
+  eintragen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: screenshots
+          path: bilder
+          persist-credentials: false
+      - name: Eintragen
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          BILDER_NEU: ${{ inputs.bilder_neu && '--bilder-neu' || '' }}
+        run: |
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v fehlt"; exit 1; fi
+          done
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet 'pyjwt[crypto]==2.10.1' 'pillow==11.3.0'
+          # Die Vorschau der Kaufansicht ist verkleinert, Apple verlangt iPhone-Grösse.
+          "$RUNNER_TEMP/venv/bin/python" -c "
+          from PIL import Image
+          name = 'bilder/trial-start-light.png'
+          Image.open(name).convert('RGB').resize((1320, 2868), Image.LANCZOS).save(name)"
+          "$RUNNER_TEMP/venv/bin/python" scripts/store-eintrag.py --bilder bilder $BILDER_NEU
