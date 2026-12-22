@@ -74,6 +74,8 @@ enum BackgroundSync {
         } catch {
             log.error("Nachtlauf konnte nicht angemeldet werden: \(error.localizedDescription, privacy: .private)")
         }
+        // Morgen-Meldung «nicht gesichert», falls iOS den Nachtlauf auslässt (wird sonst ersetzt).
+        Task { @MainActor in MorningReportScheduler.scheduleMissedNotice(settings: settings) }
     }
 
     private static func handleNightly(_ task: BGProcessingTask) {
@@ -97,6 +99,10 @@ enum BackgroundSync {
         }
         Task {
             let ok = await work.value
+            await MainActor.run {
+                MorningReportScheduler.scheduleResult(settings: SyncSettings.load(), success: ok,
+                                                      message: SyncCoordinator.shared.lastMessage)
+            }
             completion.complete(success: ok)
         }
     }

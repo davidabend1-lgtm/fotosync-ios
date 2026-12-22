@@ -59,6 +59,12 @@ struct ContentView: View {
                     LicenseCard()
                     StatusHero(sync: sync, mood: mood)
                     statPanel
+                    if !SyncCoordinator.Demo.isActive, let space = NASSpaceMonitor.load() {
+                        // Freier Platz auf dem NAS (nach jeder Sicherung gemessen).
+                        NASSpaceRow(info: space)
+                            .padding(16)
+                            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    }
                     backupButton
                     if !safeInNest.ids.isEmpty {
                         SafeInNestStrip(identifiers: safeInNest.ids, demo: safeInNest.demo)

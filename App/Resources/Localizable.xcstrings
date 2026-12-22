@@ -1,6 +1,34 @@
 {
   "sourceLanguage": "de",
   "strings": {
+    "%@ (du)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (you)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (tú)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (vous)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (tu)"
+          }
+        }
+      }
+    },
     "%@ Dateien warten": {
       "localizations": {
         "en": {
@@ -53,6 +81,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ non riuscito: %2$@"
+          }
+        }
+      }
+    },
+    "%@ gesichert, %@ offen, %@ Fehler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ backed up, %2$@ open, %3$@ errors"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ copiados, %2$@ pendientes, %3$@ errores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sauvegardés, %2$@ en attente, %3$@ erreurs"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ salvati, %2$@ in sospeso, %3$@ errori"
           }
         }
       }
@@ -113,6 +169,34 @@
         }
       }
     },
+    "%@ von %@ frei": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ free"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ libres de %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ libres sur %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ liberi su %2$@"
+          }
+        }
+      }
+    },
     "%@ von %@ gesichert": {
       "localizations": {
         "en": {
@@ -137,6 +221,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ di %2$@ salvati"
+          }
+        }
+      }
+    },
+    "%@, Picture Nest %@, zuletzt aktiv %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, Picture Nest %2$@, last active %3$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, Picture Nest %2$@, última actividad %3$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, Picture Nest %2$@, dernière activité %3$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, Picture Nest %2$@, ultima attività %3$@"
           }
         }
       }
@@ -813,6 +925,34 @@
         }
       }
     },
+    "%lld offen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld open"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pendientes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld en attente"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld in sospeso"
+          }
+        }
+      }
+    },
     "%lld schon vorhanden": {
       "localizations": {
         "en": {
@@ -1285,6 +1425,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Riporta 1 foto sull’iPhone"
+          }
+        }
+      }
+    },
+    "192.168.178.1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.178.1"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.178.1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.178.1"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.178.1"
           }
         }
       }
@@ -2969,6 +3137,34 @@
         }
       }
     },
+    "Belegt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocupado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occupé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occupato"
+          }
+        }
+      }
+    },
     "Benutzer": {
       "localizations": {
         "en": {
@@ -3557,6 +3753,62 @@
         }
       }
     },
+    "Das NAS ist fast voll: nur noch %@ frei. Bitte Platz schaffen oder eine grössere Festplatte anschliessen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The NAS is almost full: only %@ free. Please free up space or connect a larger drive."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El NAS está casi lleno: solo quedan %@ libres. Libera espacio o conecta un disco más grande."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le NAS est presque plein : plus que %@ libres. Libérez de l'espace ou branchez un disque plus grand."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il NAS è quasi pieno: solo %@ liberi. Libera spazio o collega un disco più grande."
+          }
+        }
+      }
+    },
+    "Das NAS wird knapp: noch %@ frei.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The NAS is running low: %@ free."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El NAS se está llenando: quedan %@ libres."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le NAS se remplit : encore %@ libres."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il NAS si sta riempiendo: ancora %@ liberi."
+          }
+        }
+      }
+    },
     "Das Original konnte nicht aus iCloud geladen werden (keine Antwort). Wird später erneut versucht.": {
       "localizations": {
         "en": {
@@ -3637,6 +3889,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'iPhone resta acceso così il backup continua. Tocca per uscire."
+          }
+        }
+      }
+    },
+    "Das ist derselbe Ort wie beim ersten Ziel. So entsteht keine zweite Kopie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the same place as the first destination, so no second copy is made."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es el mismo lugar que el primer destino, así que no se crea una segunda copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est le même emplacement que la première destination : aucune deuxième copie n'est créée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È lo stesso posto della prima destinazione: non viene creata una seconda copia."
           }
         }
       }
@@ -4845,6 +5125,34 @@
         }
       }
     },
+    "Ein": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attivo"
+          }
+        }
+      }
+    },
     "Ein Tippen öffnet die App und sichert neue Fotos und Videos.": {
       "localizations": {
         "en": {
@@ -4869,6 +5177,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un tocco apre l’app e salva le nuove foto e i nuovi video."
+          }
+        }
+      }
+    },
+    "Eine Kopie ist keine Sicherung. Mit einem zweiten Ziel liegen deine Fotos an zwei Orten, z. B. auf einer zweiten Festplatte oder auf der FRITZ!Box bei Eltern oder Freunden (unterwegs per VPN erreichbar). Picture Nest sichert dorthin, sobald das erste Ziel fertig ist.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One copy is not a backup. With a second target your photos are in two places, e.g. on a second drive or on the FRITZ!Box of parents or friends (reachable via VPN). Picture Nest backs up there as soon as the first target is done."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una copia no es una copia de seguridad. Con un segundo destino tus fotos están en dos sitios, p. ej. en un segundo disco o en la FRITZ!Box de tus padres o amigos (accesible por VPN). Picture Nest copia allí en cuanto termina el primer destino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une copie n'est pas une sauvegarde. Avec une deuxième destination, vos photos sont à deux endroits, p. ex. sur un deuxième disque ou sur la FRITZ!Box de vos parents ou amis (accessible par VPN). Picture Nest y sauvegarde dès que la première destination est terminée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una copia non è un backup. Con una seconda destinazione le tue foto sono in due posti, ad es. su un secondo disco o sulla FRITZ!Box di genitori o amici (raggiungibile via VPN). Picture Nest esegue il backup lì appena la prima destinazione è completata."
           }
         }
       }
@@ -5657,6 +5993,62 @@
         }
       }
     },
+    "Familie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Familia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Famille"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Famiglia"
+          }
+        }
+      }
+    },
+    "Familienübersicht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family overview"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen familiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vue d'ensemble de la famille"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoramica famiglia"
+          }
+        }
+      }
+    },
     "Favoriten behalten": {
       "localizations": {
         "en": {
@@ -5961,6 +6353,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scegli foto"
+          }
+        }
+      }
+    },
+    "Fotos gesichert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos backed up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos copiadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos sauvegardées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto salvate"
           }
         }
       }
@@ -7029,6 +7449,34 @@
         }
       }
     },
+    "Heute Nacht nicht gesichert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No backup last night"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin copia esta noche"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de sauvegarde cette nuit"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun backup stanotte"
+          }
+        }
+      }
+    },
     "Hier sichern": {
       "localizations": {
         "en": {
@@ -7701,6 +8149,34 @@
         }
       }
     },
+    "Jedes iPhone legt nach der Sicherung eine kleine Datei mit seinem Stand im Ordner „.picturenest“ auf dem NAS ab: Name, Zeitpunkt und Anzahl der Dateien, keine Fotos und keine Standorte. Sie bleibt auf eurem NAS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After each backup, every iPhone stores a small file with its status in the “.picturenest” folder on the NAS: name, time and number of files, no photos and no locations. It stays on your NAS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras cada copia, cada iPhone guarda un pequeño archivo con su estado en la carpeta «.picturenest» del NAS: nombre, hora y número de archivos, sin fotos ni ubicaciones. Se queda en vuestro NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après chaque sauvegarde, chaque iPhone dépose un petit fichier avec son état dans le dossier « .picturenest » du NAS : nom, heure et nombre de fichiers, sans photos ni positions. Il reste sur votre NAS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo ogni backup, ogni iPhone salva un piccolo file con il suo stato nella cartella «.picturenest» del NAS: nome, ora e numero di file, nessuna foto e nessuna posizione. Resta sul vostro NAS."
+          }
+        }
+      }
+    },
     "Jetzt sichern": {
       "localizations": {
         "en": {
@@ -7893,6 +8369,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessuna foto trovata."
+          }
+        }
+      }
+    },
+    "Keine Internetverbindung.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No internet connection."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin conexión a Internet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de connexion Internet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna connessione Internet."
           }
         }
       }
@@ -9129,6 +9633,34 @@
         }
       }
     },
+    "Meldung am Morgen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning summary"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso por la mañana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message le matin"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avviso al mattino"
+          }
+        }
+      }
+    },
     "Mit gewählten Alben werden nur deren Fotos gesichert. Schon gesicherte Fotos bleiben auf dem NAS. Noch nicht gesicherte, die nicht mehr dazugehören, werden beim nächsten Lauf aus der Warteschlange genommen.": {
       "localizations": {
         "en": {
@@ -9293,6 +9825,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cartelle dei mesi"
+          }
+        }
+      }
+    },
+    "NAS fast voll": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS almost full"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS casi lleno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS presque plein"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS quasi pieno"
           }
         }
       }
@@ -9493,6 +10053,34 @@
         }
       }
     },
+    "NAS wird knapp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS running low"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS casi sin espacio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS bientôt plein"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS quasi esaurito"
+          }
+        }
+      }
+    },
     "NAS-Funktion einschalten": {
       "localizations": {
         "en": {
@@ -9601,6 +10189,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backup notturno"
+          }
+        }
+      }
+    },
+    "Nachtlauf hat nicht geklappt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night backup didn't work"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia nocturna no funcionó"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sauvegarde de nuit a échoué"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il backup notturno non è riuscito"
           }
         }
       }
@@ -10081,6 +10697,62 @@
         }
       }
     },
+    "Noch %@ frei auf dem NAS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ still free on the NAS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan %@ libres en el NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore %@ libres sur le NAS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora %@ liberi sul NAS."
+          }
+        }
+      }
+    },
+    "Noch keine Einträge. Jedes iPhone mit Picture Nest erscheint hier nach seiner nächsten Sicherung.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No entries yet. Every iPhone with Picture Nest appears here after its next backup."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay entradas. Cada iPhone con Picture Nest aparece aquí tras su próxima copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune entrée pour l'instant. Chaque iPhone avec Picture Nest apparaît ici après sa prochaine sauvegarde."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessuna voce. Ogni iPhone con Picture Nest compare qui dopo il prossimo backup."
+          }
+        }
+      }
+    },
     "Noch keine vollständige Sicherung.": {
       "localizations": {
         "en": {
@@ -10133,6 +10805,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessuno finora. Di solito iOS lo avvia solo dopo qualche notte."
+          }
+        }
+      }
+    },
+    "Noch nie vollständig gesichert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never fully backed up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca con copia completa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jamais entièrement sauvegardé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai con backup completo"
           }
         }
       }
@@ -10949,6 +11649,34 @@
         }
       }
     },
+    "Ordner wie beim ersten Ziel: %@/%@/…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders as on the first target: %1$@/%2$@/…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpetas como en el primer destino: %1$@/%2$@/…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers comme sur la première destination : %1$@/%2$@/…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartelle come nella prima destinazione: %1$@/%2$@/…"
+          }
+        }
+      }
+    },
     "Ordner „%@“ ist nicht mehr erreichbar. Bitte in den Einstellungen neu wählen.": {
       "localizations": {
         "en": {
@@ -11421,6 +12149,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Codice QR con la configurazione"
+          }
+        }
+      }
+    },
+    "Reicht ungefähr für %@ weitere Fotos und Videos. Gemessen %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enough for about %1$@ more photos and videos. Measured %2$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcanza para unas %1$@ fotos y vídeos más. Medido %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suffit pour environ %1$@ photos et vidéos de plus. Mesuré %2$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basta per circa %1$@ altre foto e video. Misurato %2$@."
           }
         }
       }
@@ -12153,6 +12909,34 @@
         }
       }
     },
+    "Speicher auf dem NAS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage on the NAS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espacio en el NAS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace sur le NAS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spazio sul NAS"
+          }
+        }
+      }
+    },
     "Speicher freigeben": {
       "localizations": {
         "en": {
@@ -12261,6 +13045,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lingua"
+          }
+        }
+      }
+    },
+    "Stand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato"
           }
         }
       }
@@ -13245,6 +14057,34 @@
         }
       }
     },
+    "Verbindung erfolgreich.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection successful."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión correcta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion réussie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione riuscita."
+          }
+        }
+      }
+    },
     "Verbindung fehlgeschlagen: %@": {
       "localizations": {
         "en": {
@@ -13521,6 +14361,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Completo"
+          }
+        }
+      }
+    },
+    "Vollständig gesichert %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fully backed up %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia completa %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entièrement sauvegardé %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup completo %@"
           }
         }
       }
@@ -14057,6 +14925,34 @@
         }
       }
     },
+    "Wird vom NAS geladen …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading from the NAS …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando desde el NAS …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement depuis le NAS …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caricamento dal NAS …"
+          }
+        }
+      }
+    },
     "Wird vorbereitet …": {
       "localizations": {
         "en": {
@@ -14589,6 +15485,202 @@
         }
       }
     },
+    "Zusätzlich hierhin sichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also back up here"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar también aquí"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarder aussi ici"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup anche qui"
+          }
+        }
+      }
+    },
+    "Zweites NAS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second NAS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundo NAS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième NAS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secondo NAS"
+          }
+        }
+      }
+    },
+    "Zweites Sicherungsziel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second backup target"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundo destino de copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième destination de sauvegarde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconda destinazione di backup"
+          }
+        }
+      }
+    },
+    "Zweites Ziel nicht erreichbar, es geht beim nächsten Mal weiter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second target not reachable, it will continue next time."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundo destino no accesible, continuará la próxima vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième destination inaccessible, la sauvegarde reprendra la prochaine fois."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconda destinazione non raggiungibile, si continuerà la prossima volta."
+          }
+        }
+      }
+    },
+    "Zweites Ziel: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second target: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundo destino: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième destination : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconda destinazione: %@"
+          }
+        }
+      }
+    },
+    "Zweites Ziel: %lld gesichert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second target: %lld backed up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundo destino: %lld copiados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième destination : %lld sauvegardés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconda destinazione: %lld salvati"
+          }
+        }
+      }
+    },
+    "Zweites Ziel: Passwort fehlt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second target: password missing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundo destino: falta la contraseña."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième destination : mot de passe manquant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconda destinazione: password mancante."
+          }
+        }
+      }
+    },
     "fritz.nas": {
       "localizations": {
         "en": {
@@ -14669,6 +15761,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS chiede prima di eliminare. Gli elementi eliminati restano 30 giorni in «Eliminati di recente» nell’app Foto."
+          }
+        }
+      }
+    },
+    "iOS hat Picture Nest in der Nacht nicht gestartet. Damit es klappt: iPhone über Nacht laden, im WLAN lassen und die App nicht aus der App-Übersicht wegwischen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS didn't start Picture Nest during the night. To make it work: charge the iPhone overnight, keep it on Wi‑Fi and don't swipe the app away in the app switcher."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS no inició Picture Nest durante la noche. Para que funcione: carga el iPhone por la noche, déjalo en la wifi y no cierres la app en el selector de apps."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS n'a pas lancé Picture Nest pendant la nuit. Pour que cela fonctionne : chargez l'iPhone la nuit, laissez-le en Wi‑Fi et ne fermez pas l'app dans le sélecteur d'apps."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS non ha avviato Picture Nest durante la notte. Perché funzioni: ricarica l'iPhone di notte, lascialo in Wi‑Fi e non chiudere l'app dal selettore delle app."
           }
         }
       }
@@ -15005,6 +16125,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "·"
+          }
+        }
+      }
+    },
+    "Öffne Picture Nest für Einzelheiten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Picture Nest for details."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Picture Nest para ver los detalles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Picture Nest pour plus de détails."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Picture Nest per i dettagli."
           }
         }
       }

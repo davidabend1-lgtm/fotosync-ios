@@ -7,24 +7,33 @@ import SwiftUI
 /// NAS bliebe leer. Weil dieselbe FRITZ!Box aber auch unter einer anderen Adresse erreichbar
 /// ist (fritz.nas oder 192.168.178.1), entscheidet das der Mensch, nicht die App.
 enum BackupTarget {
-    private static let key = "backupTarget"
+    private static func key(_ second: Bool) -> String { second ? "backupTargetSecond" : "backupTarget" }
 
-    static func signature(_ settings: SyncSettings) -> String {
-        settings.host.lowercased() + "|" + settings.share.lowercased()
+    static func signature(_ settings: SyncSettings, second: Bool = false) -> String {
+        second ? settings.secondHost.lowercased() + "|" + settings.secondShare.lowercased()
+            : settings.host.lowercased() + "|" + settings.share.lowercased()
     }
 
     /// Adresse oder Freigabe wurden geändert und noch niemand hat gesagt, ob es ein anderes NAS ist.
-    static func isUnresolved(_ settings: SyncSettings, defaults: UserDefaults = .standard) -> Bool {
-        guard let stored = defaults.string(forKey: key) else { return false }
-        return stored != signature(settings)
+    static func isUnresolved(_ settings: SyncSettings, second: Bool = false, defaults: UserDefaults = .standard) -> Bool {
+        guard let stored = defaults.string(forKey: key(second)) else { return false }
+        return stored != signature(settings, second: second)
     }
 
-    static func adopt(_ settings: SyncSettings, defaults: UserDefaults = .standard) {
-        defaults.set(signature(settings), forKey: key)
+    static func adopt(_ settings: SyncSettings, second: Bool = false, defaults: UserDefaults = .standard) {
+        defaults.set(signature(settings, second: second), forKey: key(second))
     }
 
     static func adoptIfUnknown(_ settings: SyncSettings, defaults: UserDefaults = .standard) {
-        if defaults.string(forKey: key) == nil { adopt(settings, defaults: defaults) }
+        if defaults.string(forKey: key(false)) == nil { adopt(settings, defaults: defaults) }
+    }
+
+    /// Zeigen beide Ziele auf denselben Ordner? Dann gäbe es keine zweite Kopie.
+    static func sameTarget(_ settings: SyncSettings) -> Bool {
+        !settings.secondHost.isEmpty
+            && signature(settings) == signature(settings, second: true)
+            && RemotePathBuilder.sanitizePath(settings.rootFolder).lowercased()
+                == RemotePathBuilder.sanitizePath(settings.secondRootFolder).lowercased()
     }
 }
 

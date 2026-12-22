@@ -1,0 +1,242 @@
+{
+  "Meldung am Morgen": {
+    "en": "Morning summary",
+    "fr": "Message le matin",
+    "es": "Aviso por la mañana",
+    "it": "Avviso al mattino"
+  },
+  "Familienübersicht": {
+    "en": "Family overview",
+    "fr": "Vue d'ensemble de la famille",
+    "es": "Resumen familiar",
+    "it": "Panoramica famiglia"
+  },
+  "Ein": {
+    "en": "On",
+    "fr": "Activé",
+    "es": "Activado",
+    "it": "Attivo"
+  },
+  "Zweites Sicherungsziel": {
+    "en": "Second backup target",
+    "fr": "Deuxième destination de sauvegarde",
+    "es": "Segundo destino de copia",
+    "it": "Seconda destinazione di backup"
+  },
+  "Zweites Ziel: %@": {
+    "en": "Second target: %@",
+    "fr": "Deuxième destination : %@",
+    "es": "Segundo destino: %@",
+    "it": "Seconda destinazione: %@"
+  },
+  "Noch %@ frei auf dem NAS.": {
+    "en": "%@ still free on the NAS.",
+    "fr": "Encore %@ libres sur le NAS.",
+    "es": "Quedan %@ libres en el NAS.",
+    "it": "Ancora %@ liberi sul NAS."
+  },
+  "Das NAS wird knapp: noch %@ frei.": {
+    "en": "The NAS is running low: %@ free.",
+    "fr": "Le NAS se remplit : encore %@ libres.",
+    "es": "El NAS se está llenando: quedan %@ libres.",
+    "it": "Il NAS si sta riempiendo: ancora %@ liberi."
+  },
+  "Das NAS ist fast voll: nur noch %@ frei. Bitte Platz schaffen oder eine grössere Festplatte anschliessen.": {
+    "en": "The NAS is almost full: only %@ free. Please free up space or connect a larger drive.",
+    "fr": "Le NAS est presque plein : plus que %@ libres. Libérez de l'espace ou branchez un disque plus grand.",
+    "es": "El NAS está casi lleno: solo quedan %@ libres. Libera espacio o conecta un disco más grande.",
+    "it": "Il NAS è quasi pieno: solo %@ liberi. Libera spazio o collega un disco più grande."
+  },
+  "NAS fast voll": {
+    "en": "NAS almost full",
+    "fr": "NAS presque plein",
+    "es": "NAS casi lleno",
+    "it": "NAS quasi pieno"
+  },
+  "NAS wird knapp": {
+    "en": "NAS running low",
+    "fr": "NAS bientôt plein",
+    "es": "NAS casi sin espacio",
+    "it": "NAS quasi esaurito"
+  },
+  "%@ von %@ frei": {
+    "en": "%1$@ of %2$@ free",
+    "fr": "%1$@ libres sur %2$@",
+    "es": "%1$@ libres de %2$@",
+    "it": "%1$@ liberi su %2$@"
+  },
+  "Speicher auf dem NAS": {
+    "en": "Storage on the NAS",
+    "fr": "Espace sur le NAS",
+    "es": "Espacio en el NAS",
+    "it": "Spazio sul NAS"
+  },
+  "Belegt": {
+    "en": "Used",
+    "fr": "Occupé",
+    "es": "Ocupado",
+    "it": "Occupato"
+  },
+  "Reicht ungefähr für %@ weitere Fotos und Videos. Gemessen %@.": {
+    "en": "Enough for about %1$@ more photos and videos. Measured %2$@.",
+    "fr": "Suffit pour environ %1$@ photos et vidéos de plus. Mesuré %2$@.",
+    "es": "Alcanza para unas %1$@ fotos y vídeos más. Medido %2$@.",
+    "it": "Basta per circa %1$@ altre foto e video. Misurato %2$@."
+  },
+  "Wird vom NAS geladen …": {
+    "en": "Loading from the NAS …",
+    "fr": "Chargement depuis le NAS …",
+    "es": "Cargando desde el NAS …",
+    "it": "Caricamento dal NAS …"
+  },
+  "Noch keine Einträge. Jedes iPhone mit Picture Nest erscheint hier nach seiner nächsten Sicherung.": {
+    "en": "No entries yet. Every iPhone with Picture Nest appears here after its next backup.",
+    "fr": "Aucune entrée pour l'instant. Chaque iPhone avec Picture Nest apparaît ici après sa prochaine sauvegarde.",
+    "es": "Aún no hay entradas. Cada iPhone con Picture Nest aparece aquí tras su próxima copia.",
+    "it": "Ancora nessuna voce. Ogni iPhone con Picture Nest compare qui dopo il prossimo backup."
+  },
+  "Jedes iPhone legt nach der Sicherung eine kleine Datei mit seinem Stand im Ordner „.picturenest“ auf dem NAS ab: Name, Zeitpunkt und Anzahl der Dateien, keine Fotos und keine Standorte. Sie bleibt auf eurem NAS.": {
+    "en": "After each backup, every iPhone stores a small file with its status in the “.picturenest” folder on the NAS: name, time and number of files, no photos and no locations. It stays on your NAS.",
+    "fr": "Après chaque sauvegarde, chaque iPhone dépose un petit fichier avec son état dans le dossier « .picturenest » du NAS : nom, heure et nombre de fichiers, sans photos ni positions. Il reste sur votre NAS.",
+    "es": "Tras cada copia, cada iPhone guarda un pequeño archivo con su estado en la carpeta «.picturenest» del NAS: nombre, hora y número de archivos, sin fotos ni ubicaciones. Se queda en vuestro NAS.",
+    "it": "Dopo ogni backup, ogni iPhone salva un piccolo file con il suo stato nella cartella «.picturenest» del NAS: nome, ora e numero di file, nessuna foto e nessuna posizione. Resta sul vostro NAS."
+  },
+  "Familie": {
+    "en": "Family",
+    "fr": "Famille",
+    "es": "Familia",
+    "it": "Famiglia"
+  },
+  "Keine Internetverbindung.": {
+    "en": "No internet connection.",
+    "fr": "Pas de connexion Internet.",
+    "es": "Sin conexión a Internet.",
+    "it": "Nessuna connessione Internet."
+  },
+  "%@ (du)": {
+    "en": "%@ (you)",
+    "fr": "%@ (vous)",
+    "es": "%@ (tú)",
+    "it": "%@ (tu)"
+  },
+  "Vollständig gesichert %@": {
+    "en": "Fully backed up %@",
+    "fr": "Entièrement sauvegardé %@",
+    "es": "Copia completa %@",
+    "it": "Backup completo %@"
+  },
+  "Noch nie vollständig gesichert": {
+    "en": "Never fully backed up",
+    "fr": "Jamais entièrement sauvegardé",
+    "es": "Nunca con copia completa",
+    "it": "Mai con backup completo"
+  },
+  "%@ gesichert, %@ offen, %@ Fehler": {
+    "en": "%1$@ backed up, %2$@ open, %3$@ errors",
+    "fr": "%1$@ sauvegardés, %2$@ en attente, %3$@ erreurs",
+    "es": "%1$@ copiados, %2$@ pendientes, %3$@ errores",
+    "it": "%1$@ salvati, %2$@ in sospeso, %3$@ errori"
+  },
+  "%@, Picture Nest %@, zuletzt aktiv %@": {
+    "en": "%1$@, Picture Nest %2$@, last active %3$@",
+    "fr": "%1$@, Picture Nest %2$@, dernière activité %3$@",
+    "es": "%1$@, Picture Nest %2$@, última actividad %3$@",
+    "it": "%1$@, Picture Nest %2$@, ultima attività %3$@"
+  },
+  "Heute Nacht nicht gesichert": {
+    "en": "No backup last night",
+    "fr": "Pas de sauvegarde cette nuit",
+    "es": "Sin copia esta noche",
+    "it": "Nessun backup stanotte"
+  },
+  "iOS hat Picture Nest in der Nacht nicht gestartet. Damit es klappt: iPhone über Nacht laden, im WLAN lassen und die App nicht aus der App-Übersicht wegwischen.": {
+    "en": "iOS didn't start Picture Nest during the night. To make it work: charge the iPhone overnight, keep it on Wi‑Fi and don't swipe the app away in the app switcher.",
+    "fr": "iOS n'a pas lancé Picture Nest pendant la nuit. Pour que cela fonctionne : chargez l'iPhone la nuit, laissez-le en Wi‑Fi et ne fermez pas l'app dans le sélecteur d'apps.",
+    "es": "iOS no inició Picture Nest durante la noche. Para que funcione: carga el iPhone por la noche, déjalo en la wifi y no cierres la app en el selector de apps.",
+    "it": "iOS non ha avviato Picture Nest durante la notte. Perché funzioni: ricarica l'iPhone di notte, lascialo in Wi‑Fi e non chiudere l'app dal selettore delle app."
+  },
+  "Fotos gesichert": {
+    "en": "Photos backed up",
+    "fr": "Photos sauvegardées",
+    "es": "Fotos copiadas",
+    "it": "Foto salvate"
+  },
+  "Nachtlauf hat nicht geklappt": {
+    "en": "Night backup didn't work",
+    "fr": "La sauvegarde de nuit a échoué",
+    "es": "La copia nocturna no funcionó",
+    "it": "Il backup notturno non è riuscito"
+  },
+  "Öffne Picture Nest für Einzelheiten.": {
+    "en": "Open Picture Nest for details.",
+    "fr": "Ouvrez Picture Nest pour plus de détails.",
+    "es": "Abre Picture Nest para ver los detalles.",
+    "it": "Apri Picture Nest per i dettagli."
+  },
+  "Zweites Ziel: Passwort fehlt.": {
+    "en": "Second target: password missing.",
+    "fr": "Deuxième destination : mot de passe manquant.",
+    "es": "Segundo destino: falta la contraseña.",
+    "it": "Seconda destinazione: password mancante."
+  },
+  "Zweites Ziel: %lld gesichert": {
+    "en": "Second target: %lld backed up",
+    "fr": "Deuxième destination : %lld sauvegardés",
+    "es": "Segundo destino: %lld copiados",
+    "it": "Seconda destinazione: %lld salvati"
+  },
+  "%lld offen": {
+    "en": "%lld open",
+    "fr": "%lld en attente",
+    "es": "%lld pendientes",
+    "it": "%lld in sospeso"
+  },
+  "Zweites Ziel nicht erreichbar, es geht beim nächsten Mal weiter.": {
+    "en": "Second target not reachable, it will continue next time.",
+    "fr": "Deuxième destination inaccessible, la sauvegarde reprendra la prochaine fois.",
+    "es": "Segundo destino no accesible, continuará la próxima vez.",
+    "it": "Seconda destinazione non raggiungibile, si continuerà la prossima volta."
+  },
+  "Verbindung erfolgreich.": {
+    "en": "Connection successful.",
+    "fr": "Connexion réussie.",
+    "es": "Conexión correcta.",
+    "it": "Connessione riuscita."
+  },
+  "Zusätzlich hierhin sichern": {
+    "en": "Also back up here",
+    "fr": "Sauvegarder aussi ici",
+    "es": "Copiar también aquí",
+    "it": "Backup anche qui"
+  },
+  "Eine Kopie ist keine Sicherung. Mit einem zweiten Ziel liegen deine Fotos an zwei Orten, z. B. auf einer zweiten Festplatte oder auf der FRITZ!Box bei Eltern oder Freunden (unterwegs per VPN erreichbar). Picture Nest sichert dorthin, sobald das erste Ziel fertig ist.": {
+    "en": "One copy is not a backup. With a second target your photos are in two places, e.g. on a second drive or on the FRITZ!Box of parents or friends (reachable via VPN). Picture Nest backs up there as soon as the first target is done.",
+    "fr": "Une copie n'est pas une sauvegarde. Avec une deuxième destination, vos photos sont à deux endroits, p. ex. sur un deuxième disque ou sur la FRITZ!Box de vos parents ou amis (accessible par VPN). Picture Nest y sauvegarde dès que la première destination est terminée.",
+    "es": "Una copia no es una copia de seguridad. Con un segundo destino tus fotos están en dos sitios, p. ej. en un segundo disco o en la FRITZ!Box de tus padres o amigos (accesible por VPN). Picture Nest copia allí en cuanto termina el primer destino.",
+    "it": "Una copia non è un backup. Con una seconda destinazione le tue foto sono in due posti, ad es. su un secondo disco o sulla FRITZ!Box di genitori o amici (raggiungibile via VPN). Picture Nest esegue il backup lì appena la prima destinazione è completata."
+  },
+  "Zweites NAS": {
+    "en": "Second NAS",
+    "fr": "Deuxième NAS",
+    "es": "Segundo NAS",
+    "it": "Secondo NAS"
+  },
+  "Ordner wie beim ersten Ziel: %@/%@/…": {
+    "en": "Folders as on the first target: %1$@/%2$@/…",
+    "fr": "Dossiers comme sur la première destination : %1$@/%2$@/…",
+    "es": "Carpetas como en el primer destino: %1$@/%2$@/…",
+    "it": "Cartelle come nella prima destinazione: %1$@/%2$@/…"
+  },
+  "Stand": {
+    "en": "Status",
+    "fr": "État",
+    "es": "Estado",
+    "it": "Stato"
+  },
+  "192.168.178.1": {
+    "en": "192.168.178.1",
+    "fr": "192.168.178.1",
+    "es": "192.168.178.1",
+    "it": "192.168.178.1"
+  }
+}

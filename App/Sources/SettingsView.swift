@@ -102,6 +102,9 @@ struct SettingsView: View {
                         }
                     }
                     .disabled(test == .running || settings.host.isEmpty || settings.username.isEmpty)
+                    if let space = NASSpaceMonitor.load() {
+                        NASSpaceRow(info: space)
+                    }
                 } header: {
                     Label("FRITZ!NAS", systemImage: "externaldrive.fill.badge.wifi")
                 } footer: {
@@ -187,6 +190,7 @@ struct SettingsView: View {
                         }
                     }
                     Toggle("Nur beim Laden", isOn: $settings.onlyWhileCharging)
+                    Toggle("Meldung am Morgen", isOn: $settings.morningReport)
                     Toggle("Bildschirm an bei „Jetzt sichern“", isOn: $settings.keepScreenOnDuringBackup)
                     Stepper(value: $settings.reminderDays, in: 0...14) {
                         LabeledContent("Erinnerung",
@@ -221,6 +225,20 @@ struct SettingsView: View {
                         Label("Einrichtung an Familie weitergeben", systemImage: "qrcode")
                     }
                     .disabled(settings.host.isEmpty || settings.share.isEmpty || settings.addressProblem != nil)
+                    NavigationLink {
+                        FamilyView()
+                    } label: {
+                        Label("Familienübersicht", systemImage: "person.3.fill")
+                    }
+                    NavigationLink {
+                        SecondTargetView(settings: $settings)
+                    } label: {
+                        LabeledContent {
+                            Text(settings.secondEnabled ? (settings.secondHost.isEmpty ? String(localized: "Ein") : settings.secondHost) : String(localized: "Aus"))
+                        } label: {
+                            Label("Zweites Sicherungsziel", systemImage: "externaldrive.badge.plus")
+                        }
+                    }
                     NavigationLink {
                         ShortcutsGuideView()
                     } label: {
@@ -276,7 +294,8 @@ struct SettingsView: View {
                             return
                         }
                         settings.save()
-                        if settings.reminderDays > 0 { Reminders.requestPermission() }
+                        if settings.reminderDays > 0 || settings.morningReport { Reminders.requestPermission() }
+                        MorningReportScheduler.scheduleMissedNotice(settings: settings.normalized())
                         onSave?()
                         dismiss()
                     }
@@ -339,7 +358,7 @@ struct SettingsView: View {
     }
 }
 
-private struct LabeledField: View {
+struct LabeledField: View {
     let title: LocalizedStringKey
     @Binding var text: String
     let prompt: LocalizedStringKey
