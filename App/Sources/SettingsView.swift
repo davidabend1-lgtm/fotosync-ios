@@ -226,6 +226,11 @@ struct SettingsView: View {
                     }
                     .disabled(settings.host.isEmpty || settings.share.isEmpty || settings.addressProblem != nil)
                     NavigationLink {
+                        BackupControlView()
+                    } label: {
+                        Label("Prüfen und Verlauf", systemImage: "checkmark.shield")
+                    }
+                    NavigationLink {
                         FamilyView()
                     } label: {
                         Label("Familienübersicht", systemImage: "person.3.fill")

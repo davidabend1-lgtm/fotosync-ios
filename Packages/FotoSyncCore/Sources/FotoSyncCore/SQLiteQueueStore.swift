@@ -326,6 +326,39 @@ public actor SQLiteQueueStore: QueueStore {
         return result
     }
 
+    /// Alle gesicherten Fotos und Videos (samt Zusatzdateien) mit Pfad und Prüfsumme, für
+    /// „Sicherung prüfen“. Ohne Dateien aus Ordnern und Kontakte: davon ersetzt eine neuere
+    /// Fassung die ältere am selben Ort.
+    public func doneAuditEntries() throws -> [AuditEntry] {
+        let stmt = try prepare("""
+            SELECT e.id, e.creation, e.filename, e.remote_path, f.size, f.sha256
+            FROM entries e LEFT JOIN fingerprints f ON f.id = e.id
+            WHERE e.state = \(StateCode.done.rawValue)
+              AND substr(e.id, 1, length(?1)) <> ?1
+              AND substr(e.id, 1, length(?2)) <> ?2
+            """)
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, AssetDescriptor.filePrefix, -1, Self.transient)
+        sqlite3_bind_text(stmt, 2, AssetDescriptor.contactsPrefix, -1, Self.transient)
+        var result: [AuditEntry] = []
+        while true {
+            let rc = sqlite3_step(stmt)
+            if rc == SQLITE_DONE { break }
+            guard rc == SQLITE_ROW else { throw error(rc) }
+            guard let i = sqlite3_column_text(stmt, 0), let n = sqlite3_column_text(stmt, 2),
+                  let p = sqlite3_column_text(stmt, 3) else { continue }
+            let id = String(cString: i)
+            let print = sqlite3_column_text(stmt, 5).map {
+                Fingerprint(id: id, size: sqlite3_column_int64(stmt, 4), sha256: String(cString: $0))
+            }
+            result.append(AuditEntry(
+                asset: AssetDescriptor(id: id, creationDate: Date(timeIntervalSince1970: sqlite3_column_double(stmt, 1)),
+                                       originalFilename: String(cString: n)),
+                remotePath: String(cString: p), fingerprint: print))
+        }
+        return result
+    }
+
     /// Gesicherte Einträge in einem NAS-Ordner: Dateiname → ID (für „Wiederherstellen“,
     /// um zu zeigen, welche Fotos noch auf dem iPhone sind).
     public func doneIdentifiers(inRemoteFolder folder: String) throws -> [String: String] {

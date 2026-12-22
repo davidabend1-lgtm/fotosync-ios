@@ -34,6 +34,30 @@ final class SQLiteQueueStoreTests: XCTestCase {
         XCTAssertEqual(stats.pending, 150)
     }
 
+    func testAuditEntriesAndRequeue() async throws {
+        let store = try SQLiteQueueStore(url: url)
+        _ = try await store.insertIfMissing([entry(0, state: .done), entry(1, state: .done), entry(2)])
+        _ = try await store.insertIfMissing([
+            QueueEntry(asset: AssetDescriptor(id: "file:k:1:2:a.pdf", creationDate: Date(), originalFilename: "O/a.pdf"),
+                       remotePath: "x/a.pdf", state: .done),
+            QueueEntry(asset: AssetDescriptor(id: "contacts:1", creationDate: Date(), originalFilename: "K.vcf"),
+                       remotePath: "x/k.vcf", state: .done),
+        ])
+        let first = entry(0).asset.id, second = entry(1).asset.id, open = entry(2).asset.id
+        try await store.recordFingerprint(Fingerprint(id: first, size: 7, sha256: "ab"))
+
+        let entries = try await store.doneAuditEntries()
+        XCTAssertEqual(Set(entries.map(\.asset.id)), [first, second])
+        XCTAssertEqual(entries.first { $0.asset.id == first }?.fingerprint?.size, 7)
+        XCTAssertNil(entries.first { $0.asset.id == second }?.fingerprint)
+
+        let changed = try await store.requeue([first, open, "unbekannt"])
+        XCTAssertEqual(changed, 1)
+        let stats = try await store.stats()
+        XCTAssertEqual(stats.pending, 2)
+        XCTAssertEqual(stats.done, 3)
+    }
+
     func testRemoveUnsentPhotosKeepsDoneFilesAndNewer() async throws {
         let store = try SQLiteQueueStore(url: url)
         // entry(i) wurde 1_600_000_000 + i * 60 aufgenommen.

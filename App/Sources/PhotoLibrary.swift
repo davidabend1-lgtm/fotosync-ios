@@ -172,7 +172,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         let inRange: (AssetDescriptor) -> Bool = { cutoff == nil || $0.creationDate >= cutoff! }
         let filterSignature = filter.signature
         let filterChanged = (defaults.string(forKey: filterKey) ?? PhotoFilter.everything.signature) != filterSignature
-        let albumMembers = Self.albumMembers(filter.albumIDs)
+        let albumMembers = AlbumMembers(filter)
 
         let lastFullScan = defaults.object(forKey: fullScanKey) as? Date
         let fullScanDue = lastFullScan.map { now.timeIntervalSince($0) > Self.fullScanInterval } ?? true
@@ -216,7 +216,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     }
 
     /// Alle Fotos (PhotoKit-IDs) in den gewählten Alben, `nil` wenn keine Alben gewählt sind.
-    private static func albumMembers(_ albumIDs: [String]) -> Set<String>? {
+    private static func members(ofAlbums albumIDs: [String]) -> Set<String>? {
         guard !albumIDs.isEmpty else { return nil }
         var members = Set<String>()
         let collections = PHAssetCollection.fetchAssetCollections(withLocalIdentifiers: albumIDs, options: nil)
@@ -230,12 +230,24 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         return members
     }
 
-    private static func passes(_ asset: PHAsset, _ filter: PhotoFilter, _ albumMembers: Set<String>?) -> Bool {
+    /// Fotos in den gewählten und in den ausgelassenen Alben, `nil` = keine solchen Alben.
+    struct AlbumMembers {
+        let selected: Set<String>?
+        let excluded: Set<String>?
+
+        init(_ filter: PhotoFilter) {
+            selected = PhotoLibrary.members(ofAlbums: filter.albumIDs)
+            excluded = PhotoLibrary.members(ofAlbums: filter.excludedAlbumIDs)
+        }
+    }
+
+    private static func passes(_ asset: PHAsset, _ filter: PhotoFilter, _ albumMembers: AlbumMembers?) -> Bool {
         if filter.isEverything { return true }
         return filter.allows(isVideo: asset.mediaType == .video,
                              isScreenshot: asset.mediaSubtypes.contains(.photoScreenshot),
                              isHidden: asset.isHidden,
-                             inSelectedAlbum: albumMembers?.contains(asset.localIdentifier) ?? true)
+                             inSelectedAlbum: albumMembers?.selected?.contains(asset.localIdentifier) ?? true,
+                             inExcludedAlbum: albumMembers?.excluded?.contains(asset.localIdentifier) ?? false)
     }
 
     /// Für die „Zeitreise“: je Aufnahmejahr, wie viele der zu sichernden Fotos und Videos
@@ -248,7 +260,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         options.predicate = NSPredicate(format: "mediaType == %d || mediaType == %d",
                                         PHAssetMediaType.image.rawValue, PHAssetMediaType.video.rawValue)
         let cutoff = range.cutoff(now: now)
-        let members = Self.albumMembers(filter.albumIDs)
+        let members = AlbumMembers(filter)
         let calendar = Calendar.current
         var totals: [Int: (total: Int, saved: Int)] = [:]
         PHAsset.fetchAssets(with: options).enumerateObjects { asset, _, _ in
@@ -304,7 +316,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     }
 
     private func allDescriptors(skipping known: Set<String>, variants: Set<PhotoVariant>,
-                                since cutoff: Date?, filter: PhotoFilter, albumMembers: Set<String>?,
+                                since cutoff: Date?, filter: PhotoFilter, albumMembers: AlbumMembers?,
                                 matching: inout Set<String>) -> [AssetDescriptor] {
         let options = PHFetchOptions()
         options.includeHiddenAssets = !filter.skipHidden
@@ -337,7 +349,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
 
     /// Einträge für bestimmte Fotos, z. B. von Hand ausgewählte (ohne Filter). Unabhängig vom Zeitraum.
     func descriptors(for ids: [String], variants: Set<PhotoVariant>,
-                     filter: PhotoFilter = .everything, albumMembers: Set<String>? = nil) -> [AssetDescriptor] {
+                     filter: PhotoFilter = .everything, albumMembers: AlbumMembers? = nil) -> [AssetDescriptor] {
         guard !ids.isEmpty else { return [] }
         let options = PHFetchOptions()
         options.includeHiddenAssets = true
