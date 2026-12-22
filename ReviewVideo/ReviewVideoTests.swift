@@ -121,9 +121,14 @@ final class ReviewVideoTests: XCTestCase {
     /// Bestätigt das Kaufblatt des nachgebauten App Stores („Purchase“) und die Meldung danach („OK“).
     private func confirmPurchase() {
         for title in ["Purchase", "OK"] {
-            let button = springboard.buttons[title]
-            XCTAssertTrue(button.waitForExistence(timeout: 40), title)
-            pause(2)
+            let end = Date().addingTimeInterval(40)
+            var button: XCUIElement?
+            while button == nil && Date() < end {
+                button = [springboard.buttons[title], app.buttons[title]].first { $0.exists }
+                pause(1)
+            }
+            guard let button else { return XCTFail("Kaufblatt ohne „\(title)“") }
+            pause(1)
             tap(button, "purchase-\(title.lowercased())")
             pause(1)
         }
