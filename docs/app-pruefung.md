@@ -32,7 +32,8 @@ on the same screen, also reachable via Settings > Full version.
 Permissions:
 - Photos: to read and back up photos and videos (limited access is supported).
 - Local Network: to reach the NAS on the home network.
-- Notifications (optional): reminder if no backup ran for several days.
+- Notifications (optional): reminder if no backup ran for several days, optional morning report,
+  warning when the NAS is nearly full, and a notice before and when the 7-day trial ends.
 - Contacts (optional, off by default): only if the user turns on "Contacts (vCard)".
 - Location "Always" (optional, off by default): only for "Back up when I get home". The app
   monitors one region around the user's home so iOS can wake it on arrival and start the backup.
@@ -49,6 +50,12 @@ relies on the app's own backup record and shows a warning. Deletion always goes 
 
 Background: backups run overnight with BGProcessingTask while charging, and
 "Back up now" starts at once and uses BGContinuedProcessingTask so it can finish with system progress UI.
+If iOS does not run that task, the app shows its own Live Activity with the progress instead.
+
+Widget: the app stores backup counts and the last backup time in a shared App Group so the widget can show them.
+Second destination (optional, off by default): copies the same files to a second NAS the user enters.
+Family overview: after each backup the app writes a small status file (first name, device type, app version,
+times, counts and the last status message) to the user's own NAS; family members using the same NAS see it in the app.
 
 Encryption: SMB3 encryption (AES via Apple's CommonCrypto) to the user's own NAS only.
 ```
