@@ -13,7 +13,7 @@ struct FritzBoxGuideView: View {
     private let steps: [Step] = [
         Step(id: 1, title: String(localized: "Speicher anschliessen"), symbol: "externaldrive.fill", lines: [
             String(localized: "Einen USB-Stick oder eine USB-Festplatte an die FRITZ!Box anschliessen, am besten an den blauen USB-3-Anschluss."),
-            String(localized: "Für viele Fotos und Videos eine Festplatte nehmen, ein Stick ist schnell voll und langsam."),
+            String(localized: "Für viele Fotos und Videos eine SSD oder Festplatte nehmen, ein Stick ist schnell voll und langsam."),
             String(localized: "Die FRITZ!Box 7590 hat keinen eingebauten Speicher, der für eine Sicherung reicht."),
         ]),
         Step(id: 2, title: String(localized: "Benutzeroberfläche öffnen"), symbol: "safari", lines: [
@@ -75,6 +75,7 @@ struct FritzBoxGuideView: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
+                    if step.id == 1 { SSDRecommendation() }
                 } header: {
                     Label("\(step.id). \(step.title)", systemImage: step.symbol)
                         .font(.headline)
@@ -99,5 +100,55 @@ struct FritzBoxGuideView: View {
         }
         .navigationTitle("FRITZ!Box einrichten")
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// Kaufempfehlung für den Speicher an der FRITZ!Box samt passendem Kabel. Ohne Werbevergütung.
+///
+/// Gewählt, weil die SSD mit höchstens 500 mA auskommt (die FRITZ!Box liefert zusammen 900 mA), in exFAT
+/// formatiert ist (liest die FRITZ!Box ohne Umformatieren) und ein Kabel USB-C auf USB-A beiliegt.
+private struct SSDRecommendation: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Unsere Empfehlung: Samsung Portable SSD T7, 1 TB", systemImage: "star.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.accent)
+            Text("Braucht kein Netzteil und muss nicht formatiert werden. 1 TB reicht für rund 200.000 Fotos mit je 5 MB.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 2)
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Auf das richtige Kabel achten", systemImage: "cable.connector")
+                .font(.subheadline.weight(.semibold))
+            Text("Die FRITZ!Box hat meist den breiten USB-A-Anschluss, die SSD den kleinen USB-C-Anschluss. Nimm das Kabel „USB-C auf USB-A“, es liegt der T7 bei.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text("Bei einer anderen SSD ohne dieses Kabel: ein Datenkabel „USB-A auf USB-C“ mit USB 3 (5 Gbit/s) dazukaufen. Viele Ladekabel übertragen Daten nur langsam.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 2)
+        Link(destination: Self.shopURL) {
+            VStack(alignment: .leading, spacing: 4) {
+                Label("SSD bei Amazon ansehen", systemImage: "cart")
+                    .font(.subheadline)
+                Text("Unverbindliche Empfehlung. Wir verdienen nichts daran.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    /// Auf Deutsch direkt zum Produkt, sonst zur Suche im passenden Amazon-Shop.
+    private static var shopURL: URL {
+        let search = "s?k=Samsung+Portable+SSD+T7+1TB+MU-PC1T0T"
+        switch AppLanguage.code {
+        case "de": return URL(string: "https://www.amazon.de/dp/B087DFLF9S")!
+        case "fr": return URL(string: "https://www.amazon.fr/" + search)!
+        case "es": return URL(string: "https://www.amazon.es/" + search)!
+        case "it": return URL(string: "https://www.amazon.it/" + search)!
+        default: return URL(string: "https://www.amazon.com/" + search)!
+        }
     }
 }
