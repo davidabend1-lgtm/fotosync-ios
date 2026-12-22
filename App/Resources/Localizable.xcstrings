@@ -3697,6 +3697,34 @@
         }
       }
     },
+    "Code einlösen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redeem code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canjear código"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser un code"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riscatta codice"
+          }
+        }
+      }
+    },
     "Damit Picture Nest deine Fotos sichern kann, braucht es den Zugriff. Tippe auf „Zugriff erlauben“ und wähle „Voller Zugriff“.": {
       "localizations": {
         "en": {

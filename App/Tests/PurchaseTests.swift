@@ -77,6 +77,17 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(third.state, .purchased)
     }
 
+    /// Ein im App Store eingelöster Code kommt als Kauf ausserhalb der Kaufansicht an.
+    func testPurchaseFromOutsideTheAppUnlocks() async throws {
+        let license = makeLicense()
+        license.start()
+        _ = try await session.buyProduct(identifier: License.ProductID.full)
+        for _ in 0..<20 where !license.purchased {
+            try await Task.sleep(for: .milliseconds(250))
+        }
+        XCTAssertEqual(license.state, .purchased)
+    }
+
     /// Erstattet Apple den Kauf, endet die Freischaltung.
     func testRefundLocksAgain() async throws {
         let license = makeLicense()

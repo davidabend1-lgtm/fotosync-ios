@@ -73,6 +73,16 @@ In App Store Connect unter **In-App-Käufe** zwei Produkte vom Typ **Nicht verbr
 - Der Kauf gilt nur im Store-Build. `testflight.yml` setzt dafür `PICTURENEST_SALE=STORE_BUILD` und bricht ab, wenn es fehlt. Die Testversion (.ipa) und Builds aus Xcode sind unbegrenzt nutzbar. **Einen Store-Build deshalb nur über den Workflow hochladen**, oder in Xcode vorher diese Build-Einstellung setzen.
 - In TestFlight sind Käufe gratis (Sandbox).
 
+### Gratis-Codes verteilen
+
+Eigene Lizenzschlüssel erlaubt Apple nicht (Richtlinie 3.1.1). Der erlaubte Weg sind **Angebotscodes** für „Full Version“; sie gehen erst, wenn App und Kauf freigegeben sind:
+
+1. App Store Connect > App > **In-App-Käufe** > **Full Version** > **Angebotscodes** > Angebot erstellen: alle drei Kundengruppen, alle Länder, **kostenloses Angebot**.
+2. Codes dazu erstellen:
+   - **Eigener Code** mit selbst gewähltem Wort und Höchstzahl an Einlösungen, z. B. für Familie und Freunde.
+   - **Einmal-Codes**, jeder nur einmal gültig, mindestens 500 pro Paket, höchstens 6 Monate gültig.
+3. Einlösen: in der App unter **Einstellungen > Vollversion > Code einlösen** oder über den Link aus App Store Connect. Pro Apple-Konto einmal je Angebot. Die Freischaltung bleibt wie nach einem Kauf.
+
 ## Verkauf im App Store: noch offen
 
 - Bundle-ID ist `ch.davidabend.fotonest` (in `project.yml`). Vor dem ersten Hochladen ggf. ändern, danach nie mehr.

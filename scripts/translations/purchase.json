@@ -208,5 +208,11 @@
     "fr": "Fermer",
     "es": "Cerrar",
     "it": "Chiudi"
+  },
+  "Code einlösen": {
+    "en": "Redeem code",
+    "fr": "Utiliser un code",
+    "es": "Canjear código",
+    "it": "Riscatta codice"
   }
 }

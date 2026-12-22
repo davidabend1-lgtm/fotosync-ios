@@ -335,6 +335,9 @@ struct PaywallView: View {
     @State private var working = false
     @State private var loading = true
     @State private var message: String?
+    @State private var showRedeem = false
+    /// Code-Fenster wurde geöffnet: eine Freischaltung ab jetzt kommt vom eingelösten Code.
+    @State private var redeeming = false
     private var license: License { License.shared }
 
     var body: some View {
@@ -375,6 +378,20 @@ struct PaywallView: View {
         }
         .background(Theme.background)
         .task { await load() }
+        .offerCodeRedemption(isPresented: $showRedeem) { result in
+            if case .failure(let error) = result {
+                redeeming = false
+                message = String(localized: "Der App Store meldet einen Fehler: \(error.localizedDescription)")
+            } else {
+                Task { await license.refresh() }
+            }
+        }
+        // Der Kauf aus einem Code kann auch erst nach dem Schliessen des Fensters eintreffen.
+        .onChange(of: license.state) { _, state in
+            guard redeeming, state == .purchased else { return }
+            redeeming = false
+            finish()
+        }
     }
 
     private var title: String {
@@ -478,8 +495,16 @@ struct PaywallView: View {
     private var links: some View {
         VStack(spacing: 12) {
             if license.state != .purchased {
-                Button("Käufe wiederherstellen") {
-                    perform { await license.restore() }
+                HStack(spacing: 20) {
+                    Button("Käufe wiederherstellen") {
+                        perform { await license.restore() }
+                    }
+                    // Gratis-Codes gibt es in App Store Connect. Apple erlaubt keine eigenen Schlüssel (3.1.1).
+                    Button("Code einlösen") {
+                        message = nil
+                        redeeming = true
+                        showRedeem = true
+                    }
                 }
                 .disabled(working)
             }
@@ -502,6 +527,7 @@ struct PaywallView: View {
     private func perform(_ action: @escaping () async -> License.Outcome) {
         working = true
         message = nil
+        redeeming = false
         Task {
             let outcome = await action()
             working = false
