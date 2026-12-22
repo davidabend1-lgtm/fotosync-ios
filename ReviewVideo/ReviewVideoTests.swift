@@ -190,11 +190,15 @@ final class ReviewVideoTests: XCTestCase {
         scrollTo(restore)
         tap(restore, "restore")
         let year = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '2026'")).firstMatch
-        XCTAssertTrue(year.waitForExistence(timeout: 240))
+        let found = year.waitForExistence(timeout: 120)
+        if !found { dump("restore-years") }
+        XCTAssertTrue(found)
         pause(2)
         tap(year, "restore-year")
         let month = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Dec2026'")).firstMatch
-        XCTAssertTrue(month.waitForExistence(timeout: 240))
+        let monthFound = month.waitForExistence(timeout: 120)
+        if !monthFound { dump("restore-months") }
+        XCTAssertTrue(monthFound)
         pause(2)
         tap(month, "restore-month")
         pause(20)

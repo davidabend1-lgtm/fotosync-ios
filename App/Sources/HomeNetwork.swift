@@ -67,6 +67,7 @@ enum HomeNetwork {
         deinit { monitor.cancel() }
     }
 
+    /// WLAN oder Kabel (Ethernet-Adapter), wie bei der Sicherung (`NetworkRules.block`).
     static func isOnWiFi(timeout: TimeInterval = 2) async -> Bool {
         let monitor = NWPathMonitor()
         let queue = DispatchQueue(label: "FotoSync.HomeNetwork")
@@ -75,7 +76,8 @@ enum HomeNetwork {
             monitor.pathUpdateHandler = { path in
                 guard once.claim() else { return }
                 monitor.cancel()
-                continuation.resume(returning: path.status == .satisfied && path.usesInterfaceType(.wifi))
+                continuation.resume(returning: path.status == .satisfied
+                    && (path.usesInterfaceType(.wifi) || path.usesInterfaceType(.wiredEthernet)))
             }
             monitor.start(queue: queue)
             queue.asyncAfter(deadline: .now() + timeout) {
