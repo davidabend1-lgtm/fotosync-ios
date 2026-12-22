@@ -15,8 +15,9 @@ There is no server, no account and no sign-in. Photos are never sent anywhere ex
 to the NAS address the user enters.
 
 Testing without a NAS: the app needs an SMB share on the local network to back up.
-A short video of the full flow, filmed on a physical iPhone together with a FRITZ!Box
-router, is attached / available here: <LINK ZUM VIDEO>
+A short video is attached, filmed on a physical iPhone with a FRITZ!Box router and a USB SSD:
+setup, connection test, choosing the folder on the NAS, the purchase screen and a running backup.
+It has no sound, some parts were cut and private photos are blurred.
 
 If you have an SMB share available (e.g. macOS: System Settings > General > Sharing >
 File Sharing, add a folder and a user), enter in Picture Nest:
@@ -92,8 +93,8 @@ Ablauf:
    `Fotos/<Vorname>/<Jahr>/<Monat>` mit den gerade gesicherten Fotos zeigen.
 6. Zurück in Picture Nest: „Everything backed up“.
 
-Das Video z. B. als nicht gelistetes YouTube-Video hochladen und den Link oben einsetzen,
-oder in App Store Connect bei den Prüfhinweisen als Anhang hinzufügen.
+Das Video nie ins Repository legen, es ist öffentlich. In App Store Connect bei den
+Prüfhinweisen unter „Anhang“ hochladen. Private Fotos, Mails und Codes vorher unkenntlich machen.
 
 ### Simulierte Vorlage
 
