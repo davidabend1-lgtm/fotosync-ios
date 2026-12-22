@@ -72,6 +72,8 @@ Local Picture Nest sichert die Fotos und Videos deines iPhones auf das NAS deine
 • Sicherung prüfen: schaut nach, ob jedes gesicherte Foto wirklich noch auf dem NAS liegt, und sichert fehlende auf Wunsch neu. Dazu ein Verlauf der letzten Sicherungen
 • Wiederherstellen: Fotos und Videos vom NAS zurück aufs iPhone holen
 • Auch unterwegs: auf Wunsch über dein eigenes VPN sichern
+• Doppelt sicher: auf Wunsch zusätzlich auf ein zweites NAS sichern
+• Alles im Blick: Widget, Zeitreise nach Jahren, freier Speicher auf dem NAS und der Stand der ganzen Familie
 • 7 Tage kostenlos testen, danach einmal freischalten (In-App-Kauf). Kein Abo
 • Wähle selbst: alle Fotos, nur die letzten Tage, Monate oder Jahre, oder einzelne Fotos
 • Anleitung für die FRITZ!Box direkt in der App
@@ -113,6 +115,8 @@ Local Picture Nest backs up your iPhone's photos and videos to the NAS of your F
 • Check backup: verifies that every backed-up photo is really still on the NAS and backs up missing ones again if you wish. Plus a history of recent backups
 • Restore: bring photos and videos back from the NAS to your iPhone
 • Away from home: optionally back up through your own VPN
+• Doubly safe: optionally back up to a second NAS as well
+• Everything in view: widget, coverage by year, free space on the NAS and the status of the whole family
 • Try it free for 7 days, then unlock it once (in-app purchase). No subscription
 • Your choice: all photos, only the last days, months or years, or selected photos
 • FRITZ!Box setup guide right in the app
@@ -154,6 +158,8 @@ Local Picture Nest sauvegarde les photos et vidéos de votre iPhone sur le NAS d
 • Vérifier la sauvegarde : contrôle que chaque photo sauvegardée est vraiment encore sur le NAS et sauvegarde à nouveau les absentes si vous le souhaitez. Avec un historique des dernières sauvegardes
 • Restaurer : récupérez photos et vidéos du NAS sur votre iPhone
 • En déplacement : sauvegarde possible via votre propre VPN
+• Double sécurité : sauvegarde possible sur un deuxième NAS
+• Tout en un coup d'œil : widget, aperçu par année, espace libre sur le NAS et état des sauvegardes de toute la famille
 • Essai gratuit de 7 jours, puis déblocage par un achat intégré unique. Sans abonnement
 • À vous de choisir : toutes les photos, seulement les derniers jours, mois ou années, ou une sélection
 • Guide de configuration FRITZ!Box intégré
@@ -195,6 +201,8 @@ Local Picture Nest hace copias de seguridad de las fotos y vídeos de tu iPhone 
 • Comprobar la copia: verifica que cada foto guardada sigue realmente en el NAS y, si quieres, vuelve a guardar las que falten. Con un historial de las últimas copias
 • Restaurar: recupera fotos y vídeos del NAS en tu iPhone
 • Fuera de casa: copia opcional a través de tu propia VPN
+• Doble seguridad: copia opcional en un segundo NAS
+• Todo a la vista: widget, resumen por años, espacio libre en el NAS y el estado de toda la familia
 • Pruébala gratis 7 días y desbloquéala con una única compra integrada. Sin suscripción
 • Tú eliges: todas las fotos, solo los últimos días, meses o años, o fotos seleccionadas
 • Guía de configuración de la FRITZ!Box en la app
@@ -236,6 +244,8 @@ Local Picture Nest esegue il backup di foto e video del tuo iPhone sul NAS della
 • Verifica del backup: controlla che ogni foto salvata sia davvero ancora sul NAS e, se vuoi, salva di nuovo quelle mancanti. Con una cronologia degli ultimi backup
 • Ripristina: riporta foto e video dal NAS sul tuo iPhone
 • Fuori casa: backup facoltativo tramite la tua VPN
+• Doppia sicurezza: backup facoltativo anche su un secondo NAS
+• Tutto sott'occhio: widget, panoramica per anno, spazio libero sul NAS e stato di tutta la famiglia
 • 7 giorni di prova gratuita, poi sblocco con un unico acquisto in-app. Senza abbonamento
 • Scegli tu: tutte le foto, solo gli ultimi giorni, mesi o anni, oppure foto selezionate
 • Guida alla configurazione della FRITZ!Box nell'app

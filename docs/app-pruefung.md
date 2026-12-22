@@ -43,6 +43,12 @@ relies on the app's own backup record and shows a warning. Deletion always goes 
 
 Background: backups run overnight with BGProcessingTask while charging, and
 "Back up now" starts at once and uses BGContinuedProcessingTask so it can finish with system progress UI.
+If iOS does not run that task, the app shows its own Live Activity with the progress instead.
+
+Widget: the app stores backup counts and the last backup time in a shared App Group so the widget can show them.
+Second destination (optional, off by default): copies the same files to a second NAS the user enters.
+Family overview: after each backup the app writes a small status file (first name, device type, app version,
+times, counts and the last status message) to the user's own NAS; family members using the same NAS see it in the app.
 
 Encryption: SMB3 encryption (AES via Apple's CommonCrypto) to the user's own NAS only.
 ```
