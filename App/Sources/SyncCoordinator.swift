@@ -195,14 +195,16 @@ final class SyncCoordinator {
     private func recordHistory(trigger: Trigger, started: Date, ok: Bool, cancelled: Bool) {
         let s = runSummary
         let outcome: BackupRecord.Outcome
-        if ok {
+        // Der Lauf kam ans Ende, aber fast nichts kam an (z. B. keine Schreibrechte): kein Erfolg.
+        let worked = ok && !s.mostlyFailed
+        if worked {
             outcome = s.stoppedEarly || s.failed > 0 ? .partial : .complete
         } else {
             outcome = cancelled || s.uploaded > 0 ? .partial : .failed
         }
         BackupLog.shared.add(BackupRecord(trigger: trigger.rawValue, start: started, end: Date(), outcome: outcome,
                                           uploaded: s.uploaded, alreadyThere: s.skippedAlreadyOnNAS,
-                                          failed: s.failed, bytes: s.bytesTransferred, note: ok ? nil : lastMessage))
+                                          failed: s.failed, bytes: s.bytesTransferred, note: worked ? nil : lastMessage))
     }
 
     private func performRun(trigger: Trigger, settings: SyncSettings, password: String, network: NetworkSnapshot,
@@ -262,7 +264,10 @@ final class SyncCoordinator {
             let copies = ShrunkCopies.load()
             let photoAssets = copies.isEmpty ? scan.assets : scan.assets.filter { !copies.contains($0.baseID) }
             try await engine.enqueue(photoAssets + extraAssets)
-            try await store.requeue(scan.reedited + photoAssets.map(\.id).filter(skipped.contains))
+            let changedAgain = scan.reedited + photoAssets.map(\.id).filter(skipped.contains)
+            try await store.requeue(changedAgain)
+            // Auch das zweite Ziel braucht die neue Fassung. Gleich vormerken, falls dieser Lauf vorher endet.
+            if settings.secondIsComplete { try await SecondTargetSync.queueStore().requeue(changedAgain) }
             photos.commit(scan)
             folderProblems = problems
 
@@ -304,12 +309,15 @@ final class SyncCoordinator {
             })
             runSummary = summary
             SpeedMemory.record(bytes: summary.bytesTransferred, seconds: Date().timeIntervalSince(started))
-            await finish(remote)
+            let after = try await store.stats()
+            // Freien Speicher messen und bei Bedarf warnen (vor dem Trennen der Verbindung).
+            let spaceNote = await NASSpaceMonitor.measure(remote, settings: settings, summary: summary,
+                                                          openFiles: after.pending + after.failed)
 
             // "Vollständig gesichert", wenn nichts mehr offen ist. Einzelne Fehler-Dateien
             // werden weiter versucht, halten die Erfolgsmeldung aber nicht auf.
             // Schlägt fast alles fehl (z. B. keine Schreibrechte), ist das kein Erfolg.
-            if !summary.stoppedEarly && !summary.mostlyFailed && stats.pending == 0 && stats.uploading == 0 {
+            if !summary.stoppedEarly && !summary.mostlyFailed && after.pending == 0 && after.uploading == 0 {
                 lastSuccess = Date()
                 UserDefaults.standard.set(lastSuccess, forKey: "lastSuccess")
             }
@@ -327,7 +335,22 @@ final class SyncCoordinator {
                     parts.append(String(localized: "wird fortgesetzt"))
                 }
             }
-            lastMessage = "\(trigger.title): " + parts.joined(separator: ", ")
+            var message = "\(trigger.title): " + parts.joined(separator: ", ")
+            if let spaceNote { message += "\n" + spaceNote }
+            // Stand für die Familienübersicht auf dem NAS ablegen.
+            await FamilyStatusSync.publish(remote, settings: settings, stats: after,
+                                           lastSuccess: lastSuccess, message: message)
+            await finish(remote)
+
+            // Zweites Sicherungsziel: dieselben Dateien, sobald das erste fertig ist.
+            if settings.secondIsComplete, !summary.stoppedEarly, !Task.isCancelled {
+                lastMessage = message
+                if let second = await SecondTargetSync.run(settings: settings, primary: store, photos: photos,
+                                                           deadline: deadline, guard: networkGuard) {
+                    message += "\n" + second
+                }
+            }
+            lastMessage = message
             lastRunFailed = summary.mostlyFailed
             Diagnostics.shared.note("Sicherung beendet: \(summary.uploaded) gesichert, \(summary.failed) Fehler")
             return true
@@ -351,6 +374,14 @@ final class SyncCoordinator {
             Diagnostics.shared.note("Sicherung fehlgeschlagen: \(ErrorText.describe(error))")
             return false
         }
+    }
+
+    /// Fortschritt beim zweiten Sicherungsziel (läuft nach dem ersten).
+    func showSecondTargetProgress(done: Int, total: Int, file: String? = nil) {
+        phase = .uploading(done: done, total: total)
+        progress = nil
+        lastFilename = file.map { String(localized: "Zweites Ziel: \($0)") }
+        progressUpdatedAt = Date()
     }
 
     // MARK: - Netz-Texte

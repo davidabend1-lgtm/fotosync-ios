@@ -52,5 +52,11 @@
     "fr": "La prochaine fois, toutes les photos seront sauvegardées sur le nouveau NAS.",
     "es": "La próxima vez se guardarán todas las fotos en el nuevo NAS.",
     "it": "La prossima volta tutte le foto verranno salvate sul nuovo NAS."
+  },
+  "Das ist derselbe Ort wie beim ersten Ziel. So entsteht keine zweite Kopie.": {
+    "en": "This is the same place as the first destination, so no second copy is made.",
+    "fr": "C'est le même emplacement que la première destination : aucune deuxième copie n'est créée.",
+    "es": "Es el mismo lugar que el primer destino, así que no se crea una segunda copia.",
+    "it": "È lo stesso posto della prima destinazione: non viene creata una seconda copia."
   }
 }

@@ -190,6 +190,24 @@ public actor SQLiteQueueStore: QueueStore {
         return stats
     }
 
+    /// Alle Dateien der Warteschlange ausser übersprungenen (gelöschten), für das zweite
+    /// Sicherungsziel: Es bekommt dieselben Dateien wie das erste.
+    public func allAssets() throws -> [AssetDescriptor] {
+        let stmt = try prepare("SELECT id, creation, filename FROM entries WHERE state != 4")
+        defer { sqlite3_finalize(stmt) }
+        var result: [AssetDescriptor] = []
+        while true {
+            let rc = sqlite3_step(stmt)
+            if rc == SQLITE_DONE { break }
+            guard rc == SQLITE_ROW else { throw error(rc) }
+            guard let id = sqlite3_column_text(stmt, 0), let name = sqlite3_column_text(stmt, 2) else { continue }
+            result.append(AssetDescriptor(id: String(cString: id),
+                                          creationDate: Date(timeIntervalSince1970: sqlite3_column_double(stmt, 1)),
+                                          originalFilename: String(cString: name)))
+        }
+        return result
+    }
+
     /// IDs aller bekannten Fotos, damit die Durchsuchung der Mediathek sie überspringen kann.
     public func allIdentifiers() throws -> Set<String> {
         let stmt = try prepare("SELECT id FROM entries")
