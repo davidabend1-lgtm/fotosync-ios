@@ -12,6 +12,9 @@ final class ReviewVideoTests: XCTestCase {
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private var shots = 0
 
+    // Die Wartezeiten sind grosszügig: Der Runner zeichnet und kodiert ohne Grafikkarte und
+    // braucht für dieselbe Szene mal Sekunden, mal Minuten. Der Schnitt nimmt die Pausen heraus.
+
     override func setUp() {
         continueAfterFailure = false
     }
@@ -34,7 +37,7 @@ final class ReviewVideoTests: XCTestCase {
 
         // 2. NAS eintragen und Verbindung testen
         let firstName = app.textFields["First name"]
-        XCTAssertTrue(firstName.waitForExistence(timeout: 30))
+        XCTAssertTrue(firstName.waitForExistence(timeout: 240))
         pause(1.5)
         mark("settings")
         tap(firstName, "first-name")
@@ -48,8 +51,8 @@ final class ReviewVideoTests: XCTestCase {
         pause(1)
         scrollTo(app.buttons["Test connection"])
         tap(app.buttons["Test connection"], "test-connection")
-        let result = app.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] 'successful'")).firstMatch
-        let answered = result.waitForExistence(timeout: 90)
+        let result = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'successful'")).firstMatch
+        let answered = result.waitForExistence(timeout: 240)
         dump("connection")
         XCTAssertTrue(answered)
         let keepEncryption = app.buttons["Secure (keep encryption)"]
@@ -57,7 +60,7 @@ final class ReviewVideoTests: XCTestCase {
         mark("connected")
         pause(4)
         tap(app.buttons["Save"], "save")
-        if springboard.buttons["Allow"].waitForExistence(timeout: 6) {
+        if springboard.buttons["Allow"].waitForExistence(timeout: 15) {
             tap(springboard.buttons["Allow"], "allow-notifications")
         }
 
@@ -66,21 +69,21 @@ final class ReviewVideoTests: XCTestCase {
 
         // 3. Testphase starten und sichern
         let trial = app.buttons["Try free for 7 days"]
-        XCTAssertTrue(trial.waitForExistence(timeout: 40))
+        XCTAssertTrue(trial.waitForExistence(timeout: 240))
         mark("paywall")
         pause(4)
         tap(trial, "start-trial")
         pause(4)
         dump("purchase-sheet", springboard)
         confirmPurchase()
-        XCTAssertTrue(app.buttons["Back up now"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["Back up now"].waitForExistence(timeout: 240))
         mark("home")
         pause(3)
         let backUp = app.buttons["Back up now"]
         XCTAssertTrue(backUp.waitForExistence(timeout: 20))
         tap(backUp, "back-up-now")
         mark("backup-running")
-        XCTAssertTrue(backUp.waitForNonExistence(timeout: 15))
+        XCTAssertTrue(backUp.waitForNonExistence(timeout: 240))
         waitForBackup(backUp)
         mark("backup-done")
         pause(2)
@@ -113,7 +116,7 @@ final class ReviewVideoTests: XCTestCase {
 
     private func allowPhotos() {
         let allow = springboard.buttons["Allow Full Access"]
-        XCTAssertTrue(allow.waitForExistence(timeout: 30))
+        XCTAssertTrue(allow.waitForExistence(timeout: 240))
         pause(2)
         tap(allow, "allow-photos")
     }
@@ -121,7 +124,7 @@ final class ReviewVideoTests: XCTestCase {
     /// Bestätigt das Kaufblatt des nachgebauten App Stores („Purchase“) und die Meldung danach („OK“).
     private func confirmPurchase() {
         for title in ["Purchase", "OK"] {
-            let end = Date().addingTimeInterval(40)
+            let end = Date().addingTimeInterval(180)
             var button: XCUIElement?
             while button == nil && Date() < end {
                 button = [springboard.buttons[title], app.buttons[title]].first { $0.exists }
@@ -136,7 +139,7 @@ final class ReviewVideoTests: XCTestCase {
 
     private func waitForBackup(_ backUp: XCUIElement) {
         let keepEncryption = app.buttons["Secure (keep encryption)"]
-        let end = Date().addingTimeInterval(300)
+        let end = Date().addingTimeInterval(600)
         while Date() < end {
             if keepEncryption.exists { tap(keepEncryption, "keep-encryption-running") }
             if backUp.exists { return }
@@ -146,7 +149,7 @@ final class ReviewVideoTests: XCTestCase {
     }
 
     private func dismissSavePassword() {
-        let end = Date().addingTimeInterval(20)
+        let end = Date().addingTimeInterval(45)
         while Date() < end {
             for host in [springboard, app] {
                 let notNow = host.buttons["Not Now"]
@@ -173,7 +176,7 @@ final class ReviewVideoTests: XCTestCase {
         pause(1.5)
         tapIfThere(files.buttons["Connect to Server"], "files-connect")
         let server = files.textFields["ServerAddressTextField"]
-        if server.waitForExistence(timeout: 20) {
+        if server.waitForExistence(timeout: 90) {
             pause(1)
             files.typeText("smb://fritz.nas")
             mark("files-typed")
@@ -187,11 +190,11 @@ final class ReviewVideoTests: XCTestCase {
         scrollTo(restore)
         tap(restore, "restore")
         let year = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '2026'")).firstMatch
-        XCTAssertTrue(year.waitForExistence(timeout: 40))
+        XCTAssertTrue(year.waitForExistence(timeout: 240))
         pause(2)
         tap(year, "restore-year")
         let month = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Dec2026'")).firstMatch
-        XCTAssertTrue(month.waitForExistence(timeout: 40))
+        XCTAssertTrue(month.waitForExistence(timeout: 240))
         pause(2)
         tap(month, "restore-month")
         pause(20)
@@ -232,7 +235,7 @@ final class ReviewVideoTests: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, _ name: String) {
-        XCTAssertTrue(element.waitForExistence(timeout: 20), name)
+        XCTAssertTrue(element.waitForExistence(timeout: 120), name)
         let f = element.frame
         mark("tap-" + name, at: CGPoint(x: f.midX, y: f.midY))
         element.tap()
