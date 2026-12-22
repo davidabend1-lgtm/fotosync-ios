@@ -73,6 +73,16 @@ In App Store Connect unter **In-App-Käufe** zwei Produkte vom Typ **Nicht verbr
 - Der Kauf gilt nur im Store-Build. `testflight.yml` setzt dafür `PICTURENEST_SALE=STORE_BUILD` und bricht ab, wenn es fehlt. Die Testversion (.ipa) und Builds aus Xcode sind unbegrenzt nutzbar. **Einen Store-Build deshalb nur über den Workflow hochladen**, oder in Xcode vorher diese Build-Einstellung setzen.
 - In TestFlight sind Käufe gratis (Sandbox).
 
+### Gratis-Codes verteilen
+
+Eigene Lizenzschlüssel erlaubt Apple nicht (Richtlinie 3.1.1). Der erlaubte Weg sind **Angebotscodes** für „Full Version“; sie gehen erst, wenn App und Kauf freigegeben sind:
+
+1. App Store Connect > App > **In-App-Käufe** > **Full Version** > **Angebotscodes** > Angebot erstellen: alle drei Kundengruppen, alle Länder, **kostenloses Angebot**.
+2. Codes dazu erstellen:
+   - **Eigener Code** mit selbst gewähltem Wort und Höchstzahl an Einlösungen, z. B. für Familie und Freunde.
+   - **Einmal-Codes**, jeder nur einmal gültig, mindestens 500 pro Paket, höchstens 6 Monate gültig.
+3. Einlösen: in der App unter **Einstellungen > Vollversion > Code einlösen** oder über den Link aus App Store Connect. Pro Apple-Konto einmal je Angebot. Die Freischaltung bleibt wie nach einem Kauf.
+
 ## Verkauf im App Store: noch offen
 
 - Bundle-ID ist `ch.davidabend.fotonest` (in `project.yml`). Vor dem ersten Hochladen ggf. ändern, danach nie mehr.
@@ -88,10 +98,19 @@ In App Store Connect unter **In-App-Käufe** zwei Produkte vom Typ **Nicht verbr
    - **Xcode**: Ziel „Any iOS Device“, **Product > Archive**, dann im Organizer **Distribute App > App Store Connect**. Vorher in `project.yml` `CURRENT_PROJECT_VERSION` erhöhen und `xcodegen` ausführen.
    - **GitHub Actions**: einmalig die Secrets aus `.github/workflows/testflight.yml` hinterlegen (API-Schlüssel unter App Store Connect > Benutzer und Zugriff > Integrationen). Dann **Actions > TestFlight > Run workflow**. Die Build-Nummer zählt automatisch hoch.
 3. Nach ca. 15 Minuten erscheint der Build unter **TestFlight**. Erst intern mit der Familie testen.
-4. Store-Eintrag ausfüllen, Build auswählen, **Zur Prüfung einreichen**.
+4. Store-Eintrag ausfüllen: **Actions > Store-Eintrag > Run workflow** trägt Texte, Bilder, Preise und In-App-Käufe ein (`scripts/store-eintrag.py`, nur für die erste Version). Von Hand bleiben App-Datenschutz, Altersfreigabe und die Kontaktdaten für die Prüfung. Dann Build auswählen, **Zur Prüfung einreichen**.
 5. Neue Version: `MARKETING_VERSION` in `project.yml` erhöhen (z. B. 1.0.1), dann wieder ab Schritt 2.
 
 Bildschirmfotos für den Store in voller Auflösung (6,9 Zoll) legt die CI bei jedem Pull Request im Zweig `screenshots` unter `store/<sprache>/` ab (de, en, fr, es, it).
+
+## Webseite und Suchmaschinen
+
+`docs/` ist die öffentliche Webseite (GitHub Pages): Produktseite `index.html`, Anleitung `iphone-fotos-auf-fritzbox-sichern.html`, Hilfe und Datenschutz, je mit englischer Fassung unter `docs/en/`.
+
+- Neue Seite: in `docs/sitemap.xml` eintragen, bei Änderungen dort `lastmod` anpassen. Der Workflow `indexnow.yml` meldet die Adressen danach automatisch an Bing und weitere Suchmaschinen. Google liest die Sitemap über die Search Console.
+- Eine `robots.txt` wirkt nur im Wurzelverzeichnis der Domain, unter `/fotosync-ios/` wäre sie wirkungslos.
+- **Sobald Apple die App freigibt:** in den vier Seiten (Produktseite und Anleitung, de und en) «Bald im App Store» durch den Link `https://apps.apple.com/app/id6850576997` ersetzen und `<meta name="apple-itunes-app" content="app-id=6850576997">` in den Kopf setzen.
+- Keine Bewertungen in die strukturierten Daten schreiben, die es nicht wirklich gibt.
 
 ## Vorführmodus
 

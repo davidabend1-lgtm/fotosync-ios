@@ -1,0 +1,43 @@
+name: Suchmaschinen melden
+
+# Meldet geänderte Webseiten (docs/) über IndexNow an Bing und weitere Suchmaschinen.
+# Google nimmt daran nicht teil, dort gilt die Sitemap in der Search Console.
+# Der Schlüssel ist absichtlich öffentlich: Er liegt als docs/<schlüssel>.txt auf der Webseite.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**.html", "docs/sitemap.xml", ".github/workflows/indexnow.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASIS: https://davidabend1-lgtm.github.io/fotosync-ios
+      SCHLUESSEL: 2839fa39873188dd6ed93d376d1ca0bc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Warten, bis GitHub Pages den neuen Stand ausliefert
+        run: |
+          for i in $(seq 1 40); do
+            ok=1
+            for f in index.html en/index.html sitemap.xml "$SCHLUESSEL.txt"; do
+              curl -fsS -H 'Cache-Control: no-cache' "$BASIS/$f?v=$GITHUB_SHA" -o /tmp/live 2>/dev/null && cmp -s /tmp/live "docs/$f" || ok=0
+            done
+            [ "$ok" = 1 ] && exit 0
+            sleep 20
+          done
+          echo "::error::GitHub Pages liefert den neuen Stand nicht aus"; exit 1
+      - name: Alle Adressen der Sitemap prüfen und melden
+        run: |
+          grep -o '<loc>[^<]*' docs/sitemap.xml | sed 's/<loc>//' > urls.txt
+          while read -r u; do curl -fsS -o /dev/null -w '%{http_code} %{url}\n' "$u"; done < urls.txt
+          jq -Rn --arg k "$SCHLUESSEL" --arg b "$BASIS" \
+            '{host: "davidabend1-lgtm.github.io", key: $k, keyLocation: ($b + "/" + $k + ".txt"), urlList: [inputs]}' urls.txt > meldung.json
+          code=$(curl -sS -o antwort.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @meldung.json https://api.indexnow.org/indexnow)
+          echo "IndexNow antwortet mit $code"; cat antwort.txt
+          [ "$code" = 200 ] || [ "$code" = 202 ]

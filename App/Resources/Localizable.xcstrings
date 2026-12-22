@@ -2577,6 +2577,34 @@
         }
       }
     },
+    "Auf das richtige Kabel achten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the right cable"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa el cable correcto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir le bon câble"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa il cavo giusto"
+          }
+        }
+      }
+    },
     "Auf dem Homescreen lange drücken, „Bearbeiten“, „Widget hinzufügen“ und Picture Nest wählen. Das Widget gibt es auch für den Sperrbildschirm.": {
       "localizations": {
         "en": {
@@ -3165,6 +3193,34 @@
         }
       }
     },
+    "Bei einer anderen SSD ohne dieses Kabel: ein Datenkabel „USB-A auf USB-C“ mit USB 3 (5 Gbit/s) dazukaufen. Viele Ladekabel übertragen Daten nur langsam.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If another SSD comes without this cable, also buy a “USB-A to USB-C” data cable with USB 3 (5 Gbit/s). Many charging cables transfer data only slowly."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si otro SSD viene sin este cable, compra también un cable de datos «USB-A a USB-C» con USB 3 (5 Gbit/s). Muchos cables de carga transfieren los datos despacio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si un autre SSD est livré sans ce câble, achetez aussi un câble de données « USB-A vers USB-C » en USB 3 (5 Gbit/s). Beaucoup de câbles de charge transfèrent les données lentement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se un altro SSD non include questo cavo, acquista anche un cavo dati «da USB-A a USB-C» con USB 3 (5 Gbit/s). Molti cavi di ricarica trasferiscono i dati lentamente."
+          }
+        }
+      }
+    },
     "Bei „Berechtigungen“ nur „Zugang zu NAS-Inhalten“ einschalten; „Zugang auch aus dem Internet erlaubt“ aus lassen.": {
       "localizations": {
         "en": {
@@ -3693,6 +3749,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resta con te"
+          }
+        }
+      }
+    },
+    "Braucht kein Netzteil und muss nicht formatiert werden. 1 TB reicht für rund 200.000 Fotos mit je 5 MB.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs no power adapter and no formatting. 1 TB holds around 200,000 photos of 5 MB each."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No necesita fuente de alimentación ni formateo. En 1 TB caben unas 200.000 fotos de 5 MB."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ni bloc d'alimentation ni formatage nécessaires. 1 To suffit pour environ 200 000 photos de 5 Mo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non serve alimentatore né formattazione. 1 TB basta per circa 200.000 foto da 5 MB."
+          }
+        }
+      }
+    },
+    "Code einlösen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redeem code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canjear código"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser un code"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riscatta codice"
           }
         }
       }
@@ -4785,6 +4897,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "La FRITZ!Box 7590 non ha una memoria interna sufficiente per un backup."
+          }
+        }
+      }
+    },
+    "Die FRITZ!Box hat meist den breiten USB-A-Anschluss, die SSD den kleinen USB-C-Anschluss. Nimm das Kabel „USB-C auf USB-A“, es liegt der T7 bei.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The FRITZ!Box usually has the wide USB-A port, the SSD the small USB-C port. Use the “USB-C to USB-A” cable, which comes with the T7."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La FRITZ!Box suele tener el puerto ancho USB-A y el SSD el pequeño USB-C. Usa el cable «USB-C a USB-A», incluido con el T7."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La FRITZ!Box a généralement le port large USB-A, le SSD le petit port USB-C. Utilisez le câble « USB-C vers USB-A », fourni avec le T7."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La FRITZ!Box ha di solito la porta larga USB-A, l'SSD quella piccola USB-C. Usa il cavo «da USB-C a USB-A», incluso con il T7."
           }
         }
       }
@@ -7365,30 +7505,30 @@
         }
       }
     },
-    "Für viele Fotos und Videos eine Festplatte nehmen, ein Stick ist schnell voll und langsam.": {
+    "Für viele Fotos und Videos eine SSD oder Festplatte nehmen, ein Stick ist schnell voll und langsam.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For many photos and videos use a hard drive; a stick fills up quickly and is slow."
+            "value": "For lots of photos and videos use an SSD or hard drive; a stick fills up quickly and is slow."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para muchas fotos y vídeos usa un disco duro; una memoria USB se llena rápido y es lenta."
+            "value": "Para muchas fotos y vídeos usa un SSD o un disco duro; una memoria USB se llena pronto y es lenta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour beaucoup de photos et vidéos, prenez un disque dur ; une clé est vite pleine et lente."
+            "value": "Pour beaucoup de photos et de vidéos, prenez un SSD ou un disque dur : une clé est vite pleine et lente."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per molte foto e video usa un disco rigido; una chiavetta si riempie presto ed è lenta."
+            "value": "Per molte foto e video usa un SSD o un disco rigido: una chiavetta si riempie presto ed è lenta."
           }
         }
       }
@@ -12769,6 +12909,34 @@
         }
       }
     },
+    "SSD bei Amazon ansehen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View SSD on Amazon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver el SSD en Amazon"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir le SSD sur Amazon"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedi l'SSD su Amazon"
+          }
+        }
+      }
+    },
     "Sag z. B. „Fotos sichern mit Picture Nest“ oder „Sicherungsstatus von Picture Nest“.": {
       "localizations": {
         "en": {
@@ -14309,6 +14477,34 @@
         }
       }
     },
+    "Unsere Empfehlung: Samsung Portable SSD T7, 1 TB": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Our recommendation: Samsung Portable SSD T7, 1 TB"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuestra recomendación: Samsung Portable SSD T7, 1 TB"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notre recommandation : Samsung Portable SSD T7, 1 To"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il nostro consiglio: Samsung Portable SSD T7, 1 TB"
+          }
+        }
+      }
+    },
     "Unterwegs": {
       "localizations": {
         "en": {
@@ -14389,6 +14585,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fuori casa, Picture Nest raggiunge il tuo NAS solo tramite una VPN verso la FRITZ!Box, ad es. con l'app gratuita WireGuard. Tutto tra iPhone e FRITZ!Box è quindi cifrato. Con la rete cellulare il limite per backup è approssimativo: un file iniziato viene completato. In modalità dati ridotti non si esegue il backup tramite rete cellulare."
+          }
+        }
+      }
+    },
+    "Unverbindliche Empfehlung. Wir verdienen nichts daran.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just a suggestion. We earn nothing from it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo una recomendación. No ganamos nada con ello."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple recommandation. Nous n'y gagnons rien."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo un consiglio. Non ci guadagniamo nulla."
           }
         }
       }

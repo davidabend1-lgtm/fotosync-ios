@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone-Fotos auf der FRITZ!Box sichern: so geht es</title>
+<meta name="description" content="Anleitung: FRITZ!Box als NAS einrichten und iPhone-Fotos darauf sichern, von Hand mit der Dateien-App oder automatisch. Mit Lösungen für häufige Probleme.">
+<link rel="canonical" href="https://davidabend1-lgtm.github.io/fotosync-ios/iphone-fotos-auf-fritzbox-sichern.html">
+<link rel="alternate" hreflang="de" href="https://davidabend1-lgtm.github.io/fotosync-ios/iphone-fotos-auf-fritzbox-sichern.html">
+<link rel="alternate" hreflang="en" href="https://davidabend1-lgtm.github.io/fotosync-ios/en/back-up-iphone-photos-to-nas.html">
+<link rel="alternate" hreflang="x-default" href="https://davidabend1-lgtm.github.io/fotosync-ios/en/back-up-iphone-photos-to-nas.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Local Picture Nest">
+<meta property="og:title" content="iPhone-Fotos auf der FRITZ!Box sichern: so geht es">
+<meta property="og:description" content="Anleitung: FRITZ!Box als NAS einrichten und iPhone-Fotos darauf sichern, von Hand mit der Dateien-App oder automatisch. Mit Lösungen für häufige Probleme.">
+<meta property="og:url" content="https://davidabend1-lgtm.github.io/fotosync-ios/iphone-fotos-auf-fritzbox-sichern.html">
+<meta property="og:image" content="https://davidabend1-lgtm.github.io/fotosync-ios/img/vorschau-de.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="seite.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "iPhone-Fotos auf der FRITZ!Box sichern: so geht es",
+  "description": "Anleitung: FRITZ!Box als NAS einrichten und iPhone-Fotos darauf sichern, von Hand mit der Dateien-App oder automatisch. Mit Lösungen für häufige Probleme.",
+  "inLanguage": "de",
+  "mainEntityOfPage": "https://davidabend1-lgtm.github.io/fotosync-ios/iphone-fotos-auf-fritzbox-sichern.html",
+  "image": "https://davidabend1-lgtm.github.io/fotosync-ios/img/vorschau-de.png",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "name": "David-Christopher Abend"
+  }
+}
+</script>
+</head>
+<body>
+<header class="kopf">
+<div class="breit leiste"><a class="marke" href="./"><img src="img/icon-180.png" alt="" width="36" height="36">Local Picture Nest</a><nav><a href="iphone-fotos-auf-fritzbox-sichern.html">FRITZ!Box-Anleitung</a><a href="support.html">Hilfe</a><a href="en/back-up-iphone-photos-to-nas.html" lang="en" hreflang="en">English</a></nav></div>
+<div class="breit artikelkopf"><div class="schmal">
+<h1>iPhone-Fotos auf der FRITZ!Box sichern</h1>
+<p>Mit einem USB-Speicher wird die FRITZ!Box zum NAS für deine Fotos. Du kannst sie von Hand mit der Dateien-App kopieren oder automatisch mit einer App wie Local Picture Nest sichern.</p>
+</div></div>
+</header>
+<main>
+<section><div class="breit schmal">
+<h2>FRITZ!Box vorbereiten</h2>
+<ol>
+<li>USB-Festplatte, SSD oder USB-Stick an die FRITZ!Box anschliessen. Der Speicher sollte grösser sein als deine Fotomediathek.</li>
+<li>In der FRITZ!Box unter <strong>Heimnetz &gt; USB / Speicher</strong> «Zugriff über ein Netzlaufwerk (SMB) aktiv» einschalten. SMB1 kann ausgeschaltet bleiben.</li>
+<li>Unter <strong>System &gt; FRITZ!Box-Benutzer</strong> für jede Person einen Benutzer mit starkem Passwort und «Zugang zu NAS-Inhalten» (Lesen und Schreiben) anlegen.</li>
+</ol>
+<p>Danach ist der Speicher im Heimnetz unter <code>fritz.nas</code> mit der Freigabe <code>FRITZ.NAS</code> erreichbar.</p>
+</div></section>
+<section><div class="breit schmal">
+<h2>Weg 1: Von Hand mit der Dateien-App</h2>
+<p>Das geht ohne zusätzliche App und passt für einzelne Fotos oder ein Album.</p>
+<ol>
+<li>In der App <strong>Dateien</strong> unter «Durchsuchen» oben auf die drei Punkte und dann auf «Mit Server verbinden» tippen.</li>
+<li><code>smb://fritz.nas</code> eingeben und mit dem FRITZ!Box-Benutzer anmelden.</li>
+<li>In der App <strong>Fotos</strong> die Bilder auswählen, «Teilen» und «In Dateien sichern» tippen und den Ordner auf der FRITZ!Box wählen.</li>
+</ol>
+<p>Du musst dir selbst merken, welche Fotos schon kopiert sind, und bei vielen Bildern auf einmal ist dieser Weg mühsam.</p>
+</div></section>
+<section><div class="breit schmal">
+<h2>Weg 2: Automatisch mit Local Picture Nest</h2>
+<ol>
+<li>App öffnen und den Zugriff auf Fotos und das lokale Netzwerk erlauben.</li>
+<li>Vorname, Adresse <code>fritz.nas</code>, Freigabe <code>FRITZ.NAS</code>, Benutzer und Passwort eintragen und «Verbindung testen» tippen.</li>
+<li>«Jetzt sichern» tippen. Für die erste grosse Sicherung das iPhone ans Ladegerät hängen und den Wach-Modus einschalten.</li>
+</ol>
+<p>Danach sichert die App neue Fotos nachts von selbst, wenn das iPhone lädt und im WLAN ist. Die Bilder liegen als Originale nach Jahr und Monat sortiert auf der FRITZ!Box.</p>
+<div class="hinweis"><p><a href="./">Local Picture Nest</a> kommt bald in den App Store. 7 Tage kostenlos, danach einmalig 9,99 € (Preis in Deutschland), kein Abo.</p></div>
+</div></section>
+<section><div class="breit schmal">
+<h2>Die beiden Wege im Vergleich</h2>
+<div class="tabelle"><table>
+<tr><th scope="col"></th><th scope="col">Dateien-App</th><th scope="col">Local Picture Nest</th></tr>
+<tr><th scope="row">Start</th><td>von Hand</td><td>nachts automatisch oder per Knopf</td></tr>
+<tr><th scope="row">Neue Fotos erkennen</th><td>selbst merken</td><td>automatisch, ohne doppelte Dateien</td></tr>
+<tr><th scope="row">Ordner</th><td>selbst anlegen</td><td>nach Person, Jahr und Monat</td></tr>
+<tr><th scope="row">Nach einem Abbruch</th><td>selbst nachsehen, was fehlt</td><td>macht dort weiter</td></tr>
+<tr><th scope="row">Kosten</th><td>gratis</td><td>7 Tage gratis, dann einmalig 9,99 €</td></tr>
+</table></div>
+</div></section>
+<section><div class="breit schmal">
+<h2>Wenn etwas nicht klappt</h2>
+<div class="fragen">
+<div><h3>Das iPhone findet die FRITZ!Box nicht</h3><p>Prüfe, ob das iPhone im WLAN der FRITZ!Box ist und nicht im Gastnetz. In den iOS-Einstellungen muss für die App «Lokales Netzwerk» erlaubt sein. Hilft das nicht, versuche statt <code>fritz.nas</code> die Adresse <code>fritz.box</code> oder die IP-Adresse der FRITZ!Box.</p></div>
+<div><h3>Benutzer oder Passwort werden abgelehnt</h3><p>Verwende den Benutzer aus «FRITZ!Box-Benutzer», nicht das Kennwort der Oberfläche oder des WLANs. Der Benutzer braucht das Recht «Zugang zu NAS-Inhalten».</p></div>
+<div><h3>Die Sicherung ist langsam</h3><p>Die Geschwindigkeit hängt vom WLAN, vom Speicher und von der FRITZ!Box ab. Ein Platz nahe an der FRITZ!Box und ein schneller USB-Speicher helfen. Die erste Sicherung lässt du am besten über Nacht laufen.</p></div>
+<div><h3>Die Originale liegen in iCloud</h3><p>Ist «iPhone-Speicher optimieren» eingeschaltet, liegen auf dem iPhone oft nur kleine Fassungen. Local Picture Nest lädt die Originale vor dem Sichern aus iCloud, das braucht Zeit und eine Internetverbindung.</p></div>
+</div>
+</div></section>
+<section><div class="breit schmal">
+<h2>Ist eine Kopie auf der FRITZ!Box genug?</h2>
+<p>Sie schützt dich, wenn das iPhone verloren geht oder kaputt ist. iCloud-Fotos ersetzt eine solche Kopie nicht ganz, denn dort wird abgeglichen: Löschst du ein Foto auf dem iPhone, verschwindet es auch in iCloud.</p>
+<p>Auch eine USB-Festplatte kann ausfallen. Wichtige Fotos gehören deshalb an einen zweiten Ort, zum Beispiel auf eine weitere Festplatte oder ein zweites NAS. Local Picture Nest kann auf Wunsch zusätzlich auf ein zweites NAS sichern.</p>
+</div></section>
+</main>
+<footer><div class="breit">
+<p><a href="./">Local Picture Nest</a> · <a href="iphone-fotos-auf-fritzbox-sichern.html">FRITZ!Box-Anleitung</a> · <a href="support.html">Hilfe und Kontakt</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="support.html#impressum">Impressum</a></p>
+<p>Local Picture Nest ist ein unabhängiges Produkt und steht in keiner Verbindung zu den Herstellern der unterstützten Geräte. FRITZ!Box und FRITZ!NAS sind Marken der FRITZ! GmbH, Berlin. iPhone, iCloud und App Store sind Marken der Apple Inc.</p>
+</div></footer>
+</body>
+</html>

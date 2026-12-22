@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to back up iPhone photos to a NAS</title>
+<meta name="description" content="Step by step: back up iPhone photos to a NAS or FRITZ!Box over SMB, by hand with the Files app or automatically. Includes fixes for common problems.">
+<link rel="canonical" href="https://davidabend1-lgtm.github.io/fotosync-ios/en/back-up-iphone-photos-to-nas.html">
+<link rel="alternate" hreflang="de" href="https://davidabend1-lgtm.github.io/fotosync-ios/iphone-fotos-auf-fritzbox-sichern.html">
+<link rel="alternate" hreflang="en" href="https://davidabend1-lgtm.github.io/fotosync-ios/en/back-up-iphone-photos-to-nas.html">
+<link rel="alternate" hreflang="x-default" href="https://davidabend1-lgtm.github.io/fotosync-ios/en/back-up-iphone-photos-to-nas.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Local Picture Nest">
+<meta property="og:title" content="How to back up iPhone photos to a NAS">
+<meta property="og:description" content="Step by step: back up iPhone photos to a NAS or FRITZ!Box over SMB, by hand with the Files app or automatically. Includes fixes for common problems.">
+<meta property="og:url" content="https://davidabend1-lgtm.github.io/fotosync-ios/en/back-up-iphone-photos-to-nas.html">
+<meta property="og:image" content="https://davidabend1-lgtm.github.io/fotosync-ios/img/vorschau-en.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon-180.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../seite.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to back up iPhone photos to a NAS",
+  "description": "Step by step: back up iPhone photos to a NAS or FRITZ!Box over SMB, by hand with the Files app or automatically. Includes fixes for common problems.",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://davidabend1-lgtm.github.io/fotosync-ios/en/back-up-iphone-photos-to-nas.html",
+  "image": "https://davidabend1-lgtm.github.io/fotosync-ios/img/vorschau-en.png",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "name": "David-Christopher Abend"
+  }
+}
+</script>
+</head>
+<body>
+<header class="kopf">
+<div class="breit leiste"><a class="marke" href="./"><img src="../img/icon-180.png" alt="" width="36" height="36">Local Picture Nest</a><nav><a href="back-up-iphone-photos-to-nas.html">NAS guide</a><a href="support.html">Help</a><a href="../iphone-fotos-auf-fritzbox-sichern.html" lang="de" hreflang="de">Deutsch</a></nav></div>
+<div class="breit artikelkopf"><div class="schmal">
+<h1>How to back up iPhone photos to a NAS</h1>
+<p>Any NAS or router with SMB file sharing can hold your iPhone photos. You can copy them by hand with the Files app or have an app such as Local Picture Nest back them up automatically.</p>
+</div></div>
+</header>
+<main>
+<section><div class="breit schmal">
+<h2>Prepare the NAS</h2>
+<ol>
+<li>Turn on SMB file sharing, version 2 or 3. SMB1 is outdated and can stay off.</li>
+<li>Create a user with a strong password for each person, with read and write access to the photo folder.</li>
+<li>Note the address and the name of the shared folder.</li>
+</ol>
+<p>On a FRITZ!Box with a USB drive, turn on “Access via network drive (SMB)” under <strong>Home Network &gt; USB / Storage</strong> and create the user under <strong>System &gt; FRITZ!Box Users</strong>. The address is <code>fritz.nas</code> and the share is <code>FRITZ.NAS</code>.</p>
+</div></section>
+<section><div class="breit schmal">
+<h2>Option 1: by hand with the Files app</h2>
+<p>This needs no extra app and suits single photos or one album.</p>
+<ol>
+<li>In <strong>Files</strong>, open “Browse”, tap the three dots at the top and choose “Connect to Server”.</li>
+<li>Enter <code>smb://</code> followed by the address of your NAS and sign in.</li>
+<li>In <strong>Photos</strong>, select the pictures, tap “Share” and “Save to Files”, then choose the folder on the NAS.</li>
+</ol>
+<p>You have to remember which photos you have already copied, and it is tedious for a large library.</p>
+</div></section>
+<section><div class="breit schmal">
+<h2>Option 2: automatically with Local Picture Nest</h2>
+<ol>
+<li>Open the app and allow access to Photos and the local network.</li>
+<li>Enter your first name, the address, share, user and password, then tap “Test connection”.</li>
+<li>Tap “Back up now”. For the first big backup, plug the iPhone in and turn on Awake mode.</li>
+</ol>
+<p>From then on the app backs up new photos at night while the iPhone is charging and on Wi‑Fi. The originals are sorted by year and month on the NAS.</p>
+<div class="hinweis"><p><a href="./">Local Picture Nest</a> is coming soon to the App Store. Free for 7 days, then a one-time €9.99 (price in Germany), no subscription.</p></div>
+</div></section>
+<section><div class="breit schmal">
+<h2>The two options compared</h2>
+<div class="tabelle"><table>
+<tr><th scope="col"></th><th scope="col">Files app</th><th scope="col">Local Picture Nest</th></tr>
+<tr><th scope="row">Start</th><td>by hand</td><td>automatically at night or with a tap</td></tr>
+<tr><th scope="row">Finding new photos</th><td>up to you</td><td>automatic, without duplicates</td></tr>
+<tr><th scope="row">Folders</th><td>create them yourself</td><td>by person, year and month</td></tr>
+<tr><th scope="row">After an interruption</th><td>check what is missing</td><td>continues where it stopped</td></tr>
+<tr><th scope="row">Cost</th><td>free</td><td>free for 7 days, then €9.99 once</td></tr>
+</table></div>
+</div></section>
+<section><div class="breit schmal">
+<h2>If something goes wrong</h2>
+<div class="fragen">
+<div><h3>The iPhone can’t find the NAS</h3><p>Check that the iPhone is on your home Wi‑Fi and not on the guest network. In the iOS Settings, “Local Network” must be allowed for the app. If that doesn’t help, use the IP address of the NAS instead of its name.</p></div>
+<div><h3>User or password is rejected</h3><p>Use the user you created for the NAS, and check that this user may read and write the shared folder.</p></div>
+<div><h3>The backup is slow</h3><p>Speed depends on Wi‑Fi, the drive and the NAS. Staying close to the router and using a fast drive help. Let the first backup run overnight.</p></div>
+<div><h3>The originals are in iCloud</h3><p>With “Optimize iPhone Storage” turned on, the iPhone often holds only small versions. Local Picture Nest downloads the originals from iCloud before backing them up, which takes time and an internet connection.</p></div>
+</div>
+</div></section>
+<section><div class="breit schmal">
+<h2>Is one copy on the NAS enough?</h2>
+<p>It protects you if the iPhone is lost or broken. iCloud Photos does not fully replace such a copy because it syncs: delete a photo on the iPhone and it disappears from iCloud too.</p>
+<p>Drives can fail as well, so keep important photos in a second place, such as another drive or a second NAS. Local Picture Nest can back up to a second NAS as an option.</p>
+</div></section>
+</main>
+<footer><div class="breit">
+<p><a href="./">Local Picture Nest</a> · <a href="back-up-iphone-photos-to-nas.html">NAS guide</a> · <a href="support.html">Help and contact</a> · <a href="privacy.html">Privacy</a> · <a href="support.html#impressum">Legal notice</a></p>
+<p>Local Picture Nest is an independent product and is not affiliated with the manufacturers of the supported devices. FRITZ!Box and FRITZ!NAS are trademarks of FRITZ! GmbH, Berlin. iPhone, iCloud and App Store are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>
