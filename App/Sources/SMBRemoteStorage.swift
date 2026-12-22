@@ -24,9 +24,11 @@ actor SMBRemoteStorage: RemoteStorage {
         case invalidHost(String)
         case encryptionRequired(underlying: Error)
         case timedOut(seconds: Int)
+        case incompleteDownload
         var errorDescription: String? {
             switch self {
             case .timedOut(let seconds): return String(localized: "Das NAS hat \(seconds) Sekunden lang nicht geantwortet.")
+            case .incompleteDownload: return String(localized: "Die Datei kam nicht vollständig vom NAS an. Bitte nochmals versuchen.")
             case .invalidHost(let host): return String(localized: "Ungültige NAS-Adresse: \(host)")
             case .encryptionRequired(let error):
                 return String(localized: "Verschlüsselte Verbindung zum NAS fehlgeschlagen (\(error.localizedDescription)). Aus Sicherheitsgründen wird nicht unverschlüsselt verbunden. Falls du das NAS gewechselt hast: in den Einstellungen „Verbindung testen“.")
@@ -382,6 +384,10 @@ actor SMBRemoteStorage: RemoteStorage {
             try handle.write(contentsOf: data)
             offset += UInt64(data.count)
             if UInt64(data.count) < chunk { break }
+        }
+        // Nie eine abgeschnittene Datei als wiederhergestellt ausgeben.
+        if let expected = try await fileSize(at: path), expected != Int64(offset) {
+            throw SMBError.incompleteDownload
         }
     }
 

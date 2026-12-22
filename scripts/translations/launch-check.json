@@ -1,0 +1,62 @@
+{
+  "Die Datei kam nicht vollständig vom NAS an. Bitte nochmals versuchen.": {
+    "en": "The file did not arrive completely from the NAS. Please try again.",
+    "fr": "Le fichier n'est pas arrivé complètement depuis le NAS. Veuillez réessayer.",
+    "es": "El archivo no llegó completo desde el NAS. Inténtalo de nuevo.",
+    "it": "Il file non è arrivato completo dal NAS. Riprova."
+  },
+  "Die NAS-Adresse wurde geändert. Bitte zuerst auf der Startseite angeben, ob es ein anderes NAS ist.": {
+    "en": "The NAS address has changed. First tell Picture Nest on the home screen whether it is a different NAS.",
+    "fr": "L'adresse du NAS a changé. Indiquez d'abord sur l'écran d'accueil s'il s'agit d'un autre NAS.",
+    "es": "La dirección del NAS ha cambiado. Indica primero en la pantalla de inicio si es otro NAS.",
+    "it": "L'indirizzo del NAS è cambiato. Indica prima nella schermata iniziale se si tratta di un altro NAS."
+  },
+  "Live-Photo-Videos oder bearbeitete Fassungen werden laut deinen Einstellungen nicht gesichert. Sie gehen beim Löschen verloren.": {
+    "en": "Your settings do not back up Live Photo videos or edited versions. They are lost when you delete.",
+    "fr": "D'après vos réglages, les vidéos des Live Photos ou les versions modifiées ne sont pas sauvegardées. Elles seront perdues lors de la suppression.",
+    "es": "Según tus ajustes, no se guardan los vídeos de Live Photos o las versiones editadas. Se pierden al eliminar.",
+    "it": "In base alle tue impostazioni, i video delle Live Photo o le versioni modificate non vengono salvati. Eliminando andranno persi."
+  },
+  "Im WLAN zu Hause und unterwegs per VPN.": {
+    "en": "On Wi‑Fi at home and via VPN when you are away.",
+    "fr": "En Wi‑Fi à la maison et par VPN en déplacement.",
+    "es": "Por wifi en casa y por VPN fuera de casa.",
+    "it": "In Wi‑Fi a casa e via VPN fuori casa."
+  },
+  "Ist das ein anderes NAS?": {
+    "en": "Is this a different NAS?",
+    "fr": "S'agit-il d'un autre NAS ?",
+    "es": "¿Es otro NAS?",
+    "it": "È un altro NAS?"
+  },
+  "Anderes NAS, alles neu sichern": {
+    "en": "Different NAS, back up everything again",
+    "fr": "Autre NAS, tout sauvegarder à nouveau",
+    "es": "Otro NAS, guardar todo de nuevo",
+    "it": "Altro NAS, salva di nuovo tutto"
+  },
+  "Dasselbe NAS, neue Adresse": {
+    "en": "Same NAS, new address",
+    "fr": "Même NAS, nouvelle adresse",
+    "es": "El mismo NAS, dirección nueva",
+    "it": "Stesso NAS, nuovo indirizzo"
+  },
+  "Du hast die Adresse oder Freigabe geändert. Bei einem anderen NAS sichert Picture Nest alle Fotos noch einmal dorthin. Ist es dasselbe NAS unter neuer Adresse, geht es einfach weiter.": {
+    "en": "You changed the address or share. If it is a different NAS, Picture Nest backs up all photos to it again. If it is the same NAS at a new address, it simply continues.",
+    "fr": "Vous avez modifié l'adresse ou le partage. S'il s'agit d'un autre NAS, Picture Nest y sauvegarde à nouveau toutes les photos. S'il s'agit du même NAS à une nouvelle adresse, la sauvegarde continue simplement.",
+    "es": "Has cambiado la dirección o el recurso compartido. Si es otro NAS, Picture Nest vuelve a guardar todas las fotos en él. Si es el mismo NAS con una dirección nueva, simplemente continúa.",
+    "it": "Hai cambiato l'indirizzo o la condivisione. Se è un altro NAS, Picture Nest vi salva di nuovo tutte le foto. Se è lo stesso NAS con un nuovo indirizzo, si continua semplicemente."
+  },
+  "Beim nächsten Mal werden alle Fotos auf das neue NAS gesichert.": {
+    "en": "Next time, all photos will be backed up to the new NAS.",
+    "fr": "La prochaine fois, toutes les photos seront sauvegardées sur le nouveau NAS.",
+    "es": "La próxima vez se guardarán todas las fotos en el nuevo NAS.",
+    "it": "La prossima volta tutte le foto verranno salvate sul nuovo NAS."
+  },
+  "Das ist derselbe Ort wie beim ersten Ziel. So entsteht keine zweite Kopie.": {
+    "en": "This is the same place as the first destination, so no second copy is made.",
+    "fr": "C'est le même emplacement que la première destination : aucune deuxième copie n'est créée.",
+    "es": "Es el mismo lugar que el primer destino, así que no se crea una segunda copia.",
+    "it": "È lo stesso posto della prima destinazione: non viene creata una seconda copia."
+  }
+}

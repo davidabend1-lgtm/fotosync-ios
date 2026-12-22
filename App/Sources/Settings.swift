@@ -122,7 +122,8 @@ struct SyncSettings: Equatable, Sendable {
 
     /// Zusatzdateien der Fotos, die gesichert werden.
     var photoVariants: Set<PhotoVariant> {
-        var v: Set<PhotoVariant> = [.original]
+        // Das RAW eines RAW+JPEG-Fotos gehört immer dazu, sonst fehlte ein Teil des Originals.
+        var v: Set<PhotoVariant> = [.original, .raw]
         if includeLiveVideos { v.insert(.live) }
         if includeEdits { v.insert(.edit) }
         if includeLiveVideos && includeEdits { v.insert(.editlive) }

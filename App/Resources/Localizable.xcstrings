@@ -2045,6 +2045,34 @@
         }
       }
     },
+    "Anderes NAS, alles neu sichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Different NAS, back up everything again"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro NAS, guardar todo de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autre NAS, tout sauvegarder à nouveau"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altro NAS, salva di nuovo tutto"
+          }
+        }
+      }
+    },
     "Angehalten. Beim nächsten Mal geht es dort weiter.": {
       "localizations": {
         "en": {
@@ -3025,6 +3053,34 @@
         }
       }
     },
+    "Beim nächsten Mal werden alle Fotos auf das neue NAS gesichert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next time, all photos will be backed up to the new NAS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La próxima vez se guardarán todas las fotos en el nuevo NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prochaine fois, toutes les photos seront sauvegardées sur le nouveau NAS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prossima volta tutte le foto verranno salvate sul nuovo NAS."
+          }
+        }
+      }
+    },
     "Belegt": {
       "localizations": {
         "en": {
@@ -3669,6 +3725,62 @@
         }
       }
     },
+    "Das ist derselbe Ort wie beim ersten Ziel. So entsteht keine zweite Kopie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the same place as the first destination, so no second copy is made."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es el mismo lugar que el primer destino, así que no se crea una segunda copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est le même emplacement que la première destination : aucune deuxième copie n'est créée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È lo stesso posto della prima destinazione: non viene creata una seconda copia."
+          }
+        }
+      }
+    },
+    "Dasselbe NAS, neue Adresse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same NAS, new address"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mismo NAS, dirección nueva"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Même NAS, nouvelle adresse"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stesso NAS, nuovo indirizzo"
+          }
+        }
+      }
+    },
     "Datei wurde inzwischen gelöscht oder verschoben.": {
       "localizations": {
         "en": {
@@ -4145,6 +4257,34 @@
         }
       }
     },
+    "Die Datei kam nicht vollständig vom NAS an. Bitte nochmals versuchen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file did not arrive completely from the NAS. Please try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo no llegó completo desde el NAS. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier n'est pas arrivé complètement depuis le NAS. Veuillez réessayer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file non è arrivato completo dal NAS. Riprova."
+          }
+        }
+      }
+    },
     "Die FRITZ!Box 7590 hat keinen eingebauten Speicher, der für eine Sicherung reicht.": {
       "localizations": {
         "en": {
@@ -4253,6 +4393,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "L’app Foto non ha accettato il file."
+          }
+        }
+      }
+    },
+    "Die NAS-Adresse wurde geändert. Bitte zuerst auf der Startseite angeben, ob es ein anderes NAS ist.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The NAS address has changed. First tell Picture Nest on the home screen whether it is a different NAS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dirección del NAS ha cambiado. Indica primero en la pantalla de inicio si es otro NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'adresse du NAS a changé. Indiquez d'abord sur l'écran d'accueil s'il s'agit d'un autre NAS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'indirizzo del NAS è cambiato. Indica prima nella schermata iniziale se si tratta di un altro NAS."
           }
         }
       }
@@ -4589,6 +4757,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puoi modificare queste librerie e ricollegare Picture Nest con la tua versione modificata. Su richiesta ti forniamo gratuitamente i file oggetto di Picture Nest e le istruzioni. L'offerta vale tre anni dall'ultima distribuzione della rispettiva versione. Richieste a: infoofficeswiss@gmail.com"
+          }
+        }
+      }
+    },
+    "Du hast die Adresse oder Freigabe geändert. Bei einem anderen NAS sichert Picture Nest alle Fotos noch einmal dorthin. Ist es dasselbe NAS unter neuer Adresse, geht es einfach weiter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You changed the address or share. If it is a different NAS, Picture Nest backs up all photos to it again. If it is the same NAS at a new address, it simply continues."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has cambiado la dirección o el recurso compartido. Si es otro NAS, Picture Nest vuelve a guardar todas las fotos en él. Si es el mismo NAS con una dirección nueva, simplemente continúa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez modifié l'adresse ou le partage. S'il s'agit d'un autre NAS, Picture Nest y sauvegarde à nouveau toutes les photos. S'il s'agit du même NAS à une nouvelle adresse, la sauvegarde continue simplement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai cambiato l'indirizzo o la condivisione. Se è un altro NAS, Picture Nest vi salva di nuovo tutte le foto. Se è lo stesso NAS con un nuovo indirizzo, si continua semplicemente."
           }
         }
       }
@@ -6917,6 +7113,34 @@
         }
       }
     },
+    "Im WLAN zu Hause und unterwegs per VPN.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On Wi‑Fi at home and via VPN when you are away."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por wifi en casa y por VPN fuera de casa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Wi‑Fi à la maison et par VPN en déplacement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Wi‑Fi a casa e via VPN fuori casa."
+          }
+        }
+      }
+    },
     "Impressum": {
       "localizations": {
         "en": {
@@ -7193,6 +7417,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Internet > Abilitazioni > scheda «VPN (WireGuard)» > «Aggiungi connessione»."
+          }
+        }
+      }
+    },
+    "Ist das ein anderes NAS?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is this a different NAS?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Es otro NAS?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'agit-il d'un autre NAS ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È un altro NAS?"
           }
         }
       }
@@ -8565,6 +8817,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video delle Live Photo"
+          }
+        }
+      }
+    },
+    "Live-Photo-Videos oder bearbeitete Fassungen werden laut deinen Einstellungen nicht gesichert. Sie gehen beim Löschen verloren.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your settings do not back up Live Photo videos or edited versions. They are lost when you delete."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Según tus ajustes, no se guardan los vídeos de Live Photos o las versiones editadas. Se pierden al eliminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D'après vos réglages, les vidéos des Live Photos ou les versions modifiées ne sont pas sauvegardées. Elles seront perdues lors de la suppression."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In base alle tue impostazioni, i video delle Live Photo o le versioni modificate non vengono salvati. Eliminando andranno persi."
           }
         }
       }

@@ -87,7 +87,8 @@ targets:
           - $(PRODUCT_BUNDLE_IDENTIFIER).manual
           - $(PRODUCT_BUNDLE_IDENTIFIER).check
 
-  # Erweiterung für den Knopf im Kontrollzentrum und das Widget. Liest keine Daten der App.
+  # Erweiterung für den Knopf im Kontrollzentrum und das Widget. Liest nur den Stand der
+  # Sicherung (Zahlen, keine Fotos oder Namen) aus der gemeinsamen App Group.
   PictureNestWidgets:
     type: app-extension
     platform: iOS
@@ -96,6 +97,8 @@ targets:
       - App/Shared
       # Dieselben Übersetzungen wie die App.
       - path: App/Resources/Localizable.xcstrings
+        buildPhase: resources
+      - path: App/Privacy/Widgets/PrivacyInfo.xcprivacy
         buildPhase: resources
     settings:
       base:

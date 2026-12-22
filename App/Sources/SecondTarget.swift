@@ -33,6 +33,10 @@ enum SecondTargetSync {
         defer { Task { await remote.disconnect() } }
         do {
             let store = try queueStore()
+            // Anderes Ziel eingetragen: alles dort nochmals prüfen. Was schon da ist, wird nicht
+            // erneut übertragen, darum braucht es hier keine Rückfrage.
+            if BackupTarget.isUnresolved(settings, second: true) { try await store.requeueAllDone() }
+            BackupTarget.adopt(settings, second: true)
             let engine = SyncEngine(store: store, remote: remote, exporter: CombinedExporter(photos: photos),
                                     pathBuilder: settings.secondPathBuilder)
             // Alles, was das erste Ziel kennt, kommt auch hierher. Bekanntes wird übersprungen.
@@ -133,6 +137,10 @@ struct SecondTargetView: View {
                         if let problem = NASAddress.hostProblem(settings.secondHost) ?? NASAddress.shareProblem(settings.secondShare),
                            !settings.secondHost.isEmpty {
                             Text(problem).foregroundStyle(.red)
+                        }
+                        if BackupTarget.sameTarget(settings) {
+                            Text("Das ist derselbe Ort wie beim ersten Ziel. So entsteht keine zweite Kopie.")
+                                .foregroundStyle(.red)
                         }
                         Text("Ordner wie beim ersten Ziel: \(settings.secondRootFolder)/\(settings.ownerName.isEmpty ? String(localized: "Name") : settings.ownerName)/…")
                     }

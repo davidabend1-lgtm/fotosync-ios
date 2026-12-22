@@ -117,6 +117,8 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     struct Scan {
         let assets: [AssetDescriptor]
         let token: PHPersistentChangeToken
+        /// Beginn der Durchsuchung.
+        let date: Date
         let wasFullScan: Bool
         let limited: Bool
         let variantSignature: String
@@ -127,7 +129,16 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         /// Der Filter wurde geändert: alle Fotos (PhotoKit-IDs), die jetzt dazu passen.
         /// Noch nicht gesicherte andere fallen aus der Warteschlange.
         let matchingAfterFilterChange: Set<String>?
+        /// Schon gesicherte Bearbeitungen (`#edit`, `#editlive`), deren Foto seit der letzten
+        /// Durchsuchung geändert wurde: neu sichern, damit das NAS die neueste Fassung hat.
+        var reedited: [String] = []
     }
+
+    /// Wann die Mediathek zuletzt durchsucht und das Ergebnis übernommen wurde.
+    static func lastScan(from defaults: UserDefaults = .standard) -> Date? {
+        defaults.object(forKey: lastScanKey) as? Date
+    }
+    private static let lastScanKey = "photoLastScan"
 
     /// Spätestens nach so vielen Tagen wird die ganze Mediathek erneut abgeglichen,
     /// als Sicherheitsnetz, falls iOS eine Änderung nicht gemeldet hat.
@@ -170,20 +181,38 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         if !limited, lastScanWasFullAccess, !fullScanDue, !variantsChanged, !rangeChanged, !filterChanged,
            let token = loadToken(), let changed = try? changedIdentifiers(since: token) {
             // Auch schon bekannte Fotos prüfen: eine neue Bearbeitung ist eine neue Datei.
-            let assets = descriptors(for: Array(changed), variants: variants, filter: filter, albumMembers: albumMembers)
-                .filter { !known.contains($0.id) && inRange($0) }
-            return Scan(assets: assets, token: currentToken, wasFullScan: false,
+            let found = descriptors(for: Array(changed), variants: variants, filter: filter, albumMembers: albumMembers)
+            let assets = found.filter { !known.contains($0.id) && inRange($0) }
+            let reedited = Self.reedited(among: found.filter { known.contains($0.id) },
+                                         since: Self.lastScan(from: defaults))
+            return Scan(assets: assets, token: currentToken, date: now, wasFullScan: false,
                         limited: limited, variantSignature: signature, range: range, rangeChanged: false,
-                        filterSignature: filterSignature, matchingAfterFilterChange: nil)
+                        filterSignature: filterSignature, matchingAfterFilterChange: nil, reedited: reedited)
         }
         // Gründlich (ohne Abkürzung über `known`), wenn Zusatzdateien neu dazukommen.
         var matching = Set<String>()
         let assets = allDescriptors(skipping: variantsChanged ? [] : known, variants: variants, since: cutoff,
                                     filter: filter, albumMembers: albumMembers, matching: &matching)
             .filter { !known.contains($0.id) && inRange($0) }
-        return Scan(assets: assets, token: currentToken, wasFullScan: true,
+        return Scan(assets: assets, token: currentToken, date: now, wasFullScan: true,
                     limited: limited, variantSignature: signature, range: range, rangeChanged: rangeChanged,
                     filterSignature: filterSignature, matchingAfterFilterChange: filterChanged ? matching : nil)
+    }
+
+    /// Gesicherte Bearbeitungen, deren Foto nach `date` geändert wurde. iOS meldet nicht, ob
+    /// die Bearbeitung oder nur z. B. „Favorit“ geändert wurde; ist die Datei gleich geblieben,
+    /// merkt das der Sync-Kern an der Grösse und überträgt nichts.
+    private static func reedited(among known: [AssetDescriptor], since date: Date?) -> [String] {
+        let edits = known.filter { $0.kind == .photo(variant: .edit) || $0.kind == .photo(variant: .editlive) }
+        guard let date, !edits.isEmpty else { return [] }
+        let options = PHFetchOptions()
+        options.includeHiddenAssets = true
+        var modified = Set<String>()
+        PHAsset.fetchAssets(withLocalIdentifiers: Array(Set(edits.map(\.baseID))), options: options)
+            .enumerateObjects { asset, _, _ in
+                if let changed = asset.modificationDate, changed > date { modified.insert(asset.localIdentifier) }
+            }
+        return edits.filter { modified.contains($0.baseID) }.map(\.id)
     }
 
     /// Alle Fotos (PhotoKit-IDs) in den gewählten Alben, `nil` wenn keine Alben gewählt sind.
@@ -254,6 +283,7 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         defaults.set(scan.variantSignature, forKey: variantsKey)
         defaults.set(scan.range.rawValue, forKey: rangeKey)
         defaults.set(scan.filterSignature, forKey: filterKey)
+        defaults.set(scan.date, forKey: Self.lastScanKey)
         if scan.wasFullScan { defaults.set(now, forKey: fullScanKey) }
     }
 
@@ -345,7 +375,24 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
     /// Alle Dateien eines Fotos, die vor dem Löschen vom iPhone auf dem NAS liegen müssen.
     /// Die Grösse bleibt offen: PhotoKit nennt sie nicht offiziell. Sie kommt aus der beim
     /// Sichern gespeicherten Prüfsumme oder aus einem frischen Export (`DeletionVerifier`).
+    /// Ohne Dateien (`files` leer) gilt ein Foto als nicht gesichert und bleibt auf dem iPhone.
     static func deletionCandidate(for asset: PHAsset, variants: Set<PhotoVariant>) -> DeletionCandidate {
+        // Serienbilder: gesichert wird nur das Hauptbild der Serie. Beim Löschen könnten die
+        // anderen Bilder mitverschwinden, darum bleiben Serien immer auf dem iPhone.
+        if isBurstWithMorePhotos(asset) { return DeletionCandidate(id: asset.localIdentifier, files: []) }
+        return candidate(for: asset, variants: variants)
+    }
+
+    private static func isBurstWithMorePhotos(_ asset: PHAsset) -> Bool {
+        guard let burst = asset.burstIdentifier else { return false }
+        let options = PHFetchOptions()
+        options.includeAllBurstAssets = true
+        options.includeHiddenAssets = true
+        options.fetchLimit = 2
+        return PHAsset.fetchAssets(withBurstIdentifier: burst, options: options).count > 1
+    }
+
+    private static func candidate(for asset: PHAsset, variants: Set<PhotoVariant>) -> DeletionCandidate {
         DeletionCandidate(id: asset.localIdentifier,
                           files: descriptors(for: asset, variants: variants).map { .init(asset: $0, size: nil) })
     }
@@ -362,6 +409,9 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
         case .edit:
             let type: PHAssetResourceType = isVideo ? .fullSizeVideo : .fullSizePhoto
             return resources.first { $0.type == type }
+        case .raw:
+            // RAW+JPEG: das JPEG ist die Originaldatei, die RAW-Datei liegt als zweite daneben.
+            return isVideo ? nil : resources.first { $0.type == .alternatePhoto }
         case .editlive:
             return isVideo ? nil : resources.first { $0.type == .fullSizePairedVideo }
         }
@@ -401,7 +451,12 @@ final class PhotoLibrary: AssetExporter, @unchecked Sendable {
 
     func exportOriginal(of asset: AssetDescriptor) async throws -> URL {
         guard case .photo(let variant) = asset.kind else { throw AssetGone.noResource(asset.id) }
-        guard let phAsset = PHAsset.fetchAssets(withLocalIdentifiers: [asset.baseID], options: nil).firstObject else {
+        // Ausgeblendete Fotos ausdrücklich einschliessen: sonst gälten sie als gelöscht und
+        // würden dauerhaft übersprungen, obwohl die Durchsuchung sie aufgenommen hat.
+        let options = PHFetchOptions()
+        options.includeHiddenAssets = true
+        options.includeAllBurstAssets = true
+        guard let phAsset = PHAsset.fetchAssets(withLocalIdentifiers: [asset.baseID], options: options).firstObject else {
             throw AssetGone.deleted(asset.id)
         }
         // Bearbeitung zurückgesetzt oder Live ausgeschaltet: Zusatzdatei gibt es nicht mehr.
