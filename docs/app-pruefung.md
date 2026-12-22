@@ -32,7 +32,8 @@ on the same screen, also reachable via Settings > Full version.
 Permissions:
 - Photos: to read and back up photos and videos (limited access is supported).
 - Local Network: to reach the NAS on the home network.
-- Notifications (optional): reminder if no backup ran for several days.
+- Notifications (optional): reminder if no backup ran for several days, optional morning report,
+  warning when the NAS is nearly full, and a notice before and when the 7-day trial ends.
 - Contacts (optional, off by default): only if the user turns on "Contacts (vCard)".
 - Location "Always" (optional, off by default): only for "Back up when I get home". The app
   monitors one region around the user's home so iOS can wake it on arrival and start the backup.
