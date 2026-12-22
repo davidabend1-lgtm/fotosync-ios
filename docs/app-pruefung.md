@@ -84,7 +84,8 @@ Ablauf:
 2. Picture Nest frisch öffnen: Begrüssung, „Let's go“, Fotozugriff erlauben.
 3. Einstellungen: Vorname, Adresse `fritz.nas`, Freigabe `FRITZ.NAS`, Benutzer und Passwort
    eintragen (beim Tippen des Passworts die Tastatur verdecken), „Test connection“ antippen,
-   grünes Ergebnis zeigen, „Save“.
+   grünes Ergebnis zeigen, „Save“. Mitteilungen erlauben; fragt iOS, ob es das Passwort
+   speichern soll, „Not Now“ antippen.
 4. In der Kaufansicht „Try free for 7 days“ antippen und bestätigen. Dann „Back up now“
    antippen und den Fortschritt einige Sekunden zeigen, die FRITZ!Box mit im Bild.
 5. In die Dateien-App wechseln, Netzlaufwerk der FRITZ!Box öffnen und den Ordner
@@ -98,5 +99,7 @@ oder in App Store Connect bei den Prüfhinweisen als Anhang hinzufügen.
 
 `ReviewVideo/record.sh` spielt den Ablauf mit der echten App im iPhone-Simulator durch und nimmt
 ihn auf (GitHub: *Actions > Prüfvideo (Simulation)*, Ergebnis im Zweig `review-video`). iPhone,
-App Store und FRITZ!Box sind dabei nachgestellt. Das Video ist nur eine Vorlage zum Nachfilmen und
+App Store und FRITZ!Box sind dabei nachgestellt. Auf langsamen Rechnern bricht der nachgebaute
+Kauf manchmal ab („Unable to Complete Request“), dann neu starten. Der letzte Teil (Ordner in
+„Wiederherstellen“) ist noch nie ganz durchgelaufen. Das Video ist nur eine Vorlage zum Nachfilmen und
 darf nicht als Aufnahme mit echtem Gerät bei Apple eingereicht werden.
