@@ -36,6 +36,8 @@ public enum PhotoVariant: String, Sendable, CaseIterable {
     case edit
     /// Video eines bearbeiteten Live Photos
     case editlive
+    /// RAW-Datei eines Fotos, das als RAW+JPEG aufgenommen wurde (das JPEG ist das Original)
+    case raw
 }
 
 extension AssetDescriptor {
@@ -104,6 +106,10 @@ public struct RunSummary: Equatable, Sendable {
     public var bytesTransferred: Int64 = 0
     /// Name der zuletzt bearbeiteten Datei (für die Anzeige).
     public var lastFilename: String?
+
+    /// Hat der Lauf überwiegend versagt (z. B. keine Schreibrechte, NAS defekt)? Dann gilt er
+    /// nicht als vollständige Sicherung. Einzelne Fehler zählen nicht dazu.
+    public var mostlyFailed: Bool { failed >= 10 && failed > uploaded + skippedAlreadyOnNAS }
 
     /// Bearbeitete Einträge, egal mit welchem Ergebnis.
     public var processed: Int { uploaded + skippedAlreadyOnNAS + failed + skipped }

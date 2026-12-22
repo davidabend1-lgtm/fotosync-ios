@@ -24,12 +24,12 @@ Auslöser:
 
 Robustheit:
 
-- Gesichert wird nur im WLAN. Ist das NAS nicht erreichbar (unterwegs, Fritzbox aus), bricht der Lauf sofort ab, ohne Dateien als fehlerhaft zu markieren.
+- Gesichert wird nur im WLAN, auf Wunsch auch unterwegs über das eigene VPN. Ist das NAS nicht erreichbar (unterwegs, Fritzbox aus), bricht der Lauf sofort ab, ohne Dateien als fehlerhaft zu markieren.
 - Reißt die Verbindung mitten im Lauf ab, bleibt die aktuelle Datei offen und wird beim nächsten Mal fortgesetzt.
 - Gelöschte Fotos werden übersprungen statt endlos wiederholt.
 - Beendet iOS die Hintergrundzeit, stoppt auch ein laufender Video-Upload sofort und die App meldet sich rechtzeitig zurück.
 
-Version 1 sichert pro Foto bzw. Video die Originaldatei. Bei Live Photos ist das nur das Foto; bearbeitete Fassungen werden noch nicht gesichert.
+Gesichert wird pro Foto bzw. Video die Originaldatei, bei RAW+JPEG beide Dateien. Videos von Live Photos und bearbeitete Fassungen lassen sich in den Einstellungen dazuschalten. Von Serienbildern wird das ausgewählte Bild gesichert; Serien mit mehreren Aufnahmen löscht „Speicher freigeben“ deshalb nie.
 
 ## Auf dem Mac einrichten
 
