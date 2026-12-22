@@ -1,0 +1,200 @@
+Attributes: Application, 0x10543dd70, pid: 57230, label: 'Picture Nest'
+Element subtree:
+ →Application, 0x10543dd70, pid: 57230, label: 'Picture Nest'
+    Window (Main), 0x105439c30, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10543b4a0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105442c80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10543bb90, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x10543f8e0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10543a690, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10543a310, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x105442910, {{126.0, 128.7}, {150.0, 150.0}}, identifier: 'photo.stack.fill', label: 'photo.stack.fill'
+              StaticText, 0x105442fe0, {{99.5, 306.5}, {203.0, 81.7}}, label: 'Your photos,
+safe at home'
+              StaticText, 0x105443340, {{36.0, 400.2}, {330.0, 42.3}}, label: 'Picture Nest backs up this iPhone's photos and videos to the NAS on your FRITZ!Box.'
+              Image, 0x1054436a0, {{39.0, 487.7}, {42.0, 42.0}}, identifier: 'moon.stars.fill', label: 'Clear Night'
+              StaticText, 0x105443a20, {{96.8, 478.5}, {173.7, 20.3}}, label: 'Automatically at night'
+              StaticText, 0x1054c29e0, {{96.8, 500.8}, {249.0, 38.0}}, label: 'While the iPhone is charging and on Wi‑Fi.'
+              Image, 0x105440340, {{39.0, 568.0}, {42.0, 42.0}}, identifier: 'arrow.triangle.2.circlepath', label: 'Syncing'
+              StaticText, 0x105440a60, {{96.8, 558.8}, {191.7, 20.3}}, label: 'Picks up where it left off'
+              StaticText, 0x105440db0, {{96.8, 581.2}, {266.3, 38.0}}, label: 'Even with tens of thousands of photos and interruptions.'
+              Image, 0x105441110, {{39.0, 648.3}, {42.0, 42.0}}, identifier: 'lock.fill', label: 'Lock'
+              StaticText, 0x1054417f0, {{96.8, 639.2}, {115.7, 20.3}}, label: 'Stays with you'
+              StaticText, 0x105441490, {{96.8, 661.5}, {219.7, 38.0}}, label: 'No cloud. Nothing is deleted on the NAS.'
+              Button, 0x10543d6d0, {{24.0, 766.0}, {354.0, 62.0}}, label: 'Let's go'
+      Other, 0x105441b40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10543c260, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x105439fa0, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x10543e780, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x10543da20, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x10543c5c0, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x105445230, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x1054455a0, {{0.0, 62.0}, {402.0, 812.0}}
+                    NavigationBar, 0x105445910, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Settings'
+                      Other, 0x105445c80, {{20.0, 82.0}, {76.7, 36.0}}, label: 'Cancel'
+                        Other, 0x105445fe0, {{20.0, 82.0}, {76.7, 36.0}}
+                          Button, 0x105444130, {{20.0, 82.0}, {76.7, 36.0}}, label: 'Cancel'
+                      StaticText, 0x105446330, {{167.7, 89.7}, {66.7, 20.7}}, label: 'Settings'
+                      Other, 0x105446690, {{319.7, 82.0}, {62.3, 36.0}}, label: 'Save'
+                        Other, 0x1054469f0, {{319.7, 82.0}, {62.3, 36.0}}
+                          Button, 0x105446d80, {{319.7, 82.0}, {62.3, 36.0}}, label: 'Save', Disabled
+                    Other, 0x1054470d0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x105447450, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x1054477d0, {{0.0, 62.0}, {402.0, 812.0}}
+                          Other, 0x105447b30, {{0.0, 62.0}, {402.0, 812.0}}
+                            CollectionView, 0x105447e80, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x105448200, {{-16.0, -24.3}, {434.0, 115.3}}
+                              Cell, 0x105448550, {{16.0, 45.3}, {370.0, 45.7}}
+                                Other, 0x1054488a0, {{16.0, 45.3}, {370.0, 45.7}}
+                                Other, 0x105448c10, {{16.0, 45.3}, {370.0, 45.7}}
+                                  Other, 0x105448f60, {{16.0, 45.3}, {370.0, 45.7}}
+                                    Other, 0x1054492e0, {{16.0, 45.3}, {370.0, 45.7}}
+                                      StaticText, 0x105449670, {{16.0, 45.3}, {370.0, 45.7}}, label: 'You set the language in the iOS Settings for Picture Nest. It also applies to the names of the month folders.'
+                              Other, 0x1054499e0, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x105449d80, {{0.0, 62.0}, {402.0, 812.0}}
+                                Other, 0x10544a0d0, {{0.0, 62.0}, {402.0, 124.8}}
+                                  Image, 0x10544a420, {{-120.0, -58.0}, {642.0, 240.0}}, identifier: 'AdditionalDimmingOverlay'
+                                  Other, 0x10544a790, {{0.0, 62.0}, {402.0, 60.0}}
+                                  Other, 0x10544ab20, {{0.0, 62.0}, {402.0, 124.8}}
+                                    Other, 0x10544aec0, {{0.0, 62.0}, {402.0, 124.8}}
+                                  Other, 0x10544b220, {{0.0, 62.0}, {402.0, 124.8}}
+                                    Other, 0x10544b5a0, {{0.0, 62.0}, {402.0, 124.8}}
+                                  Other, 0x10544b920, {{0.0, 62.0}, {402.0, 124.8}}
+                                    Other, 0x10544bc80, {{0.0, 62.0}, {402.0, 124.8}}
+                                    Other, 0x10544bff0, {{0.0, 62.0}, {402.0, 124.8}}
+                              Other, 0x10544c350, {{-16.0, 91.0}, {434.0, 614.3}}
+                              Cell, 0x10544c6c0, {{16.0, 91.0}, {370.0, 40.7}}
+                                Other, 0x10544ca60, {{16.0, 91.0}, {370.0, 40.7}}
+                                Other, 0x10544cdc0, {{16.0, 91.0}, {370.0, 40.7}}
+                                  Other, 0x10544d8a0, {{16.0, 91.0}, {370.0, 40.7}}
+                                    Other, 0x10544dc20, {{16.0, 91.0}, {370.0, 40.7}}
+                                      Image, 0x10544df70, {{32.0, 103.0}, {24.0, 18.7}}, identifier: 'externaldrive.fill.badge.wifi', label: 'externaldrive.fill.badge.wifi'
+                                      StaticText, 0x10544e2f0, {{16.0, 91.0}, {370.0, 40.7}}, label: 'FRITZ!NAS'
+                              Cell, 0x10544e640, {{16.0, 131.7}, {370.0, 52.0}}
+                                Other, 0x10544e9a0, {{16.0, 131.7}, {370.0, 52.0}}
+                                  Other, 0x10544ed20, {{16.0, 131.7}, {370.0, 52.0}}
+                                Other, 0x10544f080, {{16.0, 131.7}, {370.0, 52.0}}
+                                  Other, 0x10544f3d0, {{16.0, 131.7}, {370.0, 52.0}}
+                                    Other, 0x10544f730, {{16.0, 131.7}, {370.0, 52.0}}
+                                      StaticText, 0x10544faa0, {{32.0, 147.7}, {62.7, 20.3}}, label: 'Address'
+                                      TextField, 0x10544fe20, {{32.0, 146.7}, {338.0, 22.0}}, label: 'Address', placeholderValue: 'fritz.nas', value: fritz.nas
+                              Cell, 0x105450180, {{16.0, 183.7}, {370.0, 52.0}}
+                                Other, 0x1054504f0, {{16.0, 183.7}, {370.0, 52.0}}
+                                  Other, 0x105450840, {{16.0, 183.7}, {370.0, 52.0}}
+                                Other, 0x105450bb0, {{16.0, 183.7}, {370.0, 52.0}}
+                                  Other, 0x105450f10, {{16.0, 183.7}, {370.0, 52.0}}
+                                    Other, 0x105451280, {{16.0, 183.7}, {370.0, 52.0}}
+                                      StaticText, 0x1054515e0, {{32.0, 199.7}, {44.0, 20.3}}, label: 'Share'
+                                      TextField, 0x105451980, {{32.0, 198.7}, {338.0, 22.0}}, label: 'Share', placeholderValue: 'FRITZ.NAS', value: FRITZ.NAS
+                              Other, 0x105451cf0, {{32.0, 182.7}, {338.0, 1.0}}
+                              Cell, 0x105452070, {{16.0, 235.7}, {370.0, 52.0}}
+                                Other, 0x1054523e0, {{16.0, 235.7}, {370.0, 52.0}}
+                                  Other, 0x105452750, {{16.0, 235.7}, {370.0, 52.0}}
+                                Other, 0x105452ad0, {{16.0, 235.7}, {370.0, 52.0}}
+                                  Other, 0x105452e40, {{16.0, 235.7}, {370.0, 52.0}}
+                                    Other, 0x1054531b0, {{16.0, 235.7}, {370.0, 52.0}}
+                                      StaticText, 0x105453510, {{32.0, 251.7}, {36.0, 20.3}}, label: 'User'
+                                      TextField, 0x105453880, {{32.0, 250.7}, {338.0, 22.0}}, label: 'User', placeholderValue: 'FRITZ!Box user'
+                              Other, 0x105453bf0, {{32.0, 234.7}, {338.0, 1.0}}
+                              Cell, 0x105453f50, {{16.0, 287.7}, {370.0, 52.0}}
+                                Other, 0x1054542a0, {{16.0, 287.7}, {370.0, 52.0}}
+                                  Other, 0x105454620, {{16.0, 287.7}, {370.0, 52.0}}
+                                Other, 0x105454980, {{16.0, 287.7}, {370.0, 52.0}}
+                                  Other, 0x105454d20, {{16.0, 287.7}, {370.0, 52.0}}
+                                    Other, 0x1054550b0, {{16.0, 287.7}, {370.0, 52.0}}
+                                      StaticText, 0x105455420, {{32.0, 303.5}, {73.3, 20.3}}, label: 'Password'
+                                      SecureTextField, 0x105455790, {{32.0, 303.3}, {338.0, 21.0}}, label: 'Password', placeholderValue: 'Password'
+                              Other, 0x105455ae0, {{32.0, 286.7}, {338.0, 1.0}}
+                              Cell, 0x105455e60, {{16.0, 339.7}, {370.0, 52.0}}
+                                Other, 0x1054561a0, {{16.0, 339.7}, {370.0, 52.0}}
+                                  Other, 0x105456510, {{16.0, 339.7}, {370.0, 52.0}}
+                                Other, 0x105456860, {{16.0, 339.7}, {370.0, 52.0}}
+                                  Other, 0x105456bc0, {{16.0, 339.7}, {370.0, 52.0}}
+                                    Other, 0x105456f50, {{16.0, 339.7}, {370.0, 52.0}}
+                                      StaticText, 0x1054572a0, {{32.0, 355.7}, {85.3, 20.3}}, label: 'Main folder'
+                                      TextField, 0x105457620, {{32.0, 354.7}, {338.0, 22.0}}, label: 'Main folder', placeholderValue: 'Photos', value: Fotos
+                              Other, 0x105457970, {{32.0, 338.7}, {338.0, 1.0}}
+                              Cell, 0x105457cd0, {{16.0, 391.7}, {370.0, 52.0}}
+                                Other, 0x105458020, {{16.0, 391.7}, {370.0, 52.0}}
+                                  Other, 0x105458360, {{16.0, 391.7}, {370.0, 52.0}}
+                                Other, 0x1054586d0, {{16.0, 391.7}, {370.0, 52.0}}
+                                  Other, 0x105458a40, {{16.0, 391.7}, {370.0, 52.0}}
+                                    Other, 0x105458d90, {{16.0, 391.7}, {370.0, 52.0}}
+                                      Switch, 0x1054590f0, {{16.0, 391.7}, {370.0, 52.0}}, label: 'Encrypted transfer', value: 1
+                                        StaticText, 0x105459440, {{32.0, 407.5}, {142.0, 20.3}}, label: 'Encrypted transfer'
+                                        Switch, 0x1054597a0, {{309.0, 403.7}, {63.0, 28.0}}, value: 1
+                              Other, 0x105459af0, {{32.0, 390.7}, {338.0, 1.0}}
+                              Cell, 0x105459e70, {{16.0, 443.7}, {370.0, 52.0}}
+                                Other, 0x10545a1d0, {{16.0, 443.7}, {370.0, 52.0}}
+                                  Other, 0x10545a540, {{16.0, 443.7}, {370.0, 52.0}}
+                                Other, 0x10545a8a0, {{16.0, 443.7}, {370.0, 52.0}}
+                                  Other, 0x10545ac10, {{16.0, 443.7}, {370.0, 52.0}}
+                                    Other, 0x10545af70, {{16.0, 443.7}, {370.0, 52.0}}
+                                      Button, 0x10545b300, {{16.0, 443.7}, {370.0, 52.0}}, label: 'Choose folder on NAS …', Disabled
+                                        Image, 0x10545b690, {{32.0, 459.0}, {30.0, 21.3}}, identifier: 'folder.badge.gearshape', label: 'folder.badge.gearshape', Disabled
+                                        StaticText, 0x10545ba00, {{32.0, 459.0}, {226.0, 21.3}}, label: 'Choose folder on NAS …', Disabled
+                              Other, 0x10545bd50, {{32.0, 442.7}, {338.0, 1.0}}
+                              Cell, 0x10545c0f0, {{16.0, 495.7}, {370.0, 52.0}}
+                                Other, 0x10545c450, {{16.0, 495.7}, {370.0, 52.0}}
+                                  Other, 0x10545c7d0, {{16.0, 495.7}, {370.0, 52.0}}
+                                Other, 0x10545cb40, {{16.0, 495.7}, {370.0, 52.0}}
+                                  Other, 0x10545cea0, {{16.0, 495.7}, {370.0, 52.0}}
+                                    Other, 0x10545d220, {{16.0, 495.7}, {370.0, 52.0}}
+                                      Button, 0x10545d570, {{16.0, 495.7}, {370.0, 52.0}}, label: 'Test connection', Disabled
+                                        Image, 0x10545d8d0, {{33.3, 511.0}, {21.7, 21.7}}, identifier: 'network', label: 'network', Disabled
+                                        StaticText, 0x10545dc30, {{33.3, 511.0}, {160.0, 21.7}}, label: 'Test connection', Disabled
+                              Other, 0x10545dfa0, {{72.0, 494.7}, {298.0, 1.0}}
+                              Cell, 0x10545e310, {{16.0, 547.7}, {370.0, 157.7}}
+                                Other, 0x10545e670, {{16.0, 547.7}, {370.0, 157.7}}
+                                Other, 0x10545e9e0, {{16.0, 547.7}, {370.0, 157.7}}
+                                  Other, 0x10545ed70, {{16.0, 547.7}, {370.0, 157.7}}
+                                    Other, 0x10545f0f0, {{16.0, 547.7}, {370.0, 157.7}}
+                                      StaticText, 0x10545f460, {{16.0, 547.7}, {370.0, 157.7}}, label: 'Create the user and password in the FRITZ!Box under System > FRITZ!Box Users, with access to NAS contents. Step by step: see “Guide: set up FRITZ!Box” below.
+
+“Encrypted transfer” off: much faster, because the FRITZ!Box doesn't have to decrypt. On your own Wi‑Fi (WPA2/WPA3) the connection is still protected; only devices on your home network could read along.'
+                              Other, 0x10545f7c0, {{-16.0, 705.3}, {434.0, 407.3}}
+                              Cell, 0x10545fb50, {{16.0, 705.3}, {370.0, 40.7}}
+                                Other, 0x10545fea0, {{16.0, 705.3}, {370.0, 40.7}}
+                                Other, 0x105460210, {{16.0, 705.3}, {370.0, 40.7}}
+                                  Other, 0x105460580, {{16.0, 705.3}, {370.0, 40.7}}
+                                    Other, 0x1054608f0, {{16.0, 705.3}, {370.0, 40.7}}
+                                      Image, 0x105460c70, {{32.0, 716.0}, {23.7, 20.0}}, identifier: 'checklist', label: 'checklist'
+                                      StaticText, 0x105460fb0, {{16.0, 705.3}, {370.0, 40.7}}, label: 'What is backed up'
+                              Cell, 0x105461300, {{16.0, 746.0}, {370.0, 89.0}}
+                                Other, 0x105461670, {{16.0, 746.0}, {370.0, 89.0}}
+                                  Other, 0x1054619d0, {{16.0, 746.0}, {370.0, 89.0}}
+                                Other, 0x105461d40, {{16.0, 746.0}, {370.0, 89.0}}
+                                  Other, 0x1054620c0, {{16.0, 746.0}, {370.0, 89.0}}
+                                    Other, 0x105462420, {{16.0, 746.0}, {370.0, 89.0}}
+                                      StaticText, 0x105462780, {{72.0, 761.2}, {220.7, 20.3}}, label: 'Photos and videos (originals)'
+                                      Button, 0x105462ae0, {{30.7, 761.2}, {262.0, 58.8}}, label: 'Photos and videos (originals), All photos'
+                                        StaticText, 0x105462e30, {{83.7, 792.7}, {76.0, 20.3}}, label: 'All photos'
+                                      Image, 0x1054631c0, {{30.7, 780.0}, {26.7, 21.3}}, identifier: 'photo.on.rectangle', label: 'photo.on.rectangle'
+                              Cell, 0x105463540, {{16.0, 835.0}, {370.0, 52.0}}
+                                Other, 0x105463890, {{16.0, 835.0}, {370.0, 52.0}}
+                                  Other, 0x105463be0, {{16.0, 835.0}, {370.0, 52.0}}
+                                Other, 0x105463f30, {{16.0, 835.0}, {370.0, 52.0}}
+                                  Other, 0x1054642a0, {{16.0, 835.0}, {370.0, 52.0}}
+                                    Other, 0x1054645f0, {{16.0, 835.0}, {370.0, 52.0}}
+                                      Button, 0x105464930, {{16.0, 835.0}, {370.0, 52.0}}, label: 'Albums and filters, All'
+                                        StaticText, 0x105464c80, {{72.0, 850.8}, {137.0, 20.3}}, label: 'Albums and filters'
+                                        StaticText, 0x105464fe0, {{329.0, 850.8}, {19.0, 20.3}}, label: 'All'
+                                        Image, 0x105465360, {{33.3, 850.3}, {21.7, 21.7}}, identifier: 'line.3.horizontal.decrease.circle', label: 'Filter'
+                                        Image, 0x1054656f0, {{360.7, 855.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                              Other, 0x105465a40, {{72.0, 834.0}, {298.0, 1.0}}
+                              Other, 0x1054668d0, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 4 pages', value: 23%
+                                Other, 0x105466c40, {{396.0, 246.3}, {3.0, 187.3}}
+                              Other, 0x105466fa0, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 4 pages', value: 23%
+                                Other, 0x105467310, {{396.0, 246.3}, {3.0, 187.3}}
+                    Other, 0x105467680, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x105467a00, {{0.0, 62.0}, {402.0, 812.0}}
+    Window, 0x105467d80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1054680d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105468440, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10543dd70, pid: 57230, label: 'Picture Nest'
+Query chain:
+ →Find: Target Application 'ch.davidabend.fotonest'
+  Output: {
+    Application, 0x105468e80, pid: 57230, label: 'Picture Nest'
+  }

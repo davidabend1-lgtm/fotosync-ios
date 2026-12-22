@@ -1,0 +1,12 @@
+==> /private/tmp/review-smb.E4DIax/log/127.0.0.1.log <==
+
+==> /private/tmp/review-smb.E4DIax/log/cleanupd.log <==
+
+==> /private/tmp/review-smb.E4DIax/log/cores <==
+
+==> /private/tmp/review-smb.E4DIax/log/notifyd.log <==
+
+==> /private/tmp/review-smb.E4DIax/log/smbd.log <==
+[2026/12/22 10:28:33.290705,  0] ../../source3/smbd/server.c:2536(main)
+  smbd version 4.25.4 started.
+  Copyright Andrew Tridgell and the Samba Team 1992-2026

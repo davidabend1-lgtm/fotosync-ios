@@ -1,0 +1,558 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project FotoSync.xcodeproj -scheme ReviewVideo -destination id=3E679991-4608-4A16-9E92-023D812F1950 -derivedDataPath build PICTURENEST_SALE=STORE_BUILD CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGNING_ALLOWED = YES
+    CODE_SIGNING_REQUIRED = NO
+    PICTURENEST_SALE = STORE_BUILD
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FotoSyncCore: /Users/runner/work/fotosync-ios/fotosync-ios/Packages/FotoSyncCore
+  AMSMB2: /Users/runner/work/fotosync-ios/fotosync-ios/Vendor/AMSMB2
+
+2026-12-22 10:51:32.785966+0000 ReviewVideo-Runner[55952:141954] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-22 10:51:54.942.
+Test Suite 'ReviewVideo.xctest' started at 2026-12-22 10:51:54.945.
+Test Suite 'ReviewVideoTests' started at 2026-12-22 10:51:54.946.
+Test Case '-[ReviewVideo.ReviewVideoTests testReviewScript]' started.
+    t =     0.01s Start Test at 2026-12-22 10:51:54.952
+    t =     0.17s Set Up
+    t =     1.73s Open ch.davidabend.fotonest
+    t =     1.73s     Launch ch.davidabend.fotonest
+2026-12-22 10:52:02.535 xcodebuild[54000:137027] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 10:52:02.535 xcodebuild[54000:137027] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    48.68s         Setting up automation session
+    t =    60.63s         Wait for ch.davidabend.fotonest to idle
+    t =    74.74s Waiting 240.0s for "Allow Full Access" Button to exist
+    t =    75.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Full Access" Button`
+    t =    75.82s         Checking existence of `"Allow Full Access" Button`
+    t =    77.64s         Capturing element debug description
+    t =    77.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Full Access" Button`
+    t =    77.75s         Checking existence of `"Allow Full Access" Button`
+    t =    77.90s         Capturing element debug description
+    t =    78.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Full Access" Button`
+    t =    78.75s         Checking existence of `"Allow Full Access" Button`
+    t =    78.89s         Capturing element debug description
+    t =    79.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Full Access" Button`
+    t =    79.83s         Checking existence of `"Allow Full Access" Button`
+    t =    79.95s         Capturing element debug description
+    t =    80.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Full Access" Button`
+    t =    80.77s         Checking existence of `"Allow Full Access" Button`
+    t =    80.94s         Capturing element debug description
+    t =    81.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Full Access" Button`
+    t =    81.76s         Checking existence of `"Allow Full Access" Button`
+    t =    81.87s         Capturing element debug description
+    t =    82.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Full Access" Button`
+    t =    82.77s         Checking existence of `"Allow Full Access" Button`
+    t =    82.91s         Capturing element debug description
+    t =    83.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Full Access" Button`
+    t =    83.78s         Checking existence of `"Allow Full Access" Button`
+    t =    87.67s Waiting 120.0s for "Allow Full Access" Button to exist
+    t =    88.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow Full Access" Button`
+    t =    88.69s         Checking existence of `"Allow Full Access" Button`
+    t =    88.92s Find the "Allow Full Access" Button
+    t =    89.15s Tap "Allow Full Access" Button
+    t =    89.15s     Wait for com.apple.springboard to idle
+    t =    89.16s     Find the "Allow Full Access" Button
+    t =    89.36s     Check for interrupting elements affecting "Allow Full Access" Button
+    t =    89.63s     Synthesize event
+    t =    90.16s     Wait for com.apple.springboard to idle
+    t =    93.23s Waiting 120.0s for "Let's go" Button to exist
+    t =    94.24s     Checking `Expect predicate `existsNoRetry == 1` for object "Let's go" Button`
+    t =    94.24s         Checking existence of `"Let's go" Button`
+    t =    94.36s Find the "Let's go" Button
+    t =    94.48s Tap "Let's go" Button
+    t =    94.48s     Wait for ch.davidabend.fotonest to idle
+    t =    94.49s     Find the "Let's go" Button
+    t =    94.67s     Check for interrupting elements affecting "Let's go" Button
+    t =    94.76s     Synthesize event
+    t =    95.16s     Wait for ch.davidabend.fotonest to idle
+    t =   100.66s Waiting 240.0s for "First name" TextField to exist
+    t =   101.77s     Checking `Expect predicate `existsNoRetry == 1` for object "First name" TextField`
+    t =   101.78s         Checking existence of `"First name" TextField`
+    t =   105.06s Waiting 120.0s for "First name" TextField to exist
+    t =   106.08s     Checking `Expect predicate `existsNoRetry == 1` for object "First name" TextField`
+    t =   106.09s         Checking existence of `"First name" TextField`
+    t =   106.46s Find the "First name" TextField
+    t =   106.99s Tap "First name" TextField
+    t =   106.99s     Wait for ch.davidabend.fotonest to idle
+    t =   107.01s     Find the "First name" TextField
+    t =   107.39s     Check for interrupting elements affecting "First name" TextField
+    t =   107.71s     Synthesize event
+    t =   108.06s     Wait for ch.davidabend.fotonest to idle
+    t =   112.42s Type 'Anna
+' into "First name" TextField
+    t =   112.42s     Wait for ch.davidabend.fotonest to idle
+    t =   113.15s     Find the "First name" TextField
+    t =   116.76s     Check for interrupting elements affecting "First name" TextField
+    t =   118.80s     Synthesize event
+    t =   119.56s     Wait for ch.davidabend.fotonest to idle
+    t =   121.42s Checking existence of `"Test connection" Button`
+    t =   126.18s Press Target Application 'ch.davidabend.fotonest'[0.03, 0.62] for 0.1 seconds, then drag to Target Application 'ch.davidabend.fotonest'[0.03, 0.36] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   126.18s     Wait for ch.davidabend.fotonest to idle
+    t =   126.19s     Find the Target Application 'ch.davidabend.fotonest'
+    t =   126.57s     Check for interrupting elements affecting "Picture Nest" Application
+    t =   127.11s     Synthesize event
+    t =   127.34s         Find the Target Application 'ch.davidabend.fotonest'
+    t =   127.59s         Find the Target Application 'ch.davidabend.fotonest'
+    t =   127.92s         Find the Target Application 'ch.davidabend.fotonest'
+    t =   128.38s         Find the Target Application 'ch.davidabend.fotonest'
+    t =   128.82s         Find the Target Application 'ch.davidabend.fotonest'
+    t =   129.89s     Wait for ch.davidabend.fotonest to idle
+    t =   132.61s Checking existence of `"Test connection" Button`
+    t =   134.02s Find the "Test connection" Button
+    t =   134.55s Checking existence of `"Test connection" Button`
+    t =   134.92s Find the "Test connection" Button
+    t =   135.52s Checking existence of `"Test connection" Button`
+    t =   135.96s Find the "Test connection" Button
+    t =   136.54s Checking existence of `"Test connection" Button`
+    t =   137.08s Find the "Test connection" Button
+    t =   137.66s Checking existence of `"Test connection" Button`
+    t =   138.30s Find the "Test connection" Button
+    t =   138.82s Checking existence of `"Test connection" Button`
+    t =   139.33s Find the "Test connection" Button
+    t =   139.86s Checking existence of `"Test connection" Button`
+    t =   140.27s Find the "Test connection" Button
+    t =   141.68s Requesting snapshot of accessibility hierarchy for app with pid 57230
+    t =   144.68s Requesting snapshot of accessibility hierarchy for app with pid 57230
+    t =   145.35s Waiting 120.0s for TextField (First Match) to exist
+    t =   146.35s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   146.35s         Checking existence of `TextField (First Match)`
+    t =   147.28s Find the TextField (First Match)
+    t =   148.84s Tap "FRITZ!Box user" TextField
+    t =   148.84s     Wait for ch.davidabend.fotonest to idle
+    t =   148.85s     Find the "FRITZ!Box user" TextField
+    t =   149.57s     Check for interrupting elements affecting "FRITZ!Box user" TextField
+    t =   150.18s     Synthesize event
+    t =   150.60s     Wait for ch.davidabend.fotonest to idle
+    t =   152.26s Type 'anna
+' into "FRITZ!Box user" TextField
+    t =   152.26s     Wait for ch.davidabend.fotonest to idle
+    t =   153.12s     Find the "FRITZ!Box user" TextField
+    t =   155.27s     Check for interrupting elements affecting "FRITZ!Box user" TextField
+    t =   156.05s     Synthesize event
+    t =   156.49s     Wait for ch.davidabend.fotonest to idle
+    t =   158.86s Waiting 120.0s for SecureTextField (First Match) to exist
+    t =   159.88s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =   159.88s         Checking existence of `SecureTextField (First Match)`
+    t =   161.06s Find the SecureTextField (First Match)
+    t =   162.28s Tap "Password" SecureTextField
+    t =   162.28s     Wait for ch.davidabend.fotonest to idle
+    t =   162.30s     Find the "Password" SecureTextField
+    t =   163.59s     Check for interrupting elements affecting "Password" SecureTextField
+    t =   163.94s     Synthesize event
+    t =   164.34s     Wait for ch.davidabend.fotonest to idle
+    t =   165.99s Type '<redacted>' into "Password" SecureTextField
+    t =   165.99s     Wait for ch.davidabend.fotonest to idle
+    t =   166.22s     Find the "Password" SecureTextField
+    t =   171.57s     Check for interrupting elements affecting "Password" SecureTextField
+    t =   172.44s     Synthesize event
+    t =   172.92s     Wait for ch.davidabend.fotonest to idle
+    t =   176.16s Checking existence of `"Test connection" Button`
+    t =   177.39s Find the "Test connection" Button
+    t =   178.17s Checking existence of `"Test connection" Button`
+    t =   178.62s Find the "Test connection" Button
+    t =   179.38s Checking existence of `"Test connection" Button`
+    t =   179.79s Find the "Test connection" Button
+    t =   180.35s Checking existence of `"Test connection" Button`
+    t =   180.79s Find the "Test connection" Button
+    t =   181.34s Checking existence of `"Test connection" Button`
+    t =   181.89s Find the "Test connection" Button
+    t =   182.36s Checking existence of `"Test connection" Button`
+    t =   182.72s Find the "Test connection" Button
+    t =   183.36s Checking existence of `"Test connection" Button`
+    t =   183.72s Find the "Test connection" Button
+    t =   184.06s Checking existence of `"Test connection" Button`
+    t =   184.60s Find the "Test connection" Button
+    t =   185.18s Waiting 120.0s for "Test connection" Button to exist
+    t =   186.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Test connection" Button`
+    t =   186.23s         Checking existence of `"Test connection" Button`
+    t =   186.66s Find the "Test connection" Button
+    t =   187.10s Tap "Test connection" Button
+    t =   187.10s     Wait for ch.davidabend.fotonest to idle
+    t =   187.11s     Find the "Test connection" Button
+    t =   187.62s     Check for interrupting elements affecting "Test connection" Button
+    t =   188.03s     Synthesize event
+    t =   188.43s     Wait for ch.davidabend.fotonest to idle
+    t =   188.78s Waiting 240.0s for StaticText (First Match) to exist
+    t =   189.78s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   189.78s         Checking existence of `StaticText (First Match)`
+    t =   204.80s         Capturing element debug description
+    t =   205.85s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   205.85s         Checking existence of `StaticText (First Match)`
+    t =   226.05s         Capturing element debug description
+    t =   226.85s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   226.90s         Checking existence of `StaticText (First Match)`
+    t =   248.27s         Capturing element debug description
+    t =   248.86s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   248.86s         Checking existence of `StaticText (First Match)`
+    t =   264.61s         Capturing element debug description
+    t =   264.82s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   264.83s         Checking existence of `StaticText (First Match)`
+    t =   291.07s         Capturing element debug description
+    t =   291.86s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   291.86s         Checking existence of `StaticText (First Match)`
+    t =   297.06s         Capturing element debug description
+    t =   297.82s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   297.82s         Checking existence of `StaticText (First Match)`
+    t =   300.96s         Capturing element debug description
+    t =   301.83s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   301.83s         Checking existence of `StaticText (First Match)`
+    t =   304.91s         Capturing element debug description
+    t =   305.79s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   305.79s         Checking existence of `StaticText (First Match)`
+    t =   311.64s         Capturing element debug description
+    t =   311.86s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   311.86s         Checking existence of `StaticText (First Match)`
+    t =   317.56s         Capturing element debug description
+    t =   317.86s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   317.86s         Checking existence of `StaticText (First Match)`
+    t =   322.36s         Capturing element debug description
+    t =   322.78s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   322.78s         Checking existence of `StaticText (First Match)`
+    t =   327.56s         Capturing element debug description
+    t =   327.79s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   327.79s         Checking existence of `StaticText (First Match)`
+    t =   330.62s         Capturing element debug description
+    t =   330.82s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   330.82s         Checking existence of `StaticText (First Match)`
+    t =   338.97s Requesting snapshot of accessibility hierarchy for app with pid 57230
+    t =   341.58s Requesting snapshot of accessibility hierarchy for app with pid 57230
+    t =   342.28s Waiting 2.0s for "Secure (keep encryption)" Button to exist
+    t =   343.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Secure (keep encryption)" Button`
+    t =   343.30s         Checking existence of `"Secure (keep encryption)" Button`
+    t =   343.62s Waiting 120.0s for "Secure (keep encryption)" Button to exist
+    t =   344.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Secure (keep encryption)" Button`
+    t =   344.64s         Checking existence of `"Secure (keep encryption)" Button`
+    t =   344.91s Find the "Secure (keep encryption)" Button
+    t =   345.32s Tap "Secure (keep encryption)" Button
+    t =   345.32s     Wait for ch.davidabend.fotonest to idle
+    t =   345.33s     Find the "Secure (keep encryption)" Button
+    t =   345.72s     Check for interrupting elements affecting "Secure (keep encryption)" Button
+    t =   346.17s     Synthesize event
+    t =   346.67s     Wait for ch.davidabend.fotonest to idle
+    t =   352.37s Waiting 120.0s for "Save" Button to exist
+    t =   353.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   353.38s         Checking existence of `"Save" Button`
+    t =   353.69s Find the "Save" Button
+    t =   354.04s Tap "Save" Button
+    t =   354.04s     Wait for ch.davidabend.fotonest to idle
+    t =   354.05s     Find the "Save" Button
+    t =   354.44s     Check for interrupting elements affecting "Save" Button
+    t =   354.74s     Synthesize event
+    t =   355.20s     Wait for ch.davidabend.fotonest to idle
+    t =   358.13s Waiting 15.0s for "Allow" Button to exist
+    t =   359.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =   359.15s         Checking existence of `"Allow" Button`
+    t =   359.74s Waiting 120.0s for "Allow" Button to exist
+    t =   360.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =   360.75s         Checking existence of `"Allow" Button`
+    t =   360.87s Find the "Allow" Button
+    t =   361.03s Tap "Allow" Button
+    t =   361.03s     Wait for com.apple.springboard to idle
+    t =   361.04s     Find the "Allow" Button
+    t =   361.72s     Check for interrupting elements affecting "Allow" Button
+    t =   362.71s     Synthesize event
+    t =   363.38s     Wait for com.apple.springboard to idle
+    t =   363.58s Checking existence of `"Not Now" Button`
+    t =   364.42s Checking existence of `"Not Now" Button`
+    t =   375.54s Checking existence of `"Not Now" Button`
+    t =   375.79s Checking existence of `"Not Now" Button`
+    t =   376.97s Checking existence of `"Not Now" Button`
+    t =   377.06s Checking existence of `"Not Now" Button`
+    t =   378.51s Checking existence of `"Not Now" Button`
+    t =   378.63s Checking existence of `"Not Now" Button`
+    t =   383.73s Waiting 120.0s for "Not Now" Button to exist
+    t =   384.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =   384.77s         Checking existence of `"Not Now" Button`
+    t =   385.07s Find the "Not Now" Button
+    t =   385.46s Tap "Not Now" Button
+    t =   385.47s     Wait for ch.davidabend.fotonest to idle
+    t =   385.47s     Find the "Not Now" Button
+    t =   385.81s     Check for interrupting elements affecting "Not Now" Button
+    t =   386.10s     Synthesize event
+    t =   386.49s     Wait for ch.davidabend.fotonest to idle
+    t =   387.30s Waiting 240.0s for "Try free for 7 days" Button to exist
+    t =   388.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Try free for 7 days" Button`
+    t =   388.39s         Checking existence of `"Try free for 7 days" Button`
+    t =   392.67s Waiting 120.0s for "Try free for 7 days" Button to exist
+    t =   393.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Try free for 7 days" Button`
+    t =   393.70s         Checking existence of `"Try free for 7 days" Button`
+    t =   393.95s Find the "Try free for 7 days" Button
+    t =   394.24s Tap "Try free for 7 days" Button
+    t =   394.25s     Wait for ch.davidabend.fotonest to idle
+    t =   394.26s     Find the "Try free for 7 days" Button
+    t =   394.51s     Check for interrupting elements affecting "Try free for 7 days" Button
+    t =   394.77s     Synthesize event
+    t =   395.18s     Wait for ch.davidabend.fotonest to idle
+    t =   404.57s Requesting snapshot of accessibility hierarchy for app with pid 22788
+    t =   408.10s Requesting snapshot of accessibility hierarchy for app with pid 22788
+    t =   408.39s Checking existence of `"Purchase" Button`
+    t =   408.53s Checking existence of `"Purchase" Button`
+    t =   416.30s Checking existence of `"Purchase" Button`
+    t =   416.39s Checking existence of `"Purchase" Button`
+    t =   417.60s Checking existence of `"Purchase" Button`
+    t =   417.69s Checking existence of `"Purchase" Button`
+    t =   418.91s Checking existence of `"Purchase" Button`
+    t =   419.00s Checking existence of `"Purchase" Button`
+    t =   420.24s Checking existence of `"Purchase" Button`
+    t =   420.32s Checking existence of `"Purchase" Button`
+    t =   421.52s Checking existence of `"Purchase" Button`
+    t =   421.63s Checking existence of `"Purchase" Button`
+    t =   422.86s Checking existence of `"Purchase" Button`
+    t =   422.96s Checking existence of `"Purchase" Button`
+    t =   424.21s Checking existence of `"Purchase" Button`
+    t =   424.30s Checking existence of `"Purchase" Button`
+    t =   425.52s Checking existence of `"Purchase" Button`
+    t =   425.64s Checking existence of `"Purchase" Button`
+    t =   426.90s Checking existence of `"Purchase" Button`
+    t =   426.99s Checking existence of `"Purchase" Button`
+    t =   428.21s Checking existence of `"Purchase" Button`
+    t =   428.29s Checking existence of `"Purchase" Button`
+    t =   429.49s Checking existence of `"Purchase" Button`
+    t =   429.57s Checking existence of `"Purchase" Button`
+    t =   430.77s Checking existence of `"Purchase" Button`
+    t =   430.85s Checking existence of `"Purchase" Button`
+    t =   432.17s Checking existence of `"Purchase" Button`
+    t =   432.30s Checking existence of `"Purchase" Button`
+    t =   433.59s Checking existence of `"Purchase" Button`
+    t =   433.69s Checking existence of `"Purchase" Button`
+    t =   434.98s Checking existence of `"Purchase" Button`
+    t =   435.06s Checking existence of `"Purchase" Button`
+    t =   436.27s Checking existence of `"Purchase" Button`
+    t =   436.36s Checking existence of `"Purchase" Button`
+    t =   437.58s Checking existence of `"Purchase" Button`
+    t =   437.66s Checking existence of `"Purchase" Button`
+    t =   438.88s Checking existence of `"Purchase" Button`
+    t =   438.96s Checking existence of `"Purchase" Button`
+    t =   440.15s Checking existence of `"Purchase" Button`
+    t =   440.24s Checking existence of `"Purchase" Button`
+    t =   441.43s Checking existence of `"Purchase" Button`
+    t =   441.51s Checking existence of `"Purchase" Button`
+    t =   442.70s Checking existence of `"Purchase" Button`
+    t =   442.79s Checking existence of `"Purchase" Button`
+    t =   444.04s Checking existence of `"Purchase" Button`
+    t =   444.14s Checking existence of `"Purchase" Button`
+    t =   445.57s Checking existence of `"Purchase" Button`
+    t =   445.67s Checking existence of `"Purchase" Button`
+    t =   446.88s Checking existence of `"Purchase" Button`
+    t =   447.05s Checking existence of `"Purchase" Button`
+    t =   448.36s Checking existence of `"Purchase" Button`
+    t =   448.52s Checking existence of `"Purchase" Button`
+    t =   449.84s Checking existence of `"Purchase" Button`
+    t =   449.95s Checking existence of `"Purchase" Button`
+    t =   451.30s Checking existence of `"Purchase" Button`
+    t =   451.42s Checking existence of `"Purchase" Button`
+    t =   452.73s Checking existence of `"Purchase" Button`
+    t =   452.84s Checking existence of `"Purchase" Button`
+    t =   454.07s Checking existence of `"Purchase" Button`
+    t =   454.17s Checking existence of `"Purchase" Button`
+    t =   455.50s Checking existence of `"Purchase" Button`
+    t =   455.59s Checking existence of `"Purchase" Button`
+    t =   456.82s Checking existence of `"Purchase" Button`
+    t =   456.93s Checking existence of `"Purchase" Button`
+    t =   458.16s Checking existence of `"Purchase" Button`
+    t =   458.33s Checking existence of `"Purchase" Button`
+    t =   459.68s Checking existence of `"Purchase" Button`
+    t =   459.78s Checking existence of `"Purchase" Button`
+    t =   461.04s Checking existence of `"Purchase" Button`
+    t =   461.15s Checking existence of `"Purchase" Button`
+    t =   462.40s Checking existence of `"Purchase" Button`
+    t =   462.50s Checking existence of `"Purchase" Button`
+    t =   463.74s Checking existence of `"Purchase" Button`
+    t =   463.84s Checking existence of `"Purchase" Button`
+    t =   465.08s Checking existence of `"Purchase" Button`
+    t =   465.18s Checking existence of `"Purchase" Button`
+    t =   466.44s Checking existence of `"Purchase" Button`
+    t =   466.53s Checking existence of `"Purchase" Button`
+    t =   467.77s Checking existence of `"Purchase" Button`
+    t =   467.87s Checking existence of `"Purchase" Button`
+    t =   469.10s Checking existence of `"Purchase" Button`
+    t =   469.19s Checking existence of `"Purchase" Button`
+    t =   470.46s Checking existence of `"Purchase" Button`
+    t =   470.56s Checking existence of `"Purchase" Button`
+    t =   471.81s Checking existence of `"Purchase" Button`
+    t =   471.94s Checking existence of `"Purchase" Button`
+    t =   473.40s Checking existence of `"Purchase" Button`
+    t =   473.53s Checking existence of `"Purchase" Button`
+    t =   474.82s Checking existence of `"Purchase" Button`
+    t =   474.93s Checking existence of `"Purchase" Button`
+    t =   476.19s Checking existence of `"Purchase" Button`
+    t =   476.27s Checking existence of `"Purchase" Button`
+    t =   477.51s Checking existence of `"Purchase" Button`
+    t =   477.59s Checking existence of `"Purchase" Button`
+    t =   478.79s Checking existence of `"Purchase" Button`
+    t =   478.86s Checking existence of `"Purchase" Button`
+    t =   480.17s Checking existence of `"Purchase" Button`
+    t =   480.26s Checking existence of `"Purchase" Button`
+    t =   481.50s Checking existence of `"Purchase" Button`
+    t =   481.58s Checking existence of `"Purchase" Button`
+    t =   482.77s Checking existence of `"Purchase" Button`
+    t =   482.86s Checking existence of `"Purchase" Button`
+    t =   484.11s Checking existence of `"Purchase" Button`
+    t =   484.20s Checking existence of `"Purchase" Button`
+    t =   485.42s Checking existence of `"Purchase" Button`
+    t =   485.56s Checking existence of `"Purchase" Button`
+    t =   486.98s Checking existence of `"Purchase" Button`
+    t =   487.06s Checking existence of `"Purchase" Button`
+    t =   488.29s Checking existence of `"Purchase" Button`
+    t =   488.38s Checking existence of `"Purchase" Button`
+    t =   489.58s Checking existence of `"Purchase" Button`
+    t =   489.66s Checking existence of `"Purchase" Button`
+    t =   490.88s Checking existence of `"Purchase" Button`
+    t =   490.97s Checking existence of `"Purchase" Button`
+    t =   492.18s Checking existence of `"Purchase" Button`
+    t =   492.26s Checking existence of `"Purchase" Button`
+    t =   493.46s Checking existence of `"Purchase" Button`
+    t =   493.55s Checking existence of `"Purchase" Button`
+    t =   494.74s Checking existence of `"Purchase" Button`
+    t =   494.87s Checking existence of `"Purchase" Button`
+    t =   496.15s Checking existence of `"Purchase" Button`
+    t =   496.25s Checking existence of `"Purchase" Button`
+    t =   497.48s Checking existence of `"Purchase" Button`
+    t =   497.57s Checking existence of `"Purchase" Button`
+    t =   498.82s Checking existence of `"Purchase" Button`
+    t =   498.94s Checking existence of `"Purchase" Button`
+    t =   500.25s Checking existence of `"Purchase" Button`
+    t =   500.37s Checking existence of `"Purchase" Button`
+    t =   501.66s Checking existence of `"Purchase" Button`
+    t =   501.77s Checking existence of `"Purchase" Button`
+    t =   503.12s Checking existence of `"Purchase" Button`
+    t =   503.24s Checking existence of `"Purchase" Button`
+    t =   504.56s Checking existence of `"Purchase" Button`
+    t =   504.68s Checking existence of `"Purchase" Button`
+    t =   506.11s Checking existence of `"Purchase" Button`
+    t =   506.25s Checking existence of `"Purchase" Button`
+    t =   507.58s Checking existence of `"Purchase" Button`
+    t =   507.71s Checking existence of `"Purchase" Button`
+    t =   509.34s Checking existence of `"Purchase" Button`
+    t =   509.47s Checking existence of `"Purchase" Button`
+    t =   510.98s Checking existence of `"Purchase" Button`
+    t =   511.11s Checking existence of `"Purchase" Button`
+    t =   512.44s Checking existence of `"Purchase" Button`
+    t =   512.65s Checking existence of `"Purchase" Button`
+    t =   514.19s Checking existence of `"Purchase" Button`
+    t =   514.37s Checking existence of `"Purchase" Button`
+    t =   515.98s Checking existence of `"Purchase" Button`
+    t =   516.11s Checking existence of `"Purchase" Button`
+    t =   517.50s Checking existence of `"Purchase" Button`
+    t =   517.63s Checking existence of `"Purchase" Button`
+    t =   519.15s Checking existence of `"Purchase" Button`
+    t =   519.29s Checking existence of `"Purchase" Button`
+    t =   520.65s Checking existence of `"Purchase" Button`
+    t =   520.83s Checking existence of `"Purchase" Button`
+    t =   522.35s Checking existence of `"Purchase" Button`
+    t =   522.50s Checking existence of `"Purchase" Button`
+    t =   523.82s Checking existence of `"Purchase" Button`
+    t =   523.96s Checking existence of `"Purchase" Button`
+    t =   525.23s Checking existence of `"Purchase" Button`
+    t =   525.45s Checking existence of `"Purchase" Button`
+    t =   526.85s Checking existence of `"Purchase" Button`
+    t =   527.00s Checking existence of `"Purchase" Button`
+    t =   528.45s Checking existence of `"Purchase" Button`
+    t =   528.57s Checking existence of `"Purchase" Button`
+    t =   530.02s Checking existence of `"Purchase" Button`
+    t =   530.13s Checking existence of `"Purchase" Button`
+    t =   531.49s Checking existence of `"Purchase" Button`
+    t =   531.62s Checking existence of `"Purchase" Button`
+    t =   532.98s Checking existence of `"Purchase" Button`
+    t =   533.23s Checking existence of `"Purchase" Button`
+    t =   534.68s Checking existence of `"Purchase" Button`
+    t =   534.90s Checking existence of `"Purchase" Button`
+    t =   536.32s Checking existence of `"Purchase" Button`
+    t =   536.46s Checking existence of `"Purchase" Button`
+    t =   538.06s Checking existence of `"Purchase" Button`
+    t =   538.25s Checking existence of `"Purchase" Button`
+    t =   539.80s Checking existence of `"Purchase" Button`
+    t =   539.93s Checking existence of `"Purchase" Button`
+    t =   541.29s Checking existence of `"Purchase" Button`
+    t =   541.40s Checking existence of `"Purchase" Button`
+    t =   542.88s Checking existence of `"Purchase" Button`
+    t =   543.06s Checking existence of `"Purchase" Button`
+    t =   544.41s Checking existence of `"Purchase" Button`
+    t =   544.51s Checking existence of `"Purchase" Button`
+    t =   545.80s Checking existence of `"Purchase" Button`
+    t =   545.93s Checking existence of `"Purchase" Button`
+    t =   547.18s Checking existence of `"Purchase" Button`
+    t =   547.41s Checking existence of `"Purchase" Button`
+    t =   548.74s Checking existence of `"Purchase" Button`
+    t =   548.93s Checking existence of `"Purchase" Button`
+    t =   550.40s Checking existence of `"Purchase" Button`
+    t =   550.51s Checking existence of `"Purchase" Button`
+    t =   551.82s Checking existence of `"Purchase" Button`
+    t =   551.95s Checking existence of `"Purchase" Button`
+    t =   553.24s Checking existence of `"Purchase" Button`
+    t =   553.35s Checking existence of `"Purchase" Button`
+    t =   554.62s Checking existence of `"Purchase" Button`
+    t =   554.76s Checking existence of `"Purchase" Button`
+    t =   556.33s Checking existence of `"Purchase" Button`
+    t =   556.47s Checking existence of `"Purchase" Button`
+    t =   557.88s Checking existence of `"Purchase" Button`
+    t =   558.04s Checking existence of `"Purchase" Button`
+    t =   559.38s Checking existence of `"Purchase" Button`
+    t =   559.52s Checking existence of `"Purchase" Button`
+    t =   560.87s Checking existence of `"Purchase" Button`
+    t =   561.00s Checking existence of `"Purchase" Button`
+    t =   562.43s Checking existence of `"Purchase" Button`
+    t =   562.59s Checking existence of `"Purchase" Button`
+    t =   564.03s Checking existence of `"Purchase" Button`
+    t =   564.17s Checking existence of `"Purchase" Button`
+    t =   565.46s Checking existence of `"Purchase" Button`
+    t =   565.62s Checking existence of `"Purchase" Button`
+    t =   567.02s Checking existence of `"Purchase" Button`
+    t =   567.16s Checking existence of `"Purchase" Button`
+    t =   568.47s Checking existence of `"Purchase" Button`
+    t =   568.61s Checking existence of `"Purchase" Button`
+    t =   569.94s Checking existence of `"Purchase" Button`
+    t =   570.09s Checking existence of `"Purchase" Button`
+    t =   571.40s Checking existence of `"Purchase" Button`
+    t =   571.49s Checking existence of `"Purchase" Button`
+    t =   572.74s Checking existence of `"Purchase" Button`
+    t =   572.84s Checking existence of `"Purchase" Button`
+    t =   574.24s Checking existence of `"Purchase" Button`
+    t =   574.38s Checking existence of `"Purchase" Button`
+    t =   575.70s Checking existence of `"Purchase" Button`
+    t =   575.90s Checking existence of `"Purchase" Button`
+    t =   577.26s Checking existence of `"Purchase" Button`
+    t =   577.39s Checking existence of `"Purchase" Button`
+    t =   578.76s Checking existence of `"Purchase" Button`
+    t =   578.89s Checking existence of `"Purchase" Button`
+    t =   580.25s Checking existence of `"Purchase" Button`
+    t =   580.40s Checking existence of `"Purchase" Button`
+    t =   581.74s Checking existence of `"Purchase" Button`
+    t =   581.87s Checking existence of `"Purchase" Button`
+    t =   583.23s Checking existence of `"Purchase" Button`
+    t =   583.50s Checking existence of `"Purchase" Button`
+    t =   585.01s Checking existence of `"Purchase" Button`
+    t =   585.20s Checking existence of `"Purchase" Button`
+    t =   586.56s Checking existence of `"Purchase" Button`
+    t =   586.69s Checking existence of `"Purchase" Button`
+    t =   587.98s Checking existence of `"Purchase" Button`
+    t =   588.13s Checking existence of `"Purchase" Button`
+/Users/runner/work/fotosync-ios/fotosync-ios/ReviewVideo/ReviewVideoTests.swift:133: error: -[ReviewVideo.ReviewVideoTests testReviewScript] : failed - Kaufblatt ohne „Purchase“
+    t =   591.21s Tear Down
+Test Case '-[ReviewVideo.ReviewVideoTests testReviewScript]' failed (594.201 seconds).
+Test Suite 'ReviewVideoTests' failed at 2026-12-22 11:01:49.156.
+	 Executed 1 test, with 1 failure (0 unexpected) in 594.201 (594.210) seconds
+Test Suite 'ReviewVideo.xctest' failed at 2026-12-22 11:01:49.160.
+	 Executed 1 test, with 1 failure (0 unexpected) in 594.201 (594.214) seconds
+Test Suite 'All tests' failed at 2026-12-22 11:01:49.161.
+	 Executed 1 test, with 1 failure (0 unexpected) in 594.201 (594.219) seconds
+2026-12-22 11:03:35.506 xcodebuild[54000:137027] [MT] IDETestOperationsObserverDebug: 766.337 elapsed -- Testing started completed.
+2026-12-22 11:03:35.509 xcodebuild[54000:137027] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-22 11:03:35.509 xcodebuild[54000:137027] [MT] IDETestOperationsObserverDebug: 766.337 sec, +766.335 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/fotosync-ios/fotosync-ios/build/Logs/Test/Test-ReviewVideo-2026.12.22_10-50-46-+0000.xcresult
+
+Failing tests:
+	ReviewVideoTests.testReviewScript()
+
+** TEST EXECUTE FAILED **
+
+Testing started
