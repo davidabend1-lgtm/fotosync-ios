@@ -76,8 +76,8 @@ def main():
     detail = store.call("GET", f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail")["data"]
     print("Prüfhinweise aktuell:", (detail["attributes"].get("notes") or "").strip() == notes)
     videos = store.list(f"/v1/appStoreReviewDetails/{detail['id']}/appStoreReviewAttachments")
-    states = [(v["attributes"]["fileName"], (v["attributes"].get("assetDeliveryState") or {}).get("state"))
-              for v in videos]
+    states = [(v["attributes"]["fileName"], (v["attributes"].get("assetDeliveryState") or {}).get("state"),
+               v["attributes"].get("fileSize"), v["attributes"].get("sourceFileChecksum")) for v in videos]
     print("Anhang:", states or "fehlt")
     if len(states) != 1 or states[0][1] != "COMPLETE":
         missing.append("genau ein fertig verarbeitetes Prüfvideo")
