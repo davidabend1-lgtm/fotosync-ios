@@ -1,7 +1,7 @@
 name: Store-Eintrag
 
 # Trägt Texte (docs/app-store-texte.md), Bilder (Zweig screenshots), Preise und die zwei
-# In-App-Käufe in App Store Connect ein. Reicht nichts zur Prüfung ein.
+# In-App-Käufe in App Store Connect ein. Eingereicht wird nur mit „pruefung: einreichen“.
 # Start: GitHub > Actions > Store-Eintrag > "Run workflow".
 # Braucht dieselben Secrets wie testflight.yml.
 
@@ -12,6 +12,11 @@ on:
         description: Vorhandene Bilder ersetzen
         type: boolean
         default: false
+      pruefung:
+        description: App-Prüfung (statt Texte und Bilder einzutragen)
+        type: choice
+        options: [nein, stand, einreichen]
+        default: nein
 
 permissions:
   contents: read
@@ -20,6 +25,7 @@ concurrency: store-eintrag
 
 jobs:
   eintragen:
+    if: ${{ inputs.pruefung == 'nein' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -65,3 +71,22 @@ jobs:
           name = 'bilder/trial-start-light.png'
           Image.open(name).convert('RGB').resize((1320, 2868), Image.LANCZOS).save(name)"
           "$RUNNER_TEMP/venv/bin/python" scripts/store-eintrag.py --bilder bilder $BILDER_NEU
+
+  pruefung:
+    if: ${{ inputs.pruefung != 'nein' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Stand zeigen oder einreichen
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          EINREICHEN: ${{ inputs.pruefung == 'einreichen' && '--einreichen' || '' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet 'pyjwt[crypto]==2.10.1'
+          "$RUNNER_TEMP/venv/bin/python" scripts/einreichen.py $EINREICHEN
