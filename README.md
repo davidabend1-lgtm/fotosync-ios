@@ -98,7 +98,7 @@ Eigene Lizenzschlüssel erlaubt Apple nicht (Richtlinie 3.1.1). Der erlaubte Weg
    - **Xcode**: Ziel „Any iOS Device“, **Product > Archive**, dann im Organizer **Distribute App > App Store Connect**. Vorher in `project.yml` `CURRENT_PROJECT_VERSION` erhöhen und `xcodegen` ausführen.
    - **GitHub Actions**: einmalig die Secrets aus `.github/workflows/testflight.yml` hinterlegen (API-Schlüssel unter App Store Connect > Benutzer und Zugriff > Integrationen). Dann **Actions > TestFlight > Run workflow**. Die Build-Nummer zählt automatisch hoch.
 3. Nach ca. 15 Minuten erscheint der Build unter **TestFlight**. Erst intern mit der Familie testen.
-4. Store-Eintrag ausfüllen: **Actions > Store-Eintrag > Run workflow** trägt Texte, Bilder, Preise und In-App-Käufe ein (`scripts/store-eintrag.py`, nur für die erste Version). Von Hand bleiben App-Datenschutz, Altersfreigabe und die Kontaktdaten für die Prüfung. Dann Build auswählen, **Zur Prüfung einreichen**.
+4. Store-Eintrag ausfüllen: **Actions > Store-Eintrag > Run workflow** trägt Texte, Bilder, Preise und In-App-Käufe ein (`scripts/store-eintrag.py`, nur für die erste Version). Von Hand bleiben App-Datenschutz, Altersfreigabe und die Kontaktdaten für die Prüfung. Dann Build auswählen, Prüfvideo anhängen und App-Datenschutz veröffentlichen. **Store-Eintrag** mit `pruefung: stand` zeigt, was fehlt, mit `pruefung: einreichen` gehen Version und beide Käufe zusammen an Apple (`scripts/einreichen.py`).
 5. Neue Version: `MARKETING_VERSION` in `project.yml` erhöhen (z. B. 1.0.1), dann wieder ab Schritt 2.
 
 Bildschirmfotos für den Store in voller Auflösung (6,9 Zoll) legt die CI bei jedem Pull Request im Zweig `screenshots` unter `store/<sprache>/` ab (de, en, fr, es, it).
