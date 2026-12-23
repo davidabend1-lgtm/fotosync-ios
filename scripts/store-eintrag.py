@@ -279,8 +279,12 @@ def fill_screenshots(store, localizations, images, renew):
             print(f"{len(files)} Bilder für {locale} hochgeladen")
 
 
-def fill_price_and_countries(store, app_id, territories):
-    if store.call("GET", f"/v1/apps/{app_id}/appPriceSchedule", missing_ok=True) is None:
+def fill_app_price(store, app_id):
+    """Die App selbst ist gratis, verkauft wird über die In-App-Käufe."""
+    # Apple liefert auch ohne Preis einen leeren Preisplan, darum die Preise selbst zählen.
+    schedule = (store.call("GET", f"/v1/apps/{app_id}/appPriceSchedule", missing_ok=True) or {}).get("data")
+    prices = store.call("GET", f"/v1/appPriceSchedules/{schedule['id']}/manualPrices", missing_ok=True) if schedule else None
+    if not (prices or {}).get("data"):
         point = find_price_point(
             store, f"/v1/apps/{app_id}/appPricePoints?filter[territory]={BASE_TERRITORY}&limit=200", 0.0)
         store.create("appPriceSchedules", None, {
@@ -289,6 +293,10 @@ def fill_price_and_countries(store, app_id, territories):
             included=[{"type": "appPrices", "id": "${price}", "attributes": {"startDate": None},
                        "relationships": {"appPricePoint": one("appPricePoints", point)}}])
         print("App-Preis: gratis")
+
+
+def fill_price_and_countries(store, app_id, territories):
+    fill_app_price(store, app_id)
     if store.call("GET", f"/v1/apps/{app_id}/appAvailabilityV2", missing_ok=True) is None:
         # Apple verlangt alle Länder, die ausgenommenen mit available = false.
         names = {t: "${" + t + "}" for t in territories}

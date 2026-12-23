@@ -100,6 +100,7 @@ def main():
         return
     if missing:
         sys.exit("Nicht eingereicht")
+    eintrag.fill_app_price(store, app_id)
     store.update("appStoreReviewDetails", detail["id"], {"notes": notes})
     submit(store, app_id, version["id"], purchase_versions)
 
