@@ -14,10 +14,17 @@ their home network over SMB2/SMB3, for example the USB storage of a FRITZ!Box ro
 There is no server, no account and no sign-in. Photos are never sent anywhere except
 to the NAS address the user enters.
 
+No VPN functionality: this is not a VPN app. It does not use the NetworkExtension framework, has no VPN
+entitlement and does not create, configure or offer a VPN. It collects no user information using VPN, so nothing
+is used, shared or stored. If the user turns on "back up on the go" (off by default), the app can reach the NAS
+through a VPN set up separately in iOS or another app (e.g. WireGuard). It has a how-to text for that and checks
+on the device whether a VPN is active, only for status and error messages. That yes/no leaves the iPhone only
+in the log of an error report the user chooses to e-mail.
+
 Testing without a NAS: the app needs an SMB share on the local network to back up.
 A short video is attached, filmed on a physical iPhone with a FRITZ!Box router and a USB SSD:
 setup, connection test, choosing the folder on the NAS, the purchase screen and a running backup.
-It has no sound, some parts were cut and private photos are blurred.
+No sound, some parts cut, private photos blurred.
 
 If you have an SMB share available (e.g. macOS: System Settings > General > Sharing >
 File Sharing, add a folder and a user), enter in Picture Nest:
@@ -33,21 +40,18 @@ on the same screen, also reachable via Settings > Full version.
 Permissions:
 - Photos: to read and back up photos and videos (limited access is supported).
 - Local Network: to reach the NAS on the home network.
-- Notifications (optional): reminder if no backup ran for several days, optional morning report,
-  warning when the NAS is nearly full, and a notice before and when the 7-day trial ends.
+- Notifications (optional): backup reminder, morning report, NAS nearly full, end of the 7-day trial.
 - Contacts (optional, off by default): only if the user turns on "Contacts (vCard)".
 - Location "Always" (optional, off by default): only for "Back up when I get home". The app
   monitors one region around the user's home so iOS can wake it on arrival and start the backup.
   The point is stored on the iPhone only and never transferred; no routes are recorded.
 - Add photos (optional): only for "Restore", to put photos chosen on the NAS back into Photos.
 
-Away from home (optional, off by default): the app can back up through a VPN the user has set up
-in iOS or in another app. Picture Nest contains no VPN itself; cellular use needs a separate switch.
 
 Free up space (optional): the user can delete backed-up photos from the iPhone or replace
 them with smaller copies. Before that, the app verifies on the NAS that every file exists
-with the same size and, by default, the same SHA-256 checksum (read back from the NAS). The user can explicitly choose "Delete without checking", which
-relies on the app's own backup record and shows a warning. Deletion always goes through the iOS system confirmation.
+with the same size and, by default, the same SHA-256 checksum. "Delete without checking" relies on the
+app's own backup record and shows a warning. Deletion always goes through the iOS system confirmation.
 
 Background: backups run overnight with BGProcessingTask while charging, and
 "Back up now" starts at once and uses BGContinuedProcessingTask so it can finish with system progress UI.

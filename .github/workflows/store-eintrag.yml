@@ -15,7 +15,7 @@ on:
       pruefung:
         description: App-Prüfung (statt Texte und Bilder einzutragen)
         type: choice
-        options: [nein, stand, einreichen]
+        options: [nein, stand, hinweise, einreichen]
         default: nein
 
 permissions:
@@ -85,8 +85,8 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          EINREICHEN: ${{ inputs.pruefung == 'einreichen' && '--einreichen' || '' }}
+          OPTION: ${{ inputs.pruefung == 'einreichen' && '--einreichen' || inputs.pruefung == 'hinweise' && '--hinweise' || '' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet 'pyjwt[crypto]==2.10.1'
-          "$RUNNER_TEMP/venv/bin/python" scripts/einreichen.py $EINREICHEN
+          "$RUNNER_TEMP/venv/bin/python" scripts/einreichen.py $OPTION

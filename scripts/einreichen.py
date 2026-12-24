@@ -2,6 +2,7 @@
 """Zeigt, was für die App-Prüfung noch fehlt, und reicht auf Wunsch ein.
 
   python3 scripts/einreichen.py                nur Stand anzeigen, ändert nichts
+  python3 scripts/einreichen.py --hinweise     nur die Prüfhinweise eintragen (z. B. nach Rückfragen)
   python3 scripts/einreichen.py --einreichen   Prüfhinweise eintragen, Version und beide
                                                Käufe zusammen zur Prüfung einreichen
 
@@ -57,6 +58,7 @@ def submit(store, app_id, version_id, purchase_versions):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--einreichen", action="store_true")
+    parser.add_argument("--hinweise", action="store_true")
     options = parser.parse_args()
     notes = review_notes()
     store = eintrag.Store()
@@ -65,6 +67,8 @@ def main():
     versions = store.list(f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS")
     version = next(v for v in versions if v["attributes"]["versionString"] == eintrag.VERSION)
     print("Version:", version["attributes"]["versionString"], version["attributes"].get("appVersionState"))
+    for item in store.list(f"/v1/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS"):
+        print("Einreichung:", item["attributes"].get("state"), item["attributes"].get("submittedDate"))
     missing = []
 
     build = store.call("GET", f"/v1/appStoreVersions/{version['id']}/build", missing_ok=True)
@@ -74,6 +78,9 @@ def main():
         missing.append("Build")
 
     detail = store.call("GET", f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail")["data"]
+    if options.hinweise:
+        store.update("appStoreReviewDetails", detail["id"], {"notes": notes})
+        detail = store.call("GET", f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail")["data"]
     print("Prüfhinweise aktuell:", (detail["attributes"].get("notes") or "").strip() == notes)
     videos = store.list(f"/v1/appStoreReviewDetails/{detail['id']}/appStoreReviewAttachments")
     states = [(v["attributes"]["fileName"], (v["attributes"].get("assetDeliveryState") or {}).get("state"),
