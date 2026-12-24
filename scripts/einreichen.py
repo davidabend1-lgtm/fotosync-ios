@@ -69,6 +69,8 @@ def main():
     print("Version:", version["attributes"]["versionString"], version["attributes"].get("appVersionState"))
     for item in store.list(f"/v1/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS"):
         print("Einreichung:", item["attributes"].get("state"), item["attributes"].get("submittedDate"))
+        parts = store.list(f"/v1/reviewSubmissions/{item['id']}/items")
+        print("  Teile:", [p["attributes"].get("state") for p in parts])
     missing = []
 
     build = store.call("GET", f"/v1/appStoreVersions/{version['id']}/build", missing_ok=True)
