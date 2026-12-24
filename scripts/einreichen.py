@@ -2,6 +2,8 @@
 """Zeigt, was für die App-Prüfung noch fehlt, und reicht auf Wunsch ein.
 
   python3 scripts/einreichen.py                nur Stand anzeigen, ändert nichts
+  python3 scripts/einreichen.py --hinweise     nur die Prüfhinweise eintragen (z. B. nach Rückfragen)
+  python3 scripts/einreichen.py --erneut       beanstandete Einreichung nach der Korrektur neu abschicken
   python3 scripts/einreichen.py --einreichen   Prüfhinweise eintragen, Version und beide
                                                Käufe zusammen zur Prüfung einreichen
 
@@ -54,9 +56,29 @@ def submit(store, app_id, version_id, purchase_versions):
     print(f"Eingereicht: {count} Teile, Stand {state}")
 
 
+def resubmit(store, app_id, notes_current):
+    """Beanstandete Einreichung nach der Korrektur erneut abschicken."""
+    if not notes_current:
+        sys.exit("Prüfhinweise sind nicht aktuell, zuerst --hinweise")
+    found = store.list(
+        f"/v1/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS&filter[state]=UNRESOLVED_ISSUES")
+    if len(found) != 1:
+        sys.exit(f"{len(found)} beanstandete Einreichungen statt einer")
+    submission_id = found[0]["id"]
+    for item in store.list(f"/v1/reviewSubmissions/{submission_id}/items"):
+        if item["attributes"].get("state") == "REJECTED":
+            store.update("reviewSubmissionItems", item["id"], {"resolved": True})
+    store.update("reviewSubmissions", submission_id, {"submitted": True})
+    state = store.call("GET", f"/v1/reviewSubmissions/{submission_id}")["data"]["attributes"]["state"]
+    parts = [p["attributes"].get("state") for p in store.list(f"/v1/reviewSubmissions/{submission_id}/items")]
+    print(f"Erneut eingereicht: Stand {state}, Teile {parts}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--einreichen", action="store_true")
+    parser.add_argument("--hinweise", action="store_true")
+    parser.add_argument("--erneut", action="store_true")
     options = parser.parse_args()
     notes = review_notes()
     store = eintrag.Store()
@@ -65,6 +87,10 @@ def main():
     versions = store.list(f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS")
     version = next(v for v in versions if v["attributes"]["versionString"] == eintrag.VERSION)
     print("Version:", version["attributes"]["versionString"], version["attributes"].get("appVersionState"))
+    for item in store.list(f"/v1/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS"):
+        print("Einreichung:", item["attributes"].get("state"), item["attributes"].get("submittedDate"))
+        parts = store.list(f"/v1/reviewSubmissions/{item['id']}/items")
+        print("  Teile:", [p["attributes"].get("state") for p in parts])
     missing = []
 
     build = store.call("GET", f"/v1/appStoreVersions/{version['id']}/build", missing_ok=True)
@@ -74,7 +100,11 @@ def main():
         missing.append("Build")
 
     detail = store.call("GET", f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail")["data"]
-    print("Prüfhinweise aktuell:", (detail["attributes"].get("notes") or "").strip() == notes)
+    if options.hinweise:
+        store.update("appStoreReviewDetails", detail["id"], {"notes": notes})
+        detail = store.call("GET", f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail")["data"]
+    notes_current = (detail["attributes"].get("notes") or "").strip() == notes
+    print("Prüfhinweise aktuell:", notes_current)
     videos = store.list(f"/v1/appStoreReviewDetails/{detail['id']}/appStoreReviewAttachments")
     states = [(v["attributes"]["fileName"], (v["attributes"].get("assetDeliveryState") or {}).get("state"),
                v["attributes"].get("fileSize"), v["attributes"].get("sourceFileChecksum")) for v in videos]
@@ -96,6 +126,9 @@ def main():
         missing.append("beide Käufe bereit")
 
     print("Es fehlt:", ", ".join(missing) if missing else "nichts (App-Datenschutz prüft Apple beim Einreichen)")
+    if options.erneut:
+        resubmit(store, app_id, notes_current)
+        return
     if not options.einreichen:
         return
     if missing:
