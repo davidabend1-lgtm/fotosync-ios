@@ -55,7 +55,12 @@ jobs:
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
-      - name: Testphase und Einmalkauf prüfen
+      - name: Fotozugriff für den Test der Aufräumfunktion erlauben
+        run: xcrun simctl privacy "$UDID" grant photos ch.davidabend.fotonest
+      - name: Testphase, Einmalkauf und Aufräumen prüfen
+        env:
+          # Kommt im Test als CI=1 an: ohne Fotozugriff schlägt er fehl, statt übersprungen zu werden.
+          TEST_RUNNER_CI: "1"
         # Lokal signiert („-“): Eine unsignierte App bekommt keine Produkte.
         run: |
           xcodebuild test \
@@ -142,7 +147,7 @@ jobs:
           sleep 20
           for MODE in light dark; do
             xcrun simctl ui "$UDID" appearance $MODE
-            for SCREEN in done uploading errors empty onboarding onboarding-start settings timetravel control; do
+            for SCREEN in done uploading errors empty onboarding onboarding-start settings timetravel control cleanup cleanup-duplicates; do
               xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen $SCREEN -AppleLanguages "(de)" -AppleLocale de_DE
               sleep 7
               xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"

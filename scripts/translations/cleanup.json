@@ -1,0 +1,140 @@
+{
+ "Aufräumen": {
+  "en": "Clean up",
+  "fr": "Faire le ménage",
+  "es": "Limpiar",
+  "it": "Pulizia"
+ },
+ "Doppelte und ähnliche Fotos, Bildschirmfotos und grosse Videos finden": {
+  "en": "Find duplicate and similar photos, screenshots and large videos",
+  "fr": "Trouver les photos en double ou similaires, les captures d'écran et les grosses vidéos",
+  "es": "Encuentra fotos duplicadas y similares, capturas de pantalla y vídeos grandes",
+  "it": "Trova foto doppie e simili, screenshot e video di grandi dimensioni"
+ },
+ "Doppelte": {
+  "en": "Duplicates",
+  "fr": "Doublons",
+  "es": "Duplicados",
+  "it": "Doppioni"
+ },
+ "Ähnliche Fotos": {
+  "en": "Similar photos",
+  "fr": "Photos similaires",
+  "es": "Fotos similares",
+  "it": "Foto simili"
+ },
+ "Grosse Videos": {
+  "en": "Large videos",
+  "fr": "Grosses vidéos",
+  "es": "Vídeos grandes",
+  "it": "Video di grandi dimensioni"
+ },
+ "Dasselbe Bild oder Video mehrmals gespeichert": {
+  "en": "The same picture or video saved more than once",
+  "fr": "La même image ou vidéo enregistrée plusieurs fois",
+  "es": "La misma imagen o el mismo vídeo guardado varias veces",
+  "it": "La stessa immagine o lo stesso video salvato più volte"
+ },
+ "Mehrere Aufnahmen kurz nacheinander": {
+  "en": "Several shots taken in quick succession",
+  "fr": "Plusieurs prises de vue rapprochées",
+  "es": "Varias tomas seguidas",
+  "it": "Più scatti a breve distanza"
+ },
+ "Neueste zuerst": {
+  "en": "Newest first",
+  "fr": "Les plus récentes d'abord",
+  "es": "Las más recientes primero",
+  "it": "Prima i più recenti"
+ },
+ "Grösste zuerst": {
+  "en": "Largest first",
+  "fr": "Les plus lourdes d'abord",
+  "es": "Los más grandes primero",
+  "it": "Prima i più grandi"
+ },
+ "Picture Nest sucht auf deinem iPhone nach Fotos und Videos, die Platz wegnehmen. Gelöscht wird nur, was du auswählst und was auf dem NAS gesichert ist.": {
+  "en": "Picture Nest looks on your iPhone for photos and videos that take up space. Only items you select and that are backed up on the NAS are deleted.",
+  "fr": "Picture Nest cherche sur ton iPhone les photos et vidéos qui prennent de la place. Seul ce que tu sélectionnes et qui est sauvegardé sur le NAS est supprimé.",
+  "es": "Picture Nest busca en tu iPhone fotos y vídeos que ocupan espacio. Solo se elimina lo que tú seleccionas y está guardado en el NAS.",
+  "it": "Picture Nest cerca sul tuo iPhone foto e video che occupano spazio. Viene eliminato solo ciò che selezioni e che è salvato sul NAS."
+ },
+ "Suche starten": {
+  "en": "Start search",
+  "fr": "Lancer la recherche",
+  "es": "Iniciar búsqueda",
+  "it": "Avvia ricerca"
+ },
+ "Fotos werden verglichen: %lld von %lld …": {
+  "en": "Comparing photos: %1$lld of %2$lld …",
+  "fr": "Comparaison des photos : %1$lld sur %2$lld …",
+  "es": "Comparando fotos: %1$lld de %2$lld …",
+  "it": "Confronto delle foto: %1$lld di %2$lld …"
+ },
+ "Beim ersten Mal kann das bei vielen Fotos einige Minuten dauern. Danach werden nur noch neue Fotos angeschaut.": {
+  "en": "The first time, this can take a few minutes if you have many photos. After that, only new photos are looked at.",
+  "fr": "La première fois, cela peut prendre quelques minutes si tu as beaucoup de photos. Ensuite, seules les nouvelles photos sont examinées.",
+  "es": "La primera vez puede tardar unos minutos si tienes muchas fotos. Después solo se revisan las fotos nuevas.",
+  "it": "La prima volta può richiedere alcuni minuti se hai molte foto. In seguito vengono esaminate solo le foto nuove."
+ },
+ "Bei doppelten Fotos ist die überzählige Kopie schon ausgewählt. Favoriten wählt Picture Nest nie von selbst aus. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.": {
+  "en": "For duplicates, the extra copy is already selected. Picture Nest never selects favourites by itself. Careful: photos in a shared iCloud library also disappear for the other participants.",
+  "fr": "Pour les doublons, la copie en trop est déjà sélectionnée. Picture Nest ne sélectionne jamais les favoris de lui-même. Attention : les photos d'une photothèque iCloud partagée disparaissent aussi pour les autres participants.",
+  "es": "En los duplicados, la copia sobrante ya está seleccionada. Picture Nest nunca selecciona favoritos por su cuenta. Atención: las fotos de una fototeca de iCloud compartida también desaparecen para los demás participantes.",
+  "it": "Per i doppioni, la copia in più è già selezionata. Picture Nest non seleziona mai i preferiti da solo. Attenzione: le foto in una libreria iCloud condivisa spariscono anche per gli altri partecipanti."
+ },
+ "Neu suchen": {
+  "en": "Search again",
+  "fr": "Relancer la recherche",
+  "es": "Buscar de nuevo",
+  "it": "Cerca di nuovo"
+ },
+ "Fotos oder Videos auswählen, dann prüfen und löschen.": {
+  "en": "Select photos or videos, then check and delete.",
+  "fr": "Sélectionne des photos ou vidéos, puis vérifie et supprime.",
+  "es": "Selecciona fotos o vídeos, luego comprueba y elimina.",
+  "it": "Seleziona foto o video, poi verifica ed elimina."
+ },
+ "Alles aufgeräumt": {
+  "en": "All tidy",
+  "fr": "Tout est rangé",
+  "es": "Todo limpio",
+  "it": "Tutto in ordine"
+ },
+ "Vorschlag für alle übernehmen": {
+  "en": "Apply suggestion to all",
+  "fr": "Appliquer la suggestion partout",
+  "es": "Aplicar la sugerencia a todos",
+  "it": "Applica il suggerimento a tutti"
+ },
+ "Alle ausser Favoriten auswählen": {
+  "en": "Select all except favourites",
+  "fr": "Tout sélectionner sauf les favoris",
+  "es": "Seleccionar todo menos los favoritos",
+  "it": "Seleziona tutto tranne i preferiti"
+ },
+ "Vorschlag übernehmen": {
+  "en": "Apply suggestion",
+  "fr": "Appliquer la suggestion",
+  "es": "Aplicar sugerencia",
+  "it": "Applica suggerimento"
+ },
+ "Vorschlag: behalten": {
+  "en": "Suggestion: keep",
+  "fr": "Suggestion : garder",
+  "es": "Sugerencia: conservar",
+  "it": "Suggerimento: tenere"
+ },
+ "Alle ausgewählt: Auf dem iPhone bleibt keines davon.": {
+  "en": "All selected: none of them will stay on the iPhone.",
+  "fr": "Tout est sélectionné : aucune ne restera sur l'iPhone.",
+  "es": "Todo seleccionado: ninguna se quedará en el iPhone.",
+  "it": "Tutto selezionato: nessuna resterà sull'iPhone."
+ },
+ "Gross ansehen": {
+  "en": "View large",
+  "fr": "Voir en grand",
+  "es": "Ver en grande",
+  "it": "Vedi in grande"
+ }
+}

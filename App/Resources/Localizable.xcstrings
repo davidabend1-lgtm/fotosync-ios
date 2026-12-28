@@ -1933,6 +1933,62 @@
         }
       }
     },
+    "Alle ausgewählt: Auf dem iPhone bleibt keines davon.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All selected: none of them will stay on the iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo seleccionado: ninguna se quedará en el iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est sélectionné : aucune ne restera sur l'iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto selezionato: nessuna resterà sull'iPhone."
+          }
+        }
+      }
+    },
+    "Alle ausser Favoriten auswählen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select all except favourites"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar todo menos los favoritos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout sélectionner sauf les favoris"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona tutto tranne i preferiti"
+          }
+        }
+      }
+    },
     "Alle … Monate": {
       "localizations": {
         "en": {
@@ -1985,6 +2041,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ogni … giorni"
+          }
+        }
+      }
+    },
+    "Alles aufgeräumt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All tidy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo limpio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est rangé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto in ordine"
           }
         }
       }
@@ -2773,6 +2857,34 @@
         }
       }
     },
+    "Aufräumen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faire le ménage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulizia"
+          }
+        }
+      }
+    },
     "Aus": {
       "localizations": {
         "en": {
@@ -3193,6 +3305,34 @@
         }
       }
     },
+    "Bei doppelten Fotos ist die überzählige Kopie schon ausgewählt. Favoriten wählt Picture Nest nie von selbst aus. Achtung: Fotos in einer geteilten iCloud-Mediathek verschwinden auch für die anderen Teilnehmer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For duplicates, the extra copy is already selected. Picture Nest never selects favourites by itself. Careful: photos in a shared iCloud library also disappear for the other participants."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En los duplicados, la copia sobrante ya está seleccionada. Picture Nest nunca selecciona favoritos por su cuenta. Atención: las fotos de una fototeca de iCloud compartida también desaparecen para los demás participantes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour les doublons, la copie en trop est déjà sélectionnée. Picture Nest ne sélectionne jamais les favoris de lui-même. Attention : les photos d'une photothèque iCloud partagée disparaissent aussi pour les autres participants."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per i doppioni, la copia in più è già selezionata. Picture Nest non seleziona mai i preferiti da solo. Attenzione: le foto in una libreria iCloud condivisa spariscono anche per gli altri partecipanti."
+          }
+        }
+      }
+    },
     "Bei einer anderen SSD ohne dieses Kabel: ein Datenkabel „USB-A auf USB-C“ mit USB 3 (5 Gbit/s) dazukaufen. Viele Ladekabel übertragen Daten nur langsam.": {
       "localizations": {
         "en": {
@@ -3301,6 +3441,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salva al rientro a casa"
+          }
+        }
+      }
+    },
+    "Beim ersten Mal kann das bei vielen Fotos einige Minuten dauern. Danach werden nur noch neue Fotos angeschaut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first time, this can take a few minutes if you have many photos. After that, only new photos are looked at."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La primera vez puede tardar unos minutos si tienes muchas fotos. Después solo se revisan las fotos nuevas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La première fois, cela peut prendre quelques minutes si tu as beaucoup de photos. Ensuite, seules les nouvelles photos sont examinées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prima volta può richiedere alcuni minuti se hai molte foto. In seguito vengono esaminate solo le foto nuove."
           }
         }
       }
@@ -4169,6 +4337,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "È lo stesso posto della prima destinazione: non viene creata una seconda copia."
+          }
+        }
+      }
+    },
+    "Dasselbe Bild oder Video mehrmals gespeichert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The same picture or video saved more than once"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La misma imagen o el mismo vídeo guardado varias veces"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La même image ou vidéo enregistrée plusieurs fois"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La stessa immagine o lo stesso video salvato più volte"
           }
         }
       }
@@ -5429,6 +5625,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Questo iPhone non può monitorare luoghi."
+          }
+        }
+      }
+    },
+    "Doppelte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicates"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doublons"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doppioni"
+          }
+        }
+      }
+    },
+    "Doppelte und ähnliche Fotos, Bildschirmfotos und grosse Videos finden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find duplicate and similar photos, screenshots and large videos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encuentra fotos duplicadas y similares, capturas de pantalla y vídeos grandes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouver les photos en double ou similaires, les captures d'écran et les grosses vidéos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trova foto doppie e simili, screenshot e video di grandi dimensioni"
           }
         }
       }
@@ -6973,6 +7225,34 @@
         }
       }
     },
+    "Fotos oder Videos auswählen, dann prüfen und löschen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select photos or videos, then check and delete."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona fotos o vídeos, luego comprueba y elimina."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionne des photos ou vidéos, puis vérifie et supprime."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona foto o video, poi verifica ed elimina."
+          }
+        }
+      }
+    },
     "Fotos prüfen": {
       "localizations": {
         "en": {
@@ -7193,6 +7473,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ricerca foto: %1$lld di %2$lld …"
+          }
+        }
+      }
+    },
+    "Fotos werden verglichen: %lld von %lld …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparing photos: %1$lld of %2$lld …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparando fotos: %1$lld de %2$lld …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparaison des photos : %1$lld sur %2$lld …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confronto delle foto: %1$lld di %2$lld …"
           }
         }
       }
@@ -7809,6 +8117,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vengono contati le foto e i video di questo iPhone da salvare in base al periodo e ai filtri."
+          }
+        }
+      }
+    },
+    "Gross ansehen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View large"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver en grande"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir en grand"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedi in grande"
+          }
+        }
+      }
+    },
+    "Grosse Videos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large videos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeos grandes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grosses vidéos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video di grandi dimensioni"
+          }
+        }
+      }
+    },
+    "Grösste zuerst": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest first"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los más grandes primero"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les plus lourdes d'abord"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima i più grandi"
           }
         }
       }
@@ -10193,6 +10585,34 @@
         }
       }
     },
+    "Mehrere Aufnahmen kurz nacheinander": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Several shots taken in quick succession"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varias tomas seguidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusieurs prises de vue rapprochées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più scatti a breve distanza"
+          }
+        }
+      }
+    },
     "Meldung am Morgen": {
       "localizations": {
         "en": {
@@ -10865,6 +11285,34 @@
         }
       }
     },
+    "Neu suchen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search again"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relancer la recherche"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca di nuovo"
+          }
+        }
+      }
+    },
     "Neue Fotos werden nicht mehr gesichert. Deine Fotos auf dem NAS bleiben, und du kannst sie weiter wiederherstellen.": {
       "localizations": {
         "en": {
@@ -10973,6 +11421,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nuova cartella"
+          }
+        }
+      }
+    },
+    "Neueste zuerst": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las más recientes primero"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les plus récentes d'abord"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima i più recenti"
           }
         }
       }
@@ -12573,6 +13049,34 @@
         }
       }
     },
+    "Picture Nest sucht auf deinem iPhone nach Fotos und Videos, die Platz wegnehmen. Gelöscht wird nur, was du auswählst und was auf dem NAS gesichert ist.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest looks on your iPhone for photos and videos that take up space. Only items you select and that are backed up on the NAS are deleted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest busca en tu iPhone fotos y vídeos que ocupan espacio. Solo se elimina lo que tú seleccionas y está guardado en el NAS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest cherche sur ton iPhone les photos et vidéos qui prennent de la place. Seul ce que tu sélectionnes et qui est sauvegardé sur le NAS est supprimé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture Nest cerca sul tuo iPhone foto e video che occupano spazio. Viene eliminato solo ciò che selezioni e che è salvato sul NAS."
+          }
+        }
+      }
+    },
     "Picture Nest verwendet AMSMB2 (Amir Abbas Mousavian) und libsmb2 (Ronnie Sahlberg) für den Zugriff auf das NAS. Beide stehen unter der GNU Lesser General Public License, Version 2.1. Den Quelltext gibt es unter github.com/amosavian/AMSMB2 und github.com/sahlberg/libsmb2.": {
       "localizations": {
         "en": {
@@ -13941,6 +14445,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avvia la prova perché Picture Nest salvi le tue foto."
+          }
+        }
+      }
+    },
+    "Suche starten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start search"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar búsqueda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer la recherche"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia ricerca"
           }
         }
       }
@@ -15369,6 +15901,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nome"
+          }
+        }
+      }
+    },
+    "Vorschlag für alle übernehmen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply suggestion to all"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar la sugerencia a todos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appliquer la suggestion partout"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applica il suggerimento a tutti"
+          }
+        }
+      }
+    },
+    "Vorschlag übernehmen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply suggestion"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar sugerencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appliquer la suggestion"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applica suggerimento"
+          }
+        }
+      }
+    },
+    "Vorschlag: behalten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion: keep"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugerencia: conservar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion : garder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggerimento: tenere"
           }
         }
       }
@@ -17105,6 +17721,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "·"
+          }
+        }
+      }
+    },
+    "Ähnliche Fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Similar photos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos similares"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos similaires"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto simili"
           }
         }
       }
