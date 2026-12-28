@@ -294,7 +294,7 @@ struct SafeInNestStrip: View {
 }
 
 /// Gezeichnete Platzhalter-Fotos für die Bildschirmfotos (keine echten Bilder im Repository).
-private struct DemoPhoto: View {
+struct DemoPhoto: View {
     let seed: Int
 
     private static let scenes: [(symbol: String, colors: [Color])] = [

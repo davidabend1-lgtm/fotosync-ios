@@ -11,6 +11,8 @@ struct ContentView: View {
     @State private var showControl = SyncCoordinator.Demo.screen == "control"
     /// Vorführmodus `-demoScreen timetravel`: gleich die Zeitreise zeigen (Bildschirmfotos).
     @State private var showTimeTravel = SyncCoordinator.Demo.screen == "timetravel"
+    /// Vorführmodus `-demoScreen cleanup`: gleich „Aufräumen“ zeigen (Bildschirmfotos).
+    @State private var showCleanup = ["cleanup", "cleanup-duplicates"].contains(SyncCoordinator.Demo.screen)
     @State private var pickedItems: [PhotosPickerItem] = []
     @State private var transferRevision = 0
     @State private var photoRange = SyncSettings.load().photoRange
@@ -111,6 +113,9 @@ struct ContentView: View {
             }
             .navigationTitle("Picture Nest")
             .navigationDestination(isPresented: $showControl) { BackupControlView() }
+            .navigationDestination(isPresented: $showCleanup) {
+                if SyncCoordinator.Demo.screen == "cleanup-duplicates" { CleanupDuplicatesDemo() } else { CleanupView() }
+            }
             .modifier(NASChangePrompt(revision: transferRevision))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -222,25 +227,35 @@ struct ContentView: View {
     }
 
     /// „Speicher freigeben“ und „Wiederherstellen“ als zwei grosse Kacheln
-    /// (bei sehr grosser Schrift untereinander).
+    /// (bei sehr grosser Schrift untereinander), darunter „Aufräumen“.
     private var quickActions: some View {
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: 12))
             : AnyLayout(HStackLayout(spacing: 12))
-        return layout {
-            NavigationLink {
-                SpaceSaverView()
-            } label: {
-                ActionTile(symbol: "externaldrive.badge.checkmark", tint: .teal,
-                           title: String(localized: "Speicher freigeben"),
-                           detail: String(localized: "Gesicherte Fotos und Videos vom iPhone löschen oder verkleinern"))
+        return VStack(spacing: 12) {
+            layout {
+                NavigationLink {
+                    SpaceSaverView()
+                } label: {
+                    ActionTile(symbol: "externaldrive.badge.checkmark", tint: .teal,
+                               title: String(localized: "Speicher freigeben"),
+                               detail: String(localized: "Gesicherte Fotos und Videos vom iPhone löschen oder verkleinern"))
+                }
+                NavigationLink {
+                    RestoreView()
+                } label: {
+                    ActionTile(symbol: "arrow.down.to.line", tint: .indigo,
+                               title: String(localized: "Wiederherstellen"),
+                               detail: String(localized: "Fotos und Videos vom NAS zurück aufs iPhone holen"))
+                }
             }
+            .fixedSize(horizontal: false, vertical: true)
             NavigationLink {
-                RestoreView()
+                CleanupView()
             } label: {
-                ActionTile(symbol: "arrow.down.to.line", tint: .indigo,
-                           title: String(localized: "Wiederherstellen"),
-                           detail: String(localized: "Fotos und Videos vom NAS zurück aufs iPhone holen"))
+                ActionTile(symbol: "sparkles", tint: .orange,
+                           title: String(localized: "Aufräumen"),
+                           detail: String(localized: "Doppelte und ähnliche Fotos, Bildschirmfotos und grosse Videos finden"))
             }
         }
         .fixedSize(horizontal: false, vertical: true)

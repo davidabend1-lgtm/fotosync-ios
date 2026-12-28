@@ -31,6 +31,8 @@ Robustheit:
 
 Gesichert wird pro Foto bzw. Video die Originaldatei, bei RAW+JPEG beide Dateien. Videos von Live Photos und bearbeitete Fassungen lassen sich in den Einstellungen dazuschalten. Von Serienbildern wird das ausgewählte Bild gesichert; Serien mit mehreren Aufnahmen löscht „Speicher freigeben“ deshalb nie.
 
+„Aufräumen“ findet doppelte und ähnliche Fotos, Bildschirmfotos und grosse Videos anhand kleiner Vorschaubilder, alles auf dem iPhone (`CleanupFinder` im Kern, `App/Sources/Cleanup.swift`). Gelöscht wird über denselben Weg wie bei „Speicher freigeben“, also nur, was auf dem NAS liegt. Neu nach Version 1.0.0: Store-Texte und Webseite erwähnen es erst, wenn das Update im App Store ist.
+
 ## Auf dem Mac einrichten
 
 1. Xcode aus dem Mac App Store installieren und einmal starten.

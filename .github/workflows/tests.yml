@@ -55,16 +55,44 @@ jobs:
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
-      - name: Testphase und Einmalkauf prüfen
+      - name: App bauen, installieren und Fotozugriff erlauben
+        # Der Test der Aufräumfunktion braucht den Zugriff. Er wird nach dem Installieren
+        # eingetragen, darum getrennt bauen und testen.
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -destination "id=$UDID" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- | tail -20
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/FotoSync.app
+          # „simctl privacy grant photos“ trägt den Zugriff in der alten Fassung ein (auth_version 1).
+          # Für „Voller Zugriff“ erwartet PhotoKit seit iOS 14 Fassung 2, sonst gilt er als nicht
+          # gefragt. Darum direkt eintragen, wie es github.com/wix/AppleSimulatorUtils macht.
+          TCC="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/TCC/TCC.db"
+          sqlite3 "$TCC" "DELETE FROM access WHERE service = 'kTCCServicePhotos' AND client = 'ch.davidabend.fotonest';
+            INSERT INTO access (service, client, client_type, auth_value, auth_reason, auth_version, flags)
+            VALUES ('kTCCServicePhotos', 'ch.davidabend.fotonest', 0, 2, 2, 2, 0);"
+          sqlite3 -header "$TCC" "SELECT service, client, auth_value, auth_reason, auth_version FROM access;"
+      - name: Testphase, Einmalkauf und Aufräumen prüfen
+        env:
+          # Kommt im Test als CI=1 an: ohne Fotozugriff schlägt er fehl, statt übersprungen zu werden.
+          TEST_RUNNER_CI: "1"
         # Lokal signiert („-“): Eine unsignierte App bekommt keine Produkte.
         run: |
-          xcodebuild test \
+          xcodebuild test-without-building \
             -project FotoSync.xcodeproj \
             -scheme FotoSync \
             -destination "id=$UDID" \
             -derivedDataPath build \
             -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 \
             CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+      - name: Fotozugriff nach dem Test (zur Fehlersuche)
+        if: failure()
+        run: |
+          sqlite3 -header "$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/TCC/TCC.db" \
+            "SELECT service, client, auth_value, auth_reason, auth_version, length(csreq) FROM access;"
       - name: Store-Build mit Kauf übersetzen
         run: |
           set -o pipefail
@@ -142,7 +170,7 @@ jobs:
           sleep 20
           for MODE in light dark; do
             xcrun simctl ui "$UDID" appearance $MODE
-            for SCREEN in done uploading errors empty onboarding onboarding-start settings timetravel control; do
+            for SCREEN in done uploading errors empty onboarding onboarding-start settings timetravel control cleanup cleanup-duplicates; do
               xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -demoScreen $SCREEN -AppleLanguages "(de)" -AppleLocale de_DE
               sleep 7
               xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
@@ -152,6 +180,14 @@ jobs:
                 sleep 6
                 xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
               done
+              # Bleibt es leer: Hängt die App, oder ist nur der Simulator langsam?
+              if [ "$(stat -f%z "screenshots/${SCREEN}-${MODE}.png")" -le 60000 ]; then
+                echo "LEER: ${SCREEN}-${MODE}"
+                PID=$(pgrep -f "FotoSync.app/FotoSync" | head -1 || true)
+                [ -n "$PID" ] && sample "$PID" 1 -file /tmp/leer.txt >/dev/null 2>&1 \
+                  && grep -A25 "com.apple.main-thread" /tmp/leer.txt | cut -c1-160 | head -30 || true
+                xcrun simctl io "$UDID" screenshot "screenshots/${SCREEN}-${MODE}.png"
+              fi
             done
           done
           # Testphase und Kauf: vor dem Start, laufend, abgelaufen.

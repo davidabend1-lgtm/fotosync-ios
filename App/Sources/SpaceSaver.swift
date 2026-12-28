@@ -143,6 +143,8 @@ final class SpaceSaverModel {
     private(set) var verifyTask: Task<Void, Never>?
     /// Fortschritt für die Hintergrundaufgabe (geprüft, gesamt).
     var onProgress: ((Int, Int) -> Void)?
+    /// Nach dem Löschen oder Ersetzen: Listen auffrischen (Aufräumen).
+    var onFinished: (() -> Void)?
 
     /// Startet die Prüfung (abbrechbar). Sie läuft weiter, wenn man die App verlässt:
     /// als iOS-Hintergrundaufgabe mit Fortschrittsanzeige (wie „Jetzt sichern“). Wo iOS das
@@ -433,6 +435,7 @@ final class SpaceSaverModel {
             }
             self.report = nil
             pickedIDs = []
+            onFinished?()
             await loadYears()
         } catch {
             step = .failed(Self.describe(error))
@@ -586,9 +589,7 @@ final class SpaceSaverModel {
 struct SpaceSaverView: View {
     @State private var model = SpaceSaverModel()
     @State private var pickerItems: [PhotosPickerItem] = []
-    @State private var confirmShrink = false
     @State private var showInfo = false
-    @State private var confirmQuickDelete = false
     @State private var interruptedRun = Diagnostics.shared.interruptedRun
 
     var body: some View {
@@ -702,6 +703,8 @@ struct SpaceSaverView: View {
             Task { await model.loadYears() }
         }
         .onChange(of: model.pickedIDs) { _, _ in
+            // Nach dem Löschen ist die Auswahl leer: Die Erfolgsmeldung soll stehen bleiben.
+            if case .finished = model.step, model.pickedIDs.isEmpty { return }
             if !model.isBusy { model.step = .choosing }
         }
         .onChange(of: pickerItems) { _, items in
@@ -713,25 +716,7 @@ struct SpaceSaverView: View {
         }
         // Prüfen, Fortschritt und Löschen immer unten sichtbar, auch bei langer Jahresliste.
         .safeAreaInset(edge: .bottom) {
-            VStack(alignment: .leading, spacing: 10) {
-                stepContent
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .background(.bar)
-        }
-        .alert("Ohne Prüfung löschen?", isPresented: $confirmQuickDelete) {
-            Button("Löschen", role: .destructive) { model.startQuickDelete() }
-            Button("Abbrechen", role: .cancel) {}
-        } message: {
-            Text("Gelöscht wird, was Picture Nest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
-        }
-        .alert("Kleinere Kopien erstellen?", isPresented: $confirmShrink) {
-            Button("Ersetzen", role: .destructive) { Task { await model.perform(.shrink) } }
-            Button("Abbrechen", role: .cancel) {}
-        } message: {
-            Text("Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.")
+            SpaceStepView(model: model, hint: String(localized: "Jahre oder einzelne Fotos auswählen, dann prüfen und löschen."))
         }
         .interactiveDismissDisabled(model.isBusy)
     }
@@ -770,6 +755,40 @@ struct SpaceSaverView: View {
         case .screenshots: return .screenshots
         }
     }
+}
+
+/// Prüfen, Fortschritt, Ergebnis und Löschen am unteren Rand (Speicher freigeben, Aufräumen).
+struct SpaceStepView: View {
+    let model: SpaceSaverModel
+    /// Hinweis, solange nichts ausgewählt ist.
+    let hint: String
+    /// Kleinere Kopien anbieten. Bei doppelten Fotos ergibt das keinen Sinn.
+    var offersShrink = true
+
+    @State private var confirmShrink = false
+    @State private var confirmQuickDelete = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            stepContent
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(.bar)
+        .alert("Ohne Prüfung löschen?", isPresented: $confirmQuickDelete) {
+            Button("Löschen", role: .destructive) { model.startQuickDelete() }
+            Button("Abbrechen", role: .cancel) {}
+        } message: {
+            Text("Gelöscht wird, was Picture Nest laut eigener Liste vollständig hochgeladen hat. Ob die Dateien noch auf dem NAS liegen und unversehrt sind, wird nicht nachgeschaut. Nicht gesicherte Fotos bleiben auf dem iPhone.")
+        }
+        .alert("Kleinere Kopien erstellen?", isPresented: $confirmShrink) {
+            Button("Ersetzen", role: .destructive) { Task { await model.perform(.shrink) } }
+            Button("Abbrechen", role: .cancel) {}
+        } message: {
+            Text("Die Originale verschwinden vom iPhone und bleiben auf dem NAS. iOS fragt gleich noch einmal nach.")
+        }
+    }
 
     @ViewBuilder
     private var stepContent: some View {
@@ -794,7 +813,7 @@ struct SpaceSaverView: View {
                 .buttonStyle(.bordered)
             }
             if !model.hasSelection {
-                Text("Jahre oder einzelne Fotos auswählen, dann prüfen und löschen.")
+                Text(hint)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -887,7 +906,7 @@ struct SpaceSaverView: View {
             }
             if model.action == .delete {
                 delete.buttonStyle(.borderedProminent).controlSize(.large)
-                shrink.buttonStyle(.bordered)
+                if offersShrink { shrink.buttonStyle(.bordered) }
                 Text("iOS fragt vor dem Löschen nach. Gelöschtes liegt danach noch 30 Tage unter „Zuletzt gelöscht“ in der Fotos-App.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
