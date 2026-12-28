@@ -8,8 +8,9 @@ import XCTest
 final class CleanupTests: XCTestCase {
     func testScanFindsCopiesAndRetakesInThePhotoLibrary() async throws {
         // Im CI vorher erlaubt (tests.yml). Sonst würde der Test auf die iOS-Frage warten.
-        guard PHPhotoLibrary.authorizationStatus(for: .readWrite) == .authorized else {
-            if ProcessInfo.processInfo.environment["CI"] != nil { XCTFail("Kein Fotozugriff") }
+        let status = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        guard status == .authorized else {
+            if ProcessInfo.processInfo.environment["CI"] != nil { XCTFail("Kein Fotozugriff (Stand \(status.rawValue))") }
             throw XCTSkip("Kein Fotozugriff")
         }
         let start = Date(timeIntervalSince1970: 1_700_000_000)

@@ -56,8 +56,8 @@ jobs:
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
       - name: App bauen, installieren und Fotozugriff erlauben
-        # Der Test der Aufräumfunktion braucht den Zugriff. simctl vergibt ihn nur an eine
-        # installierte App, darum getrennt bauen und testen.
+        # Der Test der Aufräumfunktion braucht den Zugriff. Er wird nach dem Installieren
+        # eingetragen, darum getrennt bauen und testen.
         run: |
           set -o pipefail
           xcodebuild build-for-testing \
@@ -67,7 +67,14 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- | tail -20
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/FotoSync.app
-          xcrun simctl privacy "$UDID" grant photos ch.davidabend.fotonest
+          # „simctl privacy grant photos“ trägt den Zugriff in der alten Fassung ein (auth_version 1).
+          # Für „Voller Zugriff“ erwartet PhotoKit seit iOS 14 Fassung 2, sonst gilt er als nicht
+          # gefragt. Darum direkt eintragen, wie es github.com/wix/AppleSimulatorUtils macht.
+          TCC="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/TCC/TCC.db"
+          sqlite3 "$TCC" "DELETE FROM access WHERE service = 'kTCCServicePhotos' AND client = 'ch.davidabend.fotonest';
+            INSERT INTO access (service, client, client_type, auth_value, auth_reason, auth_version, flags)
+            VALUES ('kTCCServicePhotos', 'ch.davidabend.fotonest', 0, 2, 2, 2, 0);"
+          sqlite3 -header "$TCC" "SELECT service, client, auth_value, auth_reason, auth_version FROM access;"
       - name: Testphase, Einmalkauf und Aufräumen prüfen
         env:
           # Kommt im Test als CI=1 an: ohne Fotozugriff schlägt er fehl, statt übersprungen zu werden.
@@ -81,6 +88,11 @@ jobs:
             -derivedDataPath build \
             -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 \
             CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+      - name: Fotozugriff nach dem Test (zur Fehlersuche)
+        if: failure()
+        run: |
+          sqlite3 -header "$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/TCC/TCC.db" \
+            "SELECT service, client, auth_value, auth_reason, auth_version, length(csreq) FROM access;"
       - name: Store-Build mit Kauf übersetzen
         run: |
           set -o pipefail
