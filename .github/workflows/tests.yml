@@ -55,15 +55,26 @@ jobs:
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
-      - name: Fotozugriff für den Test der Aufräumfunktion erlauben
-        run: xcrun simctl privacy "$UDID" grant photos ch.davidabend.fotonest
+      - name: App bauen, installieren und Fotozugriff erlauben
+        # Der Test der Aufräumfunktion braucht den Zugriff. simctl vergibt ihn nur an eine
+        # installierte App, darum getrennt bauen und testen.
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -destination "id=$UDID" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- | tail -20
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/FotoSync.app
+          xcrun simctl privacy "$UDID" grant photos ch.davidabend.fotonest
       - name: Testphase, Einmalkauf und Aufräumen prüfen
         env:
           # Kommt im Test als CI=1 an: ohne Fotozugriff schlägt er fehl, statt übersprungen zu werden.
           TEST_RUNNER_CI: "1"
         # Lokal signiert („-“): Eine unsignierte App bekommt keine Produkte.
         run: |
-          xcodebuild test \
+          xcodebuild test-without-building \
             -project FotoSync.xcodeproj \
             -scheme FotoSync \
             -destination "id=$UDID" \
