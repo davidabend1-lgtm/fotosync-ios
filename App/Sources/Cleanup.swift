@@ -136,7 +136,10 @@ enum CleanupScanner {
                 var result = [ImageFeatures?](repeating: nil, count: assets.count)
                 DispatchQueue.concurrentPerform(iterations: assets.count) { index in
                     autoreleasepool {
-                        guard let image = thumbnail(assets[index], side: 120, mode: .fastFormat) else { return }
+                        // Gerade erst gespeicherte Fotos haben manchmal noch kein fertiges Vorschaubild:
+                        // dann aus dem Foto selbst verkleinern.
+                        guard let image = thumbnail(assets[index], side: 120, mode: .fastFormat)
+                            ?? thumbnail(assets[index], side: 120, mode: .highQualityFormat) else { return }
                         let features = Self.features(of: image)
                         lock.withLock { result[index] = features }
                     }
