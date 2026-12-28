@@ -1,0 +1,37 @@
+name: Gratis-Code
+
+# Legt nach Apples Freigabe einen Code an, der die Vollversion gratis freischaltet
+# (scripts/gratis-code.py). Das Repository ist öffentlich: Der Code wird nur aus dem
+# Ereignis gelesen und im Protokoll verdeckt, nie als env oder Befehl ausgeben.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: Code (nur Buchstaben und Ziffern)
+        required: true
+      anzahl:
+        description: Wie oft er eingelöst werden darf
+        default: "25"
+
+permissions:
+  contents: read
+
+concurrency: store-eintrag
+
+jobs:
+  anlegen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Code anlegen
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet 'pyjwt[crypto]==2.10.1'
+          "$RUNNER_TEMP/venv/bin/python" scripts/gratis-code.py
