@@ -77,6 +77,8 @@ In App Store Connect unter **In-App-Käufe** zwei Produkte vom Typ **Nicht verbr
 
 Eigene Lizenzschlüssel erlaubt Apple nicht (Richtlinie 3.1.1). Der erlaubte Weg sind **Angebotscodes** für „Full Version“; sie gehen erst, wenn App und Kauf freigegeben sind:
 
+Schnellster Weg: **Actions > Gratis-Code > Run workflow** mit Code und Anzahl (`scripts/gratis-code.py`, Code ohne Ablauf). Der Code gehört nie ins öffentliche Repository. Von Hand:
+
 1. App Store Connect > App > **In-App-Käufe** > **Full Version** > **Angebotscodes** > Angebot erstellen: alle drei Kundengruppen, alle Länder, **kostenloses Angebot**.
 2. Codes dazu erstellen:
    - **Eigener Code** mit selbst gewähltem Wort und Höchstzahl an Einlösungen, z. B. für Familie und Freunde.
