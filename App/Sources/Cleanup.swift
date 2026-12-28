@@ -372,8 +372,6 @@ final class CleanupModel {
 
 struct CleanupView: View {
     @State private var model = CleanupModel()
-    /// Vorführmodus `-demoScreen cleanup-duplicates`: gleich die doppelten Fotos zeigen.
-    @State private var showDuplicates = SyncCoordinator.Demo.screen == "cleanup-duplicates"
 
     var body: some View {
         List {
@@ -429,9 +427,6 @@ struct CleanupView: View {
             }
         }
         .modifier(CleanupBar(model: model, visible: model.phase == .ready))
-        .navigationDestination(isPresented: $showDuplicates) {
-            CleanupCategoryView(model: model, category: .duplicates)
-        }
         .task { if model.phase == .idle { model.startScan() } }
         // Beim Verlassen aufhören. Was schon verglichen ist, bleibt für die nächste Suche gemerkt.
         .onDisappear { model.cancelScan() }
@@ -456,6 +451,16 @@ struct CleanupView: View {
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Vorführmodus `-demoScreen cleanup-duplicates`: die Seite mit den doppelten Fotos.
+struct CleanupDuplicatesDemo: View {
+    @State private var model = CleanupModel()
+
+    var body: some View {
+        CleanupCategoryView(model: model, category: .duplicates)
+            .task { model.startScan() }
     }
 }
 

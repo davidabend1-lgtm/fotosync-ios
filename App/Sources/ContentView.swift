@@ -113,7 +113,9 @@ struct ContentView: View {
             }
             .navigationTitle("Picture Nest")
             .navigationDestination(isPresented: $showControl) { BackupControlView() }
-            .navigationDestination(isPresented: $showCleanup) { CleanupView() }
+            .navigationDestination(isPresented: $showCleanup) {
+                if SyncCoordinator.Demo.screen == "cleanup-duplicates" { CleanupDuplicatesDemo() } else { CleanupView() }
+            }
             .modifier(NASChangePrompt(revision: transferRevision))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

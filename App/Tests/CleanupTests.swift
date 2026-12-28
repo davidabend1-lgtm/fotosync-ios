@@ -1,5 +1,6 @@
 import FotoSyncCore
 import Photos
+import SwiftUI
 import UIKit
 import XCTest
 @testable import FotoSync
@@ -38,6 +39,49 @@ final class CleanupTests: XCTestCase {
         let again = await CleanupScanner.scan { _, _ in }
         XCTAssertEqual(again?.duplicates, result.duplicates)
         XCTAssertEqual(again?.similar, result.similar)
+    }
+
+    /// Die Seiten zeichnen sich mit Beispieldaten und blockieren die App nicht.
+    @MainActor
+    func testPagesRenderWithDemoData() async throws {
+        UserDefaults.standard.set("cleanup", forKey: "demoScreen")
+        defer { UserDefaults.standard.removeObject(forKey: "demoScreen") }
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        for page in [AnyView(CleanupView()), AnyView(CleanupDuplicatesDemo())] {
+            let window = UIWindow(windowScene: scene)
+            window.rootViewController = UIHostingController(rootView: PushedPage(page: page))
+            window.makeKeyAndVisible()
+            try await Task.sleep(for: .seconds(4))
+            let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+                window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            }
+            window.isHidden = true
+            XCTAssertGreaterThan(colors(in: image), 30, "Die Seite ist leer")
+        }
+    }
+
+    /// Wie in der App: die Seite wird in einen NavigationStack geschoben.
+    private struct PushedPage: View {
+        let page: AnyView
+        @State private var shown = true
+
+        var body: some View {
+            NavigationStack {
+                Color.white.navigationDestination(isPresented: $shown) { page }
+            }
+        }
+    }
+
+    private func colors(in image: UIImage) -> Int {
+        let side = 100
+        var pixels = [UInt32](repeating: 0, count: side * side)
+        pixels.withUnsafeMutableBytes { buffer in
+            let context = CGContext(data: buffer.baseAddress, width: side, height: side, bitsPerComponent: 8,
+                                    bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+            context?.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: side, height: side))
+        }
+        return Set(pixels).count
     }
 
     private func add(_ photos: [(UIImage, CGFloat, Date)]) async throws -> [String] {
