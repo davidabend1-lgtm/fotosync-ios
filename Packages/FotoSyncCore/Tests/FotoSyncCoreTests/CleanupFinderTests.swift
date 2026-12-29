@@ -83,9 +83,10 @@ final class CleanupFinderTests: XCTestCase {
 
     func testDetailComparisonRejectsSmallChangeAndMissingImages() {
         let photos = [photo("a"), photo("b", 90_000), photo("changed", 90_001), photo("missing", 90_002)]
-        let groups = CleanupFinder.confirmDuplicates(photos, details: [
-            "a": detail(1), "b": detail(1), "changed": detail(1, change: 100...112),
-        ])
+        let details = ["a": detail(1), "b": detail(1), "changed": detail(1, change: 100...112)]
+        var confirmer = DuplicateConfirmer()
+        for photo in photos { confirmer.add(photo, detail: details[photo.id]) }
+        let groups = confirmer.groups
         XCTAssertEqual(groups.map { $0.photos.map(\.id) }, [["a", "b"]])
         XCTAssertEqual(groups[0].keeper, "a", "Das ältere Foto bleibt")
         XCTAssertEqual(groups[0].suggestedDeletions, ["b"])

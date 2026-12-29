@@ -136,5 +136,11 @@
   "fr": "Voir en grand",
   "es": "Ver en grande",
   "it": "Vedi in grande"
+ },
+ "Mögliche Kopien werden genau geprüft: %lld von %lld …": {
+  "en": "Checking possible copies closely: %1$lld of %2$lld …",
+  "fr": "Vérification précise des copies possibles : %1$lld sur %2$lld …",
+  "es": "Comprobando a fondo posibles copias: %1$lld de %2$lld …",
+  "it": "Controllo accurato delle possibili copie: %1$lld di %2$lld …"
  }
 }

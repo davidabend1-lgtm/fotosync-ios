@@ -61,8 +61,20 @@ enum CleanupScanner {
     /// Videos ab dieser geschätzten Grösse gelten als gross.
     static let largeVideoBytes: Int64 = 50_000_000
 
+    /// So viele Bilder werden auf einmal geladen.
+    private static let chunk = 200
+    /// Beim genauen Vergleich sind die Bilder grösser, darum weniger auf einmal.
+    private static let detailChunk = 16
+
+    enum Progress: Equatable, Sendable {
+        /// Vorschaubilder neuer Fotos ansehen.
+        case comparing(done: Int, total: Int)
+        /// Mögliche Kopien genau vergleichen.
+        case confirming(done: Int, total: Int)
+    }
+
     /// `nil`: abgebrochen.
-    static func scan(progress: @escaping @Sendable (Int, Int) -> Void) async -> CleanupResult? {
+    static func scan(progress: @escaping @Sendable (Progress) -> Void) async -> CleanupResult? {
         let library = loadLibrary()
         let old = CleanupCache.load()
         var cache = CleanupCache()
@@ -74,8 +86,7 @@ enum CleanupScanner {
                 open.append(asset)
             }
         }
-        progress(0, open.count)
-        let chunk = 200
+        progress(.comparing(done: 0, total: open.count))
         for start in stride(from: 0, to: open.count, by: chunk) {
             if Task.isCancelled { break }
             let part = Array(open[start..<min(start + chunk, open.count)])
@@ -83,7 +94,9 @@ enum CleanupScanner {
                 guard let features else { continue }
                 cache.entries[asset.localIdentifier] = .init(modified: asset.modificationDate, features: features)
             }
-            progress(start + part.count, open.count)
+            progress(.comparing(done: start + part.count, total: open.count))
+            // Zwischendurch speichern: Beendet iOS die App, geht es beim nächsten Mal hier weiter.
+            if (start / chunk + 1).isMultiple(of: 25) { cache.save() }
         }
         // Auch bei Abbruch speichern: Die nächste Suche macht dort weiter.
         cache.save()
@@ -93,9 +106,19 @@ enum CleanupScanner {
         var result = CleanupResult()
         let candidates = CleanupFinder.duplicateCandidates(library.photos, features: features,
                                                            isCancelled: { Task.isCancelled })
+        let total = candidates.reduce(0) { $0 + $1.count }
+        var done = 0
         for group in candidates {
-            if Task.isCancelled { return nil }
-            result.duplicates += CleanupFinder.confirmDuplicates(group, details: await loadDetails(group.map(\.id)))
+            var confirmer = DuplicateConfirmer()
+            for start in stride(from: 0, to: group.count, by: detailChunk) {
+                if Task.isCancelled { return nil }
+                let part = Array(group[start..<min(start + detailChunk, group.count)])
+                let details = await loadDetails(part.map(\.id))
+                for photo in part { confirmer.add(photo, detail: details[photo.id]) }
+                done += part.count
+                progress(.confirming(done: done, total: total))
+            }
+            result.duplicates += confirmer.groups
         }
         let reported = Set(result.duplicates.flatMap { $0.photos.map(\.id) })
         result.similar = CleanupFinder.similar(library.photos, features: features, excluding: reported)
@@ -152,11 +175,17 @@ enum CleanupScanner {
     private static func loadDetails(_ ids: [String]) async -> [String: ImageDetail] {
         await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
-                var result: [String: ImageDetail] = [:]
+                var assets: [PHAsset] = []
                 PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil).enumerateObjects { asset, _, _ in
+                    assets.append(asset)
+                }
+                let lock = NSLock()
+                var result: [String: ImageDetail] = [:]
+                DispatchQueue.concurrentPerform(iterations: assets.count) { index in
                     autoreleasepool {
-                        guard let image = thumbnail(asset, side: 512, mode: .highQualityFormat) else { return }
-                        result[asset.localIdentifier] = detail(of: image)
+                        guard let image = thumbnail(assets[index], side: 512, mode: .highQualityFormat) else { return }
+                        let detail = Self.detail(of: image)
+                        lock.withLock { result[assets[index].localIdentifier] = detail }
                     }
                 }
                 continuation.resume(returning: result)
@@ -265,7 +294,7 @@ enum CleanupCategory: String, CaseIterable, Identifiable {
 final class CleanupModel {
     enum Phase: Equatable {
         case idle
-        case scanning(done: Int, total: Int)
+        case scanning(CleanupScanner.Progress)
         case ready
     }
 
@@ -291,12 +320,16 @@ final class CleanupModel {
         space.onFinished = { [weak self] in self?.removeDeleted() }
         space.pickedIDs = []
         space.step = .choosing
-        phase = .scanning(done: 0, total: 0)
+        phase = .scanning(.comparing(done: 0, total: 0))
         scanTask = Task {
+            // Sonst sperrt das iPhone bei einer langen ersten Suche und hält sie an.
+            let screenWasKeptOn = UIApplication.shared.isIdleTimerDisabled
+            UIApplication.shared.isIdleTimerDisabled = true
+            defer { UIApplication.shared.isIdleTimerDisabled = screenWasKeptOn }
             let scan = Task.detached(priority: .userInitiated) {
-                await CleanupScanner.scan { done, total in
+                await CleanupScanner.scan { progress in
                     Task { @MainActor in
-                        if self.isScanning { self.phase = .scanning(done: done, total: total) }
+                        if self.isScanning { self.phase = .scanning(progress) }
                     }
                 }
             }
@@ -394,12 +427,9 @@ struct CleanupView: View {
                         }
                     }
                 }
-            case .scanning(let done, let total):
+            case .scanning(let progress):
                 Section {
-                    ProgressView(value: Double(done), total: Double(max(total, 1))) {
-                        Text(total == 0 ? String(localized: "Fotos werden gesucht …")
-                             : String(localized: "Fotos werden verglichen: \(done) von \(total) …"))
-                    }
+                    scanProgress(progress)
                     Button("Abbrechen", role: .cancel) { model.cancelScan() }
                 } footer: {
                     Text("Beim ersten Mal kann das bei vielen Fotos einige Minuten dauern. Danach werden nur noch neue Fotos angeschaut.")
@@ -433,6 +463,21 @@ struct CleanupView: View {
         .task { if model.phase == .idle { model.startScan() } }
         // Beim Verlassen aufhören. Was schon verglichen ist, bleibt für die nächste Suche gemerkt.
         .onDisappear { model.cancelScan() }
+    }
+
+    @ViewBuilder
+    private func scanProgress(_ progress: CleanupScanner.Progress) -> some View {
+        switch progress {
+        case .comparing(let done, let total):
+            ProgressView(value: Double(done), total: Double(max(total, 1))) {
+                Text(total == 0 ? String(localized: "Fotos werden gesucht …")
+                     : String(localized: "Fotos werden verglichen: \(done) von \(total) …"))
+            }
+        case .confirming(let done, let total):
+            ProgressView(value: Double(done), total: Double(max(total, 1))) {
+                Text("Mögliche Kopien werden genau geprüft: \(done) von \(total) …")
+            }
+        }
     }
 
     private func row(_ category: CleanupCategory) -> some View {

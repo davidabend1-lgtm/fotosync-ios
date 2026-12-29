@@ -24,7 +24,7 @@ final class CleanupTests: XCTestCase {
             (scene(seed: 3, width: 1600), 0.95, start.addingTimeInterval(400_000)),
         ])
 
-        let scanned = await CleanupScanner.scan { _, _ in }
+        let scanned = await CleanupScanner.scan { _ in }
         let result = try XCTUnwrap(scanned)
         let mine = Set(ids)
         let duplicates = result.duplicates.filter { $0.photos.contains { mine.contains($0.id) } }
@@ -36,9 +36,101 @@ final class CleanupTests: XCTestCase {
         XCTAssertEqual(CleanupCache.load().entries.keys.filter(mine.contains).count, 5)
 
         // Zweite Suche aus dem Zwischenspeicher: gleiches Ergebnis.
-        let again = await CleanupScanner.scan { _, _ in }
+        let again = await CleanupScanner.scan { _ in }
         XCTAssertEqual(again?.duplicates, result.duplicates)
         XCTAssertEqual(again?.similar, result.similar)
+    }
+
+    /// Belastungstest, nur in cleanup-load.yml (CLEANUP_PHOTOS = Zahl der Fotos): Dauer,
+    /// Speicher, Abbrechen und Weitermachen. Darin eine Gruppe mit sehr vielen gleichen Bildern.
+    func testLargeLibrary() async throws {
+        guard let count = ProcessInfo.processInfo.environment["CLEANUP_PHOTOS"].flatMap(Int.init) else {
+            throw XCTSkip("Nur im Belastungstest")
+        }
+        XCTAssertEqual(PHPhotoLibrary.authorizationStatus(for: .readWrite), .authorized)
+        let copies = count / 10
+        var clock = Date()
+        func lap(_ name: String) {
+            print("LAST \(name): \(String(format: "%.1f", Date().timeIntervalSince(clock))) s, \(Self.memoryMB()) MB")
+            clock = Date()
+        }
+        let start = Date(timeIntervalSince1970: 1_300_000_000)
+        let same = scene(seed: 999_999, width: 1200).jpegData(compressionQuality: 0.8)!
+        for first in stride(from: 0, to: count, by: 250) {
+            var batch: [(Data, Date)] = []
+            for index in first..<min(first + 250, count) {
+                let date = start.addingTimeInterval(Double(index) * 7200)
+                // Jedes 50. Foto so gross wie aus der Kamera.
+                let width: CGFloat = index.isMultiple(of: 50) ? 4032 : 1200
+                batch.append((index < copies ? same : autoreleasepool {
+                    scene(seed: index, width: width).jpegData(compressionQuality: 0.8)!
+                }, date))
+            }
+            _ = try await add(batch)
+        }
+        lap("\(count) Fotos anlegen")
+
+        let peak = PeakMemory()
+        let base = Self.memoryMB()
+        // Mitten in der Suche abbrechen.
+        let canceled = Task.detached { await CleanupScanner.scan { _ in } }
+        try await Task.sleep(for: .seconds(5))
+        clock = Date()
+        canceled.cancel()
+        let nothing = await canceled.value
+        XCTAssertNil(nothing)
+        XCTAssertLessThan(Date().timeIntervalSince(clock), 10, "Abbrechen dauert zu lange")
+        lap("Abbrechen, \(CleanupCache.load().entries.count) schon gemerkt")
+
+        let scanned = await CleanupScanner.scan { _ in }
+        lap("Erste Suche")
+        let result = try XCTUnwrap(scanned)
+        let largest = result.duplicates.map(\.photos.count).max() ?? 0
+        print("LAST Gruppen: \(result.duplicates.count) doppelt (grösste \(largest)), \(result.similar.count) ähnlich")
+        XCTAssertGreaterThanOrEqual(CleanupCache.load().entries.count, count)
+        XCTAssertEqual(largest, copies)
+        // Ausser den gewollten Kopien (und denen des anderen Tests) darf nichts gemeldet werden.
+        XCTAssertLessThanOrEqual(result.duplicates.count, 2)
+        clock = Date()
+        let again = await CleanupScanner.scan { _ in }
+        lap("Zweite Suche")
+        XCTAssertEqual(again?.duplicates, result.duplicates)
+        let highest = peak.stop()
+        print("LAST Speicher: vorher \(base) MB, höchstens \(highest) MB")
+        XCTAssertLessThan(highest - base, 300, "Die Suche braucht zu viel Speicher")
+    }
+
+    /// Speicher der App, wie iOS ihn zählt.
+    fileprivate static func memoryMB() -> Int {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+        let status = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
+        }
+        return status == KERN_SUCCESS ? Int(info.phys_footprint / 1_048_576) : 0
+    }
+
+    /// Misst zehnmal pro Sekunde und merkt sich den höchsten Wert.
+    private final class PeakMemory: @unchecked Sendable {
+        private let lock = NSLock()
+        private var highest = 0
+        private let timer = DispatchSource.makeTimerSource(queue: .global(qos: .userInteractive))
+
+        init() {
+            timer.schedule(deadline: .now(), repeating: 0.1)
+            timer.setEventHandler { [weak self] in
+                let now = CleanupTests.memoryMB()
+                self?.lock.withLock { self?.highest = max(self?.highest ?? 0, now) }
+            }
+            timer.resume()
+        }
+
+        func stop() -> Int {
+            timer.cancel()
+            return lock.withLock { highest }
+        }
     }
 
     /// Die Seiten zeichnen sich mit Beispieldaten und blockieren die App nicht.
@@ -85,11 +177,15 @@ final class CleanupTests: XCTestCase {
     }
 
     private func add(_ photos: [(UIImage, CGFloat, Date)]) async throws -> [String] {
+        try await add(photos.map { ($0.jpegData(compressionQuality: $1)!, $2) })
+    }
+
+    private func add(_ photos: [(Data, Date)]) async throws -> [String] {
         var ids: [String] = []
         try await PHPhotoLibrary.shared().performChanges {
-            for (image, quality, date) in photos {
+            for (data, date) in photos {
                 let request = PHAssetCreationRequest.forAsset()
-                request.addResource(with: .photo, data: image.jpegData(compressionQuality: quality)!, options: nil)
+                request.addResource(with: .photo, data: data, options: nil)
                 request.creationDate = date
                 ids.append(request.placeholderForCreatedAsset!.localIdentifier)
             }
