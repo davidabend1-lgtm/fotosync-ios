@@ -1,0 +1,83 @@
+name: Aufräumen unter Last
+
+# Sucht im Simulator in einer Mediathek mit tausenden Fotos (CleanupTests.testLargeLibrary):
+# Dauer, Speicher, Abbrechen und Weitermachen. Läuft nur, wenn sich am Aufräumen etwas ändert.
+# Ergebnis im Protokoll in den Zeilen mit „LAST“.
+
+on:
+  workflow_dispatch:
+    inputs:
+      fotos:
+        description: Zahl der Fotos
+        default: "10000"
+  pull_request:
+    paths:
+      - App/Sources/Cleanup.swift
+      - App/Tests/CleanupTests.swift
+      - Packages/FotoSyncCore/Sources/FotoSyncCore/CleanupFinder.swift
+      - .github/workflows/cleanup-load.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cleanup-load-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cleanup-load:
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Neuestes Xcode wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+      - name: Projekt erzeugen
+        run: |
+          bash scripts/xcodegen.sh
+      - name: Simulator mit iOS 26.2 anlegen
+        run: |
+          xcrun simctl list runtimes
+          UDID=$(xcrun simctl create "Last-Test" \
+            com.apple.CoreSimulator.SimDeviceType.iPhone-17 com.apple.CoreSimulator.SimRuntime.iOS-26-2)
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+      - name: App bauen, installieren und Fotozugriff erlauben
+        # Der Test der Aufräumfunktion braucht den Zugriff. Er wird nach dem Installieren
+        # eingetragen, darum getrennt bauen und testen.
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -destination "id=$UDID" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- | tail -20
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/FotoSync.app
+          # „simctl privacy grant photos“ trägt den Zugriff in der alten Fassung ein (auth_version 1).
+          # Für „Voller Zugriff“ erwartet PhotoKit seit iOS 14 Fassung 2, sonst gilt er als nicht
+          # gefragt. Darum direkt eintragen, wie es github.com/wix/AppleSimulatorUtils macht.
+          TCC="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/TCC/TCC.db"
+          sqlite3 "$TCC" "DELETE FROM access WHERE service = 'kTCCServicePhotos' AND client = 'ch.davidabend.fotonest';
+            INSERT INTO access (service, client, client_type, auth_value, auth_reason, auth_version, flags)
+            VALUES ('kTCCServicePhotos', 'ch.davidabend.fotonest', 0, 2, 2, 2, 0);"
+          sqlite3 -header "$TCC" "SELECT service, client, auth_value, auth_reason, auth_version FROM access;"
+      - name: Belastungstest
+        env:
+          TEST_RUNNER_CI: "1"
+          TEST_RUNNER_CLEANUP_PHOTOS: ${{ inputs.fotos || '10000' }}
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project FotoSync.xcodeproj \
+            -scheme FotoSync \
+            -destination "id=$UDID" \
+            -derivedDataPath build \
+            -only-testing:FotoSyncTests/CleanupTests/testLargeLibrary \
+            | grep --line-buffered -v "No resource found matching image request spec"

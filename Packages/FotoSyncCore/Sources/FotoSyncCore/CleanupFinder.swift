@@ -207,7 +207,7 @@ public enum CleanupFinder {
     /// Zwei Aufnahmen kurz nacheinander sind Wiederholungen, keine Kopien.
     static let retakeGap: TimeInterval = 3600
 
-    /// Erste Auswahl möglicher Kopien. Vor dem Anzeigen mit `confirmDuplicates` genau vergleichen.
+    /// Erste Auswahl möglicher Kopien. Vor dem Anzeigen mit `DuplicateConfirmer` genau vergleichen.
     public static func duplicateCandidates(_ photos: [CleanupPhoto], features: [String: ImageFeatures],
                                            isCancelled: () -> Bool = { false }) -> [[CleanupPhoto]] {
         let list = photos.compactMap { photo in
@@ -229,25 +229,6 @@ public enum CleanupFinder {
                 group.append(list[j].photo)
             }
             if group.count > 1 { groups.append(group) }
-        }
-        return groups
-    }
-
-    /// Genauer Vergleich einer möglichen Gruppe. Was sich nicht laden liess, zählt nicht als Kopie.
-    public static func confirmDuplicates(_ candidates: [CleanupPhoto],
-                                         details: [String: ImageDetail]) -> [CleanupGroup] {
-        var rest = candidates.filter { details[$0.id] != nil }
-        var groups: [CleanupGroup] = []
-        while let first = rest.first, let detail = details[first.id] {
-            rest.removeFirst()
-            let same = rest.filter { photo in
-                couldBeCopies(first, photo)
-                    && details[photo.id].map { detail.largestDifference(to: $0) <= duplicateDetail } == true
-            }
-            guard !same.isEmpty else { continue }
-            let ids = Set(same.map(\.id))
-            rest.removeAll { ids.contains($0.id) }
-            groups.append(CleanupGroup([first] + same, preferNewest: false))
         }
         return groups
     }
@@ -279,7 +260,7 @@ public enum CleanupFinder {
         return groups.reversed()
     }
 
-    private static func couldBeCopies(_ a: CleanupPhoto, _ b: CleanupPhoto) -> Bool {
+    fileprivate static func couldBeCopies(_ a: CleanupPhoto, _ b: CleanupPhoto) -> Bool {
         guard a.isVideo == b.isVideo, a.isScreenshot == b.isScreenshot, a.height > 0, b.height > 0 else { return false }
         if a.isVideo && abs(a.duration - b.duration) > 0.2 { return false }
         let (ratioA, ratioB) = (Double(a.width) / Double(a.height), Double(b.width) / Double(b.height))
@@ -289,5 +270,34 @@ public enum CleanupFinder {
         // Bildschirmfotos derselben App sehen sich sehr ähnlich: nur bei gleicher Aufnahmezeit.
         if a.isScreenshot { return false }
         return gap.map { $0 > retakeGap } ?? true
+    }
+}
+
+/// Genauer Vergleich einer möglichen Gruppe, Bild für Bild. Im Speicher bleiben nur die
+/// Vergleichsbilder, nicht alle Bilder der Gruppe (bei tausenden Kopien wären das hunderte MB).
+public struct DuplicateConfirmer: Sendable {
+    /// So viele verschiedene Vergleichsbilder werden höchstens behalten, danach fällt das älteste weg.
+    static let maxReferences = 64
+
+    private var found: [[CleanupPhoto]] = []
+    private var references: [(group: Int, detail: ImageDetail)] = []
+
+    public init() {}
+
+    /// `detail` ist `nil`, wenn sich das Bild nicht laden liess: Dann zählt es nicht als Kopie.
+    public mutating func add(_ photo: CleanupPhoto, detail: ImageDetail?) {
+        guard let detail else { return }
+        for reference in references where CleanupFinder.couldBeCopies(found[reference.group][0], photo)
+            && reference.detail.largestDifference(to: detail) <= CleanupFinder.duplicateDetail {
+            found[reference.group].append(photo)
+            return
+        }
+        found.append([photo])
+        references.append((found.count - 1, detail))
+        if references.count > Self.maxReferences { references.removeFirst() }
+    }
+
+    public var groups: [CleanupGroup] {
+        found.filter { $0.count > 1 }.map { CleanupGroup($0, preferNewest: false) }
     }
 }

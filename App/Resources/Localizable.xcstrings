@@ -10809,6 +10809,34 @@
         }
       }
     },
+    "Mögliche Kopien werden genau geprüft: %lld von %lld …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking possible copies closely: %1$lld of %2$lld …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando a fondo posibles copias: %1$lld de %2$lld …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification précise des copies possibles : %1$lld sur %2$lld …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controllo accurato delle possibili copie: %1$lld di %2$lld …"
+          }
+        }
+      }
+    },
     "NAS fast voll": {
       "localizations": {
         "en": {
