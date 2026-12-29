@@ -261,3 +261,29 @@ backup,NAS,FRITZ!Box,SMB,foto,video,unità di rete,famiglia,casa,archivio,librer
 
 **Novità:**
 Prima versione sull'App Store.
+
+---
+
+## Nächstes Update: neue Schlüsselwörter
+
+Erst mit dem Update nach 1.0.0 in die Sprachabschnitte oben übernehmen, zusammen mit der Funktion
+„Aufräumen“ (Duplikate). `scripts/store-eintrag.py` liest diesen Abschnitt nicht.
+
+Grund: Apple rät, Wörter aus Name, Untertitel und Kategorie („Foto und Video“) nicht zu wiederholen und
+Mehrzahlformen wegzulassen ([App Store Search](https://developer.apple.com/app-store/search/)). Darum fallen
+Backup, NAS, Foto und Video weg. Von „FRITZ!Box,Fritzbox“ bleibt eine Schreibweise (Markenrisiko siehe oben).
+Die neuen Begriffe sind nach den Funktionen der App gewählt, Suchzahlen lagen nicht vor.
+
+| Sprache | Schlüsselwörter |
+|---|---|
+| Deutsch | `Fritzbox,SMB,Sicherung,Netzlaufwerk,Speicher,Duplikat,aufräumen,Bilder,übertragen,Festplatte,Familie` |
+| English | `Fritzbox,SMB,network drive,storage,duplicate,cleaner,transfer,sync,family,private,offline,library` |
+| Français | `Fritzbox,SMB,lecteur réseau,stockage,doublon,nettoyer,transfert,image,famille,privé,disque dur,copie` |
+| Español | `Fritzbox,SMB,seguridad,respaldo,disco duro,red,duplicado,limpiar,transferir,imagen,familia,privado` |
+| Italiano | `Fritzbox,SMB,disco,rete,archivio,duplicato,pulizia,trasferire,immagine,famiglia,privato,copia,salva` |
+
+## iPhone Duo (ab April 2027 Pflicht)
+
+Ab April 2027 verlangt Apple bei jeder Einreichung auch Bildschirmfotos für das iPhone Duo
+([Apple, News](https://developer.apple.com/news/?id=kkphp5qo)). Dafür braucht es Xcode 27.1. Vorher die App
+auf dem aufgeklappten Bildschirm prüfen und die Aufnahmen in `tests.yml` und `store-eintrag.py` ergänzen.

@@ -22,3 +22,5 @@ copyright holder. Viewing on GitHub and forking within the GitHub Terms of Servi
 the only permitted uses.
 
 Third-party components keep their own licenses (AMSMB2 and libsmb2: LGPL 2.1).
+The files in .claude/skills come from third parties under the MIT License (see the LICENSE
+file in each folder).
